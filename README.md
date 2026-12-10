@@ -21,7 +21,10 @@ OOPS_IMAGE=neuroschema/oops ROBOT_JAR=robot.jar node scripts/quality.mjs   # qua
 python3 scripts/pitfalls.py scan ontology.owl   # Python pitfall scan (fallback when OOPS! can't run)
 npm run rescore           # recompute scores from stored facts after a rubric change (no network)
 npm run quality:all       # ROBOT, pitfalls and imports read from the file, for every ontology; resumable
+node scripts/sync-bbqs.mjs <ecokg output/graph.json> --commit <sha>   # refresh the BBQS paper graph behind /ecosystem/
 ```
+
+**Ecosystem graph (`/ecosystem/`).** Every catalog entry, placed by layer and research community, joined with the [BBQS standards paper](https://github.com/brain-bbqs/standards_paper)'s knowledge graph and the import/reuse links found by the evaluation. `data/ecosystem/bbqs-graph.json` is a vendored copy of the paper's graph (regenerate it with `ecokg report` in the paper's `knowledge_graph/`, then run the sync above). `data/ecosystem/alignment.json` is NeuroSchema's own: which paper node is which catalog entry, and where catalog-only entries sit. New entries fall back to defaults by category and kind.
 
 Requires Node ≥ 18. There's nothing to `npm install`. Set `GITHUB_TOKEN` locally to avoid GitHub's 60 requests/hour limit when running `npm run evaluate`.
 

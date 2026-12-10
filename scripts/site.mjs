@@ -7,6 +7,7 @@ import path from "node:path";
 import { RUBRIC, PENALTY, GRADES, RUBRIC_VERSION, FAIR_MAX, T, UPPER_ONTOLOGIES, adopters, imports as importsOf, reusedBy } from "./rubric.mjs";
 import { validateCatalog, KINDS } from "./validate-lib.mjs";
 import { trackedData, localData } from "./paths.mjs";
+import { loadEcosystemData, buildEcosystem, layoutEcosystem, ecosystemSvg } from "./ecosystem.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -79,6 +80,15 @@ const BUILD_ID = data.buildId || Date.now().toString(36);
 const problems = validateCatalog(catalog, categories);
 if (problems.length) {
   console.error(problems.map((p) => `✗ ${p}`).join("\n"));
+  if (data.strict !== false) process.exit(1);
+}
+
+// ---------- ecosystem graph (catalog + BBQS standards paper reference; data/ecosystem/) ----------
+// Read from the repository in both the static build and the web server: it is reference data kept with the code.
+const ecoData = data.ecosystem ?? (await loadEcosystemData());
+const eco = ecoData ? buildEcosystem({ catalog, evaluation, ...ecoData }) : null;
+if (eco?.problems.length) {
+  console.error(eco.problems.map((p) => `✗ ${p}`).join("\n"));
   if (data.strict !== false) process.exit(1);
 }
 
@@ -369,6 +379,7 @@ ${gtmBody}
       </button>
       <div class="nav-links" id="nav-links">
       ${group("Catalog", [["/catalog/", "Browse the catalog", "Search and filter every resource"], ["/categories/", "Categories", "Resources grouped by domain"]])}
+      ${eco ? nav("/ecosystem/", "Ecosystem") : ""}
       <a class="nav-find" href="/recommend/"${pathname.startsWith("/recommend/") ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Find a resource</a>
       ${nav("/evaluation/", "Evaluation")}
       ${nav("/mcp-docs/", "Use with AI")}
@@ -393,6 +404,7 @@ ${body}
         <div><h2>Explore</h2>
         <a href="/catalog/">Catalog</a>
         <a href="/categories/">Categories</a>
+        ${eco ? `<a href="/ecosystem/">Ecosystem graph</a>` : ""}
         <a href="/recommend/">Find a resource</a>
         <a href="/evaluation/">How evaluation works</a>
         <a href="/evaluation/#runs">Run history</a>
@@ -550,6 +562,7 @@ function homePage() {
   <div class="section-head"><h2>Browse by domain</h2><a href="/categories/">All categories →</a></div>
   <div class="cat-grid">${categories.map(categoryTile).join("")}</div>
 </section>
+${eco ? homeEcosystem() : ""}
 
 <section class="wrap section">
   <div class="section-head"><h2>Highest rated</h2><a href="/catalog/?sort=score">See all ${catalog.length} →</a></div>
@@ -930,6 +943,8 @@ function entryPage(e) {
       }
       <p class="small muted">Know a project that uses ${esc(e.acronym || e.name)}? <a href="/submit/?update=${attr(e.id)}">Suggest it</a>.</p>
     </div>
+
+    ${connectionsPanel(e)}
 
     ${e.tools?.length ? `<div class="panel"><h2>Tooling</h2><ul class="modules">${e.tools.map((t) => `<li><a href="${attr(t.url)}" rel="noopener">${esc(t.name)}${ext}</a><span class="muted">${esc(t.note || "")}</span></li>`).join("")}</ul></div>` : ""}
 
@@ -2022,6 +2037,168 @@ function apiDocsPage(section = "api") {
     : page({ title: "REST API", pathname: "/api-docs/", body, description: `Build on ${brand} with the REST API: quickstart, authentication, rate limits and fair use, every endpoint with a live "Try it", and code in cURL, Python and JavaScript.`, scripts: ["/assets/apidocs.js"] });
 }
 
+// ---------- ecosystem graph ----------
+// Data the page's script needs: nodes and pair-merged edges (positions are in the SVG itself).
+const ecoClientData = () => ({
+  nodes: eco.nodes.map((n) => ({ id: n.id, label: n.label, name: n.name, layer: n.layer, communities: n.communities, entry: n.entry, bbqs: n.bbqs, grade: n.grade, score: n.score, homepage: n.homepage })),
+  edges: eco.edges.map((e) => ({ s: e.s, t: e.t, scope: e.scope, bbqs: e.bbqs, ns: e.ns, rels: e.rels.map((r) => ({ from: r.from, to: r.to, origin: r.origin, relation: r.relation, sources: r.sources, evidence: r.evidence, confidence: r.confidence, verified: r.verified })) })),
+  layers: Object.fromEntries(eco.layers.map((l) => [l.id, l.label])),
+  communities: Object.fromEntries(eco.communities.map((c) => [c.id, { label: c.label, color: c.color }])),
+  relations: eco.relations,
+});
+
+// The "Connections" panel on entry pages: this resource's links in the ecosystem graph, grouped by scope.
+const ecoNodes = eco ? new Map(eco.nodes.map((n) => [n.id, n])) : new Map();
+const ecoLinks = new Map();
+for (const ed of eco?.edges || []) for (const id of [ed.s, ed.t]) ecoLinks.set(id, [...(ecoLinks.get(id) || []), ed]);
+const ecoComm = Object.fromEntries((eco?.communities || []).map((c) => [c.id, c]));
+const ecoLayer = Object.fromEntries((eco?.layers || []).map((l) => [l.id, l.label]));
+const CONN_SOURCE = { curated: "curated", rrid: "RRID", fairsharing: "FAIRsharing" };
+
+function connectionsPanel(e) {
+  const me = ecoNodes.get(e.id);
+  if (!me) return "";
+  const links = ecoLinks.get(e.id) || [];
+  const name = e.acronym || e.name;
+  const nodeRef = (n) =>
+    n.entry
+      ? `<a href="/o/${attr(n.entry)}/">${esc(n.label)}</a>`
+      : `${n.homepage ? `<a href="${attr(n.homepage)}" rel="noopener">${esc(n.label)}${ext}</a>` : esc(n.label)} <span class="conn-out" title="In the BBQS standards paper, not in the NeuroSchema catalog">not in catalog</span>`;
+  const relLine = (r) => {
+    const verb = esc(eco.relations[r.relation] || r.relation.replace(/_/g, " "));
+    const other = ecoNodes.get(r.from === e.id ? r.to : r.from);
+    return r.from === e.id ? `<b>${esc(name)}</b> ${verb} ${nodeRef(other)}` : `${nodeRef(other)} ${verb} <b>${esc(name)}</b>`;
+  };
+  const srcLine = (r) => {
+    if (r.origin === "neuroschema") return "NeuroSchema evaluation";
+    const s = (r.sources || []).map((x) => CONN_SOURCE[x] || x).join(", ");
+    const v = (r.sources || []).includes("curated") ? (r.verified ? " · verified" : " · not yet verified") : "";
+    return `BBQS paper (${s})${r.confidence ? ` · ${r.confidence} confidence` : ""}${v}`;
+  };
+  const groups = [
+    ["bridge", "Bridges to other communities", "Links between resources whose home communities differ."],
+    ["within", `Within ${ecoComm[me.home]?.label || me.home}`, "Links to resources from the same home community."],
+    ["shared", "Shared infrastructure", "Links to cross-cutting biology and general resources, such as Uberon, NCBI Taxonomy or HDF5."],
+  ]
+    .map(([scope, title, hint]) => {
+      const items = links
+        .filter((x) => x.scope === scope)
+        .flatMap((x) => x.rels)
+        .map((r) => `<li>${relLine(r)}<small>${esc(srcLine(r))}${r.evidence && r.origin === "bbqs" ? ` — ${esc(r.evidence)}` : ""}</small></li>`);
+      if (!items.length) return "";
+      return `<details class="conn-group conn-${scope}"${scope === "bridge" || items.length <= 8 ? " open" : ""}><summary><b>${esc(title)}</b> <span class="count">${items.length}</span><span class="muted small">${esc(hint)}</span></summary><ul>${items.join("")}</ul></details>`;
+    })
+    .join("");
+  const communities = me.communities.map((c, i) => `<span class="ep-tag" style="border-color:${attr(ecoComm[c]?.color || "")}">${esc(ecoComm[c]?.label || c)}${i === 0 && me.communities.length > 1 ? " (home)" : ""}</span>`).join("");
+  return `<div class="panel" id="connections">
+      <h2>Connections <span class="count">${links.length}</span></h2>
+      <div class="conn-where"><span class="ep-tag">${esc(ecoLayer[me.layer] || me.layer)}</span>${communities}${me.bbqs ? `<span class="ep-tag bbqs">In the BBQS standards paper</span>` : ""}</div>
+      ${groups || `<p class="muted">No links to other resources recorded yet.</p>`}
+      <p class="small muted">From the BBQS standards paper's knowledge graph and the import/reuse links NeuroSchema's evaluation finds. <a href="/ecosystem/?focus=${encodeURIComponent(e.id)}">See ${esc(name)} in the ecosystem graph →</a></p>
+    </div>`;
+}
+
+// Home page: the whole ecosystem graph as a picture that opens the interactive page.
+function homeEcosystem() {
+  const bridges = eco.edges.filter((x) => x.scope === "bridge").length;
+  return `
+<section class="wrap section">
+  <div class="section-head"><h2>How standards connect</h2><a href="/ecosystem/">Explore the ecosystem graph →</a></div>
+  <p class="muted">All ${eco.nodes.length} resources in NeuroSchema and the BBQS standards paper, by layer and research community, with ${eco.edges.length} links, ${bridges} of them bridges between communities.</p>
+  <a class="eco-preview" href="/ecosystem/" aria-label="Open the interactive ecosystem graph">
+    ${ecosystemSvg(eco, layoutEcosystem(eco), { preview: true })}
+    <span class="eco-preview-cta">Open the interactive graph →</span>
+  </a>
+</section>`;
+}
+
+function ecosystemPage() {
+  const trail = [["Home", "/"], ["Ecosystem graph", "/ecosystem/"]];
+  const L = layoutEcosystem(eco);
+  const n = eco.nodes, E = eco.edges;
+  const inBoth = n.filter((x) => x.entry && x.bbqs).length;
+  const paperOnly = n.filter((x) => !x.entry);
+  const catOnly = n.filter((x) => x.entry && !x.bbqs).length;
+  const bb = E.filter((e) => e.bbqs);
+  const cnt = (list, s) => list.filter((e) => e.scope === s).length;
+  const src = eco.source;
+  const commChips = L.comms.map((c) => `<button type="button" class="eco-chip" data-comm="${attr(c.id)}" aria-pressed="true" title="${attr(c.description)}"><i style="background:${attr(c.color)}"></i>${esc(c.label)}</button>`).join("");
+  // Paper nodes NeuroSchema doesn't catalogue: standards and vocabularies it could add, and infrastructure kept for context.
+  const INFRA = new Set(["archive", "data_format", "schema_language"]);
+  const layerLabel = Object.fromEntries(eco.layers.map((l) => [l.id, l.label]));
+  const missing = paperOnly.filter((x) => !INFRA.has(x.layer)).sort((a, b) => a.label.localeCompare(b.label));
+  const infra = eco.layers.filter((l) => INFRA.has(l.id)).map((l) => [l, paperOnly.filter((x) => x.layer === l.id).sort((a, b) => a.label.localeCompare(b.label))]);
+  const nodeLink = (x) => (x.homepage ? `<a href="${attr(x.homepage)}" rel="noopener">${esc(x.label)}</a>` : esc(x.label));
+  const body = `
+<section class="page-head wrap">
+  ${crumbsHtml(trail)}
+  <h1>Ecosystem graph</h1>
+  <p class="lede">How neuroscience data standards connect: every resource in NeuroSchema, placed by layer (from archives down to schema languages) and by the research community it comes from. The layout follows the ecosystem figure in the BBQS data standards paper, whose resources and links are part of the graph too. Red links are bridges between communities.</p></section>
+
+<section class="eco-wrap" data-eco>
+  <div class="eco-toolbar wrap-wide">
+    <div class="eco-seg" role="group" aria-label="Show">
+      <button type="button" data-view="all" aria-pressed="true">Everything <small>${n.length}</small></button>
+      <button type="button" data-view="bbqs" aria-pressed="false">BBQS standards paper <small>${eco.nodes.filter((x) => x.bbqs).length}</small></button>
+    </div>
+    <label class="eco-search"><span class="sr">Find a resource in the graph</span><input type="search" placeholder="Find in graph…" list="eco-names" data-eco-search autocomplete="off"><datalist id="eco-names">${n.map((x) => `<option value="${attr(x.label)}">${esc(x.name)}</option>`).join("")}</datalist></label>
+    <div class="eco-checks" role="group" aria-label="Links">
+      <label><input type="checkbox" data-scope="bridge" checked><span class="eco-key k-bridge"></span>Cross-community bridge</label>
+      <label><input type="checkbox" data-scope="within" checked><span class="eco-key k-within"></span>Within community</label>
+      <label><input type="checkbox" data-scope="shared" checked><span class="eco-key k-shared"></span>Shared infrastructure</label>
+      <label title="Import and reuse links NeuroSchema's evaluation found between ontologies"><input type="checkbox" data-origin="neuroschema" checked>NeuroSchema import/reuse links</label>
+    </div>
+    <div class="eco-chips" role="group" aria-label="Communities">${commChips}</div>
+  </div>
+  <div class="eco-stage">
+    <div class="eco-canvas" data-eco-canvas tabindex="-1">${ecosystemSvg(eco, L)}</div>
+    <div class="eco-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit" aria-label="Fit to screen">Fit</button></div>
+    <aside class="eco-panel" data-eco-panel hidden aria-live="polite"></aside>
+    <p class="eco-status" data-eco-status></p>
+  </div>
+  <div class="eco-legend wrap-wide">
+    <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg>In the NeuroSchema catalog</span>
+    <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>In the BBQS paper only</span>
+    <span><span class="eco-key k-bridge"></span>Bridge between communities</span>
+    <span><span class="eco-key k-within"></span>Within a community</span>
+    <span><span class="eco-key k-shared"></span>Link to shared infrastructure (biology, general)</span>
+    <span class="muted">* Modeling is a NeuroSchema community, not in the paper. Hover a resource to see its links; click it for details. Drag to pan, ⌘/Ctrl + scroll to zoom.</span>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>How NeuroSchema and the BBQS paper line up</h2>
+  <div class="eval-summary eco-stats">
+    <div class="es"><span>In both</span><b>${inBoth}</b><small>resources</small><p>Catalogued and scored by NeuroSchema, and in the paper's figure. They keep the paper's layer and community.</p></div>
+    <div class="es"><span>NeuroSchema only</span><b>${catOnly}</b><small>resources</small><p>Mostly anatomy, disease and cell ontologies. NeuroSchema places them in the same layers and communities as the paper.</p></div>
+    <div class="es"><span>BBQS paper only</span><b>${paperOnly.length}</b><small>resources</small><p>${missing.length} standards and vocabularies NeuroSchema could add, plus ${paperOnly.length - missing.length} archives, formats and schema languages shown for context.</p></div>
+    <div class="es"><span>Links</span><b>${E.length}</b><small>${bb.length} from the paper · ${E.filter((e) => e.ns).length} from NeuroSchema</small><p>Paper links: ${cnt(bb, "bridge")} bridges, ${cnt(bb, "within")} within a community and ${cnt(bb, "shared")} to shared infrastructure, as in the paper's figure.</p></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head"><h2>In the BBQS paper, not yet in NeuroSchema</h2><a href="/submit/">Submit a resource →</a></div>
+  <p class="muted">Standards and vocabularies from the paper's graph that the catalog doesn't cover yet. Adding them gives them a score and history like every other entry.</p>
+  <ul class="eco-missing">${missing.map((x) => `<li>${nodeLink(x)} <span class="muted small">${esc(x.name !== x.label ? x.name + " · " : "")}${esc(layerLabel[x.layer])}</span></li>`).join("")}</ul>
+  <details class="eco-infra"><summary>Archives, formats and schema languages in the paper (${paperOnly.length - missing.length})</summary>
+    ${infra.map(([l, xs]) => `<p><b>${esc(l.label)}:</b> ${xs.map(nodeLink).join(", ")}</p>`).join("")}
+  </details>
+</section>
+
+<section class="wrap section">
+  <h2>About the data</h2>
+  <div class="panel note">
+    <p class="small"><b>Resources</b> are every entry in the NeuroSchema catalog, plus the paper's resources it doesn't catalogue. A catalog entry that is also in the paper keeps the paper's layer and community; the others are placed by NeuroSchema (<a href="${attr(config.repository ? `${config.repository}/blob/main/data/ecosystem/alignment.json` : "/ecosystem.json")}"><code>alignment.json</code></a>), so new catalog entries appear automatically.</p>
+    <p class="small"><b>BBQS links</b> are the paper's expert-curated links (from the BBQS poster, notes, guideline and the standards' documentation) and links harvested from the RRID and FAIRsharing registries, built with the paper's <code>ecokg</code> tool. <b>NeuroSchema links</b> are the imports and reuse NeuroSchema's evaluation finds between ontologies (OLS, Bioregistry, the OBO Dashboard and each artefact). Every link shows its source and evidence when you click a resource.</p>
+    <p class="small"><b>Communities</b>: a resource's first community is its home. A link between two home communities is a bridge; a link to a biology or general resource (Uberon, NCBI Taxonomy, HDF5, JSON…) is shared infrastructure, following the paper's strict rule.</p>
+    <p class="small">Download: <a href="/ecosystem.json">ecosystem.json</a> (resources and links). Source graph: <a href="${attr(src.repository)}" rel="noopener">brain-bbqs/standards_paper</a>${src.commit ? `, commit <code>${esc(src.commit)}</code>` : ""}, synced ${esc(src.syncedAt || "")}.</p>
+  </div>
+</section>
+<script type="application/json" id="eco-data">${JSON.stringify(ecoClientData()).replace(/</g, "\\u003c")}</script>`;
+  const description = `Interactive graph of the neuroscience data standards ecosystem: ${n.length} ontologies, schemas, standards, archives and formats by layer and research community, with ${E.length} links, including the BBQS standards paper's knowledge graph.`;
+  return page({ title: "Ecosystem graph", pathname: "/ecosystem/", body, description, scripts: ["/assets/ecosystem.js"], graph: [webPage("WebPage", "/ecosystem/", "Ecosystem graph", description), breadcrumbs(trail)] });
+}
+
 // ---------- output files ----------
 const files = new Map();
 // Each output file is produced on demand: the static build renders them all, a server one at a time.
@@ -2037,6 +2214,10 @@ for (const e of catalog) {
 put("evaluation/index.html", () => evaluationPage());
 put("evaluation/rows.html", () => scoreRows().slice(FIRST_SCORE_ROWS).map(scoreRow).join(""));
 put("catalog/index.html", () => catalogPage());
+if (eco) {
+  put("ecosystem/index.html", () => ecosystemPage());
+  put("ecosystem.json", () => JSON.stringify({ name: "NeuroSchema ecosystem graph", url: abs("/ecosystem/"), generatedAt: evaluation.generatedAt || null, bbqsSource: eco.source, ...ecoClientData(), layers: eco.layers, communities: eco.communities }, null, 1));
+}
 put("search/index.html", () => searchPage());
 put(
   "search-index.json", () =>
