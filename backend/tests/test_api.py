@@ -267,6 +267,16 @@ def test_submission_records_contributor(client):
     assert c.get("/api/submissions").json()[0]["entryId"] == "newont"
     bad = c.post("/api/submissions", json={"entry": {**entry, "usedBy": [{"name": "X", "url": "not-a-url"}]}})
     assert bad.status_code == 422 and "Used by" in bad.json()["detail"]
+    # Credit: the signed-in submitter always comes first; co-contributors and a valid ORCID iD are kept.
+    r = c.post("/api/submissions", json={"entry": {**entry, "contributors": [
+        {"name": "Grace Hopper", "orcid": "0000-0002-1825-0097"}, {"github": "ADA", "orcid": "0000-0001-5109-3700"}]}})
+    assert r.status_code == 201, r.text
+    credited = json.loads(r.json()["issueBody"].split("```json")[1].split("```")[0])["contributors"]
+    assert credited[0]["github"] == "ada" and credited[0]["orcid"] == "0000-0001-5109-3700"
+    assert credited[1] == {"name": "Grace Hopper", "orcid": "0000-0002-1825-0097"} and len(credited) == 2
+    bad = c.post("/api/submissions", json={"entry": {**entry, "contributors": [{"name": "X", "orcid": "0000-0002-1825-0098"}]}})
+    assert bad.status_code == 422 and "ORCID" in bad.json()["detail"]
+    assert c.post("/api/submissions", json={"entry": {**entry, "contributors": [{"orcid": "0000-0002-1825-0097"}]}}).status_code == 422
 
 
 def test_audit_log(client):

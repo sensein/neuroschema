@@ -1,10 +1,12 @@
 // Catalog validation rules, shared by the build, `npm run validate` and CI.
 // Mirrors data/catalog.schema.json, plus cross-entry checks (duplicates) that JSON Schema can't express.
+import { contributorProblems } from "./contributors-lib.mjs";
 
 export const KINDS = ["ontology", "schema", "vocabulary", "atlas", "data-standard", "knowledge-base"];
 const ALLOWED = new Set([
   "id", "acronym", "name", "category", "kind", "description", "formats", "species", "maintainer", "license",
   "homepage", "repository", "download", "ols", "obo", "bioportal", "bioregistry", "status", "publications", "usedBy", "modules", "tools", "tags",
+  "contributors",
 ]);
 const URL_FIELDS = ["homepage", "repository", "download"];
 const isUrl = (s) => typeof s === "string" && /^https?:\/\/[^\s]+$/.test(s);
@@ -37,6 +39,7 @@ export function validateEntry(e, categoryIds) {
       if (!u?.name) p.push(`${where}: ${k}[${i}] needs "name"`);
       if (!isUrl(u?.url)) p.push(`${where}: ${k}[${i}] needs an http(s) "url"`);
     }
+  p.push(...contributorProblems(e.contributors, where));
   return p;
 }
 

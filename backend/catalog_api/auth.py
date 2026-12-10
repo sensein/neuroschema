@@ -317,7 +317,44 @@ def _problems(e: dict) -> list[str]:
     for u in e.get("usedBy") or []:
         if not u.get("name") or not url(u.get("url")) or not u.get("url"):
             p.append(f"Each “Used by” project needs a name and an http(s) URL ({u.get('name') or 'unnamed'}).")
+    contributors = e.get("contributors") or []
+    if not isinstance(contributors, list):
+        p.append("Contributors must be a list.")
+        contributors = []
+    for c in contributors:
+        if not isinstance(c, dict) or not (c.get("github") or c.get("name")):
+            p.append("Each contributor needs a GitHub login or a name.")
+            continue
+        if c.get("github") and not _GITHUB_LOGIN.match(str(c["github"])):
+            p.append(f"“{c['github']}” is not a GitHub login.")
+        if c.get("orcid") and not orcid_ok(str(c["orcid"])):
+            p.append(f"“{c['orcid']}” is not a valid ORCID iD (0000-0000-0000-000X).")
     return p
+
+
+_GITHUB_LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")
+
+
+def orcid_ok(orcid: str) -> bool:
+    """An ORCID iD with a correct ISO 7064 MOD 11-2 check digit (mirrors scripts/contributors-lib.mjs)."""
+    if not re.match(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$", orcid or ""):
+        return False
+    digits = orcid.replace("-", "")
+    total = 0
+    for ch in digits[:-1]:
+        total = (total + int(ch)) * 2
+    check = (12 - total % 11) % 11
+    return digits[-1] == ("X" if check == 10 else str(check))
+
+
+def _credit_submitter(entry: dict, login: str, name: str | None) -> dict:
+    """The signed-in submitter is always the first contributor; others from the form follow (dates are set on GitHub)."""
+    keep = ("github", "name", "orcid")
+    offered = [{k: c[k] for k in keep if c.get(k)} for c in entry.get("contributors") or [] if isinstance(c, dict)]
+    me = next((c for c in offered if str(c.get("github", "")).lower() == login.lower()), {})
+    rest = [c for c in offered if str(c.get("github", "")).lower() != login.lower()]
+    first = {"github": login, **({"name": me.get("name") or name} if (me.get("name") or name) else {}), **({"orcid": me["orcid"]} if me.get("orcid") else {})}
+    return {**entry, "contributors": [first, *rest]}
 
 
 @router.post("/submissions", tags=["Submissions"], summary="Submit an entry", status_code=201)
@@ -331,6 +368,7 @@ async def submit(request: Request, body: SubmissionIn, p: Principal = Depends(re
     if not repo:
         raise HTTPException(503, "No GitHub repository configured for submissions")
     u = p.user
+    body.entry = _credit_submitter(body.entry, u.login, u.name)
     who = f"@{u.login}" + (f" ({u.name})" if u.name else "")
     issue_body = "\n".join([
         f"Correction to `{body.updateId}`" if body.updateId else "New catalog entry",
