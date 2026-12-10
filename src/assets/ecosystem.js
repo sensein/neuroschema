@@ -22,13 +22,17 @@
 
   // ---------- filters ----------
   const params = new URLSearchParams(location.search);
+  // Hidden columns (communities) and rows (layers) are left out of the layout, so the figure closes up around
+  // what is left. They are kept in the URL (?hideCols=biology,general&hideRows=data_format) so a view can be shared.
+  const listParam = (k) => (params.get(k) || "").split(",").filter(Boolean);
   const state = {
-    commOff: new Set(),
+    commOff: new Set(listParam("hideCols").filter((c) => c in D.communities)),
+    layerOff: new Set(listParam("hideRows").filter((l) => l in D.layers)),
     scopes: new Set(["bridge", "within", "shared"]),
     ns: true,
     selected: null,
   };
-  const nodeOn = (n) => !state.commOff.has(n.communities[0]);
+  const nodeOn = (n) => !state.commOff.has(n.communities[0]) && !state.layerOff.has(n.layer);
   const edgeOn = (e) =>
     state.scopes.has(e.scope) &&
     (e.bbqs || (e.ns && state.ns)) &&
@@ -48,6 +52,14 @@
       ne += on;
     });
     status.textContent = `Showing ${nn} resource${nn === 1 ? "" : "s"} and ${ne} link${ne === 1 ? "" : "s"}`;
+    root.querySelectorAll("button[data-comm]").forEach((b) => b.setAttribute("aria-pressed", String(!state.commOff.has(b.dataset.comm))));
+    root.querySelectorAll("button[data-layer]").forEach((b) => b.setAttribute("aria-pressed", String(!state.layerOff.has(b.dataset.layer))));
+    showAll.hidden = !state.commOff.size && !state.layerOff.size;
+    const key = `${[...state.commOff].sort()}|${[...state.layerOff].sort()}`;
+    if (key !== layoutKey) {
+      layoutKey = key;
+      relayout();
+    }
     if (state.selected && !nodeOn(byId.get(state.selected))) select(null);
     else if (state.selected) {
       focusOn(state.selected);
@@ -55,18 +67,20 @@
     }
     const q = new URLSearchParams(location.search);
     q.delete("view"); // retired BBQS-only view: old links open the full graph
+    state.commOff.size ? q.set("hideCols", [...state.commOff].join(",")) : q.delete("hideCols");
+    state.layerOff.size ? q.set("hideRows", [...state.layerOff].join(",")) : q.delete("hideRows");
     state.selected ? q.set("focus", state.selected) : q.delete("focus");
     history.replaceState(null, "", `${location.pathname}${q.size ? `?${q}` : ""}${location.hash}`);
   }
 
-  root.querySelectorAll("[data-comm]").forEach((b) => {
-    if (b.tagName !== "BUTTON") return;
-    b.addEventListener("click", () => {
-      const c = b.dataset.comm;
-      state.commOff.has(c) ? state.commOff.delete(c) : state.commOff.add(c);
-      b.setAttribute("aria-pressed", String(!state.commOff.has(c)));
-      apply();
-    });
+  const toggle = (set, v) => (set.has(v) ? set.delete(v) : set.add(v));
+  root.querySelectorAll("button[data-comm]").forEach((b) => b.addEventListener("click", () => (toggle(state.commOff, b.dataset.comm), apply())));
+  root.querySelectorAll("button[data-layer]").forEach((b) => b.addEventListener("click", () => (toggle(state.layerOff, b.dataset.layer), apply())));
+  const showAll = root.querySelector("[data-show-all]");
+  showAll.addEventListener("click", () => {
+    state.commOff.clear();
+    state.layerOff.clear();
+    apply();
   });
   root.querySelectorAll("[data-scope]").forEach((cb) =>
     cb.addEventListener("change", () => {
@@ -207,9 +221,9 @@
     const n = findNode(search.value);
     if (!n) return;
     if (!nodeOn(n)) {
-      // Show what was asked for: turn its community back on.
+      // Show what was asked for: bring its column and row back.
       state.commOff.delete(n.communities[0]);
-      root.querySelector(`button[data-comm="${CSS.escape(n.communities[0])}"]`)?.setAttribute("aria-pressed", "true");
+      state.layerOff.delete(n.layer);
       apply();
     }
     select(n.id, true);
@@ -218,7 +232,7 @@
   search.addEventListener("keydown", (ev) => ev.key === "Enter" && (ev.preventDefault(), goSearch()));
 
   // ---------- zoom and pan (on the SVG's viewBox) ----------
-  const [W, H] = svg.getAttribute("viewBox").split(" ").slice(2).map(Number);
+  let [W, H] = svg.getAttribute("viewBox").split(" ").slice(2).map(Number);
   let vb = { x: 0, y: 0, w: W, h: H };
   const setVb = () => svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   const aspect = () => canvas.clientWidth / Math.max(1, canvas.clientHeight);
@@ -333,8 +347,8 @@
   };
 
   // The figure is laid out again from only what is visible, with the same grid rules as the page
-  // (scripts/ecosystem.mjs layoutEcosystem), so a filtered view (e.g. the BBQS paper) gets a tight figure
-  // without empty rows or columns.
+  // (scripts/ecosystem.mjs layoutEcosystem), so a filtered view (hidden columns or rows) gets a tight figure
+  // without empty rows or columns. The page uses it too (relayout below).
   const G = { DX: 92, DY: 48, PAD_X: 26, PAD_Y: 30, LEFT: 250, TOP: 64 };
   const shortLabel = (s, n = 13) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
   function figureLayout() {
@@ -368,6 +382,35 @@
     const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
     const bow = Math.min(90, d * 0.16) * (i % 2 ? 1 : -1);
     return { x0: a.x, y0: a.y, cx: Math.round((a.x + b.x) / 2 - (dy / d) * bow), cy: Math.round((a.y + b.y) / 2 + (dx / d) * bow), x1: b.x, y1: b.y };
+  }
+
+  // Hiding a column or row lays the page's graph out again from what is left (the export's layout), so the figure
+  // closes up instead of keeping empty space: the frame is redrawn, nodes and links move, and the view is refitted.
+  let layoutKey = "|";
+  const frame = svg.querySelector(".eco-frame");
+  function relayout() {
+    const F = figureLayout();
+    const { LEFT, TOP } = G;
+    frame.innerHTML =
+      F.comms.filter((c) => D.communities[c].crossCutting).map((c) => `<rect class="eco-shared-col" x="${F.colX[c].x}" y="${TOP - 40}" width="${F.colX[c].w}" height="${F.height - TOP + 34}"/>`).join("") +
+      F.layers.map((l, i) => `${i % 2 === 0 ? `<rect class="eco-band" x="${LEFT - 6}" y="${F.rowY[l].y}" width="${F.width - LEFT}" height="${F.rowY[l].h}"/>` : ""}<text class="eco-layer" x="${LEFT - 18}" y="${F.rowY[l].y + F.rowY[l].h / 2}" text-anchor="end" dominant-baseline="middle">${esc(D.layers[l])}</text>`).join("") +
+      F.comms.map((c) => `<text class="eco-comm" data-comm="${esc(c)}" x="${F.colX[c].x + F.colX[c].w / 2}" y="${TOP - 18}" text-anchor="middle" fill="${esc(D.communities[c].color)}">${esc(D.communities[c].label)}${D.communities[c].inPaper ? "" : "*"}</text>`).join("");
+    for (const [id, p] of F.pos) {
+      nodeEl.get(id).setAttribute("transform", `translate(${p.x} ${p.y})`);
+      Object.assign(byId.get(id), p);
+    }
+    D.edges.forEach((e, i) => {
+      const a = F.pos.get(e.s), b = F.pos.get(e.t);
+      if (!a || !b) return;
+      const p = bowed(a, b, i);
+      edgeEl[i].setAttribute("d", `M${p.x0} ${p.y0}Q${p.cx} ${p.cy} ${p.x1} ${p.y1}`);
+    });
+    W = F.width;
+    H = F.height;
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    sizeStage();
+    fit();
   }
 
   function buildScene() {

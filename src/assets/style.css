@@ -1701,6 +1701,8 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .eco-chip { font: inherit; font-size: .8rem; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
 .eco-chip i { width: 9px; height: 9px; border-radius: 50%; }
 .eco-chip[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.eco-chips-label { font-size: .78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; min-width: 4.5em; align-self: center; }
+.eco-chip-reset { border-style: dashed; color: var(--muted); }
 .eco-key { display: inline-block; width: 22px; height: 0; border-top: 2.5px solid #c0392b; vertical-align: middle; }
 .eco-key.k-within { border-top: 1.5px solid #8a8f99; }
 .eco-key.k-shared { border-top: 1.5px dashed #9aa3ad; }
