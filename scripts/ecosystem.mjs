@@ -290,5 +290,5 @@ export function ecosystemSvg(g, L, { preview = false, focus = null } = {}) {
     })
     .join("");
   const tid = preview ? (focus ? `eco-snap-${esc(focus)}` : "eco-preview-title") : "eco-title";
-  return `<svg class="eco-svg${preview ? " eco-preview-svg" : ""}" viewBox="0 0 ${L.width} ${L.height}" width="${L.width}" height="${L.height}" role="img" aria-labelledby="${tid}"><title id="${tid}">Neuroscience data standards ecosystem: ${g.nodes.length} resources and ${g.edges.length} links, by layer and community</title>${shared}${bands}${heads}<g class="eco-edges">${edges}</g><g class="eco-nodes">${nodes}</g></svg>`;
+  return `<svg class="eco-svg${preview ? " eco-preview-svg" : ""}" viewBox="0 0 ${L.width} ${L.height}" width="${L.width}" height="${L.height}" role="img" aria-labelledby="${tid}"><title id="${tid}">Neuroscience data standards ecosystem: ${g.nodes.length} resources and ${g.edges.length} links, by layer and community</title><g class="eco-frame">${shared}${bands}${heads}</g><g class="eco-edges">${edges}</g><g class="eco-nodes">${nodes}</g></svg>`;
 }

@@ -2283,6 +2283,7 @@ function ecosystemPage() {
   const cnt = (list, s) => list.filter((e) => e.scope === s).length;
   const src = eco.source;
   const commChips = L.comms.map((c) => `<button type="button" class="eco-chip" data-comm="${attr(c.id)}" aria-pressed="true" title="${attr(c.description)}"><i style="background:${attr(c.color)}"></i>${esc(c.label)}</button>`).join("");
+  const layerChips = eco.layers.filter((l) => n.some((x) => x.layer === l.id)).map((l) => `<button type="button" class="eco-chip" data-layer="${attr(l.id)}" aria-pressed="true">${esc(l.label)}</button>`).join("");
   // Paper nodes NeuroSchema doesn't catalog: standards and vocabularies it could add, and infrastructure kept for context.
   const INFRA = new Set(["archive", "data_format", "schema_language"]);
   const layerLabel = Object.fromEntries(eco.layers.map((l) => [l.id, l.label]));
@@ -2297,10 +2298,6 @@ function ecosystemPage() {
 
 <section class="eco-wrap" data-eco>
   <div class="eco-toolbar wrap-wide">
-    <div class="eco-seg" role="group" aria-label="Show">
-      <button type="button" data-view="all" aria-pressed="true">Everything <small>${n.length}</small></button>
-      <button type="button" data-view="bbqs" aria-pressed="false">BBQS standards paper <small>${eco.nodes.filter((x) => x.bbqs).length}</small></button>
-    </div>
     <label class="eco-search"><span class="sr">Find a resource in the graph</span><input type="search" placeholder="Find in graph…" list="eco-names" data-eco-search autocomplete="off"><datalist id="eco-names">${n.map((x) => `<option value="${attr(x.label)}">${esc(x.name)}</option>`).join("")}</datalist></label>
     <div class="eco-checks" role="group" aria-label="Links">
       <label><input type="checkbox" data-scope="bridge" checked><span class="eco-key k-bridge"></span>Cross-community bridge</label>
@@ -2308,8 +2305,13 @@ function ecosystemPage() {
       <label><input type="checkbox" data-scope="shared" checked><span class="eco-key k-shared"></span>Shared infrastructure</label>
       <label title="Import and reuse links NeuroSchema's evaluation found between ontologies"><input type="checkbox" data-origin="neuroschema" checked>NeuroSchema import/reuse links</label>
     </div>
+    <div class="eco-export eco-font" role="group" aria-label="Text size in the figure" title="Text size in the graph and in exported figures (the + and − beside the graph only zoom)">
+      <span data-font="head" role="group" aria-label="Row and column header size"><span>Headers</span><button type="button" data-step="-1" aria-label="Smaller headers">A−</button><output>100%</output><button type="button" data-step="1" aria-label="Larger headers">A+</button></span>
+      <span data-font="label" role="group" aria-label="Resource label size"><span>Labels</span><button type="button" data-step="-1" aria-label="Smaller labels">A−</button><output>100%</output><button type="button" data-step="1" aria-label="Larger labels">A+</button></span>
+    </div>
     <div class="eco-export" role="group" aria-label="Export figure" title="Exports the graph as currently filtered, at full size, on white, with a legend"><span>Export figure</span><button type="button" data-export="svg">SVG</button><button type="button" data-export="pdf">PDF</button><button type="button" data-export="png">PNG</button></div>
-    <div class="eco-chips" role="group" aria-label="Communities">${commChips}</div>
+    <div class="eco-chips" role="group" aria-label="Show columns (communities)"><span class="eco-chips-label">Columns</span>${commChips}</div>
+    <div class="eco-chips" role="group" aria-label="Show rows (layers)"><span class="eco-chips-label">Rows</span>${layerChips}<button type="button" class="eco-chip eco-chip-reset" data-show-all hidden>Show all</button></div>
   </div>
   <div class="eco-stage">
     <div class="eco-canvas" data-eco-canvas tabindex="-1">${ecosystemSvg(eco, L)}</div>
@@ -2323,7 +2325,7 @@ function ecosystemPage() {
     <span><span class="eco-key k-bridge"></span>Bridge between communities</span>
     <span><span class="eco-key k-within"></span>Within a community</span>
     <span><span class="eco-key k-shared"></span>Link to shared infrastructure (biology, general)</span>
-    <span class="muted">* Modeling is a NeuroSchema community, not in the paper. Hover a resource to see its links; click it for details. Drag to pan, ⌘/Ctrl + scroll to zoom.</span>
+    <span class="muted">* Modeling is a NeuroSchema community, not in the paper. Click a column or row above to hide it and its links. Hover a resource to see its links; click it for details. Drag to pan, ⌘/Ctrl + scroll to zoom.</span>
   </div>
 </section>
 

@@ -9,6 +9,14 @@
   const canvas = root.querySelector("[data-eco-canvas]");
   const panel = root.querySelector("[data-eco-panel]");
   const status = root.querySelector("[data-eco-status]");
+  // Browsers show an SVG's <title> as a tooltip anywhere over the graph, where it covers the figure. Keep the
+  // description for screen readers as aria-label instead.
+  const svgTitle = svg.querySelector(":scope > title");
+  if (svgTitle) {
+    svg.setAttribute("aria-label", svgTitle.textContent);
+    svg.removeAttribute("aria-labelledby");
+    svgTitle.remove();
+  }
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const byId = new Map(D.nodes.map((n) => [n.id, n]));
@@ -22,17 +30,23 @@
 
   // ---------- filters ----------
   const params = new URLSearchParams(location.search);
+  // Hidden columns (communities) and rows (layers) are left out of the layout, so the figure closes up around
+  // what is left. They are kept in the URL (?hideCols=biology,general&hideRows=data_format) so a view can be shared.
+  const FONT_STEPS = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5, 6, 8, 10];
+  const listParam = (k) => (params.get(k) || "").split(",").filter(Boolean);
   const state = {
-    view: params.get("view") === "bbqs" ? "bbqs" : "all",
-    commOff: new Set(),
+    // Text sizes, set apart: row/column headers (?headText=) and resource labels (?labelText=).
+    font: Object.fromEntries(["head", "label"].map((k) => [k, FONT_STEPS.includes(+params.get(`${k}Text`)) ? +params.get(`${k}Text`) : 1])),
+    commOff: new Set(listParam("hideCols").filter((c) => c in D.communities)),
+    layerOff: new Set(listParam("hideRows").filter((l) => l in D.layers)),
     scopes: new Set(["bridge", "within", "shared"]),
     ns: true,
     selected: null,
   };
-  const nodeOn = (n) => (state.view === "all" || n.bbqs) && !state.commOff.has(n.communities[0]);
+  const nodeOn = (n) => !state.commOff.has(n.communities[0]) && !state.layerOff.has(n.layer);
   const edgeOn = (e) =>
     state.scopes.has(e.scope) &&
-    (state.view === "bbqs" ? e.bbqs : e.bbqs || (e.ns && state.ns)) &&
+    (e.bbqs || (e.ns && state.ns)) &&
     nodeOn(byId.get(e.s)) &&
     nodeOn(byId.get(e.t));
 
@@ -48,36 +62,52 @@
       edgeEl[i].classList.toggle("off", !on);
       ne += on;
     });
-    status.textContent = `Showing ${nn} resource${nn === 1 ? "" : "s"} and ${ne} link${ne === 1 ? "" : "s"}${state.view === "bbqs" ? " from the BBQS standards paper" : ""}`;
-    root.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
-    const nsBox = root.querySelector('[data-origin="neuroschema"]');
-    nsBox.disabled = state.view === "bbqs";
-    nsBox.closest("label").style.opacity = state.view === "bbqs" ? ".45" : "";
+    status.textContent = `Showing ${nn} resource${nn === 1 ? "" : "s"} and ${ne} link${ne === 1 ? "" : "s"}`;
+    root.querySelectorAll("button[data-comm]").forEach((b) => b.setAttribute("aria-pressed", String(!state.commOff.has(b.dataset.comm))));
+    root.querySelectorAll("button[data-layer]").forEach((b) => b.setAttribute("aria-pressed", String(!state.layerOff.has(b.dataset.layer))));
+    showAll.hidden = !state.commOff.size && !state.layerOff.size;
+    root.querySelectorAll("[data-font]").forEach((g) => {
+      const v = state.font[g.dataset.font];
+      g.querySelector("output").textContent = `${Math.round(v * 100)}%`;
+      g.querySelector('[data-step="-1"]').disabled = v === FONT_STEPS[0];
+      g.querySelector('[data-step="1"]').disabled = v === FONT_STEPS.at(-1);
+    });
+    const key = `${[...state.commOff].sort()}|${[...state.layerOff].sort()}|${state.font.head}|${state.font.label}`;
+    if (key !== layoutKey) {
+      layoutKey = key;
+      relayout();
+    }
     if (state.selected && !nodeOn(byId.get(state.selected))) select(null);
     else if (state.selected) {
       focusOn(state.selected);
       renderPanel(state.selected);
     }
     const q = new URLSearchParams(location.search);
-    state.view === "bbqs" ? q.set("view", "bbqs") : q.delete("view");
+    q.delete("view"); // retired BBQS-only view: old links open the full graph
+    state.commOff.size ? q.set("hideCols", [...state.commOff].join(",")) : q.delete("hideCols");
+    state.layerOff.size ? q.set("hideRows", [...state.layerOff].join(",")) : q.delete("hideRows");
+    for (const k of ["head", "label"]) state.font[k] !== 1 ? q.set(`${k}Text`, state.font[k]) : q.delete(`${k}Text`);
     state.selected ? q.set("focus", state.selected) : q.delete("focus");
     history.replaceState(null, "", `${location.pathname}${q.size ? `?${q}` : ""}${location.hash}`);
   }
 
-  root.querySelectorAll("[data-view]").forEach((b) =>
-    b.addEventListener("click", () => {
-      state.view = b.dataset.view;
-      apply();
-    })
+  const toggle = (set, v) => (set.has(v) ? set.delete(v) : set.add(v));
+  root.querySelectorAll("button[data-comm]").forEach((b) => b.addEventListener("click", () => (toggle(state.commOff, b.dataset.comm), apply())));
+  root.querySelectorAll("button[data-layer]").forEach((b) => b.addEventListener("click", () => (toggle(state.layerOff, b.dataset.layer), apply())));
+  root.querySelectorAll("[data-font]").forEach((g) =>
+    g.querySelectorAll("[data-step]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const k = g.dataset.font;
+        state.font[k] = FONT_STEPS[Math.max(0, Math.min(FONT_STEPS.length - 1, FONT_STEPS.indexOf(state.font[k]) + +b.dataset.step))];
+        apply();
+      })
+    )
   );
-  root.querySelectorAll("[data-comm]").forEach((b) => {
-    if (b.tagName !== "BUTTON") return;
-    b.addEventListener("click", () => {
-      const c = b.dataset.comm;
-      state.commOff.has(c) ? state.commOff.delete(c) : state.commOff.add(c);
-      b.setAttribute("aria-pressed", String(!state.commOff.has(c)));
-      apply();
-    });
+  const showAll = root.querySelector("[data-show-all]");
+  showAll.addEventListener("click", () => {
+    state.commOff.clear();
+    state.layerOff.clear();
+    apply();
   });
   root.querySelectorAll("[data-scope]").forEach((cb) =>
     cb.addEventListener("change", () => {
@@ -151,7 +181,6 @@
       .sort((a, b) => ["bridge", "within", "shared"].indexOf(a.scope) - ["bridge", "within", "shared"].indexOf(b.scope))
       .flatMap((e) =>
         e.rels
-          .filter((r) => state.view === "all" || r.origin === "bbqs")
           .map((r) => `<li class="s-${e.scope}">${relText(r, id)}<small>${esc(sourceText(r))}${r.evidence ? ` — ${esc(r.evidence)}` : ""}</small></li>`)
       )
       .join("");
@@ -219,10 +248,9 @@
     const n = findNode(search.value);
     if (!n) return;
     if (!nodeOn(n)) {
-      // Show what was asked for: leave the BBQS view or turn its community back on.
-      if (state.view === "bbqs" && !n.bbqs) state.view = "all";
+      // Show what was asked for: bring its column and row back.
       state.commOff.delete(n.communities[0]);
-      root.querySelector(`button[data-comm="${CSS.escape(n.communities[0])}"]`)?.setAttribute("aria-pressed", "true");
+      state.layerOff.delete(n.layer);
       apply();
     }
     select(n.id, true);
@@ -231,7 +259,7 @@
   search.addEventListener("keydown", (ev) => ev.key === "Enter" && (ev.preventDefault(), goSearch()));
 
   // ---------- zoom and pan (on the SVG's viewBox) ----------
-  const [W, H] = svg.getAttribute("viewBox").split(" ").slice(2).map(Number);
+  let [W, H] = svg.getAttribute("viewBox").split(" ").slice(2).map(Number);
   let vb = { x: 0, y: 0, w: W, h: H };
   const setVb = () => svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   const aspect = () => canvas.clientWidth / Math.max(1, canvas.clientHeight);
@@ -340,16 +368,32 @@
   const INK = "#13213f";
   const SCOPE_STYLE = { bridge: { stroke: "#c0392b", sw: 2.2 }, within: { stroke: "#9da1aa", sw: 1.4 }, shared: { stroke: "#c3c8ce", sw: 1, dash: [5, 4] } };
   const measureCtx = document.createElement("canvas").getContext("2d");
+  // Widths are measured in both the export's font and the page's, and the wider one is used, so text fits in both.
+  const pageFont = getComputedStyle(svg).fontFamily || FONT;
   const textWidth = (s, size, bold) => {
-    measureCtx.font = `${bold ? "bold " : ""}${size}px ${FONT}`;
-    return measureCtx.measureText(s).width;
+    let w = 0;
+    for (const fam of [FONT, pageFont]) {
+      measureCtx.font = `${bold ? "bold " : ""}${size}px ${fam}`;
+      w = Math.max(w, measureCtx.measureText(s).width);
+    }
+    return w;
   };
 
   // The figure is laid out again from only what is visible, with the same grid rules as the page
-  // (scripts/ecosystem.mjs layoutEcosystem), so a filtered view (e.g. the BBQS paper) gets a tight figure
-  // without empty rows or columns.
-  const G = { DX: 92, DY: 48, PAD_X: 26, PAD_Y: 30, LEFT: 250, TOP: 64 };
-  const shortLabel = (s, n = 13) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+  // (scripts/ecosystem.mjs layoutEcosystem), so a filtered view (hidden columns or rows) gets a tight figure
+  // without empty rows or columns. The page uses it too (relayout below).
+  // Text sizes (the "Headers" and "Labels" controls, 100% to 1000%). h scales the row/column headers and the top
+  // margin; l scales the resource labels and the vertical spacing. Widths are measured in figureLayout: the left
+  // margin fits the longest layer name, each column its community name and its longest resource label, and row
+  // heights the layer names, so labels are always shown whole and never run into each other.
+  const LABEL_PX = 11;
+  const geom = ({ head: h, label: l }) => ({
+    h, l, DX: 92, DY: Math.round(Math.max(48, 12 + 30 * l)), PAD_X: 26, PAD_Y: Math.round(Math.max(30, 10 * l)),
+    LABEL_Y: Math.round(20 * l),
+    LEFT: 250, TOP: Math.round(64 * h), HEAD: Math.round(18 * h), SHARED: Math.round(40 * h),
+  });
+  let G = geom(state.font);
+  const HEAD_PX = 22; // row (layer) and column (community) headers, at text size 100%; resource labels are 11
   function figureLayout() {
     const nodes = D.nodes.filter(nodeOn);
     const edges = D.edges.map((e, i) => ({ ...e, i })).filter(edgeOn);
@@ -358,20 +402,34 @@
     const cell = (l, c) => nodes.filter((n) => n.layer === l && n.communities[0] === c).sort((a, b) => Number(b.bbqs) - Number(a.bbqs) || a.label.localeCompare(b.label));
     const cols = Object.fromEntries(comms.map((c) => [c, Math.min(6, Math.max(1, Math.ceil(Math.sqrt(Math.max(...layers.map((l) => cell(l, c).length)) * 1.4))))]));
     const colX = {}, rowY = {}, pos = new Map();
+    // Row and column headers grow with the text size: the left margin fits the longest layer name, and a column is
+    // at least as wide as its community name, so large headers never run into each other.
+    const headSize = HEAD_PX * G.h;
+    G.LEFT = Math.max(G.LEFT, Math.ceil(Math.max(0, ...layers.map((l) => textWidth(D.layers[l], headSize, true) * 1.1))) + 40);
+    // Spacing between resources in a column: wide enough for its longest label, whole (measured in Helvetica; the
+    // page's font runs a little wider, hence the margin).
+    const dx = Object.fromEntries(comms.map((c) => [c, Math.ceil(Math.max(G.DX, ...nodes.filter((n) => n.communities[0] === c).map((n) => textWidth(n.label, LABEL_PX * G.l) * 1.12 + 14)))]));
     let x = G.LEFT;
-    for (const c of comms) (colX[c] = { x, w: cols[c] * G.DX + 2 * G.PAD_X }), (x += colX[c].w);
+    for (const c of comms) {
+      const head = textWidth(D.communities[c].label + (D.communities[c].inPaper ? "" : "*"), headSize, true) * 1.12 + 24;
+      colX[c] = { x, w: Math.max(cols[c] * dx[c] + 2 * G.PAD_X, Math.ceil(head)) };
+      x += colX[c].w;
+    }
     let y = G.TOP;
     for (const l of layers) {
       const rows = Math.max(1, ...comms.map((c) => Math.ceil(cell(l, c).length / cols[c])));
-      rowY[l] = { y, h: rows * G.DY + 2 * G.PAD_Y - 14 };
+      // At least as tall as its layer name, so large row headers don't overlap.
+      rowY[l] = { y, h: Math.max(rows * G.DY + 2 * G.PAD_Y - 14, Math.ceil(headSize * 1.6)) };
       y += rowY[l].h;
     }
     for (const l of layers)
       for (const c of comms) {
-        const ns = cell(l, c), k = cols[c];
+        const ns = cell(l, c), k = cols[c], d = dx[c];
+        // Center each row of resources in its column.
+        const x0 = colX[c].x + (colX[c].w - k * d) / 2;
         ns.forEach((n, i) => {
           const row = Math.floor(i / k), inRow = Math.min(k, ns.length - row * k);
-          pos.set(n.id, { x: Math.round(colX[c].x + G.PAD_X + (k - inRow) * (G.DX / 2) + G.DX / 2 + (i % k) * G.DX), y: Math.round(rowY[l].y + G.PAD_Y + row * G.DY + 6) });
+          pos.set(n.id, { x: Math.round(x0 + (k - inRow) * (d / 2) + d / 2 + (i % k) * d), y: Math.round(rowY[l].y + G.PAD_Y + row * G.DY + 6) });
         });
       }
     return { nodes, edges, comms, layers, colX, rowY, pos, width: x + 16, height: y + 10 };
@@ -383,51 +441,92 @@
     return { x0: a.x, y0: a.y, cx: Math.round((a.x + b.x) / 2 - (dy / d) * bow), cy: Math.round((a.y + b.y) / 2 + (dx / d) * bow), x1: b.x, y1: b.y };
   }
 
+  // Hiding a column or row lays the page's graph out again from what is left (the export's layout), so the figure
+  // closes up instead of keeping empty space: the frame is redrawn, nodes and links move, and the view is refitted.
+  // The page always lays itself out here on load (the server's layout is the fallback without JavaScript), so the
+  // headers' size can set column widths and the left margin.
+  let layoutKey = null;
+  const frame = svg.querySelector(".eco-frame");
+  function relayout() {
+    G = geom(state.font);
+    svg.style.setProperty("--eco-fs", state.font.label);
+    svg.style.setProperty("--eco-head", `${HEAD_PX * state.font.head}px`);
+    nodeEl.forEach((g, id) => {
+      const t = g.querySelector("text");
+      t.textContent = byId.get(id).label;
+    });
+    const F = figureLayout();
+    const { LEFT, TOP } = G;
+    frame.innerHTML =
+      F.comms.filter((c) => D.communities[c].crossCutting).map((c) => `<rect class="eco-shared-col" x="${F.colX[c].x}" y="${TOP - G.SHARED}" width="${F.colX[c].w}" height="${F.height - TOP + G.SHARED - 6}"/>`).join("") +
+      F.layers.map((l, i) => `${i % 2 === 0 ? `<rect class="eco-band" x="${LEFT - 6}" y="${F.rowY[l].y}" width="${F.width - LEFT}" height="${F.rowY[l].h}"/>` : ""}<text class="eco-layer" x="${LEFT - 18}" y="${F.rowY[l].y + F.rowY[l].h / 2}" text-anchor="end" dominant-baseline="middle">${esc(D.layers[l])}</text>`).join("") +
+      F.comms.map((c) => `<text class="eco-comm" data-comm="${esc(c)}" x="${F.colX[c].x + F.colX[c].w / 2}" y="${TOP - G.HEAD}" text-anchor="middle" fill="${esc(D.communities[c].color)}">${esc(D.communities[c].label)}${D.communities[c].inPaper ? "" : "*"}</text>`).join("");
+    for (const [id, p] of F.pos) {
+      nodeEl.get(id).setAttribute("transform", `translate(${p.x} ${p.y})${G.l !== 1 ? ` scale(${G.l})` : ""}`);
+      Object.assign(byId.get(id), p);
+    }
+    D.edges.forEach((e, i) => {
+      const a = F.pos.get(e.s), b = F.pos.get(e.t);
+      if (!a || !b) return;
+      const p = bowed(a, b, i);
+      edgeEl[i].setAttribute("d", `M${p.x0} ${p.y0}Q${p.cx} ${p.cy} ${p.x1} ${p.y1}`);
+    });
+    W = F.width;
+    H = F.height;
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    sizeStage();
+    fit();
+  }
+
   function buildScene() {
-    const LEGEND_H = 56;
+    G = geom(state.font);
+    const s = G.l; // resources, links and the legend follow the resource labels' size
+    const lineStyle = (scope) => { const st = SCOPE_STYLE[scope]; return { ...st, sw: st.sw * s, dash: st.dash?.map((d) => d * s) }; };
+    const LEGEND_H = Math.round(56 * s);
     const F = figureLayout();
     const items = [];
-    for (const c of F.comms) if (D.communities[c].crossCutting) items.push({ t: "rect", x: F.colX[c].x, y: G.TOP - 40, w: F.colX[c].w, h: F.height - G.TOP + 34, fill: "#faf5ea" });
+    for (const c of F.comms) if (D.communities[c].crossCutting) items.push({ t: "rect", x: F.colX[c].x, y: G.TOP - G.SHARED, w: F.colX[c].w, h: F.height - G.TOP + G.SHARED - 6, fill: "#faf5ea" });
     F.layers.forEach((l, i) => {
       if (i % 2 === 0) items.push({ t: "rect", x: G.LEFT - 6, y: F.rowY[l].y, w: F.width - G.LEFT, h: F.rowY[l].h, fill: "#f4f2ec" });
-      items.push({ t: "text", x: G.LEFT - 18, y: F.rowY[l].y + F.rowY[l].h / 2 + 5, size: 15, bold: true, anchor: "end", fill: INK, text: D.layers[l] });
+      items.push({ t: "text", x: G.LEFT - 18, y: F.rowY[l].y + F.rowY[l].h / 2 + 7 * G.h, size: HEAD_PX * G.h, bold: true, anchor: "end", fill: INK, text: D.layers[l] });
     });
-    for (const c of F.comms) items.push({ t: "text", x: F.colX[c].x + F.colX[c].w / 2, y: G.TOP - 18, size: 15, bold: true, anchor: "middle", fill: D.communities[c].color, text: D.communities[c].label + (D.communities[c].inPaper ? "" : "*") });
+    for (const c of F.comms) items.push({ t: "text", x: F.colX[c].x + F.colX[c].w / 2, y: G.TOP - G.HEAD, size: HEAD_PX * G.h, bold: true, anchor: "middle", fill: D.communities[c].color, text: D.communities[c].label + (D.communities[c].inPaper ? "" : "*") });
     // Edges under nodes; bridges drawn last so they stay visible.
     const order = { shared: 0, within: 1, bridge: 2 };
-    [...F.edges].sort((a, b) => order[a.scope] - order[b.scope]).forEach((e) => items.push({ t: "path", ...bowed(F.pos.get(e.s), F.pos.get(e.t), e.i), ...SCOPE_STYLE[e.scope] }));
+    [...F.edges].sort((a, b) => order[a.scope] - order[b.scope]).forEach((e) => items.push({ t: "path", ...bowed(F.pos.get(e.s), F.pos.get(e.t), e.i), ...lineStyle(e.scope) }));
     for (const n of F.nodes) {
       const { x, y } = F.pos.get(n.id);
       const color = D.communities[n.communities[0]]?.color || "#888888";
-      items.push(n.entry ? { t: "circle", cx: x, cy: y, r: 7.5, fill: color } : { t: "circle", cx: x, cy: y, r: 6.5, fill: "#ffffff", stroke: color, sw: 2.5 });
-      items.push({ t: "text", x, y: y + 20, size: 11, anchor: "middle", fill: INK, halo: true, text: shortLabel(n.label) });
+      items.push(n.entry ? { t: "circle", cx: x, cy: y, r: 7.5 * s, fill: color } : { t: "circle", cx: x, cy: y, r: 6.5 * s, fill: "#ffffff", stroke: color, sw: 2.5 * s });
+      items.push({ t: "text", x, y: y + G.LABEL_Y, size: LABEL_PX * s, anchor: "middle", fill: INK, halo: 3 * s, text: n.label });
     }
-    // Legend along the bottom: only the entries that appear in this figure.
+    // Legend along the bottom: only the entries that appear in this figure. It grows with the text size.
     const H = F.height, W = F.width;
     let lx = G.LEFT;
-    const ly = H + 26;
-    const legendText = (s) => {
-      items.push({ t: "text", x: lx, y: ly + 4, size: 12, anchor: "start", fill: INK, text: s });
-      lx += textWidth(s, 12) + 28;
+    const ly = H + 26 * s;
+    const legendText = (t) => {
+      items.push({ t: "text", x: lx, y: ly + 4 * s, size: 12 * s, anchor: "start", fill: INK, text: t });
+      lx += textWidth(t, 12 * s) + 28 * s;
     };
-    if (F.nodes.some((n) => n.entry)) items.push({ t: "circle", cx: lx + 6, cy: ly, r: 6, fill: "#5d6680" }), (lx += 18), legendText("In the NeuroSchema catalog");
-    if (F.nodes.some((n) => !n.entry)) items.push({ t: "circle", cx: lx + 6, cy: ly, r: 5, fill: "#ffffff", stroke: "#5d6680", sw: 2.2 }), (lx += 18), legendText("In the BBQS standards paper only");
+    if (F.nodes.some((n) => n.entry)) items.push({ t: "circle", cx: lx + 6 * s, cy: ly, r: 6 * s, fill: "#5d6680" }), (lx += 18 * s), legendText("In the NeuroSchema catalog");
+    if (F.nodes.some((n) => !n.entry)) items.push({ t: "circle", cx: lx + 6 * s, cy: ly, r: 5 * s, fill: "#ffffff", stroke: "#5d6680", sw: 2.2 * s }), (lx += 18 * s), legendText("In the BBQS standards paper only");
     for (const [scope, label] of [["bridge", "Cross-community bridge"], ["within", "Within community"], ["shared", "Link to shared infrastructure"]]) {
       if (!F.edges.some((e) => e.scope === scope)) continue;
-      items.push({ t: "path", x0: lx, y0: ly, cx: lx + 13, cy: ly, x1: lx + 26, y1: ly, ...SCOPE_STYLE[scope] });
-      lx += 34;
+      items.push({ t: "path", x0: lx, y0: ly, cx: lx + 13 * s, cy: ly, x1: lx + 26 * s, y1: ly, ...lineStyle(scope) });
+      lx += 34 * s;
       legendText(label);
     }
     const note = F.comms.some((c) => !D.communities[c].inPaper) ? " * Community added by NeuroSchema, not in the BBQS paper's taxonomy." : "";
-    const counts = `${F.nodes.length} resources, ${F.edges.length} links${state.view === "bbqs" ? " (BBQS standards paper)" : ""}.${note}`;
-    items.push({ t: "text", x: G.LEFT, y: ly + 24, size: 10, anchor: "start", fill: "#5d6680", text: counts });
+    const counts = `${F.nodes.length} resources, ${F.edges.length} links.${note}`;
+    items.push({ t: "text", x: G.LEFT, y: ly + 24 * s, size: 10 * s, anchor: "start", fill: "#5d6680", text: counts });
     // Credit, bottom right: where the figure was generated, with the date.
     const host = D.site?.host || "neuroschema.org";
     const credit = `Generated from ${host} on ${new Date().toISOString().slice(0, 10)}`;
-    const creditW = textWidth(credit, 11, true);
+    const creditW = textWidth(credit, 11 * s, true);
     // Wide enough for the legend and both footnotes, when few columns are shown.
-    const w = Math.max(W, Math.ceil(lx + 16), Math.ceil(G.LEFT + textWidth(counts, 10) + 32 + creditW + 16));
-    items.push({ t: "text", x: w - 16, y: ly + 24, size: 11, bold: true, anchor: "end", fill: "#13264f", text: credit });
+    const w = Math.max(W, Math.ceil(lx + 16), Math.ceil(G.LEFT + textWidth(counts, 10 * s) + 32 + creditW + 16));
+    items.push({ t: "text", x: w - 16, y: ly + 24 * s, size: 11 * s, bold: true, anchor: "end", fill: "#13264f", text: credit });
     return { w, h: H + LEGEND_H, items };
   }
 
@@ -439,7 +538,7 @@
       if (it.t === "path") return `<path d="M${it.x0} ${it.y0}Q${it.cx} ${it.cy} ${it.x1} ${it.y1}" fill="none" stroke="${it.stroke}" stroke-width="${it.sw}"${it.dash ? ` stroke-dasharray="${it.dash.join(" ")}"` : ""}/>`;
       if (it.t === "circle") return `<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="${it.fill}"${it.stroke ? ` stroke="${it.stroke}" stroke-width="${it.sw}"` : ""}/>`;
       const a = it.anchor === "middle" ? "middle" : it.anchor === "end" ? "end" : "start";
-      return `<text x="${it.x}" y="${it.y}" font-size="${it.size}"${it.bold ? ' font-weight="bold"' : ""} text-anchor="${a}" fill="${it.fill}"${it.halo ? ' stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"' : ""}>${xmlEsc(it.text)}</text>`;
+      return `<text x="${it.x}" y="${it.y}" font-size="${it.size}"${it.bold ? ' font-weight="bold"' : ""} text-anchor="${a}" fill="${it.fill}"${it.halo ? ` stroke="#ffffff" stroke-width="${it.halo}" stroke-linejoin="round" paint-order="stroke"` : ""}>${xmlEsc(it.text)}</text>`;
     });
     return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sc.w} ${sc.h}" width="${sc.w}" height="${sc.h}" font-family="${FONT}"><rect width="100%" height="100%" fill="#ffffff"/>${out.join("")}</svg>\n`;
   }
@@ -482,7 +581,7 @@
         const font = it.bold ? "/F2" : "/F1";
         const run = (mode) => `BT ${font} ${f(it.size)} Tf ${mode} Tr 1 0 0 -1 ${f(x)} ${f(it.y)} Tm (${pdfStr(it.text)}) Tj ET`;
         // A white halo under node labels keeps them readable over edges, as on the page.
-        if (it.halo) ops.push(`1 1 1 RG 3 w 1 j [] 0 d ${run(1)}`);
+        if (it.halo) ops.push(`1 1 1 RG ${f(it.halo)} w 1 j [] 0 d ${run(1)}`);
         ops.push(`${rgb(it.fill)} rg ${run(0)}`);
       }
     }
@@ -534,7 +633,7 @@
   const download = (blob, ext) => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `neuroschema-ecosystem${state.view === "bbqs" ? "-bbqs" : ""}.${ext}`;
+    a.download = `neuroschema-ecosystem.${ext}`;
     document.body.append(a);
     a.click();
     a.remove();
