@@ -455,6 +455,7 @@ ${body}
         <a href="/contact/">Contact</a></div>
       </nav>
     </div>
+    ${footerPeople()}
     <div class="footer-bottom">
       <div class="footer-legal">
         <span>© ${new Date().getFullYear()} ${esc(config.brand || config.name || "")}</span>
@@ -1473,6 +1474,18 @@ const peopleJson = () =>
     github: p.github || null, name: p.name || null, orcid: p.orcid || null, profile: abs(`/contributors/#${p.slug}`),
     added: p.added, updated: p.updated, categories: p.categories, averageScoreOfAdded: p.avgScore, firstContribution: p.first, latestContribution: p.last,
   }));
+
+// Footer: the people credited on the catalog, as a row of faces linking to /contributors/ (same on every page).
+let footerPeopleHtml;
+function footerPeople() {
+  if (footerPeopleHtml != null) return footerPeopleHtml;
+  const ps = people();
+  const shown = ps.slice(0, 16);
+  footerPeopleHtml = ps.length
+    ? `<div class="footer-people"><span>Catalog contributors</span><ul>${shown.map((p) => `<li><a href="/contributors/#${attr(p.slug)}" title="${attr(`${personName(p)}: ${p.added.length} added, ${p.updated.length} updated`)}">${avatar(p, 30)}<span class="sr-only">${esc(personName(p))}</span></a></li>`).join("")}</ul><a href="/contributors/">${ps.length > shown.length ? `+${ps.length - shown.length} more · ` : ""}See all contributors →</a></div>`
+    : "";
+  return footerPeopleHtml;
+}
 
 function contributorsPage() {
   const trail = [["Home", "/"], ["Contributors", "/contributors/"]];

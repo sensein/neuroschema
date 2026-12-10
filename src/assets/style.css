@@ -1822,3 +1822,9 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .credit > p { margin: 0; }
 .credit [data-credit-add] { justify-self: start; }
 @media (max-width: 760px) { .credit-ways { grid-template-columns: 1fr; } .pc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.footer-people { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: .85rem; }
+.footer-people > span { color: var(--muted); font-weight: 550; }
+.footer-people ul { list-style: none; display: flex; padding: 0; margin: 0; }
+.footer-people li + li { margin-left: -6px; }
+.footer-people li a { display: block; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg, #faf8f3); transition: transform .15s; }
+.footer-people li a:hover { transform: translateY(-2px); position: relative; z-index: 1; }
