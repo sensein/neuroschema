@@ -1716,18 +1716,19 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .eco-layer { font-size: var(--eco-head, 15px); font-weight: 700; fill: var(--text); }
 .eco-comm { font-size: var(--eco-head, 15px); font-weight: 700; }
 .eco-edges path { fill: none; transition: opacity .15s; }
-.e-bridge { stroke: #c0392b; stroke-width: 2.2; opacity: .85; }
-.e-within { stroke: #8a8f99; stroke-width: 1.4; opacity: .8; }
-.e-shared { stroke: #9aa3ad; stroke-width: 1; stroke-dasharray: 5 4; opacity: .6; }
+.e-bridge { stroke: #c0392b; stroke-width: calc(2.2px * var(--eco-fs, 1)); opacity: .85; }
+.e-within { stroke: #8a8f99; stroke-width: calc(1.4px * var(--eco-fs, 1)); opacity: .8; }
+.e-shared { stroke: #9aa3ad; stroke-width: calc(1px * var(--eco-fs, 1)); stroke-dasharray: calc(5px * var(--eco-fs, 1)) calc(4px * var(--eco-fs, 1)); opacity: .6; }
 .n { cursor: pointer; transition: opacity .15s; }
-.n text { font-size: calc(11px * var(--eco-fs, 1)); fill: var(--text); paint-order: stroke; stroke: var(--eco-bg); stroke-width: 3px; stroke-linejoin: round; }
+/* Each resource is scaled as a whole (dot, label, halo) by the Labels control, via its transform. */
+.n text { font-size: 11px; fill: var(--text); paint-order: stroke; stroke: var(--eco-bg); stroke-width: 3px; stroke-linejoin: round; }
 .n-hit { fill: transparent; }
 .n:hover circle:not(.n-hit), .n:focus-visible circle:not(.n-hit), .n.sel circle:not(.n-hit) { stroke: var(--text); stroke-width: 2.5; }
 .n:focus { outline: none; }
 .n.sel text { font-weight: 700; }
 .eco-svg .off { display: none; }
 .eco-svg.focus .n:not(.hl), .eco-svg.focus .eco-edges path:not(.hl) { opacity: .1; }
-.eco-svg.focus .eco-edges path.hl { opacity: 1; stroke-width: 2.6; }
+.eco-svg.focus .eco-edges path.hl { opacity: 1; stroke-width: calc(2.6px * var(--eco-fs, 1)); }
 .eco-zoom { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; gap: 4px; }
 .eco-zoom button { font: inherit; font-size: .9rem; min-width: 34px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; box-shadow: var(--shadow); }
 .eco-status { position: absolute; left: 12px; bottom: 8px; margin: 0; font-size: .78rem; color: var(--muted); background: color-mix(in srgb, var(--surface) 85%, transparent); padding: 2px 6px; border-radius: 6px; }

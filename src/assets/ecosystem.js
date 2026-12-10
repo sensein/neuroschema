@@ -368,9 +368,15 @@
   const INK = "#13213f";
   const SCOPE_STYLE = { bridge: { stroke: "#c0392b", sw: 2.2 }, within: { stroke: "#9da1aa", sw: 1.4 }, shared: { stroke: "#c3c8ce", sw: 1, dash: [5, 4] } };
   const measureCtx = document.createElement("canvas").getContext("2d");
+  // Widths are measured in both the export's font and the page's, and the wider one is used, so text fits in both.
+  const pageFont = getComputedStyle(svg).fontFamily || FONT;
   const textWidth = (s, size, bold) => {
-    measureCtx.font = `${bold ? "bold " : ""}${size}px ${FONT}`;
-    return measureCtx.measureText(s).width;
+    let w = 0;
+    for (const fam of [FONT, pageFont]) {
+      measureCtx.font = `${bold ? "bold " : ""}${size}px ${fam}`;
+      w = Math.max(w, measureCtx.measureText(s).width);
+    }
+    return w;
   };
 
   // The figure is laid out again from only what is visible, with the same grid rules as the page
@@ -382,8 +388,8 @@
   // heights the layer names, so labels are always shown whole and never run into each other.
   const LABEL_PX = 11;
   const geom = ({ head: h, label: l }) => ({
-    h, l, DX: 92, DY: Math.round(Math.max(48, 26 + 14 * l)), PAD_X: 26, PAD_Y: Math.round(30 * (1 + (l - 1) * 0.3)),
-    LABEL_Y: Math.round(11 + 9 * l),
+    h, l, DX: 92, DY: Math.round(Math.max(48, 12 + 30 * l)), PAD_X: 26, PAD_Y: Math.round(Math.max(30, 10 * l)),
+    LABEL_Y: Math.round(20 * l),
     LEFT: 250, TOP: Math.round(64 * h), HEAD: Math.round(18 * h), SHARED: Math.round(40 * h),
   });
   let G = geom(state.font);
@@ -447,7 +453,6 @@
     svg.style.setProperty("--eco-head", `${HEAD_PX * state.font.head}px`);
     nodeEl.forEach((g, id) => {
       const t = g.querySelector("text");
-      t.setAttribute("y", G.LABEL_Y);
       t.textContent = byId.get(id).label;
     });
     const F = figureLayout();
@@ -457,7 +462,7 @@
       F.layers.map((l, i) => `${i % 2 === 0 ? `<rect class="eco-band" x="${LEFT - 6}" y="${F.rowY[l].y}" width="${F.width - LEFT}" height="${F.rowY[l].h}"/>` : ""}<text class="eco-layer" x="${LEFT - 18}" y="${F.rowY[l].y + F.rowY[l].h / 2}" text-anchor="end" dominant-baseline="middle">${esc(D.layers[l])}</text>`).join("") +
       F.comms.map((c) => `<text class="eco-comm" data-comm="${esc(c)}" x="${F.colX[c].x + F.colX[c].w / 2}" y="${TOP - G.HEAD}" text-anchor="middle" fill="${esc(D.communities[c].color)}">${esc(D.communities[c].label)}${D.communities[c].inPaper ? "" : "*"}</text>`).join("");
     for (const [id, p] of F.pos) {
-      nodeEl.get(id).setAttribute("transform", `translate(${p.x} ${p.y})`);
+      nodeEl.get(id).setAttribute("transform", `translate(${p.x} ${p.y})${G.l !== 1 ? ` scale(${G.l})` : ""}`);
       Object.assign(byId.get(id), p);
     }
     D.edges.forEach((e, i) => {
@@ -476,7 +481,8 @@
 
   function buildScene() {
     G = geom(state.font);
-    const s = G.l; // the legend follows the resource labels' size
+    const s = G.l; // resources, links and the legend follow the resource labels' size
+    const lineStyle = (scope) => { const st = SCOPE_STYLE[scope]; return { ...st, sw: st.sw * s, dash: st.dash?.map((d) => d * s) }; };
     const LEGEND_H = Math.round(56 * s);
     const F = figureLayout();
     const items = [];
@@ -488,12 +494,12 @@
     for (const c of F.comms) items.push({ t: "text", x: F.colX[c].x + F.colX[c].w / 2, y: G.TOP - G.HEAD, size: HEAD_PX * G.h, bold: true, anchor: "middle", fill: D.communities[c].color, text: D.communities[c].label + (D.communities[c].inPaper ? "" : "*") });
     // Edges under nodes; bridges drawn last so they stay visible.
     const order = { shared: 0, within: 1, bridge: 2 };
-    [...F.edges].sort((a, b) => order[a.scope] - order[b.scope]).forEach((e) => items.push({ t: "path", ...bowed(F.pos.get(e.s), F.pos.get(e.t), e.i), ...SCOPE_STYLE[e.scope] }));
+    [...F.edges].sort((a, b) => order[a.scope] - order[b.scope]).forEach((e) => items.push({ t: "path", ...bowed(F.pos.get(e.s), F.pos.get(e.t), e.i), ...lineStyle(e.scope) }));
     for (const n of F.nodes) {
       const { x, y } = F.pos.get(n.id);
       const color = D.communities[n.communities[0]]?.color || "#888888";
-      items.push(n.entry ? { t: "circle", cx: x, cy: y, r: 7.5, fill: color } : { t: "circle", cx: x, cy: y, r: 6.5, fill: "#ffffff", stroke: color, sw: 2.5 });
-      items.push({ t: "text", x, y: y + G.LABEL_Y, size: LABEL_PX * s, anchor: "middle", fill: INK, halo: true, text: n.label });
+      items.push(n.entry ? { t: "circle", cx: x, cy: y, r: 7.5 * s, fill: color } : { t: "circle", cx: x, cy: y, r: 6.5 * s, fill: "#ffffff", stroke: color, sw: 2.5 * s });
+      items.push({ t: "text", x, y: y + G.LABEL_Y, size: LABEL_PX * s, anchor: "middle", fill: INK, halo: 3 * s, text: n.label });
     }
     // Legend along the bottom: only the entries that appear in this figure. It grows with the text size.
     const H = F.height, W = F.width;
@@ -504,10 +510,10 @@
       lx += textWidth(t, 12 * s) + 28 * s;
     };
     if (F.nodes.some((n) => n.entry)) items.push({ t: "circle", cx: lx + 6 * s, cy: ly, r: 6 * s, fill: "#5d6680" }), (lx += 18 * s), legendText("In the NeuroSchema catalog");
-    if (F.nodes.some((n) => !n.entry)) items.push({ t: "circle", cx: lx + 6 * s, cy: ly, r: 5 * s, fill: "#ffffff", stroke: "#5d6680", sw: 2.2 }), (lx += 18 * s), legendText("In the BBQS standards paper only");
+    if (F.nodes.some((n) => !n.entry)) items.push({ t: "circle", cx: lx + 6 * s, cy: ly, r: 5 * s, fill: "#ffffff", stroke: "#5d6680", sw: 2.2 * s }), (lx += 18 * s), legendText("In the BBQS standards paper only");
     for (const [scope, label] of [["bridge", "Cross-community bridge"], ["within", "Within community"], ["shared", "Link to shared infrastructure"]]) {
       if (!F.edges.some((e) => e.scope === scope)) continue;
-      items.push({ t: "path", x0: lx, y0: ly, cx: lx + 13 * s, cy: ly, x1: lx + 26 * s, y1: ly, ...SCOPE_STYLE[scope] });
+      items.push({ t: "path", x0: lx, y0: ly, cx: lx + 13 * s, cy: ly, x1: lx + 26 * s, y1: ly, ...lineStyle(scope) });
       lx += 34 * s;
       legendText(label);
     }
@@ -532,7 +538,7 @@
       if (it.t === "path") return `<path d="M${it.x0} ${it.y0}Q${it.cx} ${it.cy} ${it.x1} ${it.y1}" fill="none" stroke="${it.stroke}" stroke-width="${it.sw}"${it.dash ? ` stroke-dasharray="${it.dash.join(" ")}"` : ""}/>`;
       if (it.t === "circle") return `<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="${it.fill}"${it.stroke ? ` stroke="${it.stroke}" stroke-width="${it.sw}"` : ""}/>`;
       const a = it.anchor === "middle" ? "middle" : it.anchor === "end" ? "end" : "start";
-      return `<text x="${it.x}" y="${it.y}" font-size="${it.size}"${it.bold ? ' font-weight="bold"' : ""} text-anchor="${a}" fill="${it.fill}"${it.halo ? ' stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"' : ""}>${xmlEsc(it.text)}</text>`;
+      return `<text x="${it.x}" y="${it.y}" font-size="${it.size}"${it.bold ? ' font-weight="bold"' : ""} text-anchor="${a}" fill="${it.fill}"${it.halo ? ` stroke="#ffffff" stroke-width="${it.halo}" stroke-linejoin="round" paint-order="stroke"` : ""}>${xmlEsc(it.text)}</text>`;
     });
     return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sc.w} ${sc.h}" width="${sc.w}" height="${sc.h}" font-family="${FONT}"><rect width="100%" height="100%" fill="#ffffff"/>${out.join("")}</svg>\n`;
   }
@@ -575,7 +581,7 @@
         const font = it.bold ? "/F2" : "/F1";
         const run = (mode) => `BT ${font} ${f(it.size)} Tf ${mode} Tr 1 0 0 -1 ${f(x)} ${f(it.y)} Tm (${pdfStr(it.text)}) Tj ET`;
         // A white halo under node labels keeps them readable over edges, as on the page.
-        if (it.halo) ops.push(`1 1 1 RG 3 w 1 j [] 0 d ${run(1)}`);
+        if (it.halo) ops.push(`1 1 1 RG ${f(it.halo)} w 1 j [] 0 d ${run(1)}`);
         ops.push(`${rgb(it.fill)} rg ${run(0)}`);
       }
     }
