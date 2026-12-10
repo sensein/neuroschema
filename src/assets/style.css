@@ -245,7 +245,12 @@ pre code { background: none; padding: 0; }
 .search input:focus { outline: 2px solid #d6b26a; background: rgb(255 255 255 / .1); }
 .search kbd { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); border-radius: 6px; padding: 1px 7px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .16); color: #b3bdd6; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 680px; margin: 0; }
-.stats div { border-radius: 10px; padding: 10px 14px; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .1); backdrop-filter: blur(6px); }
+.stats div { position: relative; border-radius: 10px; padding: 10px 14px; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .1); backdrop-filter: blur(6px); transition: background .15s, border-color .15s, transform .15s; }
+.stats a { color: inherit; text-decoration: none; }
+.stats a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.stats div:hover { background: rgb(255 255 255 / .09); border-color: rgb(255 255 255 / .22); transform: translateY(-1px); }
+.stats div:focus-within { outline: 2px solid #f7f4ec; outline-offset: 2px; }
+.stats a:focus-visible { outline: none; }
 .stats dt { font-size: .78rem; color: #95a1bf; }
 .stats dd { margin: 0; color: #f7f4ec; font-weight: 600; font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 

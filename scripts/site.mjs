@@ -538,10 +538,10 @@ function homePage() {
       <a class="find-box" href="/recommend/ask/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><span><b>Ask in your own words</b><small>An AI assistant suggests and explains</small></span><i aria-hidden="true">→</i></a>
     </div>
     <dl class="stats">
-      <div><dt>Resources</dt><dd>${catalog.length}</dd></div>
-      <div><dt>Categories</dt><dd>${categories.length}</dd></div>
-      <div><dt>Adopting projects</dt><dd>${totalAdopters}</dd></div>
-      <div><dt>Avg. score</dt><dd>${avgScore ?? "—"}</dd></div>
+      <div><dt><a href="/catalog/" title="Browse all resources">Resources</a></dt><dd>${catalog.length}</dd></div>
+      <div><dt><a href="/categories/" title="Browse by category">Categories</a></dt><dd>${categories.length}</dd></div>
+      <div><dt><a href="/catalog/?sort=adopt" title="Resources sorted by adoption">Adopting projects</a></dt><dd>${totalAdopters}</dd></div>
+      <div><dt><a href="/evaluation/" title="How scores are calculated">Avg. score</a></dt><dd>${avgScore ?? "—"}</dd></div>
     </dl>
   </div>
 </section>
