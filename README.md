@@ -132,8 +132,16 @@ open http://localhost:8390          # API on :8391, Postgres on 127.0.0.1:5434
 cp infrastructure/production/.env.example infrastructure/production/.env   # fill in domain, secrets, GitHub app
 sudo mkdir -p /srv/backups/neuroschema
 docker compose -f infrastructure/production/docker-compose.yml --env-file infrastructure/production/.env --profile llm up -d --build
-# after each evaluation run (git pull updated data/):
-docker compose -f infrastructure/production/docker-compose.yml --env-file infrastructure/production/.env run --rm ingest
+```
+
+**Staying in step with GitHub** (`sync` service, `infrastructure/production/sync.sh`): every 5 minutes it fast-forwards the server's checkout to `main` and, when `data/` changed, loads it into the database; the site re-renders within a minute. So a merged submission, a contributor credit or an evaluation run goes live with no one logging in to the server. It only fast-forwards (local commits or edits stop it, with a log line), retries a failed load on the next pass, and says when code outside `data/` changed, which needs `up -d --build` to run.
+
+```bash
+dc="docker compose -f infrastructure/production/docker-compose.yml --env-file infrastructure/production/.env"
+$dc logs -f sync                  # what it pulled and loaded
+$dc exec sync sync.sh once        # sync right now
+$dc exec sync sync.sh status      # checked-out commit and the commit whose data is loaded
+$dc run --rm ingest               # load data/ by hand
 ```
 
 Leave out `--profile llm` to run without the chat model (answers then list ranked matches only). Point the domain's `A` record at the server; Caddy gets the certificate.

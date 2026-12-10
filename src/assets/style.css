@@ -1828,3 +1828,11 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .footer-people li + li { margin-left: -6px; }
 .footer-people li a { display: block; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg, #faf8f3); transition: transform .15s; }
 .footer-people li a:hover { transform: translateY(-2px); position: relative; z-index: 1; }
+/* Chat: people cards for credit answers */
+.cg-people { margin-bottom: 10px; }
+.cg-person { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: inherit; }
+.cg-person:hover { background: var(--surface-2); }
+.cg-person img, .cg-person .cg-initials { width: 36px; height: 36px; border-radius: 50%; flex: none; }
+.cg-person .cg-initials { display: grid; place-items: center; background: var(--surface-2); font-size: .75rem; font-weight: 650; }
+.cg-person > span { display: grid; min-width: 0; }
+.cg-person small { color: var(--muted); font-size: .76rem; }

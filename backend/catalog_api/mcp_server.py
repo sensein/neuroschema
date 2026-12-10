@@ -18,7 +18,8 @@ mcp = MCPServer(
     instructions=(
         f"{_site} is a catalog of ontologies, schemas, vocabularies and data standards, each scored automatically "
         "(0–100, grades A–E) on FAIR principles, ontology quality, maintenance and adoption. Use search_catalog to find "
-        "resources, get_entry for the full evaluation of one, get_entry_history to see how it changed across runs."
+        "resources, get_entry for the full evaluation of one, get_entry_history to see how it changed across runs, "
+        "get_contributors for who added and updated catalog entries."
     ),
     website_url=site_config().get("url") or None,
 )
@@ -206,6 +207,41 @@ async def get_connections(resource: str, kind: Optional[str] = None, ctx: Contex
         if x.get("entry"):
             x["url"] = f"{base}/o/{x['entry']}/"
     return store.compact(r)
+
+
+@mcp.tool()
+async def get_contributors(person: Optional[str] = None, resource: Optional[str] = None, ctx: Context | None = None) -> dict:
+    """Who added and updated catalog entries (contributor credit).
+
+    With neither argument: everyone credited, most contributions first, with totals. person: a GitHub login, ORCID iD
+    or name (e.g. "yarikoptic", "Yaroslav Halchenko"): what they added and updated. resource: an id, acronym or name
+    (e.g. "nifti"): who is credited on its catalog record, with dates and the GitHub issue or pull request, and who
+    maintains the resource itself. Credits are for the catalog record, not authorship of the standard.
+    """
+    from . import contributors
+
+    base = _base_url()
+    if resource:
+        r = await contributors.of_resource(resource)
+        await _log(ctx, "get_contributors", resource, {"by": "resource"}, [r["resource"]["id"]] if r else [])
+        if r is None:
+            return {"error": f"'{resource}' is not in the catalog. Use search_catalog to find ids."}
+        r["resource"]["url"] = f"{base}/o/{r['resource']['id']}/"
+        return store.compact(r)
+    if person:
+        p = await contributors.person(person)
+        await _log(ctx, "get_contributors", person, {"by": "person"}, (p or {}).get("added", []))
+        if p is None:
+            return {"error": f"No contributor matches '{person}'. Call get_contributors without arguments to list everyone."}
+        p["profile"] = f"{base}{p['profile']}"
+        for k in ("added", "updated"):
+            for x in p["resources"][k]:
+                x["url"] = f"{base}/o/{x['id']}/"
+        return store.compact(p)
+    s = await contributors.summary()
+    await _log(ctx, "get_contributors", None, {}, [], count=s["contributors"])
+    s = {**s, "people": [{**p, "profile": f"{base}{p['profile']}"} for p in s["people"]]}  # the index is cached: copy
+    return store.compact(s)
 
 
 # Last, so every tool above is registered before the stdio server starts.

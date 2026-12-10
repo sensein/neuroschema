@@ -77,7 +77,21 @@
       });
     }
   }
+  // People cards for credit answers ("who added NIfTI?", "what has Yaroslav contributed?", "who are the contributors?").
+  function peopleHtml(cr) {
+    const ps = (cr && cr.people) || [];
+    if (!ps.length) return "";
+    const face = (p) => p.github ? `<img src="https://github.com/${encodeURIComponent(p.github)}.png?size=72" alt="" width="36" height="36" loading="lazy">` : `<span class="cg-initials">${esc((p.name || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join(""))}</span>`;
+    const head = cr.mode === "resource" ? `Credited for ${esc(cr.resource?.label || "this resource")}` : cr.mode === "person" ? "Contributor" : "Contributors";
+    return `<div class="cg-recs cg-people"><div class="cg-recs-head"><span>${head}</span><a href="/contributors/">All contributors →</a></div>
+      ${ps.map((p) => `<a class="cg-person" href="${esc(p.profile)}">${face(p)}<span><b>${esc(p.name || "@" + p.github)}</b>${p.github && p.name ? ` <small>@${esc(p.github)}</small>` : ""}<small>${p.added} added · ${p.updated} updated${p.first ? ` · since ${esc(new Date(p.first).toLocaleDateString("en-US", { month: "short", year: "numeric" }))}` : ""}</small></span></a>`).join("")}</div>`;
+  }
   function recsHtml(d) {
+    if (d.credits) {
+      const items = d.items || [];
+      const head = d.credits.mode === "person" ? "Their resources" : "Resource";
+      return `${peopleHtml(d.credits)}${items.length ? `<div class="cg-recs"><div class="cg-recs-head"><span>${head}</span></div>${items.slice(0, 3).map(card).join("")}${items.length > 3 ? `<details class="cg-more"><summary>Show ${items.length - 3} more</summary>${items.slice(3).map((x, i) => card(x, i + 3)).join("")}</details>` : ""}</div>` : ""}`;
+    }
     const items = d.items || [];
     const c = d.connects;
     const graphLink = c && c.found && !c.overview ? `<a href="/ecosystem/?focus=${encodeURIComponent(c.resource.id)}">See ${esc(c.resource.label)} in the ecosystem graph →</a>` : "";
@@ -216,6 +230,7 @@
           } else if (ev.type === "filters") data = { ...data, filters: ev.filters, relaxed: ev.relaxed, words: ev.words };
           else if (ev.type === "results") data.items = ev.items;
           else if (ev.type === "connections") data.connects = ev.connects;
+          else if (ev.type === "contributors") data.credits = ev.credits;
           else if (ev.type === "notice") notice = ev.text;
           else if (ev.type === "token") {
             text += ev.text;

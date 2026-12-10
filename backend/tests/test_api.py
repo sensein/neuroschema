@@ -43,9 +43,12 @@ def run(coro):
 
 CATALOG = [
     {"id": "go", "acronym": "GO", "name": "Gene Ontology", "category": "life", "kind": "ontology", "description": "Gene function.",
-     "formats": ["OWL", "OBO"], "tags": ["genes"], "obo": "go", "domains": ["earth"], "usedBy": [{"name": "UniProt", "url": "https://uniprot.org"}]},
+     "formats": ["OWL", "OBO"], "tags": ["genes"], "obo": "go", "domains": ["earth"], "usedBy": [{"name": "UniProt", "url": "https://uniprot.org"}],
+     "maintainer": "GO Consortium",
+     "contributors": [{"github": "lovelace", "name": "Ada Lovelace", "orcid": "0000-0002-1825-0097", "role": "added", "date": "2026-01-02"},
+                      {"github": "hopper", "name": "Grace Hopper", "role": "updated", "date": "2026-02-03", "pr": 5}]},
     {"id": "envo", "acronym": "ENVO", "name": "Environment Ontology", "category": "earth", "kind": "ontology", "description": "Environments.",
-     "formats": ["OWL"], "status": "legacy"},
+     "formats": ["OWL"], "status": "legacy", "contributors": [{"github": "hopper", "name": "Grace Hopper", "role": "added", "date": "2026-01-05", "issue": 7}]},
     {"id": "top", "name": "Top Ontology", "category": "earth", "kind": "ontology", "description": "Named like a route."},
     {"id": "sch", "name": "Some Schema", "category": "life", "kind": "schema", "description": "A JSON schema.", "formats": ["JSON Schema"]},
 ]
@@ -370,6 +373,52 @@ def test_recommend_chat_without_model(client):
     _chat_window.counts.clear()
     codes = [client.post("/api/recommend/chat", json={"messages": [{"role": "user", "content": "gene"}]}).status_code for _ in range(settings.CHAT_RATE_ANON + 1)]
     assert codes[-1] == 429 and set(codes[:-1]) == {200}
+    _chat_window.counts.clear()
+
+
+def test_contributors_api_and_chat(client):
+    from catalog_api import mcp_server
+    from catalog_api.app import _chat_window
+
+    s = client.get("/api/contributors").json()
+    assert (s["contributors"], s["resourcesCredited"], s["resources"], s["additions"], s["updates"]) == (2, 2, 4, 2, 1)
+    assert [p["github"] for p in s["people"]] == ["hopper", "lovelace"]  # most contributions first (2 vs 1)
+    hop = client.get("/api/contributors/Grace Hopper").json()
+    assert hop["added"] == ["envo"] and hop["updated"] == ["go"] and hop["resources"]["added"][0]["label"] == "ENVO"
+    assert client.get("/api/contributors/0000-0002-1825-0097").json()["github"] == "lovelace"
+    assert client.get("/api/contributors/nobody").status_code == 404
+    r = client.get("/api/entries/GO/contributors").json()
+    assert r["maintainer"] == "GO Consortium" and [c["github"] for c in r["credits"]] == ["lovelace", "hopper"]
+    assert run(mcp_server.get_contributors(resource="go"))["resource"]["url"] == "https://example.org/o/go/"
+    assert run(mcp_server.get_contributors())["people"][0]["profile"] == "https://example.org/contributors/#hopper"
+    assert run(mcp_server.get_contributors())["people"][0]["profile"] == "https://example.org/contributors/#hopper"  # cache not mutated
+
+    def ask(*qs):
+        msgs = []
+        for q in qs:
+            _chat_window.counts.clear()  # more questions than the per-minute chat limit
+            msgs.append({"role": "user", "content": q})
+            ev = [json.loads(x) for x in client.post("/api/recommend/chat", json={"messages": msgs}).text.splitlines()]
+            msgs.append({"role": "assistant", "content": "".join(e.get("text", "") for e in ev if e["type"] == "token")})
+        cr = next((e["credits"] for e in ev if e["type"] == "contributors"), None)
+        return cr, msgs[-1]["content"], next(e["items"] for e in ev if e["type"] == "results")
+
+    _chat_window.counts.clear()
+    cr, text, items = ask("Who added GO to the catalog?")
+    assert cr["mode"] == "resource" and "added to the catalog by Ada Lovelace (@lovelace) on 2 Jan 2026" in text
+    assert "updated by Grace Hopper" in text and "maintained by GO Consortium" in text and items[0]["id"] == "go"
+    cr, text, items = ask("What has Grace contributed?")
+    assert cr["mode"] == "person" and "added 1 resource (ENVO)" in text and "updated 1 (GO)" in text
+    cr, text, _ = ask("who are the contributors?")
+    assert cr["mode"] == "everyone" and text.startswith("2 people are credited on 2 of the 4 resources")
+    # Follow-ups: "it" is the resource asked about before, "they" its first contributor.
+    cr, text, _ = ask("Tell me about the Environment Ontology", "who added it?")
+    assert cr["mode"] == "resource" and "ENVO was added to the catalog by Grace Hopper" in text and "issue #7" in text
+    cr, text, _ = ask("Who added GO?", "what else did they add?")
+    assert cr["mode"] == "person" and cr["people"][0]["github"] == "lovelace"
+    # Ordinary questions still go to the recommender.
+    cr, _, items = ask("Which ontology for gene function?")
+    assert cr is None and items[0]["id"] == "go"
     _chat_window.counts.clear()
 
 
