@@ -2039,8 +2039,21 @@ function apiDocsPage(section = "api") {
 
 // ---------- ecosystem graph ----------
 // Data the page's script needs: nodes and pair-merged edges (positions are in the SVG itself).
+// A catalog entry's evaluation, compact: grade, score, FAIR, each criterion (null when it doesn't apply), penalty.
+const ecoEval = (id) => {
+  const r = ev(id);
+  if (!r) return null;
+  return {
+    score: r.score, grade: r.grade, fair: r.fair ?? null, partial: !!r.qualityPartial,
+    crit: Object.fromEntries(RUBRIC.map((rb) => [rb.key, r.breakdown?.[rb.key]?.applicable === false ? null : r.breakdown?.[rb.key]?.score ?? null])),
+    penalty: r.penalty?.score || 0, penaltyReason: r.penalty?.score ? r.penalty.reason || null : null,
+    version: versionLabel(r), lastActivity: r.lastActivity || null, evaluatedAt: r.evaluatedAt || evaluation.generatedAt || null,
+  };
+};
 const ecoClientData = () => ({
-  nodes: eco.nodes.map((n) => ({ id: n.id, label: n.label, name: n.name, layer: n.layer, communities: n.communities, entry: n.entry, bbqs: n.bbqs, grade: n.grade, score: n.score, homepage: n.homepage })),
+  nodes: eco.nodes.map((n) => ({ id: n.id, label: n.label, name: n.name, layer: n.layer, communities: n.communities, entry: n.entry, bbqs: n.bbqs, grade: n.grade, score: n.score, homepage: n.homepage, eval: n.entry ? ecoEval(n.entry) : null })),
+  rubric: RUBRIC.map((rb) => ({ key: rb.key, symbol: rb.symbol, label: rb.label, max: rb.max, fair: !!rb.fair })),
+  fairMax: FAIR_MAX,
   edges: eco.edges.map((e) => ({ s: e.s, t: e.t, scope: e.scope, bbqs: e.bbqs, ns: e.ns, rels: e.rels.map((r) => ({ from: r.from, to: r.to, origin: r.origin, relation: r.relation, sources: r.sources, evidence: r.evidence, confidence: r.confidence, verified: r.verified })) })),
   layers: Object.fromEntries(eco.layers.map((l) => [l.id, l.label])),
   communities: Object.fromEntries(eco.communities.map((c) => [c.id, { label: c.label, color: c.color, crossCutting: !!c.crossCutting, inPaper: c.inPaper !== false }])),

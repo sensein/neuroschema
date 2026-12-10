@@ -1710,3 +1710,19 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .eco-export { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); margin-left: auto; }
 .eco-export button { font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
 .eco-export button:hover { border-color: var(--accent); color: var(--accent-ink); }
+/* Evaluation card in the ecosystem graph's details panel */
+.ev-card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 4px 0 12px; background: var(--surface-2); }
+.ev-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.ev-head .grade b { font-size: 1.05rem; }
+.ev-row { display: grid; grid-template-columns: 16px 1fr 70px 44px; gap: 8px; align-items: center; font-size: .8rem; padding: 2px 0; }
+.ev-sym { font-weight: 700; color: var(--muted); }
+.ev-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.ev-bar i { display: block; height: 100%; background: var(--muted); border-radius: inherit; }
+.ev-row.fair .ev-bar i { background: var(--accent); }
+.ev-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ev-num small { color: var(--muted); }
+.ev-row.na { color: var(--muted); }
+.ev-pen .ev-num { color: var(--D); font-weight: 600; }
+.ev-meta { margin: 8px 0 4px; font-size: .76rem; color: var(--muted); }
+.ev-link { font-size: .82rem; font-weight: 600; }

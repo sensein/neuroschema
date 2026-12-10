@@ -118,6 +118,29 @@
     return `BBQS paper (${s.join(", ")})${r.confidence ? ` · ${r.confidence} confidence` : ""}${v}`;
   };
 
+  // NeuroSchema's evaluation of a catalog entry: grade, score, FAIR subtotal and a bar per criterion.
+  const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : null);
+  function evalCard(n) {
+    const v = n.eval;
+    if (!n.entry) return "";
+    if (!v) return `<p class="muted small">In the catalog, not evaluated yet.</p>`;
+    const rows = D.rubric
+      .map((rb) => {
+        const s = v.crit[rb.key];
+        const pct = s == null ? 0 : Math.max(0, Math.round((100 * s) / rb.max));
+        return `<div class="ev-row${s == null ? " na" : ""}${rb.fair ? " fair" : ""}" title="${esc(rb.label)}"><span class="ev-sym">${esc(rb.symbol)}</span><span class="ev-label">${esc(rb.label)}</span><span class="ev-bar"><i style="width:${pct}%"></i></span><span class="ev-num">${s == null ? "n/a" : `${s}<small>/${rb.max}</small>`}</span></div>`;
+      })
+      .join("");
+    const meta = [v.version ? `Version ${esc(v.version.length > 26 ? v.version.slice(0, 25) + "…" : v.version)}` : null, v.lastActivity ? `last activity ${esc(fmtDate(v.lastActivity))}` : null, v.evaluatedAt ? `evaluated ${esc(fmtDate(v.evaluatedAt))}` : null].filter(Boolean).join(" · ");
+    return `<div class="ev-card">
+        <div class="ev-head"><span class="grade grade-${esc(v.grade)}"><b>${esc(v.grade)}</b> ${esc(v.score)}${v.partial ? "*" : ""}</span><span><b>${esc(v.score)}</b>/100 · FAIR <b>${esc(v.fair ?? "—")}</b>/${esc(D.fairMax)}</span></div>
+        ${rows}
+        ${v.penalty ? `<div class="ev-row ev-pen"><span class="ev-sym">P</span><span class="ev-label">${esc(v.penaltyReason || "Penalty")}</span><span class="ev-bar"></span><span class="ev-num">${esc(v.penalty)}</span></div>` : ""}
+        ${meta ? `<p class="ev-meta">${meta}</p>` : ""}
+        <a class="ev-link" href="/o/${encodeURIComponent(n.entry)}/#evaluation">Full evaluation and provenance →</a>
+      </div>`;
+  }
+
   function renderPanel(id) {
     const n = byId.get(id);
     const comm = (c) => D.communities[c]?.label || c;
@@ -140,7 +163,8 @@
         <span class="ep-tag">${esc(D.layers[n.layer] || n.layer)}</span>
         ${n.bbqs ? `<span class="ep-tag bbqs">In the BBQS paper</span>` : ""}
       </div>
-      <p>${n.entry ? `<a href="/o/${encodeURIComponent(n.entry)}/"><b>NeuroSchema entry</b></a>${n.grade ? ` · grade ${esc(n.grade)} (${esc(n.score)})` : ""}` : `<span class="muted">Not in the NeuroSchema catalog yet. <a href="/submit/">Submit it</a></span>`}${n.homepage ? ` · <a href="${esc(n.homepage)}" rel="noopener">Homepage ↗</a>` : ""}</p>
+      ${evalCard(n)}
+      <p>${n.entry ? `<a href="/o/${encodeURIComponent(n.entry)}/"><b>NeuroSchema entry</b></a>` : `<span class="muted">Not in the NeuroSchema catalog yet, so not evaluated. <a href="/submit/">Submit it</a></span>`}${n.homepage ? ` · <a href="${esc(n.homepage)}" rel="noopener">Homepage ↗</a>` : ""}</p>
       <h4>${links.length} link${links.length === 1 ? "" : "s"}${hidden ? ` <span class="muted">(${hidden} hidden by filters)</span>` : ""}</h4>
       ${items ? `<ul>${items}</ul>` : `<p class="muted">No links ${hidden ? "with the current filters" : "recorded yet"}.</p>`}`;
     panel.hidden = false;
