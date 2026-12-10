@@ -242,7 +242,7 @@ export function ecosystemHeroSvg(g) {
   // The whole graph at once; the layer-label margin is left out.
   const x0 = LEFT - 14, w = L.width - x0, y0 = TOP - 46, h = L.height - y0;
   // A short key under the figure: how the picture maps to the data.
-  const caption = `<a class="hero-eco-cap" href="/ecosystem/"><b>How standards connect.</b> Rows are layers, columns are communities.<br><i><span class="k-dot"></span>in the catalog</i> <i><span class="k-ring"></span>BBQS paper only</i> <i><span class="k-line"></span>link</i> <i><span class="k-bridge"></span>bridge</i> <i class="k-go">Explore →</i></a>`;
+  const caption = `<a class="hero-eco-cap" href="/ecosystem/"><b>How standards connect.</b> Rows are layers, columns are communities.<br><i><span class="k-dot"></span>in the catalog</i> <i><span class="k-ring"></span>not in catalog</i> <i><span class="k-line"></span>link</i> <i><span class="k-bridge"></span>bridge</i> <i class="k-go">Explore →</i></a>`;
   return `<div class="hero-eco-wrap"><div class="hero-eco-fig"><svg class="hero-eco" preserveAspectRatio="xMaxYMin meet" viewBox="${x0} ${y0} ${w} ${h}" style="aspect-ratio:${w} / ${h}" focusable="false" aria-hidden="true"><a href="/ecosystem/" tabindex="-1"><g class="h-hits">${hits}</g><g class="h-frame">${shared}${bands}${heads}</g><g class="h-links">${links}</g><g class="h-pulses">${pulses}</g></a><g class="h-nodes">${nodes}</g></svg>${caption}</div></div>`;
 }
 
@@ -274,7 +274,7 @@ export function ecosystemSvg(g, L, { preview = false, focus = null } = {}) {
     .map((c) => `<rect class="eco-shared-col" x="${L.colX[c.id].x}" y="${TOP - 40}" width="${L.colX[c.id].w}" height="${L.height - TOP + 34}"/>`)
     .join("");
   const heads = L.comms
-    .map((c) => `<text class="eco-comm" data-comm="${esc(c.id)}" x="${L.colX[c.id].x + L.colX[c.id].w / 2}" y="${TOP - 18}" text-anchor="middle" fill="${esc(c.color)}">${esc(c.label)}${c.inPaper === false ? "*" : ""}</text>`)
+    .map((c) => `<text class="eco-comm" data-comm="${esc(c.id)}" x="${L.colX[c.id].x + L.colX[c.id].w / 2}" y="${TOP - 18}" text-anchor="middle" fill="${esc(c.color)}">${esc(c.label)}</text>`)
     .join("");
   const edges = g.edges
     .map((e) => `<path class="e e-${e.scope}" d="${edgePath(byId.get(e.s), byId.get(e.t), e.i)}" data-e="${e.i}"/>`)

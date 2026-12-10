@@ -2276,25 +2276,14 @@ function ecosystemPage() {
   const trail = [["Home", "/"], ["Ecosystem graph", "/ecosystem/"]];
   const L = layoutEcosystem(eco);
   const n = eco.nodes, E = eco.edges;
-  const inBoth = n.filter((x) => x.entry && x.bbqs).length;
-  const paperOnly = n.filter((x) => !x.entry);
-  const catOnly = n.filter((x) => x.entry && !x.bbqs).length;
-  const bb = E.filter((e) => e.bbqs);
-  const cnt = (list, s) => list.filter((e) => e.scope === s).length;
   const src = eco.source;
   const commChips = L.comms.map((c) => `<button type="button" class="eco-chip" data-comm="${attr(c.id)}" aria-pressed="true" title="${attr(c.description)}"><i style="background:${attr(c.color)}"></i>${esc(c.label)}</button>`).join("");
   const layerChips = eco.layers.filter((l) => n.some((x) => x.layer === l.id)).map((l) => `<button type="button" class="eco-chip" data-layer="${attr(l.id)}" aria-pressed="true">${esc(l.label)}</button>`).join("");
-  // Paper nodes NeuroSchema doesn't catalog: standards and vocabularies it could add, and infrastructure kept for context.
-  const INFRA = new Set(["archive", "data_format", "schema_language"]);
-  const layerLabel = Object.fromEntries(eco.layers.map((l) => [l.id, l.label]));
-  const missing = paperOnly.filter((x) => !INFRA.has(x.layer)).sort((a, b) => a.label.localeCompare(b.label));
-  const infra = eco.layers.filter((l) => INFRA.has(l.id)).map((l) => [l, paperOnly.filter((x) => x.layer === l.id).sort((a, b) => a.label.localeCompare(b.label))]);
-  const nodeLink = (x) => (x.homepage ? `<a href="${attr(x.homepage)}" rel="noopener">${esc(x.label)}</a>` : esc(x.label));
   const body = `
 <section class="page-head wrap">
   ${crumbsHtml(trail)}
   <h1>Ecosystem graph</h1>
-  <p class="lede">How neuroscience data standards connect: every resource in NeuroSchema, placed by layer (from archives down to schema languages) and by the research community it comes from. The layout follows the ecosystem figure in the BBQS data standards paper, whose resources and links are part of the graph too. Red links are bridges between communities.</p></section>
+  <p class="lede">How neuroscience data standards connect: every resource in NeuroSchema, placed by layer (from archives down to schema languages) and by the research community it comes from, together with the archives, formats and standards they work with. Red links are bridges between communities.</p></section>
 
 <section class="eco-wrap" data-eco>
   <div class="eco-toolbar wrap-wide">
@@ -2321,44 +2310,26 @@ function ecosystemPage() {
   </div>
   <div class="eco-legend wrap-wide">
     <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg>In the NeuroSchema catalog</span>
-    <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>In the BBQS paper only</span>
+    <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Not in the catalog yet</span>
     <span><span class="eco-key k-bridge"></span>Bridge between communities</span>
     <span><span class="eco-key k-within"></span>Within a community</span>
     <span><span class="eco-key k-shared"></span>Link to shared infrastructure (biology, general)</span>
-    <span class="muted">* Modeling is a NeuroSchema community, not in the paper. Click a column or row above to hide it and its links. Hover a resource to see its links; click it for details. Drag to pan, ⌘/Ctrl + scroll to zoom.</span>
+    <span class="muted">Click a column or row above to hide it and its links. Hover a resource to see its links; click it for details. Drag to pan, ⌘/Ctrl + scroll to zoom.</span>
   </div>
-</section>
-
-<section class="wrap section">
-  <h2>How NeuroSchema and the BBQS paper line up</h2>
-  <div class="eval-summary eco-stats">
-    <div class="es"><span>In both</span><b>${inBoth}</b><small>resources</small><p>Cataloged and scored by NeuroSchema, and in the paper's figure. They keep the paper's layer and community.</p></div>
-    <div class="es"><span>NeuroSchema only</span><b>${catOnly}</b><small>resources</small><p>Mostly anatomy, disease and cell ontologies. NeuroSchema places them in the same layers and communities as the paper.</p></div>
-    <div class="es"><span>BBQS paper only</span><b>${paperOnly.length}</b><small>resources</small><p>${missing.length} standards and vocabularies NeuroSchema could add, plus ${paperOnly.length - missing.length} archives, formats and schema languages shown for context.</p></div>
-    <div class="es"><span>Links</span><b>${E.length}</b><small>${bb.length} from the paper · ${E.filter((e) => e.ns).length} from NeuroSchema</small><p>Paper links: ${cnt(bb, "bridge")} bridges, ${cnt(bb, "within")} within a community and ${cnt(bb, "shared")} to shared infrastructure, as in the paper's figure.</p></div>
-  </div>
-</section>
-
-<section class="wrap section">
-  <div class="section-head"><h2>In the BBQS paper, not yet in NeuroSchema</h2><a href="/submit/">Submit a resource →</a></div>
-  <p class="muted">Standards and vocabularies from the paper's graph that the catalog doesn't cover yet. Adding them gives them a score and history like every other entry.</p>
-  <ul class="eco-missing">${missing.map((x) => `<li>${nodeLink(x)} <span class="muted small">${esc(x.name !== x.label ? x.name + " · " : "")}${esc(layerLabel[x.layer])}</span></li>`).join("")}</ul>
-  <details class="eco-infra"><summary>Archives, formats and schema languages in the paper (${paperOnly.length - missing.length})</summary>
-    ${infra.map(([l, xs]) => `<p><b>${esc(l.label)}:</b> ${xs.map(nodeLink).join(", ")}</p>`).join("")}
-  </details>
 </section>
 
 <section class="wrap section">
   <h2>About the data</h2>
   <div class="panel note">
-    <p class="small"><b>Resources</b> are every entry in the NeuroSchema catalog, plus the paper's resources it doesn't catalog. A catalog entry that is also in the paper keeps the paper's layer and community; the others are placed by NeuroSchema (<a href="${attr(config.repository ? `${config.repository}/blob/main/data/ecosystem/alignment.json` : "/ecosystem.json")}"><code>alignment.json</code></a>), so new catalog entries appear automatically.</p>
+    <p class="small">The graph's layout follows the ecosystem figure in the <a href="${attr(src.repository)}" rel="noopener">BBQS data standards paper</a>, whose knowledge graph supplies many of its resources and links.</p>
+    <p class="small"><b>Resources</b> are every entry in the NeuroSchema catalog, plus the paper's resources it doesn't catalog (shown as rings). A catalog entry that is also in the paper keeps the paper's layer and community; the others are placed by NeuroSchema (<a href="${attr(config.repository ? `${config.repository}/blob/main/data/ecosystem/alignment.json` : "/ecosystem.json")}"><code>alignment.json</code></a>), so new catalog entries appear automatically.</p>
     <p class="small"><b>BBQS links</b> are the paper's expert-curated links (from the BBQS poster, notes, guideline and the standards' documentation) and links harvested from the RRID and FAIRsharing registries, built with the paper's <code>ecokg</code> tool. <b>NeuroSchema links</b> are the imports and reuse NeuroSchema's evaluation finds between ontologies (OLS, Bioregistry, the OBO Dashboard and each artifact). Every link shows its source and evidence when you click a resource.</p>
     <p class="small"><b>Communities</b>: a resource's first community is its home. A link between two home communities is a bridge; a link to a biology or general resource (Uberon, NCBI Taxonomy, HDF5, JSON…) is shared infrastructure, following the paper's strict rule.</p>
     <p class="small">Download: <a href="/ecosystem.json">ecosystem.json</a> (resources and links). Source graph: <a href="${attr(src.repository)}" rel="noopener">brain-bbqs/standards_paper</a>${src.commit ? `, commit <code>${esc(src.commit)}</code>` : ""}, synced ${esc(src.syncedAt || "")}.</p>
   </div>
 </section>
 <script type="application/json" id="eco-data">${JSON.stringify({ ...ecoClientData(), site: { name: config.brand || config.name || "", host: config.url ? new URL(config.url).host : "" } }).replace(/</g, "\\u003c")}</script>`;
-  const description = `Interactive graph of the neuroscience data standards ecosystem: ${n.length} ontologies, schemas, standards, archives and formats by layer and research community, with ${E.length} links, including the BBQS standards paper's knowledge graph.`;
+  const description = `Interactive graph of the neuroscience data standards ecosystem: ${n.length} ontologies, schemas, standards, archives and formats by layer and research community, with ${E.length} links.`;
   return page({ title: "Ecosystem graph", pathname: "/ecosystem/", body, description, scripts: ["/assets/ecosystem.js"], graph: [webPage("WebPage", "/ecosystem/", "Ecosystem graph", description), breadcrumbs(trail)] });
 }
 

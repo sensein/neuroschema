@@ -1749,10 +1749,6 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .eco-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 10px; font-size: .82rem; color: var(--muted); }
 .eco-legend > span { display: inline-flex; align-items: center; gap: 6px; }
 .eco-legend svg { color: var(--muted); }
-.eco-missing { columns: 3 240px; padding-left: 18px; margin: 10px 0 14px; }
-.eco-missing li { margin-bottom: 6px; break-inside: avoid; }
-.eco-infra summary { cursor: pointer; color: var(--accent-ink); }
-.eco-infra p { margin: 8px 0; font-size: .9rem; }
 @media (max-width: 760px) { .eco-panel { left: 12px; width: auto; top: auto; max-height: 60%; } .eco-search input { width: 100%; } }
 /* Home page preview of the ecosystem graph */
 .eco-preview { --eco-bg: var(--surface); position: relative; display: block; margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; aspect-ratio: 3.4 / 1; transition: box-shadow .15s, border-color .15s; }

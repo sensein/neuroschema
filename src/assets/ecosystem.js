@@ -411,7 +411,7 @@
     const dx = Object.fromEntries(comms.map((c) => [c, Math.ceil(Math.max(G.DX, ...nodes.filter((n) => n.communities[0] === c).map((n) => textWidth(n.label, LABEL_PX * G.l) * 1.12 + 14)))]));
     let x = G.LEFT;
     for (const c of comms) {
-      const head = textWidth(D.communities[c].label + (D.communities[c].inPaper ? "" : "*"), headSize, true) * 1.12 + 24;
+      const head = textWidth(D.communities[c].label, headSize, true) * 1.12 + 24;
       colX[c] = { x, w: Math.max(cols[c] * dx[c] + 2 * G.PAD_X, Math.ceil(head)) };
       x += colX[c].w;
     }
@@ -460,7 +460,7 @@
     frame.innerHTML =
       F.comms.filter((c) => D.communities[c].crossCutting).map((c) => `<rect class="eco-shared-col" x="${F.colX[c].x}" y="${TOP - G.SHARED}" width="${F.colX[c].w}" height="${F.height - TOP + G.SHARED - 6}"/>`).join("") +
       F.layers.map((l, i) => `${i % 2 === 0 ? `<rect class="eco-band" x="${LEFT - 6}" y="${F.rowY[l].y}" width="${F.width - LEFT}" height="${F.rowY[l].h}"/>` : ""}<text class="eco-layer" x="${LEFT - 18}" y="${F.rowY[l].y + F.rowY[l].h / 2}" text-anchor="end" dominant-baseline="middle">${esc(D.layers[l])}</text>`).join("") +
-      F.comms.map((c) => `<text class="eco-comm" data-comm="${esc(c)}" x="${F.colX[c].x + F.colX[c].w / 2}" y="${TOP - G.HEAD}" text-anchor="middle" fill="${esc(D.communities[c].color)}">${esc(D.communities[c].label)}${D.communities[c].inPaper ? "" : "*"}</text>`).join("");
+      F.comms.map((c) => `<text class="eco-comm" data-comm="${esc(c)}" x="${F.colX[c].x + F.colX[c].w / 2}" y="${TOP - G.HEAD}" text-anchor="middle" fill="${esc(D.communities[c].color)}">${esc(D.communities[c].label)}</text>`).join("");
     for (const [id, p] of F.pos) {
       nodeEl.get(id).setAttribute("transform", `translate(${p.x} ${p.y})${G.l !== 1 ? ` scale(${G.l})` : ""}`);
       Object.assign(byId.get(id), p);
@@ -491,7 +491,7 @@
       if (i % 2 === 0) items.push({ t: "rect", x: G.LEFT - 6, y: F.rowY[l].y, w: F.width - G.LEFT, h: F.rowY[l].h, fill: "#f4f2ec" });
       items.push({ t: "text", x: G.LEFT - 18, y: F.rowY[l].y + F.rowY[l].h / 2 + 7 * G.h, size: HEAD_PX * G.h, bold: true, anchor: "end", fill: INK, text: D.layers[l] });
     });
-    for (const c of F.comms) items.push({ t: "text", x: F.colX[c].x + F.colX[c].w / 2, y: G.TOP - G.HEAD, size: HEAD_PX * G.h, bold: true, anchor: "middle", fill: D.communities[c].color, text: D.communities[c].label + (D.communities[c].inPaper ? "" : "*") });
+    for (const c of F.comms) items.push({ t: "text", x: F.colX[c].x + F.colX[c].w / 2, y: G.TOP - G.HEAD, size: HEAD_PX * G.h, bold: true, anchor: "middle", fill: D.communities[c].color, text: D.communities[c].label });
     // Edges under nodes; bridges drawn last so they stay visible.
     const order = { shared: 0, within: 1, bridge: 2 };
     [...F.edges].sort((a, b) => order[a.scope] - order[b.scope]).forEach((e) => items.push({ t: "path", ...bowed(F.pos.get(e.s), F.pos.get(e.t), e.i), ...lineStyle(e.scope) }));
@@ -510,15 +510,14 @@
       lx += textWidth(t, 12 * s) + 28 * s;
     };
     if (F.nodes.some((n) => n.entry)) items.push({ t: "circle", cx: lx + 6 * s, cy: ly, r: 6 * s, fill: "#5d6680" }), (lx += 18 * s), legendText("In the NeuroSchema catalog");
-    if (F.nodes.some((n) => !n.entry)) items.push({ t: "circle", cx: lx + 6 * s, cy: ly, r: 5 * s, fill: "#ffffff", stroke: "#5d6680", sw: 2.2 * s }), (lx += 18 * s), legendText("In the BBQS standards paper only");
+    if (F.nodes.some((n) => !n.entry)) items.push({ t: "circle", cx: lx + 6 * s, cy: ly, r: 5 * s, fill: "#ffffff", stroke: "#5d6680", sw: 2.2 * s }), (lx += 18 * s), legendText("Not in the NeuroSchema catalog");
     for (const [scope, label] of [["bridge", "Cross-community bridge"], ["within", "Within community"], ["shared", "Link to shared infrastructure"]]) {
       if (!F.edges.some((e) => e.scope === scope)) continue;
       items.push({ t: "path", x0: lx, y0: ly, cx: lx + 13 * s, cy: ly, x1: lx + 26 * s, y1: ly, ...lineStyle(scope) });
       lx += 34 * s;
       legendText(label);
     }
-    const note = F.comms.some((c) => !D.communities[c].inPaper) ? " * Community added by NeuroSchema, not in the BBQS paper's taxonomy." : "";
-    const counts = `${F.nodes.length} resources, ${F.edges.length} links.${note}`;
+    const counts = `${F.nodes.length} resources, ${F.edges.length} links.`;
     items.push({ t: "text", x: G.LEFT, y: ly + 24 * s, size: 10 * s, anchor: "start", fill: "#5d6680", text: counts });
     // Credit, bottom right: where the figure was generated, with the date.
     const host = D.site?.host || "neuroschema.org";
