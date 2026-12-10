@@ -641,7 +641,7 @@ mark { background: var(--gold-soft); color: inherit; border-radius: 3px; padding
 .metrics-table td.changed.up { background: var(--A-bg); color: var(--A); }
 .metrics-table td.changed.down { background: var(--D-bg); color: var(--D); }
 
-/* Parent organisation in the footer (site.config.json "parent") */
+/* Parent organization in the footer (site.config.json "parent") */
 .footer-parent { display: inline-flex; flex-direction: column; gap: 6px; margin-top: 14px; text-decoration: none; }
 .footer-parent img { width: 200px; max-width: 100%; height: auto; background: #fff; border-radius: 10px; padding: 8px 12px; }
 
@@ -1423,7 +1423,7 @@ a.rec-path:hover { border-color: var(--accent-ink); transform: translateY(-2px);
 .find-box small { font-size: .78rem; opacity: .75; }
 .find-box i { margin-left: auto; font-style: normal; opacity: .8; }
 @media (max-width: 560px) { .find-choices { grid-template-columns: 1fr; } }
-/* Footer bottom bar: legal text on the left, the parent organisation on the right */
+/* Footer bottom bar: legal text on the left, the parent organization on the right */
 .footer-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 @media (max-width: 640px) { .footer-bottom { grid-template-columns: 1fr; } }
 .find-choices { margin-bottom: 24px; }
@@ -1440,7 +1440,7 @@ a.rec-path:hover { border-color: var(--accent-ink); transform: translateY(-2px);
 .rec-pager button[disabled] { opacity: .4; cursor: default; }
 .rec-gap { color: var(--muted); padding: 0 4px; }
 
-/* ---------- Chat (/recommend/ask/): sidebar of saved chats, centred conversation, composer at the bottom ---------- */
+/* ---------- Chat (/recommend/ask/): sidebar of saved chats, centered conversation, composer at the bottom ---------- */
 .cg { display: grid; grid-template-columns: 270px minmax(0, 1fr); height: calc(100vh - 64px); height: calc(100dvh - 64px); }
 /* Ask page: the footer sits right under the chat, sharing one divider line. */
 body:has(.cg) .site-footer { margin-top: 0; }
@@ -1654,7 +1654,7 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .eco-key { display: inline-block; width: 22px; height: 0; border-top: 2.5px solid #c0392b; vertical-align: middle; }
 .eco-key.k-within { border-top: 1.5px solid #8a8f99; }
 .eco-key.k-shared { border-top: 1.5px dashed #9aa3ad; }
-.eco-stage { position: relative; height: min(78vh, 820px); min-height: 460px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+.eco-stage { position: relative; height: min(70vh, 640px); min-height: 360px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); overflow: hidden; }
 .eco-canvas { width: 100%; height: 100%; cursor: grab; touch-action: none; outline: none; }
 .eco-canvas.dragging { cursor: grabbing; }
 .eco-svg { width: 100%; height: 100%; display: block; user-select: none; font-family: var(--font); }
@@ -1726,3 +1726,12 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .ev-pen .ev-num { color: var(--D); font-weight: 600; }
 .ev-meta { margin: 8px 0 4px; font-size: .76rem; color: var(--muted); }
 .ev-link { font-size: .82rem; font-weight: 600; }
+
+/* Chat answers: a snapshot of the ecosystem graph (the resource and its links, or the whole graph) */
+.cg-snap { --eco-bg: var(--surface); margin: 4px 0 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.cg-snap > a { display: block; min-height: 120px; }
+.cg-snap .eco-svg { width: 100%; height: auto; max-height: 380px; }
+.cg-snap .n { cursor: inherit; }
+.cg-snap .n-focus circle { stroke: var(--text); stroke-width: 3; r: 10; }
+.cg-snap .n-focus text { font-weight: 700; font-size: 13px; }
+.cg-snap figcaption { padding: 8px 12px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }

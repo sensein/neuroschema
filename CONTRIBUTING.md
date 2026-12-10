@@ -106,11 +106,11 @@ After merging, the maintainer reruns the evaluation and publishes the new scores
 
 To update your branch later: `git fetch upstream && git rebase upstream/main`.
 
-## Worked example: issue #8, merge neuroscience and behaviour categories
+## Worked example: issue #8, merge neuroscience and behavior categories
 
 [Issue #8](https://github.com/tekrajchhetri/neuroschema/issues/8) suggests one
 "Neuroscience & Behavior"-style category instead of separate ones, because NWB and BIDS
-cover behaviour and other modalities too.
+cover behavior and other modalities too.
 
 1. **Agree on the target in the issue first** (which categories merge, the new name and
    id) — categories shape the whole site.

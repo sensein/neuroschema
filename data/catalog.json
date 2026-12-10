@@ -873,7 +873,7 @@
     "name": "Mental Disease Ontology",
     "category": "disease",
     "kind": "ontology",
-    "description": "Describes and categorises mental disorders, built on the Mental Functioning Ontology.",
+    "description": "Describes and categorizes mental disorders, built on the Mental Functioning Ontology.",
     "formats": [
       "OWL"
     ],
@@ -970,7 +970,7 @@
       {
         "name": "Genomics England",
         "url": "https://www.genomicsengland.co.uk/",
-        "note": "Phenotyping in rare-disease programmes"
+        "note": "Phenotyping in rare-disease programs"
       }
     ],
     "tags": [
@@ -1132,7 +1132,7 @@
     "name": "SynGO – Synaptic Gene Ontologies and Annotations",
     "category": "molecular",
     "kind": "knowledge-base",
-    "description": "Expert-curated, evidence-based annotations of synaptic gene functions and locations, organised with Gene Ontology terms.",
+    "description": "Expert-curated, evidence-based annotations of synaptic gene functions and locations, organized with Gene Ontology terms.",
     "formats": [
       "Web",
       "Spreadsheet",
@@ -1202,7 +1202,7 @@
     "name": "Brain Imaging Data Structure",
     "category": "imaging",
     "kind": "data-standard",
-    "description": "A community standard for organising and describing neuroimaging and related data: MRI, EEG, MEG, iEEG, PET, microscopy, NIRS, motion, MRS, EMG, eye tracking, and derivatives such as atlases. Its rules are a machine-readable YAML schema, also exported as one JSON file, that renders the specification and drives the BIDS Validator. Metadata fields point to HED, Cognitive Atlas, CogPO, the Cell Ontology, NCBI Taxonomy and RRIDs.",
+    "description": "A community standard for organizing and describing neuroimaging and related data: MRI, EEG, MEG, iEEG, PET, microscopy, NIRS, motion, MRS, EMG, eye tracking, and derivatives such as atlases. Its rules are a machine-readable YAML schema, also exported as one JSON file, that renders the specification and drives the BIDS Validator. Metadata fields point to HED, Cognitive Atlas, CogPO, the Cell Ontology, NCBI Taxonomy and RRIDs.",
     "formats": [
       "YAML schema",
       "JSON",
@@ -1328,7 +1328,7 @@
       "PET",
       "microscopy",
       "NIRS",
-      "data organisation",
+      "data organization",
       "YAML schema"
     ],
     "download": "https://bids-specification.readthedocs.io/en/stable/schema.json",
@@ -1906,7 +1906,7 @@
     "name": "ReproSchema",
     "category": "metadata",
     "kind": "schema",
-    "description": "A JSON-LD schema for standardising assessments and questionnaires, with versioned items, scoring and provenance, plus a shared library of instruments.",
+    "description": "A JSON-LD schema for standardizing assessments and questionnaires, with versioned items, scoring and provenance, plus a shared library of instruments.",
     "formats": [
       "JSON-LD",
       "LinkML"
@@ -1968,7 +1968,7 @@
     "name": "SPARC Dataset Structure",
     "category": "metadata",
     "kind": "data-standard",
-    "description": "File and metadata structure for datasets in the NIH SPARC programme on the peripheral nervous system, with curation tooling that maps to InterLex terms.",
+    "description": "File and metadata structure for datasets in the NIH SPARC program on the peripheral nervous system, with curation tooling that maps to InterLex terms.",
     "formats": [
       "Spreadsheet",
       "JSON"
@@ -2282,7 +2282,7 @@
     "usedBy": [],
     "tags": [
       "addiction",
-      "behaviour",
+      "behavior",
       "psychiatry"
     ]
   },
@@ -2360,7 +2360,7 @@
     "name": "Psych-DS",
     "category": "behavior",
     "kind": "data-standard",
-    "description": "A BIDS-inspired standard for organising datasets from psychological and behavioural research (experiments, surveys, assessments): CSV data files with keyword-formatted names and dataset metadata in schema.org JSON-LD. What counts as valid is defined by a versioned YAML schema model that the Psych-DS validators read.",
+    "description": "A BIDS-inspired standard for organizing datasets from psychological and behavioral research (experiments, surveys, assessments): CSV data files with keyword-formatted names and dataset metadata in schema.org JSON-LD. What counts as valid is defined by a versioned YAML schema model that the Psych-DS validators read.",
     "formats": [
       "YAML schema",
       "JSON-LD",
@@ -2375,10 +2375,10 @@
     "repository": "https://github.com/psych-ds/psych-DS",
     "publications": [],
     "tags": [
-      "behaviour",
+      "behavior",
       "psychology",
       "schema.org",
-      "data organisation"
+      "data organization"
     ]
   },
   {
@@ -2426,7 +2426,7 @@
     "name": "Neurobagel data model and vocabulary",
     "category": "metadata",
     "kind": "vocabulary",
-    "description": "An RDF vocabulary (nb:) and a JSON Schema for data dictionaries that harmonise participant-level metadata (age, sex, diagnosis, assessments, imaging modality, processing pipelines) by annotating BIDS participants.tsv columns with SNOMED CT, NCIt and NIDM terms. The resulting graphs power Neurobagel's federated search across datasets.",
+    "description": "An RDF vocabulary (nb:) and a JSON Schema for data dictionaries that harmonize participant-level metadata (age, sex, diagnosis, assessments, imaging modality, processing pipelines) by annotating BIDS participants.tsv columns with SNOMED CT, NCIt and NIDM terms. The resulting graphs power Neurobagel's federated search across datasets.",
     "formats": [
       "JSON Schema",
       "JSON-LD",
@@ -2471,7 +2471,7 @@
     ],
     "tags": [
       "phenotype",
-      "harmonisation",
+      "harmonization",
       "federated search",
       "BIDS",
       "SNOMED CT"
@@ -2483,7 +2483,7 @@
     "name": "NeuroBlueprint",
     "category": "physiology",
     "kind": "data-standard",
-    "description": "A lightweight, BIDS-inspired specification for organising systems-neuroscience project folders by subject, session and datatype (ephys, behav, funcimg, anat) from acquisition onward. Developed by the Neuroinformatics Unit at the Sainsbury Wellcome Centre and implemented by datashuttle.",
+    "description": "A lightweight, BIDS-inspired specification for organizing systems-neuroscience project folders by subject, session and datatype (ephys, behav, funcimg, anat) from acquisition onward. Developed by the Neuroinformatics Unit at the Sainsbury Wellcome Centre and implemented by datashuttle.",
     "formats": [
       "Folder layout"
     ],
@@ -2503,9 +2503,9 @@
       }
     ],
     "tags": [
-      "data organisation",
+      "data organization",
       "electrophysiology",
-      "behaviour",
+      "behavior",
       "BIDS-inspired"
     ]
   }

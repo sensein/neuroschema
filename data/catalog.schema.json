@@ -106,7 +106,7 @@
           "type": "string",
           "format": "uri",
           "pattern": "^https?://",
-          "description": "Canonical machine-readable artefact, ideally a PURL"
+          "description": "Canonical machine-readable artifact, ideally a PURL"
         },
         "ols": {
           "type": "string",

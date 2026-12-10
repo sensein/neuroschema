@@ -714,7 +714,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2026-10-01 (version IRI in the artefact)"
+              "detail": "2026-10-01 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -845,13 +845,13 @@
       ],
       "evaluatedVersion": {
         "label": "2026-10-01",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/uberon/releases/2026-10-01/uberon.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2026-10-01",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/uberon/releases/2026-10-01/uberon.owl",
             "inArtefact": true
           },
@@ -1127,13 +1127,13 @@
               "label": "Clear license (R1.1)",
               "pts": 2,
               "max": 5,
-              "detail": "CUSTOM (not a recognised open license)"
+              "detail": "CUSTOM (not a recognized open license)"
             },
             {
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "5.1.0 (version IRI in the artefact)"
+              "detail": "5.1.0 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -1143,7 +1143,7 @@
             }
           ],
           "notes": [
-            "Clear license (R1.1): CUSTOM (not a recognised open license)",
+            "Clear license (R1.1): CUSTOM (not a recognized open license)",
             "Community standards (R1.3): listed in FAIRsharing"
           ]
         },
@@ -1157,7 +1157,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -1276,19 +1276,19 @@
       ],
       "evaluatedVersion": {
         "label": "5.1.0",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.org/sig/ont/fma_5.1.0.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "5.1.0",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.org/sig/ont/fma_5.1.0.owl",
             "inArtefact": true
           },
           {
             "label": "5.1.0",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "5.1.0",
             "inArtefact": true
           },
@@ -1441,7 +1441,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -1457,7 +1457,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -1530,7 +1530,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v2025-07-04 (latest GitHub release); not declared inside the artefact"
+              "detail": "v2025-07-04 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -1541,7 +1541,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): v2025-07-04 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v2025-07-04 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -1822,7 +1822,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -1838,7 +1838,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -1911,7 +1911,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v2025-02-10 (latest GitHub release); not declared inside the artefact"
+              "detail": "v2025-02-10 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -1922,7 +1922,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): v2025-02-10 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v2025-02-10 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -2208,7 +2208,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -2224,7 +2224,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -2297,7 +2297,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v2025-02-10 (latest GitHub release); not declared inside the artefact"
+              "detail": "v2025-02-10 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -2308,7 +2308,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): v2025-02-10 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v2025-02-10 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -2587,7 +2587,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -2603,7 +2603,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -2676,7 +2676,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v2025-02-10 (latest GitHub release); not declared inside the artefact"
+              "detail": "v2025-02-10 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -2687,7 +2687,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): v2025-02-10 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v2025-02-10 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -2907,7 +2907,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -2923,7 +2923,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -2998,7 +2998,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -3009,7 +3009,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -3021,7 +3021,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "vocabulary without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "vocabulary without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -3433,7 +3433,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2026-07-16 (version IRI in the artefact)"
+              "detail": "2026-07-16 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -3564,19 +3564,19 @@
       ],
       "evaluatedVersion": {
         "label": "2026-07-16",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/zfa/releases/2026-07-16/zfa.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2026-07-16",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/zfa/releases/2026-07-16/zfa.owl",
             "inArtefact": true
           },
           {
             "label": "2026-07-16",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "2026-07-16",
             "inArtefact": true
           },
@@ -4024,7 +4024,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2026-10-01 (version IRI in the artefact)"
+              "detail": "2026-10-01 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -4152,19 +4152,19 @@
       ],
       "evaluatedVersion": {
         "label": "2026-10-01",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/fbbt/releases/2026-10-01/fbbt.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2026-10-01",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/fbbt/releases/2026-10-01/fbbt.owl",
             "inArtefact": true
           },
           {
             "label": "2026-10-01",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "2026-10-01",
             "inArtefact": true
           },
@@ -4570,7 +4570,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2025-08-19 (version IRI in the artefact)"
+              "detail": "2025-08-19 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -4703,13 +4703,13 @@
       ],
       "evaluatedVersion": {
         "label": "2025-08-19",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/wbbt/releases/2025-08-19/wbbt.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2025-08-19",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/wbbt/releases/2025-08-19/wbbt.owl",
             "inArtefact": true
           },
@@ -4810,7 +4810,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -4826,7 +4826,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -4901,7 +4901,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -4912,7 +4912,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -4924,7 +4924,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "atlas without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "atlas without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -5061,7 +5061,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -5077,7 +5077,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -5152,7 +5152,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -5163,7 +5163,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -5175,7 +5175,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "atlas without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "atlas without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -5315,7 +5315,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -5331,7 +5331,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -5406,7 +5406,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -5417,7 +5417,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -5429,7 +5429,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "atlas without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "atlas without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -6110,7 +6110,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2026-06-08 (version IRI in the artefact)"
+              "detail": "2026-06-08 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -6234,19 +6234,19 @@
       ],
       "evaluatedVersion": {
         "label": "2026-06-08",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2026-06-08",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl.owl",
             "inArtefact": true
           },
           {
             "label": "2026-06-08",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "2026-06-08",
             "inArtefact": true
           },
@@ -6660,7 +6660,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2025-07-07 (version IRI in the artefact)"
+              "detail": "2025-07-07 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -6794,19 +6794,19 @@
       ],
       "evaluatedVersion": {
         "label": "2025-07-07",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/pcl/releases/2025-07-07/pcl.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2025-07-07",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/pcl/releases/2025-07-07/pcl.owl",
             "inArtefact": true
           },
           {
             "label": "2025-07-07",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "2025-07-07",
             "inArtefact": true
           },
@@ -6986,7 +6986,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -7002,7 +7002,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -7075,7 +7075,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v3.1 (latest GitHub release); not declared inside the artefact"
+              "detail": "v3.1 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -7085,7 +7085,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): v3.1 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v3.1 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -7099,7 +7099,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -7340,7 +7340,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -7356,7 +7356,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -7431,7 +7431,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v1.1.0 (latest GitHub release); not declared inside the artefact"
+              "detail": "v1.1.0 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -7442,7 +7442,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): v1.1.0 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v1.1.0 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -7454,7 +7454,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "schema without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "schema without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -7615,7 +7615,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -7631,7 +7631,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -7706,7 +7706,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -7717,7 +7717,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -7729,7 +7729,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "vocabulary without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "vocabulary without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -8186,7 +8186,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2023-07-04 (version IRI in the artefact)"
+              "detail": "2023-07-04 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -8318,19 +8318,19 @@
       ],
       "evaluatedVersion": {
         "label": "2023-07-04",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/nbo/releases/2023-07-04/nbo.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2023-07-04",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/nbo/releases/2023-07-04/nbo.owl",
             "inArtefact": true
           },
           {
             "label": "2023-07-04",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "2023-07-04",
             "inArtefact": true
           },
@@ -8431,7 +8431,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -8447,7 +8447,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -8521,7 +8521,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -8532,7 +8532,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -8544,7 +8544,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "knowledge-base without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "knowledge-base without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -8691,7 +8691,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -8707,7 +8707,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): 1: BioPortal"
           ]
         },
@@ -8779,7 +8779,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -8790,7 +8790,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -8804,7 +8804,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -9242,7 +9242,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2025-07-08 (version IRI in the artefact)"
+              "detail": "2025-07-08 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -9378,19 +9378,19 @@
       ],
       "evaluatedVersion": {
         "label": "2025-07-08",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "&obo;MF/2025-07-08/MF.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2025-07-08",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "&obo;MF/2025-07-08/MF.owl",
             "inArtefact": true
           },
           {
             "label": "2025-07-08",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "2025-07-08",
             "inArtefact": true
           },
@@ -9715,7 +9715,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2025-07-31 (version IRI in the artefact)"
+              "detail": "2025-07-31 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -9851,19 +9851,19 @@
       ],
       "evaluatedVersion": {
         "label": "2025-07-31",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/MFOEM/2025-07-31/MFOEM.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2025-07-31",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/MFOEM/2025-07-31/MFOEM.owl",
             "inArtefact": true
           },
           {
             "label": "2025-07-31",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "2025-07-31",
             "inArtefact": true
           },
@@ -10193,7 +10193,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2020-04-26 (version IRI in the artefact)"
+              "detail": "2020-04-26 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -10329,19 +10329,19 @@
       ],
       "evaluatedVersion": {
         "label": "2020-04-26",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/MFOMD/2020-04-26/MFOMD.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2020-04-26",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/MFOMD/2020-04-26/MFOMD.owl",
             "inArtefact": true
           },
           {
             "label": "2020-04-26",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "2020-04-26",
             "inArtefact": true
           },
@@ -10902,7 +10902,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2026-10-06 (version IRI in the artefact)"
+              "detail": "2026-10-06 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -11030,13 +11030,13 @@
       ],
       "evaluatedVersion": {
         "label": "2026-10-06",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/mondo/releases/2026-10-06/mondo.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2026-10-06",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/mondo/releases/2026-10-06/mondo.owl",
             "inArtefact": true
           },
@@ -11571,13 +11571,13 @@
               "label": "Clear license (R1.1)",
               "pts": 2,
               "max": 5,
-              "detail": "hpo (not a recognised open license)"
+              "detail": "hpo (not a recognized open license)"
             },
             {
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2026-09-01 (version IRI in the artefact)"
+              "detail": "2026-09-01 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -11587,7 +11587,7 @@
             }
           ],
           "notes": [
-            "Clear license (R1.1): hpo (not a recognised open license)"
+            "Clear license (R1.1): hpo (not a recognized open license)"
           ]
         },
         "quality": {
@@ -11707,13 +11707,13 @@
       ],
       "evaluatedVersion": {
         "label": "2026-09-01",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/hp/releases/2026-09-01/hp.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2026-09-01",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/hp/releases/2026-09-01/hp.owl",
             "inArtefact": true
           },
@@ -12109,7 +12109,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "2.0.1 (OLS); not declared inside the artefact"
+              "detail": "2.0.1 (OLS); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -12119,7 +12119,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): 2.0.1 (OLS); not declared inside the artefact",
+            "Release provenance (R1.2): 2.0.1 (OLS); not declared inside the artifact",
             "Community standards (R1.3): OBO principles: 9/13 checks pass; listed in FAIRsharing"
           ]
         },
@@ -12368,7 +12368,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -12384,7 +12384,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -12458,7 +12458,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -12469,7 +12469,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -12483,7 +12483,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -12678,7 +12678,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -12694,7 +12694,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): 1: BioPortal",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -12767,7 +12767,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -12778,7 +12778,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -12792,7 +12792,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -12978,7 +12978,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -12994,7 +12994,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): 1: BioPortal",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -13067,7 +13067,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -13078,7 +13078,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -13092,7 +13092,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -13827,7 +13827,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2026-07-26 (version IRI in the artefact)"
+              "detail": "2026-07-26 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -13956,19 +13956,19 @@
       ],
       "evaluatedVersion": {
         "label": "2026-07-26",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/go/releases/2026-07-26/go.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "2026-07-26",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/go/releases/2026-07-26/go.owl",
             "inArtefact": true
           },
           {
             "label": "2026-07-26",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "2026-07-26",
             "inArtefact": true
           },
@@ -14063,7 +14063,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -14079,7 +14079,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -14154,7 +14154,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -14165,7 +14165,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -14177,7 +14177,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "knowledge-base without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "knowledge-base without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -14776,7 +14776,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "256 (version IRI in the artefact)"
+              "detail": "256 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -14907,19 +14907,19 @@
       ],
       "evaluatedVersion": {
         "label": "256",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://purl.obolibrary.org/obo/chebi/256/chebi.owl",
         "inArtefact": true,
         "all": [
           {
             "label": "256",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://purl.obolibrary.org/obo/chebi/256/chebi.owl",
             "inArtefact": true
           },
           {
             "label": "256",
-            "from": "version info in the artefact",
+            "from": "version info in the artifact",
             "value": "256",
             "inArtefact": true
           },
@@ -15044,7 +15044,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -15060,7 +15060,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -15133,7 +15133,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "NIDM-Results_1.3.0 (release tag); not declared inside the artefact"
+              "detail": "NIDM-Results_1.3.0 (release tag); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -15144,7 +15144,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): NIDM-Results_1.3.0 (release tag); not declared inside the artefact",
+            "Release provenance (R1.2): NIDM-Results_1.3.0 (release tag); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -15156,7 +15156,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "schema without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "schema without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -15364,7 +15364,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -15380,7 +15380,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -15453,7 +15453,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "mouse_v1.0.0 (latest GitHub release); not declared inside the artefact"
+              "detail": "mouse_v1.0.0 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -15463,7 +15463,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): mouse_v1.0.0 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): mouse_v1.0.0 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -15477,7 +15477,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -15687,7 +15687,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -15703,7 +15703,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): 1: BioPortal",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -15776,7 +15776,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -15787,7 +15787,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -15801,7 +15801,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -16042,7 +16042,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -16058,7 +16058,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -16132,7 +16132,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "2.11.0 (latest GitHub release); not declared inside the artefact"
+              "detail": "2.11.0 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -16142,7 +16142,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): 2.11.0 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): 2.11.0 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -16154,7 +16154,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "data-standard without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "data-standard without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -16344,7 +16344,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -16360,7 +16360,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -16435,7 +16435,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -16445,7 +16445,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -16457,7 +16457,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "vocabulary without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "vocabulary without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -16646,7 +16646,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -16662,7 +16662,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -16736,7 +16736,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "NMLv2.3.1 (latest GitHub release); not declared inside the artefact"
+              "detail": "NMLv2.3.1 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -16746,7 +16746,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): NMLv2.3.1 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): NMLv2.3.1 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -16758,7 +16758,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "schema without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "schema without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -16915,7 +16915,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -16931,7 +16931,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): 1: BioPortal",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -17004,7 +17004,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -17015,7 +17015,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -17029,7 +17029,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -17237,7 +17237,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -17253,7 +17253,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -17327,7 +17327,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -17337,7 +17337,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -17349,7 +17349,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "schema without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "schema without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -17528,7 +17528,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -17544,7 +17544,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -17619,7 +17619,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "0.2.0 (latest GitHub release); not declared inside the artefact"
+              "detail": "0.2.0 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -17630,7 +17630,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): 0.2.0 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): 0.2.0 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -17642,7 +17642,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "schema without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "schema without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -17859,7 +17859,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -17875,7 +17875,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -17948,7 +17948,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "0.14.0 (latest GitHub release); not declared inside the artefact"
+              "detail": "0.14.0 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -17958,7 +17958,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): 0.14.0 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): 0.14.0 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -17970,7 +17970,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "schema without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "schema without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -18164,7 +18164,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -18180,7 +18180,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -18254,7 +18254,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "1.0.0 (latest GitHub release); not declared inside the artefact"
+              "detail": "1.0.0 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -18265,7 +18265,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): 1.0.0 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): 1.0.0 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -18277,7 +18277,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "schema without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "schema without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -18471,7 +18471,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -18487,7 +18487,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -18561,7 +18561,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v0.3.15 (latest GitHub release); not declared inside the artefact"
+              "detail": "v0.3.15 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -18571,7 +18571,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): v0.3.15 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v0.3.15 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -18583,7 +18583,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "schema without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "schema without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -18783,7 +18783,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -18799,7 +18799,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -18875,7 +18875,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "0.0.1.dev5 (latest GitHub release); not declared inside the artefact"
+              "detail": "0.0.1.dev5 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -18885,7 +18885,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): 0.0.1.dev5 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): 0.0.1.dev5 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -18897,7 +18897,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "data-standard without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "data-standard without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -19125,7 +19125,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -19141,7 +19141,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): 1: BioPortal"
           ]
         },
@@ -19213,7 +19213,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v3.1 (latest GitHub release); not declared inside the artefact"
+              "detail": "v3.1 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -19223,7 +19223,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): v3.1 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v3.1 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -19237,7 +19237,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -19445,7 +19445,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -19461,7 +19461,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -19535,7 +19535,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -19546,7 +19546,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -19560,7 +19560,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -19739,7 +19739,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -19755,7 +19755,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -19829,7 +19829,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -19840,7 +19840,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -19852,7 +19852,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "knowledge-base without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "knowledge-base without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -20125,7 +20125,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -20136,7 +20136,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -20500,7 +20500,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v2026-04-28 (latest GitHub release); not declared inside the artefact"
+              "detail": "v2026-04-28 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -20511,7 +20511,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): v2026-04-28 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v2026-04-28 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -20759,7 +20759,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -20775,7 +20775,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -20849,7 +20849,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -20859,7 +20859,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -20873,7 +20873,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -21217,7 +21217,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v2023-10-04 (latest GitHub release); not declared inside the artefact"
+              "detail": "v2023-10-04 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -21227,7 +21227,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): v2023-10-04 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v2023-10-04 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -21470,7 +21470,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -21486,7 +21486,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -21560,7 +21560,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -21571,7 +21571,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -21585,7 +21585,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -21812,7 +21812,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -21828,7 +21828,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -21904,7 +21904,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v2026.04.01 (latest GitHub release); not declared inside the artefact"
+              "detail": "v2026.04.01 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -21915,7 +21915,7 @@
           ],
           "notes": [
             "Clear license (R1.1): none found",
-            "Release provenance (R1.2): v2026.04.01 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v2026.04.01 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -21927,7 +21927,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "schema without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "schema without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -22242,7 +22242,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -22258,7 +22258,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): 2: OLS, Bioregistry",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -22327,7 +22327,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 4,
               "max": 4,
-              "detail": "2026-10-08 (version IRI in the artefact)"
+              "detail": "2026-10-08 (version IRI in the artifact)"
             },
             {
               "label": "Community standards (R1.3)",
@@ -22461,13 +22461,13 @@
       ],
       "evaluatedVersion": {
         "label": "2026-10-08",
-        "from": "version IRI in the artefact",
+        "from": "version IRI in the artifact",
         "value": "http://addictovocab.org/addicto.owl/2026-10-08",
         "inArtefact": true,
         "all": [
           {
             "label": "2026-10-08",
-            "from": "version IRI in the artefact",
+            "from": "version IRI in the artifact",
             "value": "http://addictovocab.org/addicto.owl/2026-10-08",
             "inArtefact": true
           },
@@ -22714,7 +22714,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -22730,7 +22730,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere"
           ]
         },
@@ -22803,7 +22803,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v1.11.2 (latest GitHub release); not declared inside the artefact"
+              "detail": "v1.11.2 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -22813,7 +22813,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): v1.11.2 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v1.11.2 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -22825,7 +22825,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "data-standard without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "data-standard without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -23008,7 +23008,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -23024,7 +23024,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -23098,7 +23098,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -23108,7 +23108,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -23120,7 +23120,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "data-standard without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "data-standard without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -23312,7 +23312,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -23328,7 +23328,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -23404,7 +23404,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "1.4.5 (latest GitHub release); not declared inside the artefact"
+              "detail": "1.4.5 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -23414,7 +23414,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): 1.4.5 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): 1.4.5 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -23426,7 +23426,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "data-standard without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "data-standard without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],
@@ -23610,7 +23610,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -23626,7 +23626,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -23700,7 +23700,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 0,
               "max": 4,
-              "detail": "no version in artefact, registry or release tags"
+              "detail": "no version in artifact, registry or release tags"
             },
             {
               "label": "Community standards (R1.3)",
@@ -23710,7 +23710,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): no version in artefact, registry or release tags",
+            "Release provenance (R1.2): no version in artifact, registry or release tags",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -23724,7 +23724,7 @@
               "max": 0,
               "notAssessed": true,
               "outOf": 10,
-              "detail": "not assessed: no reasoner run yet (no retrievable artefact, file too large, or not checked yet)"
+              "detail": "not assessed: no reasoner run yet (no retrievable artifact, file too large, or not checked yet)"
             },
             {
               "label": "OWL 2 DL profile",
@@ -23960,7 +23960,7 @@
               "label": "Persistent identifier (F1)",
               "pts": 0,
               "max": 4,
-              "detail": "no PURL / w3id / DOI for the artefact"
+              "detail": "no PURL / w3id / DOI for the artifact"
             },
             {
               "label": "Indexed in services (F4)",
@@ -23976,7 +23976,7 @@
             }
           ],
           "notes": [
-            "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+            "Persistent identifier (F1): no PURL / w3id / DOI for the artifact",
             "Indexed in services (F4): not indexed anywhere",
             "Citable reference (F2): no reference publication listed"
           ]
@@ -24052,7 +24052,7 @@
               "label": "Release provenance (R1.2)",
               "pts": 2,
               "max": 4,
-              "detail": "v0.5.0 (latest GitHub release); not declared inside the artefact"
+              "detail": "v0.5.0 (latest GitHub release); not declared inside the artifact"
             },
             {
               "label": "Community standards (R1.3)",
@@ -24062,7 +24062,7 @@
             }
           ],
           "notes": [
-            "Release provenance (R1.2): v0.5.0 (latest GitHub release); not declared inside the artefact",
+            "Release provenance (R1.2): v0.5.0 (latest GitHub release); not declared inside the artifact",
             "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
           ]
         },
@@ -24074,7 +24074,7 @@
               "label": "Not applicable",
               "pts": 0,
               "max": 0,
-              "detail": "data-standard without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+              "detail": "data-standard without an OWL/OBO/RDF artifact; total scaled from 80 to 100"
             }
           ],
           "notes": [],

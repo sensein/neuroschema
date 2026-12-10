@@ -7,7 +7,7 @@ import path from "node:path";
 import { RUBRIC, PENALTY, GRADES, RUBRIC_VERSION, FAIR_MAX, T, UPPER_ONTOLOGIES, adopters, imports as importsOf, reusedBy } from "./rubric.mjs";
 import { validateCatalog, KINDS } from "./validate-lib.mjs";
 import { trackedData, localData } from "./paths.mjs";
-import { loadEcosystemData, buildEcosystem, layoutEcosystem, ecosystemSvg } from "./ecosystem.mjs";
+import { loadEcosystemData, buildEcosystem, layoutEcosystem, ecosystemSvg, ecosystemSnapshot } from "./ecosystem.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -428,7 +428,7 @@ ${body}
         <span>© ${new Date().getFullYear()} ${esc(config.brand || config.name || "")}</span>
         <a href="/privacy/">Privacy</a>
         ${GTM ? `<a href="#" data-consent-open>Cookie settings</a>` : ""}
-        <span class="footer-note">Descriptions are summaries; each resource keeps its own licence.${evaluatedAt ? ` Last evaluated ${evaluatedAt}.` : ""}</span>
+        <span class="footer-note">Descriptions are summaries; each resource keeps its own license.${evaluatedAt ? ` Last evaluated ${evaluatedAt}.` : ""}</span>
       </div>
       ${config.parent ? `<a class="footer-parent" href="${attr(config.parent.url)}" rel="noopener"><span>${esc(config.parent.label || "Part of")}</span><img src="${attr(config.parent.logo)}" alt="${attr(config.parent.name)}" width="${config.parent.logoWidth || 320}" height="${config.parent.logoHeight || 80}" loading="lazy"></a>` : ""}
     </div>
@@ -728,7 +728,7 @@ function provenanceRows(r) {
   const stale = (x) => (x?.stale ? ` <span class="pill-stale" title="${attr(`Last attempt ${fmtDateTime(x.lastAttemptAt)} failed: ${x.staleReason}`)}">carried forward</span>` : "");
   const rows = [];
   for (const [k, l] of Object.entries(r.links || {})) if (l) rows.push(row(`${k[0].toUpperCase() + k.slice(1)} link check (HTTP ${l.code || l.error})`, l.url, l.checkedAt));
-  if (r.artifact && !r.artifact.error) rows.push(row(`Artefact header${r.artifact.versionIri ? " (version IRI)" : r.artifact.versionInfo ? " (version info)" : ""}`, r.artifact.source, r.artifact.fetchedAt, stale(r.artifact)));
+  if (r.artifact && !r.artifact.error) rows.push(row(`Artifact header${r.artifact.versionIri ? " (version IRI)" : r.artifact.versionInfo ? " (version info)" : ""}`, r.artifact.source, r.artifact.fetchedAt, stale(r.artifact)));
   if (r.git && !r.git.error) rows.push(row(`Git refs (commit ${r.git.commit.slice(0, 7)}${r.git.latestTag ? `, latest tag ${r.git.latestTag.name}` : ""})`, r.git.url, r.git.fetchedAt, stale(r.git)));
   if (r.github && !r.github.error) rows.push(row("GitHub repository statistics", r.github.source, r.github.fetchedAt, stale(r.github)));
   if (r.ols && !r.ols.error) rows.push(row("OLS classes, imports, version & release", r.ols.source, r.ols.fetchedAt, stale(r.ols)));
@@ -819,7 +819,7 @@ function portalsPanel(e, r) {
 
 function versionPanel(r) {
   const v = r?.evaluatedVersion;
-  if (!v) return `<div class="panel version"><h2>Version evaluated</h2><p class="muted small">No version information could be detected for this resource: it has no machine-readable artefact, release tag or registry entry to read a version from.</p></div>`;
+  if (!v) return `<div class="panel version"><h2>Version evaluated</h2><p class="muted small">No version information could be detected for this resource: it has no machine-readable artifact, release tag or registry entry to read a version from.</p></div>`;
   const isUrl = (s) => /^https?:\/\//.test(s || "");
   return `<div class="panel version">
     <h2>Version evaluated</h2>
@@ -827,7 +827,7 @@ function versionPanel(r) {
     <p class="small muted">Detected from: ${esc(v.from)} · evaluated ${esc(fmtDateTime(r.evaluatedAt))}</p>
     <dl class="facts compact">${v.all
       .map((c) => `<div><dt>${esc(c.from)}</dt><dd>${isUrl(c.value) ? `<a href="${attr(c.value)}" rel="noopener">${esc(c.value)}</a>` : esc(c.value)}</dd></div>`)
-      .join("")}${r.artifact?.etag ? `<div><dt>Artefact ETag</dt><dd><code>${esc(r.artifact.etag)}</code></dd></div>` : ""}</dl>
+      .join("")}${r.artifact?.etag ? `<div><dt>Artifact ETag</dt><dd><code>${esc(r.artifact.etag)}</code></dd></div>` : ""}</dl>
   </div>`;
 }
 
@@ -1102,7 +1102,7 @@ function evaluationPage() {
 <section class="page-head wrap">
   ${crumbsHtml(trail)}
   <h1>Automated evaluation</h1>
-  <p class="lede">Every resource is scored by a script against the <a href="https://doi.org/10.1038/sdata.2016.18" rel="noopener">FAIR principles</a>, ontology quality (upper-ontology alignment, reasoner consistency, ROBOT report, OOPS! pitfalls), maintenance and community adoption, minus a progressive inactivity penalty. The rubric is deliberately strict: 100 requires excellence on every axis. It queries OLS, TIB, BioPortal, Bioregistry, the OBO Foundry and its Dashboard, GitHub, git refs and Crossref, and reads the artefact itself to record exactly which version was evaluated. Scores describe how easy a resource is to find, trust and reuse today, not its scientific value.</p>
+  <p class="lede">Every resource is scored by a script against the <a href="https://doi.org/10.1038/sdata.2016.18" rel="noopener">FAIR principles</a>, ontology quality (upper-ontology alignment, reasoner consistency, ROBOT report, OOPS! pitfalls), maintenance and community adoption, minus a progressive inactivity penalty. The rubric is deliberately strict: 100 requires excellence on every axis. It queries OLS, TIB, BioPortal, Bioregistry, the OBO Foundry and its Dashboard, GitHub, git refs and Crossref, and reads the artifact itself to record exactly which version was evaluated. Scores describe how easy a resource is to find, trust and reuse today, not its scientific value.</p>
   <p class="muted">${evaluatedAt ? `Last run ${esc(fmtDateTime(evaluation.generatedAt))} · ` : ""}Rubric v${esc(RUBRIC_VERSION)} · ${runs.length} archived run${runs.length === 1 ? "" : "s"}</p>
 </section>
 ${summaryHtml}
@@ -1137,11 +1137,11 @@ ${summaryHtml}
   <div class="rubric">${RUBRIC.map((r) => `<div class="rb${r.fair ? " rb-fair" : ""}"><div class="rb-head"><h3>${esc(r.symbol)} · ${esc(r.label)}</h3><span class="rb-max">${r.max} pts</span></div><p>${esc(r.how)}</p></div>`).join("")}<div class="rb rb-penalty"><div class="rb-head"><h3>P · ${esc(PENALTY.label)}</h3><span class="rb-max">0 to −50</span></div><p>${esc(PENALTY.how)}</p></div></div>
   <div class="panel note">
     <h3>Which version is evaluated?</h3>
-    <p class="small">Each run records the exact version it looked at, in this order of preference: the <code>owl:versionIRI</code> or <code>owl:versionInfo</code> declared inside the artefact (or <code>data-version</code> / <code>version</code> for OBO, YAML and JSON files); the version reported by OLS; the latest GitHub release; a git tag on the evaluated commit; and otherwise the exact commit of the default branch. The artefact's ETag is stored too. Every entry page shows this under “Version evaluated”, and each run's snapshot keeps it permanently.</p>
+    <p class="small">Each run records the exact version it looked at, in this order of preference: the <code>owl:versionIRI</code> or <code>owl:versionInfo</code> declared inside the artifact (or <code>data-version</code> / <code>version</code> for OBO, YAML and JSON files); the version reported by OLS; the latest GitHub release; a git tag on the evaluated commit; and otherwise the exact commit of the default branch. The artifact's ETag is stored too. Every entry page shows this under “Version evaluated”, and each run's snapshot keeps it permanently.</p>
     <h3>Sources &amp; provenance</h3>
     <ul>
       <li><b>Links</b>: HTTP checks of each homepage, repository and download URL.</li>
-      <li><b>Artefact</b>: the first 256 KB of the download, read for version IRI / version info.</li>
+      <li><b>Artifact</b>: the first 256 KB of the download, read for version IRI / version info.</li>
       <li><b>Git refs</b>: default-branch commit and release tags via git's HTTP endpoint.</li>
       <li><b>GitHub REST API</b>: stars, forks, open issues, last push, latest release, detected license.</li>
       <li><b>OLS (EMBL-EBI) v2 API</b>: classes, properties, individuals, imports and exports, ontology and version IRI, languages, load time.</li>
@@ -1150,7 +1150,7 @@ ${summaryHtml}
       <li><b>Bioregistry</b>: cross-portal identifiers (OLS, BioPortal, TIB, FAIRsharing, Wikidata…), dependencies and reuse.</li>
       <li><b>OBO Foundry registry</b>: activity status, license and registered usages (shown as adopters).</li>
       <li><b>OBO Dashboard</b>: OBO principle checks and the ontologies that reuse it. Its ROBOT report and reasoner results are shown next to ours for comparison, and used only when our own check is missing.</li>
-      <li><b>NeuroSchema's own checks</b>: ROBOT reasons (ELK) and reports on every ontology's artefact, OBO Dashboard ones included; every ontology is also sent to the <a href="https://oops.linkeddata.es" rel="noopener">OOPS!</a> pitfall scanner.</li>
+      <li><b>NeuroSchema's own checks</b>: ROBOT reasons (ELK) and reports on every ontology's artifact, OBO Dashboard ones included; every ontology is also sent to the <a href="https://oops.linkeddata.es" rel="noopener">OOPS!</a> pitfall scanner.</li>
       <li><b>Crossref</b>: citation counts of each resource's reference paper.</li>
       <li><b>Curated data</b>: adopting projects, modules and tooling submitted through GitHub and reviewed before merge.</li>
     </ul>
@@ -1413,7 +1413,7 @@ function aboutPage() {
 </section>
 <section class="wrap section prose">
   <h2>What this is</h2>
-  <p>Neuroscience data is described with dozens of ontologies, controlled vocabularies, metadata schemas and data standards, maintained by different communities and registries. NeuroSchema brings them into one catalog, organised by domain, so you can see what exists, which version is current, how FAIR and well maintained it is, and who already uses it.</p>
+  <p>Neuroscience data is described with dozens of ontologies, controlled vocabularies, metadata schemas and data standards, maintained by different communities and registries. NeuroSchema brings them into one catalog, organized by domain, so you can see what exists, which version is current, how FAIR and well maintained it is, and who already uses it.</p>
   <p>Each resource stays with its maintainers. This catalog links to the canonical homepage, repository, download PURL and ontology browsers; it does not copy or re-license their files.</p>
 
   <h2 id="contribute">Contributing</h2>
@@ -1511,7 +1511,7 @@ function privacyPage() {
     </section>
     <section class="doc-sec" id="analytics">
       <h2>Analytics and cookies</h2>
-  ${GTM ? `<p>With your consent we use <b>Google Analytics</b>, loaded through <b>Google Tag Manager</b> (container <code>${GTM}</code>), to count visits and see which pages are useful. Until you click <i>Accept</i>, no Google script is loaded and no analytics cookies are set. Advertising storage and personalisation remain disabled even if you accept (Google Consent Mode v2).</p>
+  ${GTM ? `<p>With your consent we use <b>Google Analytics</b>, loaded through <b>Google Tag Manager</b> (container <code>${GTM}</code>), to count visits and see which pages are useful. Until you click <i>Accept</i>, no Google script is loaded and no analytics cookies are set. Advertising storage and personalization remain disabled even if you accept (Google Consent Mode v2).</p>
   <p>Your choice is stored in your browser's local storage (<code>cookie-consent</code>). You can change it at any time with <a href="#" data-consent-open>Cookie settings</a>; withdrawing consent removes the Google Analytics cookies.</p>
   <p>Visitors with JavaScript disabled cannot be asked for consent; for them Google Tag Manager's no-script fallback may load.</p>` : "<p>This site does not use analytics or tracking cookies.</p>"}
     </section>
@@ -1715,7 +1715,7 @@ function accountPage() {
 <dialog class="acc-dialog" data-create-dialog aria-labelledby="create-title">
   <form method="dialog" data-token-form>
     <h2 id="create-title">Create an access token</h2>
-    <p>Give it a name you'll recognise and choose what it can access.</p>
+    <p>Give it a name you'll recognize and choose what it can access.</p>
     <label class="acc-field">Token name<input name="name" required maxlength="80" placeholder="e.g. Claude Code on my laptop" autocomplete="off"></label>
     <fieldset class="acc-field"><legend>Access</legend><div class="acc-checks">
       <label><input type="checkbox" name="scope" value="api" checked> REST API</label>
@@ -1752,7 +1752,7 @@ function recommendData() {
   const areas = categories.map((c) => [c.id, c.name]);
   return { kinds, formats: count((e) => e.formats || []).slice(0, 14), areas, topic, examples: [
     `An actively maintained ontology for ${topic}`,
-    "A schema to describe research datasets, with an open licence",
+    "A schema to describe research datasets, with an open license",
     `Which ontology is most widely used in ${areas[0]?.[1] || "my field"}?`,
   ] };
 }
@@ -1781,7 +1781,7 @@ function recommendPage() {
     <span class="rec-path-icon">${REC_ICON.guide}</span>
     <span class="rec-path-tag">Guided · no typing needed</span>
     <h2>Answer a few questions</h2>
-    <p>Pick the area you work in, the type of resource, the format you need and your must-haves, such as an open licence or active maintenance. Results update as you choose.</p>
+    <p>Pick the area you work in, the type of resource, the format you need and your must-haves, such as an open license or active maintenance. Results update as you choose.</p>
     <ul><li>Best when you know your requirements</li><li>Every filter is visible and easy to change</li><li>Instant results</li></ul>
     <span class="rec-path-cta">Start with questions →</span>
   </a>
@@ -1822,16 +1822,17 @@ function recommendGuidedPage() {
   <aside class="rec-guide" aria-label="Questions">
     <form data-guide>
       <label class="rec-field"><span class="rec-q"><span class="rec-step">1</span> What's it about? <span class="muted">(optional)</span></span><input type="search" name="q" placeholder="e.g. ${attr([...new Set([topic, "cell types", "datasets", "units"])].slice(0, 3).join(", "))}" autocomplete="off"></label>
-      <label class="rec-field"><span class="rec-q"><span class="rec-step">2</span> Your area</span><select name="category"><option value="">Any area</option>${areas.map(([id, name]) => `<option value="${attr(id)}">${esc(name)}</option>`).join("")}</select></label>
-      <fieldset class="rec-field"><legend><span class="rec-step">3</span> Type of resource</legend><div class="rec-chips">${chip("kind", "", "Any", null, true)}${kinds.map(([k, n]) => chip("kind", k, KIND_LABEL[k] || k, n)).join("")}</div></fieldset>
-      <label class="rec-field"><span class="rec-q"><span class="rec-step">4</span> Format you need</span><select name="format"><option value="">Any format</option>${formats.map(([f, n]) => `<option value="${attr(f)}">${esc(f)} (${n})</option>`).join("")}</select></label>
-      <fieldset class="rec-field"><legend><span class="rec-step">5</span> Must have</legend>
+      ${eco ? `<label class="rec-field"><span class="rec-q"><span class="rec-step">2</span> Works with <span class="muted">(optional)</span></span><input type="search" name="connects" list="rec-connects" placeholder="e.g. BIDS, NWB, Uberon" autocomplete="off"><small class="muted">Only resources linked to it in the <a href="/ecosystem/">ecosystem graph</a></small><datalist id="rec-connects">${[...eco.nodes].sort((a, b) => a.label.localeCompare(b.label)).map((n) => `<option value="${attr(n.label)}">${esc(n.name)}</option>`).join("")}</datalist></label>` : ""}
+      <label class="rec-field"><span class="rec-q"><span class="rec-step">3</span> Your area</span><select name="category"><option value="">Any area</option>${areas.map(([id, name]) => `<option value="${attr(id)}">${esc(name)}</option>`).join("")}</select></label>
+      <fieldset class="rec-field"><legend><span class="rec-step">4</span> Type of resource</legend><div class="rec-chips">${chip("kind", "", "Any", null, true)}${kinds.map(([k, n]) => chip("kind", k, KIND_LABEL[k] || k, n)).join("")}</div></fieldset>
+      <label class="rec-field"><span class="rec-q"><span class="rec-step">5</span> Format you need</span><select name="format"><option value="">Any format</option>${formats.map(([f, n]) => `<option value="${attr(f)}">${esc(f)} (${n})</option>`).join("")}</select></label>
+      <fieldset class="rec-field"><legend><span class="rec-step">6</span> Must have</legend>
         <label class="rec-check"><input type="checkbox" name="maintained"><span><b>Actively maintained</b><small>Updated in the last two years</small></span></label>
-        <label class="rec-check"><input type="checkbox" name="open_license"><span><b>Open licence</b><small>CC0, CC BY, MIT, Apache, BSD…</small></span></label>
+        <label class="rec-check"><input type="checkbox" name="open_license"><span><b>Open license</b><small>CC0, CC BY, MIT, Apache, BSD…</small></span></label>
         <label class="rec-check"><input type="checkbox" name="used"><span><b>Used by other projects</b><small>At least one known adopter</small></span></label>
       </fieldset>
-      <fieldset class="rec-field"><legend><span class="rec-step">6</span> Minimum grade</legend><div class="rec-chips">${chip("min_grade", "", "Any", null, true)}${["A", "B", "C"].map((g) => chip("min_grade", g, `${g}${g === "A" ? "" : " or better"}`)).join("")}</div></fieldset>
-      <label class="rec-field"><span class="rec-q"><span class="rec-step">7</span> Order by</span><select name="sort"><option value="">Most relevant first</option><option value="score">Highest grade (among relevant)</option></select></label>
+      <fieldset class="rec-field"><legend><span class="rec-step">7</span> Minimum grade</legend><div class="rec-chips">${chip("min_grade", "", "Any", null, true)}${["A", "B", "C"].map((g) => chip("min_grade", g, `${g}${g === "A" ? "" : " or better"}`)).join("")}</div></fieldset>
+      <label class="rec-field"><span class="rec-q"><span class="rec-step">8</span> Order by</span><select name="sort"><option value="">Most relevant first</option><option value="score">Highest grade (among relevant)</option></select></label>
       <button type="reset" class="btn-ghost btn-sm">Start over</button>
     </form>
   </aside>
@@ -1845,7 +1846,7 @@ function recommendAskPage() {
   const { examples, topic } = recommendData();
   const cards = [
     [examples[0], "Maintained resources for a topic"],
-    [examples[1], "Schemas with an open licence"],
+    [examples[1], "Schemas with an open license"],
     [examples[2], "What most projects use"],
     [`Compare the best options for ${topic}`, "Trade-offs between candidates"],
   ];
@@ -1868,7 +1869,7 @@ function recommendAskPage() {
       <div class="cg-empty" data-chat-empty>
         <div class="cg-mark" aria-hidden="true">✦</div>
         <h2>What are you working on?</h2>
-        <p>Describe your data or project and what matters (format, licence, maintenance). I'll suggest resources from ${esc(brand)} and explain why.</p>
+        <p>Describe your data or project and what matters (format, license, maintenance). I'll suggest resources from ${esc(brand)} and explain why.</p>
         <div class="cg-cards">${cards.map(([q, d]) => `<button type="button" class="cg-card" data-suggest="${attr(q)}"><b>${esc(q)}</b><small>${esc(d)}</small></button>`).join("")}</div>
       </div>
       <div class="cg-thread" data-chat-log aria-live="polite"></div>
@@ -2136,7 +2137,7 @@ function ecosystemPage() {
   const cnt = (list, s) => list.filter((e) => e.scope === s).length;
   const src = eco.source;
   const commChips = L.comms.map((c) => `<button type="button" class="eco-chip" data-comm="${attr(c.id)}" aria-pressed="true" title="${attr(c.description)}"><i style="background:${attr(c.color)}"></i>${esc(c.label)}</button>`).join("");
-  // Paper nodes NeuroSchema doesn't catalogue: standards and vocabularies it could add, and infrastructure kept for context.
+  // Paper nodes NeuroSchema doesn't catalog: standards and vocabularies it could add, and infrastructure kept for context.
   const INFRA = new Set(["archive", "data_format", "schema_language"]);
   const layerLabel = Object.fromEntries(eco.layers.map((l) => [l.id, l.label]));
   const missing = paperOnly.filter((x) => !INFRA.has(x.layer)).sort((a, b) => a.label.localeCompare(b.label));
@@ -2183,7 +2184,7 @@ function ecosystemPage() {
 <section class="wrap section">
   <h2>How NeuroSchema and the BBQS paper line up</h2>
   <div class="eval-summary eco-stats">
-    <div class="es"><span>In both</span><b>${inBoth}</b><small>resources</small><p>Catalogued and scored by NeuroSchema, and in the paper's figure. They keep the paper's layer and community.</p></div>
+    <div class="es"><span>In both</span><b>${inBoth}</b><small>resources</small><p>Cataloged and scored by NeuroSchema, and in the paper's figure. They keep the paper's layer and community.</p></div>
     <div class="es"><span>NeuroSchema only</span><b>${catOnly}</b><small>resources</small><p>Mostly anatomy, disease and cell ontologies. NeuroSchema places them in the same layers and communities as the paper.</p></div>
     <div class="es"><span>BBQS paper only</span><b>${paperOnly.length}</b><small>resources</small><p>${missing.length} standards and vocabularies NeuroSchema could add, plus ${paperOnly.length - missing.length} archives, formats and schema languages shown for context.</p></div>
     <div class="es"><span>Links</span><b>${E.length}</b><small>${bb.length} from the paper · ${E.filter((e) => e.ns).length} from NeuroSchema</small><p>Paper links: ${cnt(bb, "bridge")} bridges, ${cnt(bb, "within")} within a community and ${cnt(bb, "shared")} to shared infrastructure, as in the paper's figure.</p></div>
@@ -2202,13 +2203,13 @@ function ecosystemPage() {
 <section class="wrap section">
   <h2>About the data</h2>
   <div class="panel note">
-    <p class="small"><b>Resources</b> are every entry in the NeuroSchema catalog, plus the paper's resources it doesn't catalogue. A catalog entry that is also in the paper keeps the paper's layer and community; the others are placed by NeuroSchema (<a href="${attr(config.repository ? `${config.repository}/blob/main/data/ecosystem/alignment.json` : "/ecosystem.json")}"><code>alignment.json</code></a>), so new catalog entries appear automatically.</p>
-    <p class="small"><b>BBQS links</b> are the paper's expert-curated links (from the BBQS poster, notes, guideline and the standards' documentation) and links harvested from the RRID and FAIRsharing registries, built with the paper's <code>ecokg</code> tool. <b>NeuroSchema links</b> are the imports and reuse NeuroSchema's evaluation finds between ontologies (OLS, Bioregistry, the OBO Dashboard and each artefact). Every link shows its source and evidence when you click a resource.</p>
+    <p class="small"><b>Resources</b> are every entry in the NeuroSchema catalog, plus the paper's resources it doesn't catalog. A catalog entry that is also in the paper keeps the paper's layer and community; the others are placed by NeuroSchema (<a href="${attr(config.repository ? `${config.repository}/blob/main/data/ecosystem/alignment.json` : "/ecosystem.json")}"><code>alignment.json</code></a>), so new catalog entries appear automatically.</p>
+    <p class="small"><b>BBQS links</b> are the paper's expert-curated links (from the BBQS poster, notes, guideline and the standards' documentation) and links harvested from the RRID and FAIRsharing registries, built with the paper's <code>ecokg</code> tool. <b>NeuroSchema links</b> are the imports and reuse NeuroSchema's evaluation finds between ontologies (OLS, Bioregistry, the OBO Dashboard and each artifact). Every link shows its source and evidence when you click a resource.</p>
     <p class="small"><b>Communities</b>: a resource's first community is its home. A link between two home communities is a bridge; a link to a biology or general resource (Uberon, NCBI Taxonomy, HDF5, JSON…) is shared infrastructure, following the paper's strict rule.</p>
     <p class="small">Download: <a href="/ecosystem.json">ecosystem.json</a> (resources and links). Source graph: <a href="${attr(src.repository)}" rel="noopener">brain-bbqs/standards_paper</a>${src.commit ? `, commit <code>${esc(src.commit)}</code>` : ""}, synced ${esc(src.syncedAt || "")}.</p>
   </div>
 </section>
-<script type="application/json" id="eco-data">${JSON.stringify(ecoClientData()).replace(/</g, "\\u003c")}</script>`;
+<script type="application/json" id="eco-data">${JSON.stringify({ ...ecoClientData(), site: { name: config.brand || config.name || "", host: config.url ? new URL(config.url).host : "" } }).replace(/</g, "\\u003c")}</script>`;
   const description = `Interactive graph of the neuroscience data standards ecosystem: ${n.length} ontologies, schemas, standards, archives and formats by layer and research community, with ${E.length} links, including the BBQS standards paper's knowledge graph.`;
   return page({ title: "Ecosystem graph", pathname: "/ecosystem/", body, description, scripts: ["/assets/ecosystem.js"], graph: [webPage("WebPage", "/ecosystem/", "Ecosystem graph", description), breadcrumbs(trail)] });
 }
@@ -2230,6 +2231,9 @@ put("evaluation/rows.html", () => scoreRows().slice(FIRST_SCORE_ROWS).map(scoreR
 put("catalog/index.html", () => catalogPage());
 if (eco) {
   put("ecosystem/index.html", () => ecosystemPage());
+  // Snapshots for chat answers: the whole graph, and each resource with what it links to.
+  put("ecosystem/snap/all.svg", () => ecosystemSnapshot(eco));
+  for (const n of eco.nodes) if (eco.edges.some((e) => e.s === n.id || e.t === n.id)) put(`ecosystem/snap/${n.id}.svg`, () => ecosystemSnapshot(eco, n.id));
   put("ecosystem.json", () => JSON.stringify({ name: "NeuroSchema ecosystem graph", url: abs("/ecosystem/"), generatedAt: evaluation.generatedAt || null, bbqsSource: eco.source, ...ecoClientData(), layers: eco.layers, communities: eco.communities }, null, 1));
 }
 put("search/index.html", () => searchPage());

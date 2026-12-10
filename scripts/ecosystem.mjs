@@ -2,9 +2,9 @@
 // joined with the BBQS standards paper's knowledge graph (data/ecosystem/bbqs-graph.json) as reference.
 //
 // Nodes: all catalog entries, plus the paper's nodes that aren't in the catalog (archives, formats, schema
-// languages and standards NeuroSchema hasn't catalogued yet). Edges: the paper's curated and registry edges,
+// languages and standards NeuroSchema hasn't cataloged yet). Edges: the paper's curated and registry edges,
 // plus the import/reuse links NeuroSchema's evaluation finds between resources (OLS, Bioregistry, OBO Dashboard,
-// the artefact itself). Edge scope follows the paper's strict rule: compare home communities; an edge touching a
+// the artifact itself). Edge scope follows the paper's strict rule: compare home communities; an edge touching a
 // cross-cutting community (biology, general) is shared infrastructure.
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -94,7 +94,7 @@ export function buildEcosystem({ catalog, evaluation, bbqs, alignment }) {
     if (!r) continue;
     for (const x of importsOf(r)) {
       const t = resolve(x);
-      if (t) add(e.id, t, { origin: "neuroschema", relation: "imports", evidence: "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artefact's imports)." });
+      if (t) add(e.id, t, { origin: "neuroschema", relation: "imports", evidence: "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)." });
     }
     for (const x of reusedBy(r)) {
       const s = resolve(x);
@@ -170,7 +170,24 @@ function edgePath(a, b, i) {
 }
 
 // preview: a static picture (no focusable nodes), for use inside a link, e.g. on the home page.
-export function ecosystemSvg(g, L, { preview = false } = {}) {
+// A picture of part of the graph, for answers in the chat: one resource and everything linked to it (focus), or the
+// whole graph (no focus). Same grid and styling as /ecosystem/; only the layers and communities in use are drawn.
+export function ecosystemSnapshot(g, focus = null) {
+  let nodes = g.nodes, edges = g.edges;
+  if (focus) {
+    edges = g.edges.filter((e) => e.s === focus || e.t === focus);
+    const keep = new Set([focus, ...edges.flatMap((e) => [e.s, e.t])]);
+    nodes = g.nodes.filter((n) => keep.has(n.id));
+    if (!nodes.length) return null;
+  }
+  // Copies: the layout writes positions onto the nodes.
+  nodes = nodes.map((n) => ({ ...n }));
+  const used = new Set(nodes.map((n) => n.layer));
+  const sub = { ...g, nodes, edges, layers: g.layers.filter((l) => used.has(l.id)) };
+  return ecosystemSvg(sub, layoutEcosystem(sub), { preview: true, focus });
+}
+
+export function ecosystemSvg(g, L, { preview = false, focus = null } = {}) {
   const byId = new Map(g.nodes.map((n) => [n.id, n]));
   const color = Object.fromEntries(g.communities.map((c) => [c.id, c.color]));
   const bands = g.layers
@@ -192,10 +209,10 @@ export function ecosystemSvg(g, L, { preview = false } = {}) {
       const shape = n.entry
         ? `<circle r="7.5" fill="${c}"/>`
         : `<circle r="6.5" fill="var(--eco-bg)" stroke="${c}" stroke-width="2.5"/>`;
-      if (preview) return `<g class="n" transform="translate(${n.x} ${n.y})">${shape}<text y="20" text-anchor="middle">${esc(short(n.label))}</text></g>`;
+      if (preview) return `<g class="n${n.id === focus ? " n-focus" : ""}" transform="translate(${n.x} ${n.y})">${shape}<text y="20" text-anchor="middle">${esc(short(n.label))}</text></g>`;
       return `<g class="n${n.entry ? " n-cat" : ""}${n.bbqs ? " n-bbqs" : ""}" data-id="${esc(n.id)}" transform="translate(${n.x} ${n.y})" tabindex="0" role="button" aria-label="${esc(n.name)}"><circle class="n-hit" r="16"/>${shape}<text y="20" text-anchor="middle">${esc(short(n.label))}</text></g>`;
     })
     .join("");
-  const tid = preview ? "eco-preview-title" : "eco-title";
+  const tid = preview ? (focus ? `eco-snap-${esc(focus)}` : "eco-preview-title") : "eco-title";
   return `<svg class="eco-svg${preview ? " eco-preview-svg" : ""}" viewBox="0 0 ${L.width} ${L.height}" width="${L.width}" height="${L.height}" role="img" aria-labelledby="${tid}"><title id="${tid}">Neuroscience data standards ecosystem: ${g.nodes.length} resources and ${g.edges.length} links, by layer and community</title>${shared}${bands}${heads}<g class="eco-edges">${edges}</g><g class="eco-nodes">${nodes}</g></svg>`;
 }

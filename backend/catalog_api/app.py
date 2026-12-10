@@ -280,9 +280,22 @@ async def get_recommendations(
     limit: int = Query(8, ge=1, le=20),
     page: int = Query(1, ge=1, le=20),
     sort: Optional[str] = Query(None, pattern="^(relevance|score)$"),
+    connects: Optional[str] = Query(None, max_length=120, description="Only resources linked to this one in the ecosystem graph (id, acronym or name)"),
 ):
     return await recommend.recommend(q, limit=limit, page=page, sort=sort, category=category, kind=kind, format=format, min_grade=min_grade,
-                               maintained=maintained, open_license=open_license, used=used)
+                               maintained=maintained, open_license=open_license, used=used, connects=connects)
+
+
+@api.get("/api/ecosystem/{resource}/connections", tags=["Catalog"], summary="Connections of a resource")
+async def get_connections(resource: str, kind: Optional[str] = Query(None, description="Only linked resources of this kind, e.g. ontology")):
+    """What a resource is linked to in the ecosystem graph (/ecosystem/), bridges between communities first. Each link
+    gives its relations in words and where they come from: the BBQS standards paper or NeuroSchema's evaluation."""
+    from . import ecosystem
+
+    r = await ecosystem.connections_of(resource, kind)
+    if r is None:
+        raise HTTPException(404, "Resource not found in the ecosystem graph")
+    return r
 
 
 class ChatMessage(BaseModel):

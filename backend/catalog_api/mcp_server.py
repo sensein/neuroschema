@@ -158,6 +158,7 @@ async def recommend_resources(
     open_license: bool = False,
     used: bool = False,
     min_grade: Optional[str] = None,
+    connects: Optional[str] = None,
     limit: int = 5,
     ctx: Context | None = None,
 ) -> dict:
@@ -165,20 +166,46 @@ async def recommend_resources(
 
     need: what the user wants to describe or do, in a few words (e.g. "mouse brain anatomy").
     category: a category id from list_categories. kind: ontology | schema | vocabulary | atlas | data-standard | knowledge-base.
-    format: e.g. OWL, OBO, JSON Schema. maintained: updated in the last two years. open_license: open licences only.
+    format: e.g. OWL, OBO, JSON Schema. maintained: updated in the last two years. open_license: open licenses only.
     used: at least one known adopter. min_grade: A (best) to E. If nothing matches, filters are relaxed and listed in `relaxed`.
+    connects: only resources linked to this one in the ecosystem graph (e.g. need="ontologies", kind="ontology",
+    connects="BIDS"); the links are the first reasons, and linked resources outside the catalog are in `connects.others`.
     """
     from . import recommend as rec
 
     r = await rec.recommend(need, limit=min(max(limit, 1), 10), category=category, kind=kind, format=format, min_grade=min_grade,
-                      maintained=maintained, open_license=open_license, used=used)
+                      maintained=maintained, open_license=open_license, used=used, connects=connects)
     base = _base_url()
     for x in r["items"]:
         x["url"] = f"{base}/o/{x['id']}/"
     await _log(ctx, "recommend_resources", need, {"category": category, "kind": kind, "format": format, "maintained": maintained,
-                                                  "open_license": open_license, "used": used, "min_grade": min_grade},
+                                                  "open_license": open_license, "used": used, "min_grade": min_grade, "connects": connects},
                [x["id"] for x in r["items"]])
     return r
+
+
+@mcp.tool()
+async def get_connections(resource: str, kind: Optional[str] = None, ctx: Context | None = None) -> dict:
+    """What a resource connects to in the standards ecosystem graph: other standards, ontologies, archives and formats
+    it is linked to, bridges between research communities first. Each link gives its relations in words (e.g. "NWB
+    uses HED") and their source: the BBQS data standards paper (with its evidence) or NeuroSchema's evaluation
+    (imports and term reuse). Covers resources only in the paper, too.
+
+    resource: an id, acronym or name (e.g. "bids", "NWB", "Uberon"). kind: only linked resources of this kind,
+    e.g. ontology | schema | data-standard.
+    """
+    from . import ecosystem
+
+    r = await ecosystem.connections_of(resource, kind)
+    await _log(ctx, "get_connections", resource, {"kind": kind}, [x["id"] for x in r["connections"]] if r else [])
+    if r is None:
+        return {"error": f"'{resource}' is not in the ecosystem graph. Use search_catalog to find ids."}
+    base = _base_url()
+    r["graphUrl"] = f"{base}/ecosystem/?focus={r['resource']['id']}"
+    for x in r["connections"]:
+        if x.get("entry"):
+            x["url"] = f"{base}/o/{x['entry']}/"
+    return store.compact(r)
 
 
 # Last, so every tool above is registered before the stdio server starts.

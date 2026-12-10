@@ -78,7 +78,7 @@
     const note = document.createElement("p");
     note.className = "signin-notice";
     note.setAttribute("role", "alert");
-    note.textContent = signinError === "access_denied" ? "Sign-in was cancelled on GitHub." : `Sign-in didn't work (${signinError}). Please try again.`;
+    note.textContent = signinError === "access_denied" ? "Sign-in was canceled on GitHub." : `Sign-in didn't work (${signinError}). Please try again.`;
     document.querySelector("main")?.prepend(note);
     setTimeout(() => note.remove(), 8000);
   }

@@ -235,24 +235,36 @@
   let vb = { x: 0, y: 0, w: W, h: H };
   const setVb = () => svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   const aspect = () => canvas.clientWidth / Math.max(1, canvas.clientHeight);
-  // Fit: the whole graph; start: full height from the left edge, so labels are readable.
-  function fit(all) {
-    const a = aspect();
-    if (all) {
-      vb = W / H > a ? { x: 0, y: (H - W / a) / 2, w: W, h: W / a } : { x: (W - H * a) / 2, y: 0, w: H * a, h: H };
-    } else {
-      vb = { x: 0, y: 0, w: H * a, h: H };
-      if (vb.w > W) return fit(true);
-    }
+  const stage = root.querySelector(".eco-stage");
+  // The graph always opens whole ("fit"), so nothing looks missing; people zoom in from there. The stage takes the
+  // graph's proportions (within limits), so the fitted graph fills it instead of floating in empty space.
+  // Screen margins kept clear in the fitted view: the zoom buttons on the left, the status line at the bottom.
+  const PAD = { l: 58, r: 12, t: 10, b: 30 };
+  let fitted = true;
+  function sizeStage() {
+    const h = Math.round(((stage.clientWidth - PAD.l - PAD.r) * H) / W) + PAD.t + PAD.b;
+    stage.style.height = `${Math.max(360, Math.min(h, Math.round(window.innerHeight * 0.82)))}px`;
+  }
+  function fit() {
+    const cw = Math.max(1, canvas.clientWidth), ch = Math.max(1, canvas.clientHeight);
+    const s = Math.min((cw - PAD.l - PAD.r) / W, (ch - PAD.t - PAD.b) / H);
+    const w = cw / s, h = ch / s;
+    // Center the graph in the area left between the margins.
+    const x = -(PAD.l + (cw - PAD.l - PAD.r - W * s) / 2) / s;
+    const y = -(PAD.t + (ch - PAD.t - PAD.b - H * s) / 2) / s;
+    vb = { x, y, w, h };
+    fitted = true;
     setVb();
   }
   function zoom(f, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2) {
     const w = Math.min(W * 2, Math.max(160, vb.w * f));
     const k = w / vb.w;
     vb = { x: cx - (cx - vb.x) * k, y: cy - (cy - vb.y) * k, w, h: vb.h * k };
+    fitted = false;
     setVb();
   }
   function centerOn(n) {
+    fitted = false;
     if (vb.w > W * 0.6) zoom(Math.min(1, (H * aspect()) / vb.w));
     // With the details panel open on the right, center the node in the space left of it.
     const covered = panel.hidden ? 0 : panel.offsetWidth / Math.max(1, canvas.clientWidth);
@@ -274,7 +286,7 @@
   };
   root.querySelector('[data-zoom="in"]').addEventListener("click", () => zoom(0.75));
   root.querySelector('[data-zoom="out"]').addEventListener("click", () => zoom(1 / 0.75));
-  root.querySelector('[data-zoom="fit"]').addEventListener("click", () => fit(true));
+  root.querySelector('[data-zoom="fit"]').addEventListener("click", () => fit());
   canvas.addEventListener(
     "wheel",
     (ev) => {
@@ -297,6 +309,7 @@
     if (!dragged && Math.hypot(dx, dy) < 4) return;
     if (!dragged) canvas.classList.add("dragging");
     dragged = true;
+    fitted = false;
     vb.x = drag.vx - dx * drag.s;
     vb.y = drag.vy - dy * drag.s;
     setVb();
@@ -307,12 +320,15 @@
     setTimeout(() => (dragged = false), 0);
   });
   canvas.addEventListener("click", (ev) => !dragged && !ev.target.closest(".n") && state.selected && select(null));
+  // On resize: a fitted graph stays fitted; a zoomed one keeps its zoom and just widens or narrows.
   let lastAspect = aspect();
+  window.addEventListener("resize", sizeStage);
   new ResizeObserver(() => {
     const a = aspect();
     if (Math.abs(a - lastAspect) < 0.01) return;
-    vb.w = vb.h * a;
     lastAspect = a;
+    if (fitted) return fit();
+    vb.w = vb.h * a;
     setVb();
   }).observe(canvas);
 
@@ -403,10 +419,16 @@
       legendText(label);
     }
     const note = F.comms.some((c) => !D.communities[c].inPaper) ? " * Community added by NeuroSchema, not in the BBQS paper's taxonomy." : "";
-    const counts = `${F.nodes.length} resources, ${F.edges.length} links${state.view === "bbqs" ? " (BBQS standards paper)" : ""}. Source: NeuroSchema, neuroschema.org/ecosystem.${note}`;
+    const counts = `${F.nodes.length} resources, ${F.edges.length} links${state.view === "bbqs" ? " (BBQS standards paper)" : ""}.${note}`;
     items.push({ t: "text", x: G.LEFT, y: ly + 24, size: 10, anchor: "start", fill: "#5d6680", text: counts });
-    // Wide enough for the legend too, when few columns are shown.
-    return { w: Math.max(W, Math.ceil(lx + 16), Math.ceil(G.LEFT + textWidth(counts, 10) + 16)), h: H + LEGEND_H, items };
+    // Credit, bottom right: where the figure was generated, with the date.
+    const host = D.site?.host || "neuroschema.org";
+    const credit = `Generated from ${host} on ${new Date().toISOString().slice(0, 10)}`;
+    const creditW = textWidth(credit, 11, true);
+    // Wide enough for the legend and both footnotes, when few columns are shown.
+    const w = Math.max(W, Math.ceil(lx + 16), Math.ceil(G.LEFT + textWidth(counts, 10) + 32 + creditW + 16));
+    items.push({ t: "text", x: w - 16, y: ly + 24, size: 11, bold: true, anchor: "end", fill: "#13264f", text: credit });
+    return { w, h: H + LEGEND_H, items };
   }
 
   // ----- SVG -----
@@ -544,7 +566,8 @@
     });
   };
 
-  fit(false);
+  sizeStage();
+  fit();
   apply();
   const f = params.get("focus");
   if (f && byId.has(f) && nodeOn(byId.get(f))) select(f, true);
