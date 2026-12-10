@@ -2305,6 +2305,10 @@ function ecosystemPage() {
       <label><input type="checkbox" data-scope="shared" checked><span class="eco-key k-shared"></span>Shared infrastructure</label>
       <label title="Import and reuse links NeuroSchema's evaluation found between ontologies"><input type="checkbox" data-origin="neuroschema" checked>NeuroSchema import/reuse links</label>
     </div>
+    <div class="eco-export eco-font" role="group" aria-label="Text size in the figure" title="Text size in the graph and in exported figures (the + and − beside the graph only zoom)">
+      <span data-font="head" role="group" aria-label="Row and column header size"><span>Headers</span><button type="button" data-step="-1" aria-label="Smaller headers">A−</button><output>100%</output><button type="button" data-step="1" aria-label="Larger headers">A+</button></span>
+      <span data-font="label" role="group" aria-label="Resource label size"><span>Labels</span><button type="button" data-step="-1" aria-label="Smaller labels">A−</button><output>100%</output><button type="button" data-step="1" aria-label="Larger labels">A+</button></span>
+    </div>
     <div class="eco-export" role="group" aria-label="Export figure" title="Exports the graph as currently filtered, at full size, on white, with a legend"><span>Export figure</span><button type="button" data-export="svg">SVG</button><button type="button" data-export="pdf">PDF</button><button type="button" data-export="png">PNG</button></div>
     <div class="eco-chips" role="group" aria-label="Show columns (communities)"><span class="eco-chips-label">Columns</span>${commChips}</div>
     <div class="eco-chips" role="group" aria-label="Show rows (layers)"><span class="eco-chips-label">Rows</span>${layerChips}<button type="button" class="eco-chip eco-chip-reset" data-show-all hidden>Show all</button></div>

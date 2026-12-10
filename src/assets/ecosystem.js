@@ -9,6 +9,14 @@
   const canvas = root.querySelector("[data-eco-canvas]");
   const panel = root.querySelector("[data-eco-panel]");
   const status = root.querySelector("[data-eco-status]");
+  // Browsers show an SVG's <title> as a tooltip anywhere over the graph, where it covers the figure. Keep the
+  // description for screen readers as aria-label instead.
+  const svgTitle = svg.querySelector(":scope > title");
+  if (svgTitle) {
+    svg.setAttribute("aria-label", svgTitle.textContent);
+    svg.removeAttribute("aria-labelledby");
+    svgTitle.remove();
+  }
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const byId = new Map(D.nodes.map((n) => [n.id, n]));
@@ -24,8 +32,11 @@
   const params = new URLSearchParams(location.search);
   // Hidden columns (communities) and rows (layers) are left out of the layout, so the figure closes up around
   // what is left. They are kept in the URL (?hideCols=biology,general&hideRows=data_format) so a view can be shared.
+  const FONT_STEPS = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5, 6, 8, 10];
   const listParam = (k) => (params.get(k) || "").split(",").filter(Boolean);
   const state = {
+    // Text sizes, set apart: row/column headers (?headText=) and resource labels (?labelText=).
+    font: Object.fromEntries(["head", "label"].map((k) => [k, FONT_STEPS.includes(+params.get(`${k}Text`)) ? +params.get(`${k}Text`) : 1])),
     commOff: new Set(listParam("hideCols").filter((c) => c in D.communities)),
     layerOff: new Set(listParam("hideRows").filter((l) => l in D.layers)),
     scopes: new Set(["bridge", "within", "shared"]),
@@ -55,7 +66,13 @@
     root.querySelectorAll("button[data-comm]").forEach((b) => b.setAttribute("aria-pressed", String(!state.commOff.has(b.dataset.comm))));
     root.querySelectorAll("button[data-layer]").forEach((b) => b.setAttribute("aria-pressed", String(!state.layerOff.has(b.dataset.layer))));
     showAll.hidden = !state.commOff.size && !state.layerOff.size;
-    const key = `${[...state.commOff].sort()}|${[...state.layerOff].sort()}`;
+    root.querySelectorAll("[data-font]").forEach((g) => {
+      const v = state.font[g.dataset.font];
+      g.querySelector("output").textContent = `${Math.round(v * 100)}%`;
+      g.querySelector('[data-step="-1"]').disabled = v === FONT_STEPS[0];
+      g.querySelector('[data-step="1"]').disabled = v === FONT_STEPS.at(-1);
+    });
+    const key = `${[...state.commOff].sort()}|${[...state.layerOff].sort()}|${state.font.head}|${state.font.label}`;
     if (key !== layoutKey) {
       layoutKey = key;
       relayout();
@@ -69,6 +86,7 @@
     q.delete("view"); // retired BBQS-only view: old links open the full graph
     state.commOff.size ? q.set("hideCols", [...state.commOff].join(",")) : q.delete("hideCols");
     state.layerOff.size ? q.set("hideRows", [...state.layerOff].join(",")) : q.delete("hideRows");
+    for (const k of ["head", "label"]) state.font[k] !== 1 ? q.set(`${k}Text`, state.font[k]) : q.delete(`${k}Text`);
     state.selected ? q.set("focus", state.selected) : q.delete("focus");
     history.replaceState(null, "", `${location.pathname}${q.size ? `?${q}` : ""}${location.hash}`);
   }
@@ -76,6 +94,15 @@
   const toggle = (set, v) => (set.has(v) ? set.delete(v) : set.add(v));
   root.querySelectorAll("button[data-comm]").forEach((b) => b.addEventListener("click", () => (toggle(state.commOff, b.dataset.comm), apply())));
   root.querySelectorAll("button[data-layer]").forEach((b) => b.addEventListener("click", () => (toggle(state.layerOff, b.dataset.layer), apply())));
+  root.querySelectorAll("[data-font]").forEach((g) =>
+    g.querySelectorAll("[data-step]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const k = g.dataset.font;
+        state.font[k] = FONT_STEPS[Math.max(0, Math.min(FONT_STEPS.length - 1, FONT_STEPS.indexOf(state.font[k]) + +b.dataset.step))];
+        apply();
+      })
+    )
+  );
   const showAll = root.querySelector("[data-show-all]");
   showAll.addEventListener("click", () => {
     state.commOff.clear();
@@ -349,8 +376,18 @@
   // The figure is laid out again from only what is visible, with the same grid rules as the page
   // (scripts/ecosystem.mjs layoutEcosystem), so a filtered view (hidden columns or rows) gets a tight figure
   // without empty rows or columns. The page uses it too (relayout below).
-  const G = { DX: 92, DY: 48, PAD_X: 26, PAD_Y: 30, LEFT: 250, TOP: 64 };
-  const shortLabel = (s, n = 13) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+  // Text sizes (the "Headers" and "Labels" controls, 100% to 1000%). h scales the row/column headers and the top
+  // margin; l scales the resource labels and the vertical spacing. Widths are measured in figureLayout: the left
+  // margin fits the longest layer name, each column its community name and its longest resource label, and row
+  // heights the layer names, so labels are always shown whole and never run into each other.
+  const LABEL_PX = 11;
+  const geom = ({ head: h, label: l }) => ({
+    h, l, DX: 92, DY: Math.round(Math.max(48, 26 + 14 * l)), PAD_X: 26, PAD_Y: Math.round(30 * (1 + (l - 1) * 0.3)),
+    LABEL_Y: Math.round(11 + 9 * l),
+    LEFT: 250, TOP: Math.round(64 * h), HEAD: Math.round(18 * h), SHARED: Math.round(40 * h),
+  });
+  let G = geom(state.font);
+  const HEAD_PX = 22; // row (layer) and column (community) headers, at text size 100%; resource labels are 11
   function figureLayout() {
     const nodes = D.nodes.filter(nodeOn);
     const edges = D.edges.map((e, i) => ({ ...e, i })).filter(edgeOn);
@@ -359,20 +396,34 @@
     const cell = (l, c) => nodes.filter((n) => n.layer === l && n.communities[0] === c).sort((a, b) => Number(b.bbqs) - Number(a.bbqs) || a.label.localeCompare(b.label));
     const cols = Object.fromEntries(comms.map((c) => [c, Math.min(6, Math.max(1, Math.ceil(Math.sqrt(Math.max(...layers.map((l) => cell(l, c).length)) * 1.4))))]));
     const colX = {}, rowY = {}, pos = new Map();
+    // Row and column headers grow with the text size: the left margin fits the longest layer name, and a column is
+    // at least as wide as its community name, so large headers never run into each other.
+    const headSize = HEAD_PX * G.h;
+    G.LEFT = Math.max(G.LEFT, Math.ceil(Math.max(0, ...layers.map((l) => textWidth(D.layers[l], headSize, true) * 1.1))) + 40);
+    // Spacing between resources in a column: wide enough for its longest label, whole (measured in Helvetica; the
+    // page's font runs a little wider, hence the margin).
+    const dx = Object.fromEntries(comms.map((c) => [c, Math.ceil(Math.max(G.DX, ...nodes.filter((n) => n.communities[0] === c).map((n) => textWidth(n.label, LABEL_PX * G.l) * 1.12 + 14)))]));
     let x = G.LEFT;
-    for (const c of comms) (colX[c] = { x, w: cols[c] * G.DX + 2 * G.PAD_X }), (x += colX[c].w);
+    for (const c of comms) {
+      const head = textWidth(D.communities[c].label + (D.communities[c].inPaper ? "" : "*"), headSize, true) * 1.12 + 24;
+      colX[c] = { x, w: Math.max(cols[c] * dx[c] + 2 * G.PAD_X, Math.ceil(head)) };
+      x += colX[c].w;
+    }
     let y = G.TOP;
     for (const l of layers) {
       const rows = Math.max(1, ...comms.map((c) => Math.ceil(cell(l, c).length / cols[c])));
-      rowY[l] = { y, h: rows * G.DY + 2 * G.PAD_Y - 14 };
+      // At least as tall as its layer name, so large row headers don't overlap.
+      rowY[l] = { y, h: Math.max(rows * G.DY + 2 * G.PAD_Y - 14, Math.ceil(headSize * 1.6)) };
       y += rowY[l].h;
     }
     for (const l of layers)
       for (const c of comms) {
-        const ns = cell(l, c), k = cols[c];
+        const ns = cell(l, c), k = cols[c], d = dx[c];
+        // Center each row of resources in its column.
+        const x0 = colX[c].x + (colX[c].w - k * d) / 2;
         ns.forEach((n, i) => {
           const row = Math.floor(i / k), inRow = Math.min(k, ns.length - row * k);
-          pos.set(n.id, { x: Math.round(colX[c].x + G.PAD_X + (k - inRow) * (G.DX / 2) + G.DX / 2 + (i % k) * G.DX), y: Math.round(rowY[l].y + G.PAD_Y + row * G.DY + 6) });
+          pos.set(n.id, { x: Math.round(x0 + (k - inRow) * (d / 2) + d / 2 + (i % k) * d), y: Math.round(rowY[l].y + G.PAD_Y + row * G.DY + 6) });
         });
       }
     return { nodes, edges, comms, layers, colX, rowY, pos, width: x + 16, height: y + 10 };
@@ -386,15 +437,25 @@
 
   // Hiding a column or row lays the page's graph out again from what is left (the export's layout), so the figure
   // closes up instead of keeping empty space: the frame is redrawn, nodes and links move, and the view is refitted.
-  let layoutKey = "|";
+  // The page always lays itself out here on load (the server's layout is the fallback without JavaScript), so the
+  // headers' size can set column widths and the left margin.
+  let layoutKey = null;
   const frame = svg.querySelector(".eco-frame");
   function relayout() {
+    G = geom(state.font);
+    svg.style.setProperty("--eco-fs", state.font.label);
+    svg.style.setProperty("--eco-head", `${HEAD_PX * state.font.head}px`);
+    nodeEl.forEach((g, id) => {
+      const t = g.querySelector("text");
+      t.setAttribute("y", G.LABEL_Y);
+      t.textContent = byId.get(id).label;
+    });
     const F = figureLayout();
     const { LEFT, TOP } = G;
     frame.innerHTML =
-      F.comms.filter((c) => D.communities[c].crossCutting).map((c) => `<rect class="eco-shared-col" x="${F.colX[c].x}" y="${TOP - 40}" width="${F.colX[c].w}" height="${F.height - TOP + 34}"/>`).join("") +
+      F.comms.filter((c) => D.communities[c].crossCutting).map((c) => `<rect class="eco-shared-col" x="${F.colX[c].x}" y="${TOP - G.SHARED}" width="${F.colX[c].w}" height="${F.height - TOP + G.SHARED - 6}"/>`).join("") +
       F.layers.map((l, i) => `${i % 2 === 0 ? `<rect class="eco-band" x="${LEFT - 6}" y="${F.rowY[l].y}" width="${F.width - LEFT}" height="${F.rowY[l].h}"/>` : ""}<text class="eco-layer" x="${LEFT - 18}" y="${F.rowY[l].y + F.rowY[l].h / 2}" text-anchor="end" dominant-baseline="middle">${esc(D.layers[l])}</text>`).join("") +
-      F.comms.map((c) => `<text class="eco-comm" data-comm="${esc(c)}" x="${F.colX[c].x + F.colX[c].w / 2}" y="${TOP - 18}" text-anchor="middle" fill="${esc(D.communities[c].color)}">${esc(D.communities[c].label)}${D.communities[c].inPaper ? "" : "*"}</text>`).join("");
+      F.comms.map((c) => `<text class="eco-comm" data-comm="${esc(c)}" x="${F.colX[c].x + F.colX[c].w / 2}" y="${TOP - G.HEAD}" text-anchor="middle" fill="${esc(D.communities[c].color)}">${esc(D.communities[c].label)}${D.communities[c].inPaper ? "" : "*"}</text>`).join("");
     for (const [id, p] of F.pos) {
       nodeEl.get(id).setAttribute("transform", `translate(${p.x} ${p.y})`);
       Object.assign(byId.get(id), p);
@@ -414,15 +475,17 @@
   }
 
   function buildScene() {
-    const LEGEND_H = 56;
+    G = geom(state.font);
+    const s = G.l; // the legend follows the resource labels' size
+    const LEGEND_H = Math.round(56 * s);
     const F = figureLayout();
     const items = [];
-    for (const c of F.comms) if (D.communities[c].crossCutting) items.push({ t: "rect", x: F.colX[c].x, y: G.TOP - 40, w: F.colX[c].w, h: F.height - G.TOP + 34, fill: "#faf5ea" });
+    for (const c of F.comms) if (D.communities[c].crossCutting) items.push({ t: "rect", x: F.colX[c].x, y: G.TOP - G.SHARED, w: F.colX[c].w, h: F.height - G.TOP + G.SHARED - 6, fill: "#faf5ea" });
     F.layers.forEach((l, i) => {
       if (i % 2 === 0) items.push({ t: "rect", x: G.LEFT - 6, y: F.rowY[l].y, w: F.width - G.LEFT, h: F.rowY[l].h, fill: "#f4f2ec" });
-      items.push({ t: "text", x: G.LEFT - 18, y: F.rowY[l].y + F.rowY[l].h / 2 + 5, size: 15, bold: true, anchor: "end", fill: INK, text: D.layers[l] });
+      items.push({ t: "text", x: G.LEFT - 18, y: F.rowY[l].y + F.rowY[l].h / 2 + 7 * G.h, size: HEAD_PX * G.h, bold: true, anchor: "end", fill: INK, text: D.layers[l] });
     });
-    for (const c of F.comms) items.push({ t: "text", x: F.colX[c].x + F.colX[c].w / 2, y: G.TOP - 18, size: 15, bold: true, anchor: "middle", fill: D.communities[c].color, text: D.communities[c].label + (D.communities[c].inPaper ? "" : "*") });
+    for (const c of F.comms) items.push({ t: "text", x: F.colX[c].x + F.colX[c].w / 2, y: G.TOP - G.HEAD, size: HEAD_PX * G.h, bold: true, anchor: "middle", fill: D.communities[c].color, text: D.communities[c].label + (D.communities[c].inPaper ? "" : "*") });
     // Edges under nodes; bridges drawn last so they stay visible.
     const order = { shared: 0, within: 1, bridge: 2 };
     [...F.edges].sort((a, b) => order[a.scope] - order[b.scope]).forEach((e) => items.push({ t: "path", ...bowed(F.pos.get(e.s), F.pos.get(e.t), e.i), ...SCOPE_STYLE[e.scope] }));
@@ -430,34 +493,34 @@
       const { x, y } = F.pos.get(n.id);
       const color = D.communities[n.communities[0]]?.color || "#888888";
       items.push(n.entry ? { t: "circle", cx: x, cy: y, r: 7.5, fill: color } : { t: "circle", cx: x, cy: y, r: 6.5, fill: "#ffffff", stroke: color, sw: 2.5 });
-      items.push({ t: "text", x, y: y + 20, size: 11, anchor: "middle", fill: INK, halo: true, text: shortLabel(n.label) });
+      items.push({ t: "text", x, y: y + G.LABEL_Y, size: LABEL_PX * s, anchor: "middle", fill: INK, halo: true, text: n.label });
     }
-    // Legend along the bottom: only the entries that appear in this figure.
+    // Legend along the bottom: only the entries that appear in this figure. It grows with the text size.
     const H = F.height, W = F.width;
     let lx = G.LEFT;
-    const ly = H + 26;
-    const legendText = (s) => {
-      items.push({ t: "text", x: lx, y: ly + 4, size: 12, anchor: "start", fill: INK, text: s });
-      lx += textWidth(s, 12) + 28;
+    const ly = H + 26 * s;
+    const legendText = (t) => {
+      items.push({ t: "text", x: lx, y: ly + 4 * s, size: 12 * s, anchor: "start", fill: INK, text: t });
+      lx += textWidth(t, 12 * s) + 28 * s;
     };
-    if (F.nodes.some((n) => n.entry)) items.push({ t: "circle", cx: lx + 6, cy: ly, r: 6, fill: "#5d6680" }), (lx += 18), legendText("In the NeuroSchema catalog");
-    if (F.nodes.some((n) => !n.entry)) items.push({ t: "circle", cx: lx + 6, cy: ly, r: 5, fill: "#ffffff", stroke: "#5d6680", sw: 2.2 }), (lx += 18), legendText("In the BBQS standards paper only");
+    if (F.nodes.some((n) => n.entry)) items.push({ t: "circle", cx: lx + 6 * s, cy: ly, r: 6 * s, fill: "#5d6680" }), (lx += 18 * s), legendText("In the NeuroSchema catalog");
+    if (F.nodes.some((n) => !n.entry)) items.push({ t: "circle", cx: lx + 6 * s, cy: ly, r: 5 * s, fill: "#ffffff", stroke: "#5d6680", sw: 2.2 }), (lx += 18 * s), legendText("In the BBQS standards paper only");
     for (const [scope, label] of [["bridge", "Cross-community bridge"], ["within", "Within community"], ["shared", "Link to shared infrastructure"]]) {
       if (!F.edges.some((e) => e.scope === scope)) continue;
-      items.push({ t: "path", x0: lx, y0: ly, cx: lx + 13, cy: ly, x1: lx + 26, y1: ly, ...SCOPE_STYLE[scope] });
-      lx += 34;
+      items.push({ t: "path", x0: lx, y0: ly, cx: lx + 13 * s, cy: ly, x1: lx + 26 * s, y1: ly, ...SCOPE_STYLE[scope] });
+      lx += 34 * s;
       legendText(label);
     }
     const note = F.comms.some((c) => !D.communities[c].inPaper) ? " * Community added by NeuroSchema, not in the BBQS paper's taxonomy." : "";
     const counts = `${F.nodes.length} resources, ${F.edges.length} links.${note}`;
-    items.push({ t: "text", x: G.LEFT, y: ly + 24, size: 10, anchor: "start", fill: "#5d6680", text: counts });
+    items.push({ t: "text", x: G.LEFT, y: ly + 24 * s, size: 10 * s, anchor: "start", fill: "#5d6680", text: counts });
     // Credit, bottom right: where the figure was generated, with the date.
     const host = D.site?.host || "neuroschema.org";
     const credit = `Generated from ${host} on ${new Date().toISOString().slice(0, 10)}`;
-    const creditW = textWidth(credit, 11, true);
+    const creditW = textWidth(credit, 11 * s, true);
     // Wide enough for the legend and both footnotes, when few columns are shown.
-    const w = Math.max(W, Math.ceil(lx + 16), Math.ceil(G.LEFT + textWidth(counts, 10) + 32 + creditW + 16));
-    items.push({ t: "text", x: w - 16, y: ly + 24, size: 11, bold: true, anchor: "end", fill: "#13264f", text: credit });
+    const w = Math.max(W, Math.ceil(lx + 16), Math.ceil(G.LEFT + textWidth(counts, 10 * s) + 32 + creditW + 16));
+    items.push({ t: "text", x: w - 16, y: ly + 24 * s, size: 11 * s, bold: true, anchor: "end", fill: "#13264f", text: credit });
     return { w, h: H + LEGEND_H, items };
   }
 
