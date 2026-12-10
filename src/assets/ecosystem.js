@@ -292,6 +292,234 @@
     setVb();
   }).observe(canvas);
 
+  // ---------- export (SVG, PDF, PNG) for papers ----------
+  // Exports the graph as currently filtered, at full extent (not the zoomed view), on white, with a legend.
+  // Everything is drawn from one scene, so the three formats match; text uses Helvetica/Arial, which PDF
+  // viewers have built in, so the SVG and PDF need no embedded fonts.
+  const FONT = "Helvetica, Arial, sans-serif";
+  const INK = "#13213f";
+  const SCOPE_STYLE = { bridge: { stroke: "#c0392b", sw: 2.2 }, within: { stroke: "#9da1aa", sw: 1.4 }, shared: { stroke: "#c3c8ce", sw: 1, dash: [5, 4] } };
+  const measureCtx = document.createElement("canvas").getContext("2d");
+  const textWidth = (s, size, bold) => {
+    measureCtx.font = `${bold ? "bold " : ""}${size}px ${FONT}`;
+    return measureCtx.measureText(s).width;
+  };
+
+  // The figure is laid out again from only what is visible, with the same grid rules as the page
+  // (scripts/ecosystem.mjs layoutEcosystem), so a filtered view (e.g. the BBQS paper) gets a tight figure
+  // without empty rows or columns.
+  const G = { DX: 92, DY: 48, PAD_X: 26, PAD_Y: 30, LEFT: 250, TOP: 64 };
+  const shortLabel = (s, n = 13) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+  function figureLayout() {
+    const nodes = D.nodes.filter(nodeOn);
+    const edges = D.edges.map((e, i) => ({ ...e, i })).filter(edgeOn);
+    const comms = Object.keys(D.communities).filter((c) => nodes.some((n) => n.communities[0] === c));
+    const layers = Object.keys(D.layers).filter((l) => nodes.some((n) => n.layer === l));
+    const cell = (l, c) => nodes.filter((n) => n.layer === l && n.communities[0] === c).sort((a, b) => Number(b.bbqs) - Number(a.bbqs) || a.label.localeCompare(b.label));
+    const cols = Object.fromEntries(comms.map((c) => [c, Math.min(6, Math.max(1, Math.ceil(Math.sqrt(Math.max(...layers.map((l) => cell(l, c).length)) * 1.4))))]));
+    const colX = {}, rowY = {}, pos = new Map();
+    let x = G.LEFT;
+    for (const c of comms) (colX[c] = { x, w: cols[c] * G.DX + 2 * G.PAD_X }), (x += colX[c].w);
+    let y = G.TOP;
+    for (const l of layers) {
+      const rows = Math.max(1, ...comms.map((c) => Math.ceil(cell(l, c).length / cols[c])));
+      rowY[l] = { y, h: rows * G.DY + 2 * G.PAD_Y - 14 };
+      y += rowY[l].h;
+    }
+    for (const l of layers)
+      for (const c of comms) {
+        const ns = cell(l, c), k = cols[c];
+        ns.forEach((n, i) => {
+          const row = Math.floor(i / k), inRow = Math.min(k, ns.length - row * k);
+          pos.set(n.id, { x: Math.round(colX[c].x + G.PAD_X + (k - inRow) * (G.DX / 2) + G.DX / 2 + (i % k) * G.DX), y: Math.round(rowY[l].y + G.PAD_Y + row * G.DY + 6) });
+        });
+      }
+    return { nodes, edges, comms, layers, colX, rowY, pos, width: x + 16, height: y + 10 };
+  }
+  // Same gentle bow as the page's edges.
+  function bowed(a, b, i) {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+    const bow = Math.min(90, d * 0.16) * (i % 2 ? 1 : -1);
+    return { x0: a.x, y0: a.y, cx: Math.round((a.x + b.x) / 2 - (dy / d) * bow), cy: Math.round((a.y + b.y) / 2 + (dx / d) * bow), x1: b.x, y1: b.y };
+  }
+
+  function buildScene() {
+    const LEGEND_H = 56;
+    const F = figureLayout();
+    const items = [];
+    for (const c of F.comms) if (D.communities[c].crossCutting) items.push({ t: "rect", x: F.colX[c].x, y: G.TOP - 40, w: F.colX[c].w, h: F.height - G.TOP + 34, fill: "#faf5ea" });
+    F.layers.forEach((l, i) => {
+      if (i % 2 === 0) items.push({ t: "rect", x: G.LEFT - 6, y: F.rowY[l].y, w: F.width - G.LEFT, h: F.rowY[l].h, fill: "#f4f2ec" });
+      items.push({ t: "text", x: G.LEFT - 18, y: F.rowY[l].y + F.rowY[l].h / 2 + 5, size: 15, bold: true, anchor: "end", fill: INK, text: D.layers[l] });
+    });
+    for (const c of F.comms) items.push({ t: "text", x: F.colX[c].x + F.colX[c].w / 2, y: G.TOP - 18, size: 15, bold: true, anchor: "middle", fill: D.communities[c].color, text: D.communities[c].label + (D.communities[c].inPaper ? "" : "*") });
+    // Edges under nodes; bridges drawn last so they stay visible.
+    const order = { shared: 0, within: 1, bridge: 2 };
+    [...F.edges].sort((a, b) => order[a.scope] - order[b.scope]).forEach((e) => items.push({ t: "path", ...bowed(F.pos.get(e.s), F.pos.get(e.t), e.i), ...SCOPE_STYLE[e.scope] }));
+    for (const n of F.nodes) {
+      const { x, y } = F.pos.get(n.id);
+      const color = D.communities[n.communities[0]]?.color || "#888888";
+      items.push(n.entry ? { t: "circle", cx: x, cy: y, r: 7.5, fill: color } : { t: "circle", cx: x, cy: y, r: 6.5, fill: "#ffffff", stroke: color, sw: 2.5 });
+      items.push({ t: "text", x, y: y + 20, size: 11, anchor: "middle", fill: INK, halo: true, text: shortLabel(n.label) });
+    }
+    // Legend along the bottom: only the entries that appear in this figure.
+    const H = F.height, W = F.width;
+    let lx = G.LEFT;
+    const ly = H + 26;
+    const legendText = (s) => {
+      items.push({ t: "text", x: lx, y: ly + 4, size: 12, anchor: "start", fill: INK, text: s });
+      lx += textWidth(s, 12) + 28;
+    };
+    if (F.nodes.some((n) => n.entry)) items.push({ t: "circle", cx: lx + 6, cy: ly, r: 6, fill: "#5d6680" }), (lx += 18), legendText("In the NeuroSchema catalog");
+    if (F.nodes.some((n) => !n.entry)) items.push({ t: "circle", cx: lx + 6, cy: ly, r: 5, fill: "#ffffff", stroke: "#5d6680", sw: 2.2 }), (lx += 18), legendText("In the BBQS standards paper only");
+    for (const [scope, label] of [["bridge", "Cross-community bridge"], ["within", "Within community"], ["shared", "Link to shared infrastructure"]]) {
+      if (!F.edges.some((e) => e.scope === scope)) continue;
+      items.push({ t: "path", x0: lx, y0: ly, cx: lx + 13, cy: ly, x1: lx + 26, y1: ly, ...SCOPE_STYLE[scope] });
+      lx += 34;
+      legendText(label);
+    }
+    const note = F.comms.some((c) => !D.communities[c].inPaper) ? " * Community added by NeuroSchema, not in the BBQS paper's taxonomy." : "";
+    const counts = `${F.nodes.length} resources, ${F.edges.length} links${state.view === "bbqs" ? " (BBQS standards paper)" : ""}. Source: NeuroSchema, neuroschema.org/ecosystem.${note}`;
+    items.push({ t: "text", x: G.LEFT, y: ly + 24, size: 10, anchor: "start", fill: "#5d6680", text: counts });
+    // Wide enough for the legend too, when few columns are shown.
+    return { w: Math.max(W, Math.ceil(lx + 16), Math.ceil(G.LEFT + textWidth(counts, 10) + 16)), h: H + LEGEND_H, items };
+  }
+
+  // ----- SVG -----
+  const xmlEsc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function sceneToSvg(sc) {
+    const out = sc.items.map((it) => {
+      if (it.t === "rect") return `<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="${it.fill}"/>`;
+      if (it.t === "path") return `<path d="M${it.x0} ${it.y0}Q${it.cx} ${it.cy} ${it.x1} ${it.y1}" fill="none" stroke="${it.stroke}" stroke-width="${it.sw}"${it.dash ? ` stroke-dasharray="${it.dash.join(" ")}"` : ""}/>`;
+      if (it.t === "circle") return `<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="${it.fill}"${it.stroke ? ` stroke="${it.stroke}" stroke-width="${it.sw}"` : ""}/>`;
+      const a = it.anchor === "middle" ? "middle" : it.anchor === "end" ? "end" : "start";
+      return `<text x="${it.x}" y="${it.y}" font-size="${it.size}"${it.bold ? ' font-weight="bold"' : ""} text-anchor="${a}" fill="${it.fill}"${it.halo ? ' stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"' : ""}>${xmlEsc(it.text)}</text>`;
+    });
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sc.w} ${sc.h}" width="${sc.w}" height="${sc.h}" font-family="${FONT}"><rect width="100%" height="100%" fill="#ffffff"/>${out.join("")}</svg>\n`;
+  }
+
+  // ----- PDF (vector; one page, 1 unit = 1 pt; Helvetica and Helvetica-Bold, WinAnsi) -----
+  function sceneToPdf(sc) {
+    const f = (v) => (Math.round(v * 100) / 100).toString();
+    const rgb = (hex) => {
+      const h = hex.replace("#", "");
+      const n = h.length === 3 ? h.split("").map((c) => parseInt(c + c, 16)) : [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+      return n.map((x) => f(x / 255)).join(" ");
+    };
+    const pdfStr = (s) =>
+      [...s]
+        .map((ch) => {
+          const c = ch.charCodeAt(0);
+          if (ch === "…") return "\\205";
+          if (ch === "−" || ch === "–") return "\\226";
+          if (ch === "(" || ch === ")" || ch === "\\") return "\\" + ch;
+          if (c < 32 || c > 126) return c >= 160 && c <= 255 ? "\\" + c.toString(8) : "?";
+          return ch;
+        })
+        .join("");
+    const ops = [`1 0 0 -1 0 ${f(sc.h)} cm`, "1 1 1 rg", `0 0 ${f(sc.w)} ${f(sc.h)} re f`];
+    const K = 0.5523;
+    for (const it of sc.items) {
+      if (it.t === "rect") ops.push(`${rgb(it.fill)} rg ${f(it.x)} ${f(it.y)} ${f(it.w)} ${f(it.h)} re f`);
+      else if (it.t === "path") {
+        // Quadratic to cubic: control points two thirds of the way to the quadratic control point.
+        const c1x = it.x0 + (2 / 3) * (it.cx - it.x0), c1y = it.y0 + (2 / 3) * (it.cy - it.y0);
+        const c2x = it.x1 + (2 / 3) * (it.cx - it.x1), c2y = it.y1 + (2 / 3) * (it.cy - it.y1);
+        ops.push(`${rgb(it.stroke)} RG ${f(it.sw)} w ${it.dash ? `[${it.dash.join(" ")}] 0 d` : "[] 0 d"} ${f(it.x0)} ${f(it.y0)} m ${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(it.x1)} ${f(it.y1)} c S`);
+      } else if (it.t === "circle") {
+        const { cx, cy, r } = it, k = K * r;
+        const shape = `${f(cx + r)} ${f(cy)} m ${f(cx + r)} ${f(cy + k)} ${f(cx + k)} ${f(cy + r)} ${f(cx)} ${f(cy + r)} c ${f(cx - k)} ${f(cy + r)} ${f(cx - r)} ${f(cy + k)} ${f(cx - r)} ${f(cy)} c ${f(cx - r)} ${f(cy - k)} ${f(cx - k)} ${f(cy - r)} ${f(cx)} ${f(cy - r)} c ${f(cx + k)} ${f(cy - r)} ${f(cx + r)} ${f(cy - k)} ${f(cx + r)} ${f(cy)} c`;
+        ops.push(`[] 0 d ${rgb(it.fill)} rg ${it.stroke ? `${rgb(it.stroke)} RG ${f(it.sw)} w ${shape} b` : `${shape} f`}`);
+      } else {
+        const wdt = textWidth(it.text, it.size, it.bold);
+        const x = it.anchor === "middle" ? it.x - wdt / 2 : it.anchor === "end" ? it.x - wdt : it.x;
+        const font = it.bold ? "/F2" : "/F1";
+        const run = (mode) => `BT ${font} ${f(it.size)} Tf ${mode} Tr 1 0 0 -1 ${f(x)} ${f(it.y)} Tm (${pdfStr(it.text)}) Tj ET`;
+        // A white halo under node labels keeps them readable over edges, as on the page.
+        if (it.halo) ops.push(`1 1 1 RG 3 w 1 j [] 0 d ${run(1)}`);
+        ops.push(`${rgb(it.fill)} rg ${run(0)}`);
+      }
+    }
+    const content = ops.join("\n");
+    const objs = [
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(sc.w)} ${f(sc.h)}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,
+      `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+      `<< /Title (${pdfStr("NeuroSchema ecosystem graph")}) /Producer (NeuroSchema) /CreationDate (D:${new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14)}Z) >>`,
+    ];
+    let pdf = "%PDF-1.4\n";
+    const offsets = [];
+    objs.forEach((o, i) => {
+      offsets.push(pdf.length);
+      pdf += `${i + 1} 0 obj\n${o}\nendobj\n`;
+    });
+    const xref = pdf.length;
+    pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offsets.map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join("")}`;
+    pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+    // Every character above is ASCII (non-ASCII text is written as octal escapes), so length = bytes.
+    return new Blob([pdf], { type: "application/pdf" });
+  }
+
+  // ----- PNG (rendered from the SVG; as large as browsers' canvas limits allow, up to 3×) -----
+  function sceneToPng(sc) {
+    const scale = Math.min(3, Math.sqrt(16e6 / (sc.w * sc.h)));
+    const img = new Image();
+    const url = URL.createObjectURL(new Blob([sceneToSvg(sc)], { type: "image/svg+xml" }));
+    return new Promise((resolve, reject) => {
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = Math.round(sc.w * scale);
+        c.height = Math.round(sc.h * scale);
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob((b) => (b ? resolve(b) : reject(new Error("PNG export failed"))), "image/png");
+      };
+      img.onerror = () => reject(new Error("PNG export failed"));
+      img.src = url;
+    });
+  }
+
+  const download = (blob, ext) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `neuroschema-ecosystem${state.view === "bbqs" ? "-bbqs" : ""}.${ext}`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  root.querySelectorAll("[data-export]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const fmt = b.dataset.export;
+      const sc = buildScene();
+      try {
+        if (fmt === "svg") download(new Blob([sceneToSvg(sc)], { type: "image/svg+xml" }), "svg");
+        else if (fmt === "pdf") download(sceneToPdf(sc), "pdf");
+        else download(await sceneToPng(sc), "png");
+      } catch (err) {
+        status.textContent = err.message;
+      }
+    })
+  );
+  // For scripted checks: window.__ecoExport("svg" | "pdf" | "png") returns the file as text (PNG as a data URL).
+  window.__ecoExport = async (fmt) => {
+    const sc = buildScene();
+    if (fmt === "svg") return sceneToSvg(sc);
+    if (fmt === "pdf") return sceneToPdf(sc).text();
+    const b = await sceneToPng(sc);
+    return new Promise((r) => {
+      const fr = new FileReader();
+      fr.onload = () => r(fr.result);
+      fr.readAsDataURL(b);
+    });
+  };
+
   fit(false);
   apply();
   const f = params.get("focus");

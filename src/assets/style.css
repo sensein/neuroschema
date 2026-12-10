@@ -1707,3 +1707,6 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .eco-preview .n { cursor: inherit; }
 .eco-preview-cta { position: absolute; right: 14px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: .85rem; font-weight: 600; text-decoration: none; }
 @media (max-width: 760px) { .eco-preview { aspect-ratio: 1.6 / 1; } }
+.eco-export { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); margin-left: auto; }
+.eco-export button { font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.eco-export button:hover { border-color: var(--accent); color: var(--accent-ink); }
