@@ -1694,11 +1694,6 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .conn-out { font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; margin-left: 2px; }
 .eco-wrap { --eco-bg: var(--surface); margin-top: 8px; }
 .eco-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 12px; }
-.eco-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
-.eco-seg button { font: inherit; font-size: .88rem; padding: 7px 12px; border: 0; background: none; color: var(--muted); cursor: pointer; }
-.eco-seg button + button { border-left: 1px solid var(--line); }
-.eco-seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
-.eco-seg small { opacity: .75; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .eco-search input { font: inherit; font-size: .88rem; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); width: 200px; }
 .eco-checks { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .84rem; color: var(--muted); }
 .eco-checks label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }

@@ -2297,10 +2297,6 @@ function ecosystemPage() {
 
 <section class="eco-wrap" data-eco>
   <div class="eco-toolbar wrap-wide">
-    <div class="eco-seg" role="group" aria-label="Show">
-      <button type="button" data-view="all" aria-pressed="true">Everything <small>${n.length}</small></button>
-      <button type="button" data-view="bbqs" aria-pressed="false">BBQS standards paper <small>${eco.nodes.filter((x) => x.bbqs).length}</small></button>
-    </div>
     <label class="eco-search"><span class="sr">Find a resource in the graph</span><input type="search" placeholder="Find in graph…" list="eco-names" data-eco-search autocomplete="off"><datalist id="eco-names">${n.map((x) => `<option value="${attr(x.label)}">${esc(x.name)}</option>`).join("")}</datalist></label>
     <div class="eco-checks" role="group" aria-label="Links">
       <label><input type="checkbox" data-scope="bridge" checked><span class="eco-key k-bridge"></span>Cross-community bridge</label>

@@ -23,16 +23,15 @@
   // ---------- filters ----------
   const params = new URLSearchParams(location.search);
   const state = {
-    view: params.get("view") === "bbqs" ? "bbqs" : "all",
     commOff: new Set(),
     scopes: new Set(["bridge", "within", "shared"]),
     ns: true,
     selected: null,
   };
-  const nodeOn = (n) => (state.view === "all" || n.bbqs) && !state.commOff.has(n.communities[0]);
+  const nodeOn = (n) => !state.commOff.has(n.communities[0]);
   const edgeOn = (e) =>
     state.scopes.has(e.scope) &&
-    (state.view === "bbqs" ? e.bbqs : e.bbqs || (e.ns && state.ns)) &&
+    (e.bbqs || (e.ns && state.ns)) &&
     nodeOn(byId.get(e.s)) &&
     nodeOn(byId.get(e.t));
 
@@ -48,28 +47,18 @@
       edgeEl[i].classList.toggle("off", !on);
       ne += on;
     });
-    status.textContent = `Showing ${nn} resource${nn === 1 ? "" : "s"} and ${ne} link${ne === 1 ? "" : "s"}${state.view === "bbqs" ? " from the BBQS standards paper" : ""}`;
-    root.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
-    const nsBox = root.querySelector('[data-origin="neuroschema"]');
-    nsBox.disabled = state.view === "bbqs";
-    nsBox.closest("label").style.opacity = state.view === "bbqs" ? ".45" : "";
+    status.textContent = `Showing ${nn} resource${nn === 1 ? "" : "s"} and ${ne} link${ne === 1 ? "" : "s"}`;
     if (state.selected && !nodeOn(byId.get(state.selected))) select(null);
     else if (state.selected) {
       focusOn(state.selected);
       renderPanel(state.selected);
     }
     const q = new URLSearchParams(location.search);
-    state.view === "bbqs" ? q.set("view", "bbqs") : q.delete("view");
+    q.delete("view"); // retired BBQS-only view: old links open the full graph
     state.selected ? q.set("focus", state.selected) : q.delete("focus");
     history.replaceState(null, "", `${location.pathname}${q.size ? `?${q}` : ""}${location.hash}`);
   }
 
-  root.querySelectorAll("[data-view]").forEach((b) =>
-    b.addEventListener("click", () => {
-      state.view = b.dataset.view;
-      apply();
-    })
-  );
   root.querySelectorAll("[data-comm]").forEach((b) => {
     if (b.tagName !== "BUTTON") return;
     b.addEventListener("click", () => {
@@ -151,7 +140,6 @@
       .sort((a, b) => ["bridge", "within", "shared"].indexOf(a.scope) - ["bridge", "within", "shared"].indexOf(b.scope))
       .flatMap((e) =>
         e.rels
-          .filter((r) => state.view === "all" || r.origin === "bbqs")
           .map((r) => `<li class="s-${e.scope}">${relText(r, id)}<small>${esc(sourceText(r))}${r.evidence ? ` — ${esc(r.evidence)}` : ""}</small></li>`)
       )
       .join("");
@@ -219,8 +207,7 @@
     const n = findNode(search.value);
     if (!n) return;
     if (!nodeOn(n)) {
-      // Show what was asked for: leave the BBQS view or turn its community back on.
-      if (state.view === "bbqs" && !n.bbqs) state.view = "all";
+      // Show what was asked for: turn its community back on.
       state.commOff.delete(n.communities[0]);
       root.querySelector(`button[data-comm="${CSS.escape(n.communities[0])}"]`)?.setAttribute("aria-pressed", "true");
       apply();
@@ -419,7 +406,7 @@
       legendText(label);
     }
     const note = F.comms.some((c) => !D.communities[c].inPaper) ? " * Community added by NeuroSchema, not in the BBQS paper's taxonomy." : "";
-    const counts = `${F.nodes.length} resources, ${F.edges.length} links${state.view === "bbqs" ? " (BBQS standards paper)" : ""}.${note}`;
+    const counts = `${F.nodes.length} resources, ${F.edges.length} links.${note}`;
     items.push({ t: "text", x: G.LEFT, y: ly + 24, size: 10, anchor: "start", fill: "#5d6680", text: counts });
     // Credit, bottom right: where the figure was generated, with the date.
     const host = D.site?.host || "neuroschema.org";
@@ -534,7 +521,7 @@
   const download = (blob, ext) => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `neuroschema-ecosystem${state.view === "bbqs" ? "-bbqs" : ""}.${ext}`;
+    a.download = `neuroschema-ecosystem.${ext}`;
     document.body.append(a);
     a.click();
     a.remove();
