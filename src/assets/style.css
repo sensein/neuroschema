@@ -231,7 +231,62 @@ pre code { background: none; padding: 0; }
 .hero-art .pulses line { stroke-dasharray: 18 100; stroke-dashoffset: 118; animation: pulse 6s linear infinite; }
 @keyframes pulse { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-art .pulses { display: none; } }
-.hero-inner { position: relative; }
+/* Hero: the real ecosystem graph (same grid as /ecosystem/), folded into an L around the text: its top row starts
+   beside the short headline (about 480px into the 1200px wrap), its narrower bottom row sits right of the description. */
+.hero-eco-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.hero-eco-fig { position: absolute; right: 1.5vw; top: 90px; bottom: 14px; width: calc(100vw - max((100vw - 1200px) / 2, 0px) - 496px - 1.5vw); display: flex; flex-direction: column; align-items: flex-end; }
+.hero-eco { display: block; width: 100%; height: auto; min-height: 0; flex: 0 1 auto; }
+/* Clicks: the graph sits above the text layer but only its drawn sections and the key take clicks, so the
+   headline, search box and buttons (which the L shape leaves clear) keep working. A node opens it on /ecosystem/. */
+.hero-eco a, .hero-eco-cap { pointer-events: auto; cursor: pointer; }
+.hero-eco .h-hit { fill: transparent; }
+.hero-eco a:hover .h-n circle { stroke: #fff; stroke-width: 3; }
+.hero-eco a:hover .h-n text { fill: #fff; }
+.hero-eco-cap i { font-style: normal; white-space: nowrap; margin-left: 10px; }
+.hero-eco-cap { margin-top: 8px; max-width: 440px; text-align: right; font-size: .76rem; line-height: 1.5; color: #9fb0d6; text-decoration: none; }
+.hero-eco-cap b { color: #dbe3f4; font-weight: 600; }
+.hero-eco-cap .k-go { color: #d6b26a; white-space: nowrap; }
+.hero-eco-cap:hover .k-go { text-decoration: underline; }
+.hero-eco-cap [class^="k-"]:not(.k-go) { display: inline-block; vertical-align: middle; margin: 0 5px 0 0; }
+.hero-eco-cap .k-dot { width: 8px; height: 8px; border-radius: 50%; background: #c9c26b; }
+.hero-eco-cap .k-ring { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #6cc6d9; box-sizing: border-box; }
+.hero-eco-cap .k-line { width: 16px; height: 2px; background: #9fb0d6; opacity: .7; }
+.hero-eco-cap .k-bridge { width: 16px; height: 3px; background: #e8836a; }
+@media (max-width: 1100px) {
+  .hero-eco-wrap { opacity: .35; z-index: 0; }
+  .hero-eco-fig { width: 96vw; }
+  .hero-eco a, .hero-eco-cap { pointer-events: none; }
+  .hero-eco-cap { display: none; }
+}
+.hero-eco .h-band { fill: #ffffff; opacity: .03; }
+.hero-eco .h-shared { fill: #d6b26a; opacity: .05; }
+.hero-eco .h-comm { font: 700 30px var(--font); opacity: .95; }
+.hero-eco .h-n text { font: 600 21px var(--font); fill: #e6ebf6; paint-order: stroke; stroke: #0c1735; stroke-width: 5px; stroke-linejoin: round; }
+.hero-eco path { fill: none; }
+.hero-eco .h-e { stroke-dasharray: 100; stroke-dashoffset: 100; animation: h-draw 2.6s ease-out var(--d, 0s) forwards; }
+/* After drawing in, the gray links flow: faint dashes drift slowly along them. */
+.hero-eco .s-within, .hero-eco .s-shared { animation: h-draw 2.6s ease-out var(--d, 0s) forwards, h-flow 14s linear calc(var(--d, 0s) + 2.8s) infinite; }
+@keyframes h-flow { from { stroke-dasharray: 1.4 1.2; stroke-dashoffset: 0; } to { stroke-dasharray: 1.4 1.2; stroke-dashoffset: -26; } }
+.hero-eco .s-shared, .hero-eco .s-within { stroke: #9fb0d6; }
+.hero-eco .s-shared { stroke-width: 1.3; --o: .3; }
+.hero-eco .s-within { stroke-width: 2; --o: .6; }
+.hero-eco .s-bridge { stroke: #e8836a; stroke-width: 3; --o: .9; }
+.hero-eco .h-e { opacity: var(--o); }
+@keyframes h-draw { to { stroke-dashoffset: 0; } }
+.hero-eco .h-n { opacity: 0; animation: h-in 1s ease-out forwards; }
+@keyframes h-in { from { opacity: 0; } to { opacity: .9; } }
+/* Subtle motion: a slow, soft glow on the hubs and an occasional faint pulse along a third of the bridges. */
+.hero-eco .h-hub { animation: h-in 1s ease-out forwards, h-glow 7s ease-in-out 4s infinite; }
+@keyframes h-glow { 0%, 100% { filter: drop-shadow(0 0 0 transparent); } 50% { filter: drop-shadow(0 0 4px var(--c)); } }
+.hero-eco .h-p { stroke: #f1d9a2; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 5 95; stroke-dashoffset: 100; opacity: 0; animation: h-pulse 11s linear infinite; }
+.hero-eco .h-p:not(:nth-child(3n + 1)) { display: none; }
+@keyframes h-pulse { 0% { stroke-dashoffset: 100; opacity: 0; } 10% { opacity: .55; } 80% { opacity: .55; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-eco .h-e { animation: none; stroke-dashoffset: 0; }
+  .hero-eco .h-n { animation: none; opacity: .95; }
+  .hero-eco .h-pulses { display: none; }
+}
+.hero-inner { position: relative; z-index: 0; }
 .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 600; color: var(--gold-ink); margin: 0 0 10px; }
 .hero .eyebrow { color: #d6b26a; }
 .hero h1 { color: #f7f4ec; max-width: 15ch; font-size: clamp(2.6rem, 6.4vw, 4.6rem); }
@@ -523,7 +578,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 }
 @media (max-width: 640px) {
   .hero { padding: 52px 0 36px; }
-  .hero-art { opacity: .45; }
+  .hero-art, .hero-eco-wrap { opacity: .45; }
   .logo img { height: 26px; }
   .stats, .grade-dist, .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .entry-head { grid-template-columns: minmax(0, 1fr); }

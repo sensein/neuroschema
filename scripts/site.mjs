@@ -7,7 +7,7 @@ import path from "node:path";
 import { RUBRIC, PENALTY, GRADES, RUBRIC_VERSION, FAIR_MAX, T, UPPER_ONTOLOGIES, adopters, imports as importsOf, reusedBy } from "./rubric.mjs";
 import { validateCatalog, KINDS } from "./validate-lib.mjs";
 import { trackedData, localData } from "./paths.mjs";
-import { loadEcosystemData, buildEcosystem, layoutEcosystem, ecosystemSvg, ecosystemSnapshot } from "./ecosystem.mjs";
+import { loadEcosystemData, buildEcosystem, layoutEcosystem, ecosystemSvg, ecosystemSnapshot, ecosystemHeroSvg } from "./ecosystem.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -538,7 +538,7 @@ function homePage() {
   const recent = [...catalog].filter((e) => ev(e.id)?.lastActivity && !top.includes(e)).sort((a, b) => ev(b.id).lastActivity.localeCompare(ev(a.id).lastActivity)).slice(0, 6);
   const body = `
 <section class="hero">
-  ${heroArt()}
+  ${eco ? ecosystemHeroSvg(eco) : heroArt()}
   <div class="wrap hero-inner">
     <p class="eyebrow">Neuroscience ontologies, schemas &amp; standards</p>
     <h1>The map of <em>neuroscience</em> ontologies &amp; schemas.</h1>

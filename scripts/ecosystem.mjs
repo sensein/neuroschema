@@ -170,6 +170,82 @@ function edgePath(a, b, i) {
 }
 
 // preview: a static picture (no focusable nodes), for use inside a link, e.g. on the home page.
+// The home page hero: the real graph in the same grid, drawn for the dark hero. Links draw themselves in from left
+// to right, nodes appear, then pulses run along the bridges between communities and the hubs glow. Decorative only.
+// It fills the free space around the hero's text, so the wide figure is folded into an L: the communities are split
+// into two rows, each laid out with the same grid (all layers as rows). The top row is wider and reaches left beside
+// the short headline; the bottom row is narrower and right-aligned, beside the description and search box.
+const HERO_TOP_SHARE = 0.63; // share of the communities' width in the top row
+export function ecosystemHeroSvg(g) {
+  const sub = { ...g, nodes: g.nodes.map((n) => ({ ...n })) };
+  const full = layoutEcosystem(sub);
+  let acc = 0, k = full.comms.length;
+  const target = (full.width - LEFT) * HERO_TOP_SHARE;
+  for (let i = 0; i < full.comms.length; i++) {
+    const w = full.colX[full.comms[i].id].w;
+    acc += w;
+    if (acc >= target) { k = acc - target > w / 2 ? i : i + 1; break; }
+  }
+  const groups = [full.comms.slice(0, k), full.comms.slice(k)].filter((x) => x.length);
+  const parts = [];
+  let yOff = 0;
+  for (const grp of groups) {
+    const ids = new Set(grp.map((c) => c.id));
+    const part = { ...g, nodes: sub.nodes.filter((n) => ids.has(n.home)), communities: g.communities.filter((c) => ids.has(c.id)) };
+    const Lg = layoutEcosystem(part);
+    parts.push({ L: Lg, yOff, nodes: part.nodes });
+    yOff += Lg.height + 10;
+  }
+  const width = Math.max(...parts.map((p) => p.L.width));
+  // Right-align every row (the bottom one is narrower), then move its nodes into place.
+  for (const p of parts) {
+    p.dx = width - p.L.width;
+    for (const n of p.nodes) { n.x += p.dx; n.y += p.yOff; }
+  }
+  const L = { width, height: yOff - 10 };
+  const byId = new Map(sub.nodes.map((n) => [n.id, n]));
+  const color = Object.fromEntries(g.communities.map((c) => [c.id, c.color]));
+  const deg = new Map();
+  for (const e of g.edges) for (const x of [e.s, e.t]) deg.set(x, (deg.get(x) || 0) + 1);
+  const delay = (x) => ((x / L.width) * 2.4).toFixed(2); // left-to-right sweep
+  const order = { shared: 0, within: 1, bridge: 2 };
+  const edges = [...g.edges].sort((a, b) => order[a.scope] - order[b.scope]);
+  const links = edges
+    .map((e) => {
+      const a = byId.get(e.s), b = byId.get(e.t);
+      return `<path class="h-e s-${e.scope}" d="${edgePath(a, b, e.i)}" pathLength="100" style="--d:${delay(Math.min(a.x, b.x))}s"/>`;
+    })
+    .join("");
+  const pulses = edges
+    .filter((e) => e.scope === "bridge")
+    .map((e, i) => `<path class="h-p" d="${edgePath(byId.get(e.s), byId.get(e.t), e.i)}" pathLength="100" style="animation-delay:${(3 + ((i * 1.37) % 9)).toFixed(2)}s"/>`)
+    .join("");
+  const nodes = sub.nodes
+    .map((n) => {
+      const d = deg.get(n.id) || 0;
+      const r = (5 + Math.min(d, 20) * 0.4).toFixed(1);
+      const c = color[n.home] || "#b9c6e4";
+      const hub = d >= 10 ? " h-hub" : "";
+      const shape = n.entry ? `fill="${c}"` : `fill="#0b1633" stroke="${c}" stroke-width="2.4"`;
+      return `<a href="/ecosystem/?focus=${encodeURIComponent(n.id)}" tabindex="-1"><g class="h-n${hub}" transform="translate(${n.x} ${n.y})" style="animation-delay:${(Number(delay(n.x)) + 0.3).toFixed(2)}s${hub ? `;--c:${c}` : ""}"><circle r="${r}" ${shape}/><text y="${(Number(r) + 20).toFixed(0)}" text-anchor="middle">${esc(short(n.label, 9))}</text></g></a>`;
+    })
+    .join("");
+  // The figure's frame, as on /ecosystem/: layer bands, the shared-infrastructure columns and the community names.
+  // hits: a transparent area per row, so a click anywhere on a section opens /ecosystem/.
+  let bands = "", shared = "", heads = "", hits = "";
+  for (const { L: P, yOff: dy, dx } of parts) {
+    hits += `<rect class="h-hit" x="${LEFT - 14 + dx}" y="${TOP - 46 + dy}" width="${P.width - LEFT + 14}" height="${P.height - TOP + 46}"/>`;
+    bands += g.layers.map((l, i) => (i % 2 === 0 ? `<rect class="h-band" x="${LEFT - 6 + dx}" y="${P.rowY[l.id].y + dy}" width="${P.width - LEFT}" height="${P.rowY[l.id].h}"/>` : "")).join("");
+    shared += P.comms.filter((c) => c.crossCutting).map((c) => `<rect class="h-shared" x="${P.colX[c.id].x + dx}" y="${TOP - 40 + dy}" width="${P.colX[c.id].w}" height="${P.height - TOP + 34}"/>`).join("");
+    heads += P.comms.map((c) => `<text class="h-comm" x="${P.colX[c.id].x + P.colX[c.id].w / 2 + dx}" y="${TOP - 18 + dy}" text-anchor="middle" fill="${esc(c.color)}">${esc(c.label)}</text>`).join("");
+  }
+  // The whole graph at once; the layer-label margin is left out.
+  const x0 = LEFT - 14, w = L.width - x0, y0 = TOP - 46, h = L.height - y0;
+  // A short key under the figure: how the picture maps to the data.
+  const caption = `<a class="hero-eco-cap" href="/ecosystem/"><b>How standards connect.</b> Rows are layers, columns are communities.<br><i><span class="k-dot"></span>in the catalog</i> <i><span class="k-ring"></span>BBQS paper only</i> <i><span class="k-line"></span>link</i> <i><span class="k-bridge"></span>bridge</i> <i class="k-go">Explore →</i></a>`;
+  return `<div class="hero-eco-wrap"><div class="hero-eco-fig"><svg class="hero-eco" preserveAspectRatio="xMaxYMin meet" viewBox="${x0} ${y0} ${w} ${h}" style="aspect-ratio:${w} / ${h}" focusable="false" aria-hidden="true"><a href="/ecosystem/" tabindex="-1"><g class="h-hits">${hits}</g><g class="h-frame">${shared}${bands}${heads}</g><g class="h-links">${links}</g><g class="h-pulses">${pulses}</g></a><g class="h-nodes">${nodes}</g></svg>${caption}</div></div>`;
+}
+
 // A picture of part of the graph, for answers in the chat: one resource and everything linked to it (focus), or the
 // whole graph (no focus). Same grid and styling as /ecosystem/; only the layers and communities in use are drawn.
 export function ecosystemSnapshot(g, focus = null) {
