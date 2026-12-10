@@ -2,7 +2,7 @@
 
 A curated catalog of neuroscience ontologies, schemas, vocabularies and data standards. Every entry is evaluated automatically against the FAIR principles, maintenance and community adoption, with a progressive inactivity penalty. Each run records the exact version evaluated and keeps full provenance. The site is served by a FastAPI backend (JSON API + MCP server) and a web server that renders the same page templates as the static build; the evaluation pipeline is Node. The same backend and UI code runs SchemaScope.
 
-<img width="1508" height="847" alt="Screenshot 2026-10-26 at 4 45 05 PM" src="https://github.com/user-attachments/assets/87855255-1a5a-4bf9-b9b8-ea2ccb0c64c0" />
+<img width="1506" height="811" alt="image" src="https://github.com/user-attachments/assets/a16fe6cf-d4b2-4219-af9d-b1e373b77e8f" />
 
 
 ## Manuscript
