@@ -8,6 +8,7 @@ import { RUBRIC, PENALTY, GRADES, RUBRIC_VERSION, FAIR_MAX, T, UPPER_ONTOLOGIES,
 import { validateCatalog, KINDS } from "./validate-lib.mjs";
 import { trackedData, localData } from "./paths.mjs";
 import { loadEcosystemData, buildEcosystem, layoutEcosystem, ecosystemSvg, ecosystemSnapshot, ecosystemHeroSvg } from "./ecosystem.mjs";
+import { contributorIndex } from "./contributors-lib.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -260,6 +261,34 @@ const webPage = (type, pathname, name, description, extra = {}) => ({
   ...extra,
 });
 
+// ---------- contributors (people credited for adding or updating entries; scripts/contributors-lib.mjs) ----------
+const personSlug = (p) => (p.github ? p.github.toLowerCase() : p.orcid ? `orcid-${p.orcid}` : String(p.name).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""));
+const personName = (p) => p.name || `@${p.github}`;
+const avatarUrl = (p, size = 80) => (p.github ? `https://github.com/${encodeURIComponent(p.github)}.png?size=${size}` : null);
+const initials = (p) => personName(p).replace(/^@/, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+const avatar = (p, size = 40) =>
+  avatarUrl(p) ? `<img class="avatar" src="${attr(avatarUrl(p, size * 2))}" alt="" width="${size}" height="${size}" loading="lazy">` : `<span class="avatar avatar-initials" style="width:${size}px;height:${size}px" aria-hidden="true">${esc(initials(p))}</span>`;
+const ORCID_ICON = '<svg class="orcid-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#a6ce39"/><path fill="#fff" d="M7.6 17.4H6.1V7.1h1.5zM6.85 5.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2M9.7 7.1h4c3.8 0 5.5 2.7 5.5 5.15 0 2.67-2.08 5.15-5.48 5.15H9.7zm1.5 8.95h2.4c3.4 0 4.18-2.58 4.18-3.8 0-1.98-1.27-3.8-4.06-3.8H11.2z"/></svg>';
+const orcidLink = (p) => (p.orcid ? `<a class="orcid" href="https://orcid.org/${attr(p.orcid)}" rel="noopener" title="ORCID ${attr(p.orcid)}">${ORCID_ICON}<span class="sr-only">ORCID ${esc(p.orcid)}</span></a>` : "");
+// One row per person on an entry, oldest credit first (an "added" and an "updated" credit become one person).
+const uniqPeople = (list) => contributorIndex([{ id: "_", contributors: list }]);
+const personLd = (p) => ({
+  "@type": "Person",
+  name: personName(p).replace(/^@/, ""),
+  url: abs(`/contributors/#${personSlug(p)}`),
+  sameAs: [p.github && `https://github.com/${p.github}`, p.orcid && `https://orcid.org/${p.orcid}`].filter(Boolean),
+  ...(p.orcid ? { identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: p.orcid } } : {}),
+});
+const ghRef = (c) => (config.repository && (c.pr || c.issue) ? ` · <a href="${attr(`${config.repository}/${c.pr ? "pull" : "issues"}/${c.pr || c.issue}`)}" rel="noopener">#${c.pr || c.issue}</a>` : "");
+
+function creditPanel(e) {
+  const list = e.contributors || [];
+  const items = list.length
+    ? `<ul class="credits">${list.map((c) => `<li>${avatar(c, 32)}<span><a href="/contributors/#${attr(personSlug(c))}"><b>${esc(personName(c))}</b></a>${orcidLink(c)}<small class="muted">${esc(c.role === "updated" ? "Updated" : "Added")}${c.date ? ` ${esc(fmtDate(c.date))}` : ""}${ghRef(c)}</small></span></li>`).join("")}</ul>`
+    : `<p class="small muted">Not credited yet.</p>`;
+  return `<div class="panel" id="contributors"><h2>Contributors</h2>${items}<p class="small muted">Credited for this catalog record. <a href="/submit/?update=${attr(e.id)}">Improve it</a> to be credited too.</p></div>`;
+}
+
 function datasetLd(e) {
   const r = ev(e.id);
   const lic = licenseOf(e);
@@ -276,6 +305,8 @@ function datasetLd(e) {
     isAccessibleForFree: true,
     keywords: [...(e.tags || []), catById[e.category].name, "neuroscience"],
     ...(e.maintainer ? { creator: { "@type": "Organization", name: e.maintainer } } : {}),
+    // People who added or updated this catalog record (not the resource's own authors).
+    ...(e.contributors?.length ? { contributor: uniqPeople(e.contributors).map(personLd) } : {}),
     ...(versionLabel(r) ? { version: versionLabel(r) } : {}),
     ...(r?.lastActivity ? { dateModified: r.lastActivity } : {}),
     encodingFormat: e.formats,
@@ -383,7 +414,7 @@ ${gtmBody}
       <a class="nav-find" href="/recommend/"${pathname.startsWith("/recommend/") ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Find a resource</a>
       ${nav("/evaluation/", "Evaluation")}
       ${nav("/mcp-docs/", "Use with AI")}
-      ${group("About", [["/about/", "About", "What this is, who runs it and how"], ["/roadmap/", "Roadmap", "What's available and what's next"], ["/contact/", "Contact", "Questions, corrections and partnerships"]], SIS ? `<a class="nav-ext" href="${attr(SIS.url)}"><b>Other domains ↗</b><small>Ontologies for every other domain, on ${esc(SIS.name)}</small></a>` : "")}
+      ${group("About", [["/about/", "About", "What this is, who runs it and how"], ["/contributors/", "Contributors", "Who added and updated each resource"], ["/roadmap/", "Roadmap", "What's available and what's next"], ["/contact/", "Contact", "Questions, corrections and partnerships"]], SIS ? `<a class="nav-ext" href="${attr(SIS.url)}"><b>Other domains ↗</b><small>Ontologies for every other domain, on ${esc(SIS.name)}</small></a>` : "")}
       <a class="nav-submit" href="/submit/"${pathname.startsWith("/submit/") ? ' aria-current="page"' : ""}>Submit</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -417,12 +448,14 @@ ${body}
         <a href="/catalog.jsonld">DCAT JSON-LD</a></div>
         <div><h2>Community</h2>
         <a href="/submit/">Submit a resource</a>
+        <a href="/contributors/">Contributors</a>
         <a href="/roadmap/">Roadmap</a>
         ${config.repository ? `<a href="${attr(config.repository)}">GitHub</a>` : ""}
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a></div>
       </nav>
     </div>
+    ${footerPeople()}
     <div class="footer-bottom">
       <div class="footer-legal">
         <span>© ${new Date().getFullYear()} ${esc(config.brand || config.name || "")}</span>
@@ -988,6 +1021,7 @@ function entryPage(e) {
       <h2>At a glance</h2>
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
     </div>
+    ${creditPanel(e)}
     <div class="panel">
       <h2>Machine-readable</h2>
       <p class="small"><a href="/o/${attr(e.id)}/entry.json"><code>/o/${esc(e.id)}/entry.json</code></a></p>
@@ -1285,6 +1319,21 @@ function submitPage() {
       </template>
     </fieldset>
     <label>Tags <small class="muted">comma-separated</small><input name="tags" placeholder="brain regions, mouse"></label>
+    <fieldset class="usedby credit">
+      <legend>Credit <small class="muted">shown on the resource's page and on <a href="/contributors/">Contributors</a></small></legend>
+      <p class="small muted">You're credited with your GitHub account. Add your ORCID iD and anyone who helped, if you like.</p>
+      <label class="credit-orcid">Your ORCID iD <small class="muted">optional</small><input name="orcid" placeholder="0000-0002-1825-0097" autocomplete="off" inputmode="text"></label>
+      <div class="usedby-rows" data-credit></div>
+      <button type="button" class="btn-ghost btn-sm" data-credit-add>+ Add a co-contributor</button>
+      <template data-credit-row>
+        <div class="usedby-row">
+          <label>Name<input data-f="name" placeholder="e.g. Jane Doe" autocomplete="off"></label>
+          <label>GitHub login<input data-f="github" placeholder="optional" autocomplete="off"></label>
+          <label class="usedby-note">ORCID iD <small class="muted">optional</small><input data-f="orcid" placeholder="0000-0000-0000-0000" autocomplete="off"></label>
+          <button type="button" class="usedby-remove" data-credit-remove aria-label="Remove this person" title="Remove">×</button>
+        </div>
+      </template>
+    </fieldset>
     <label>Anything else reviewers should know?<textarea name="notes" rows="2"></textarea></label>
     <p class="form-errors" id="form-errors" role="alert" hidden></p>
     <div class="form-actions">
@@ -1401,6 +1450,103 @@ function contactPage() {
 </section>`;
   const description = `Contact the NeuroSchema maintainer, and the people who have contributed to it on GitHub.`;
   return page({ title: "Contact", pathname: "/contact/", body, description, graph: [webPage("ContactPage", "/contact/", "Contact NeuroSchema", description), breadcrumbs(trail)] });
+}
+
+// People credited on catalog entries, with what each added and updated (issue #10).
+const people = () => {
+  const byId = new Map(catalog.map((e) => [e.id, e]));
+  return contributorIndex(catalog)
+    .map((p) => {
+      const added = p.added.map((id) => byId.get(id));
+      const scores = added.map((e) => ev(e.id)?.score).filter((s) => s != null);
+      return {
+        ...p,
+        slug: personSlug(p),
+        categories: [...new Set([...p.added, ...p.updated].map((id) => byId.get(id).category))],
+        kinds: [...new Set(added.map((e) => e.kind))],
+        avgScore: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null,
+      };
+    })
+    .sort((a, b) => b.added.length + b.updated.length - (a.added.length + a.updated.length) || personName(a).localeCompare(personName(b)));
+};
+const peopleJson = () =>
+  people().map((p) => ({
+    github: p.github || null, name: p.name || null, orcid: p.orcid || null, profile: abs(`/contributors/#${p.slug}`),
+    added: p.added, updated: p.updated, categories: p.categories, averageScoreOfAdded: p.avgScore, firstContribution: p.first, latestContribution: p.last,
+  }));
+
+// Footer: the people credited on the catalog, as a row of faces linking to /contributors/ (same on every page).
+let footerPeopleHtml;
+function footerPeople() {
+  if (footerPeopleHtml != null) return footerPeopleHtml;
+  const ps = people();
+  const shown = ps.slice(0, 16);
+  footerPeopleHtml = ps.length
+    ? `<div class="footer-people"><span>Catalog contributors</span><ul>${shown.map((p) => `<li><a href="/contributors/#${attr(p.slug)}" title="${attr(`${personName(p)}: ${p.added.length} added, ${p.updated.length} updated`)}">${avatar(p, 30)}<span class="sr-only">${esc(personName(p))}</span></a></li>`).join("")}</ul><a href="/contributors/">${ps.length > shown.length ? `+${ps.length - shown.length} more · ` : ""}See all contributors →</a></div>`
+    : "";
+  return footerPeopleHtml;
+}
+
+function contributorsPage() {
+  const trail = [["Home", "/"], ["Contributors", "/contributors/"]];
+  const ps = people();
+  const credited = catalog.filter((e) => e.contributors?.length).length;
+  const adds = ps.reduce((n, p) => n + p.added.length, 0);
+  const updates = ps.reduce((n, p) => n + p.updated.length, 0);
+  const byId = new Map(catalog.map((e) => [e.id, e]));
+  const chips = (ids) => ids.map((id) => byId.get(id)).sort((a, b) => (a.acronym || a.name).localeCompare(b.acronym || b.name)).map((e) => `<a class="chip chip-link" href="/o/${attr(e.id)}/">${esc(e.acronym || e.name)}</a>`).join("");
+  const list = (label, ids) => (ids.length ? `<div class="pc-list"><h3>${label} <span class="count">${ids.length}</span></h3>${ids.length > 14 ? `<details><summary>Show all ${ids.length}</summary><div class="chips">${chips(ids)}</div></details>` : `<div class="chips">${chips(ids)}</div>`}</div>` : "");
+  const stat = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
+  const cards = ps
+    .map(
+      (p) => `<article class="person-card" id="${attr(p.slug)}">
+    <header>${avatar(p, 56)}<div>
+      <h2>${esc(personName(p))}${orcidLink(p)}</h2>
+      <p class="small muted">${p.github ? `<a href="https://github.com/${attr(p.github)}" rel="noopener">@${esc(p.github)}</a>` : ""}${p.orcid ? `${p.github ? " · " : ""}<a href="https://orcid.org/${attr(p.orcid)}" rel="noopener">${esc(p.orcid)}</a>` : ""}${p.first ? `${p.github || p.orcid ? " · " : ""}Contributing since ${esc(fmtDate(p.first))}` : ""}</p>
+    </div></header>
+    <div class="pc-stats">${stat(p.added.length, `resource${p.added.length === 1 ? "" : "s"} added`)}${stat(p.updated.length, `update${p.updated.length === 1 ? "" : "s"}`)}${stat(p.categories.length, `categor${p.categories.length === 1 ? "y" : "ies"}`)}${stat(p.avgScore ?? "—", `<span title="Average NeuroSchema score of the resources they added">avg. score added</span>`)}</div>
+    ${p.categories.length ? `<p class="small pc-cats">${p.categories.map((c) => `<a href="/category/${attr(c)}/">${esc(catById[c].name)}</a>`).join(" · ")}</p>` : ""}
+    ${list("Added", p.added)}${list("Updated", p.updated)}
+  </article>`,
+    )
+    .join("");
+  const body = `
+<section class="page-head wrap">
+  ${crumbsHtml(trail)}
+  <h1>Contributors</h1>
+  <p class="lede">The people who added and keep improving the resources in NeuroSchema. Every addition and correction is credited to whoever made it.</p>
+</section>
+
+<section class="wrap section">
+  <div class="eval-summary eco-stats">
+    <div class="es"><span>Contributors</span><b>${ps.length}</b><small>people</small><p>Credited on at least one catalog entry.</p></div>
+    <div class="es"><span>Resources credited</span><b>${credited}</b><small>of ${catalog.length}</small><p>Entries that name who added them.</p></div>
+    <div class="es"><span>Additions</span><b>${adds}</b><small>resources added</small><p>New entries, from the form, a GitHub issue or a pull request.</p></div>
+    <div class="es"><span>Updates</span><b>${updates}</b><small>corrections</small><p>Improvements to existing entries: links, metadata, projects that use them.</p></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  ${ps.length ? `<div class="people-grid">${cards}</div>` : `<p class="muted">No credited contributions yet. Be the first: <a href="/submit/">submit a resource</a>.</p>`}
+</section>
+
+<section class="wrap section">
+  <h2>How to get credited</h2>
+  <div class="credit-ways">
+    <div class="panel"><h3>Submission form</h3><p class="small">Sign in with GitHub on <a href="/submit/">Submit</a>. You're credited automatically. Add your ORCID iD and any co-contributors in the form.</p></div>
+    <div class="panel"><h3>GitHub issue</h3><p class="small">Open the ${issueUrl ? `<a href="${attr(issueUrl)}" rel="noopener">issue form</a>` : "issue form"}. When the bot turns it into a pull request, the issue author, and anyone listed under "Other contributors", is credited.</p></div>
+    <div class="panel"><h3>Pull request</h3><p class="small">Edit <code>data/catalog.json</code> directly. The PR's checks show the credit, and it is added to the entries you changed when the PR is merged. Add <code>"contributors": [{ "github": "you", "orcid": "…" }]</code> yourself to include your ORCID iD.</p></div>
+  </div>
+  <p class="small muted">Credits are part of each entry (<code>contributors</code> in <a href="/catalog.schema.json">catalog.schema.json</a>) and are published in <a href="/contributors.json"><code>/contributors.json</code></a> and in each resource's JSON-LD. Contributors to the site's code are listed on the <a href="/contact/#contributors">contact page</a>.</p>
+</section>`;
+  const description = `${ps.length} people credited for adding and updating ${credited} neuroscience ontologies, schemas and standards in NeuroSchema, with what each contributed.`;
+  return page({
+    title: "Contributors",
+    pathname: "/contributors/",
+    body,
+    description,
+    graph: [webPage("CollectionPage", "/contributors/", "NeuroSchema contributors", description, { mainEntity: { "@type": "ItemList", itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: personLd(p) })) } }), breadcrumbs(trail)],
+  });
 }
 
 function aboutPage() {
@@ -2260,6 +2406,8 @@ put("api-docs/index.html", () => apiDocsPage("api"));
 put("mcp-docs/index.html", () => apiDocsPage("mcp"));
 put("about/index.html", () => aboutPage());
 put("contact/index.html", () => contactPage());
+put("contributors/index.html", () => contributorsPage());
+put("contributors.json", () => JSON.stringify({ name: "NeuroSchema contributors", url: abs("/contributors/"), contributors: peopleJson() }, null, 2));
 // NeuroSchema shares SchemaScope's development plan, so /roadmap/ redirects there.
 const ROADMAP_URL = "https://schemascope.org/roadmap/";
 put("roadmap/index.html", () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Roadmap · NeuroSchema</title><meta name="robots" content="noindex"><link rel="canonical" href="${ROADMAP_URL}"><meta http-equiv="refresh" content="0; url=${ROADMAP_URL}"></head><body><p>NeuroSchema's roadmap is shared with SchemaScope: <a href="${ROADMAP_URL}">schemascope.org/roadmap</a>.</p></body></html>`);

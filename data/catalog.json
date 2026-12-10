@@ -54,6 +54,21 @@
       "anatomy",
       "cross-species",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -85,6 +100,14 @@
     "tags": [
       "anatomy",
       "human"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -123,7 +146,15 @@
       "brain regions",
       "mouse"
     ],
-    "download": "https://raw.githubusercontent.com/brain-bican/mouse_brain_atlas_ontology/main/mbao.owl"
+    "download": "https://raw.githubusercontent.com/brain-bican/mouse_brain_atlas_ontology/main/mbao.owl",
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
+    ]
   },
   {
     "id": "dmba",
@@ -157,7 +188,15 @@
       "development",
       "mouse"
     ],
-    "download": "https://raw.githubusercontent.com/brain-bican/developing_mouse_brain_atlas_ontology/main/dmbao.owl"
+    "download": "https://raw.githubusercontent.com/brain-bican/developing_mouse_brain_atlas_ontology/main/dmbao.owl",
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
+    ]
   },
   {
     "id": "hba",
@@ -190,7 +229,15 @@
       "brain regions",
       "human"
     ],
-    "download": "https://raw.githubusercontent.com/brain-bican/human_brain_atlas_ontology/main/hbao.owl"
+    "download": "https://raw.githubusercontent.com/brain-bican/human_brain_atlas_ontology/main/hbao.owl",
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
+    ]
   },
   {
     "id": "dhba",
@@ -224,7 +271,15 @@
       "development",
       "human"
     ],
-    "download": "https://raw.githubusercontent.com/brain-bican/developing_human_brain_atlas_ontology/main/dhbao.owl"
+    "download": "https://raw.githubusercontent.com/brain-bican/developing_human_brain_atlas_ontology/main/dhbao.owl",
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
+    ]
   },
   {
     "id": "neuronames",
@@ -263,6 +318,14 @@
       "brain regions",
       "nomenclature",
       "primate"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -298,6 +361,14 @@
       "anatomy",
       "zebrafish",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -346,6 +417,14 @@
       "drosophila",
       "connectomics",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -382,6 +461,14 @@
       "neurons",
       "c. elegans",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -423,6 +510,14 @@
       "reference space",
       "mouse",
       "registration"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -459,6 +554,14 @@
       "reference space",
       "rat",
       "MRI"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -495,6 +598,14 @@
       "parcellation",
       "human",
       "cytoarchitecture"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -553,6 +664,21 @@
       "neurons",
       "glia",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -590,6 +716,14 @@
       "cell types",
       "transcriptomics",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -626,6 +760,14 @@
     "tags": [
       "neuron types",
       "phenotypes"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -663,6 +805,14 @@
         "url": "https://github.com/brain-bican/taxonomy-development-tools",
         "note": "Build and edit Cell Annotation Schema taxonomies"
       }
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -698,6 +848,14 @@
       "cell types",
       "nomenclature",
       "taxonomy"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -726,6 +884,14 @@
     "tags": [
       "behavior",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -768,6 +934,21 @@
       "cognition",
       "tasks",
       "fMRI"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -809,6 +990,21 @@
       "paradigms",
       "tasks",
       "neuroimaging"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -837,6 +1033,14 @@
       "cognition",
       "mental processes",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -865,6 +1069,14 @@
       "emotion",
       "affect",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -893,6 +1105,14 @@
       "psychiatry",
       "mental disorders",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -936,6 +1156,14 @@
       "disease",
       "neurology",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -978,6 +1206,14 @@
       "clinical",
       "rare disease",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1011,6 +1247,14 @@
       "alzheimer's",
       "neurodegeneration",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1034,6 +1278,14 @@
     "tags": [
       "neurology",
       "disease"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1058,6 +1310,14 @@
       "epilepsy",
       "seizure",
       "EEG"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1081,6 +1341,14 @@
     "tags": [
       "parkinson's",
       "neurodegeneration"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1124,6 +1392,14 @@
       "synapse",
       "function",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1157,6 +1433,14 @@
       "synapse",
       "genes",
       "annotation"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1194,6 +1478,14 @@
       "neurotransmitters",
       "drugs",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1375,6 +1667,21 @@
         "url": "https://github.com/bids-standard/pybids",
         "note": "Python library for querying BIDS datasets"
       }
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -1419,6 +1726,14 @@
       "fMRI",
       "results",
       "RDF"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1464,6 +1779,14 @@
       "events",
       "EEG",
       "annotation"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1489,6 +1812,14 @@
       "ERP",
       "EEG",
       "MEG"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1578,6 +1909,21 @@
         "url": "https://github.com/NeurodataWithoutBorders/nwbinspector",
         "note": "Best-practice checks, used by DANDI on upload"
       }
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -1615,6 +1961,14 @@
     "tags": [
       "metadata",
       "electrophysiology"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1658,6 +2012,14 @@
       "models",
       "simulation",
       "networks"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1682,6 +2044,14 @@
     "tags": [
       "models",
       "annotation"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1715,6 +2085,14 @@
       "knowledge graph",
       "atlases",
       "JSON-LD"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1819,6 +2197,14 @@
         "url": "https://github.com/brain-bican/bkbit",
         "note": "Brain Knowledge Base Interaction Toolkit: Pydantic models, validation and JSON-LD conversion (pip install bkbit)"
       }
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1898,6 +2284,14 @@
         "url": "https://github.com/dandi/dandi-cli",
         "note": "Command-line client that validates uploads against the schema"
       }
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1929,6 +2323,14 @@
       "questionnaires",
       "assessments",
       "JSON-LD"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1960,6 +2362,14 @@
       "SHACL",
       "knowledge graph",
       "provenance"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1990,6 +2400,14 @@
     "tags": [
       "peripheral nervous system",
       "dataset structure"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2032,6 +2450,14 @@
     "tags": [
       "neuroscience",
       "umbrella"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2067,6 +2493,14 @@
     "tags": [
       "term registry",
       "identifiers"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2094,6 +2528,14 @@
     "tags": [
       "connectivity",
       "brain regions"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2120,6 +2562,14 @@
       "primate",
       "Allen",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2146,6 +2596,14 @@
       "cross-species",
       "harmonization",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2169,6 +2627,14 @@
     "tags": [
       "spinal cord",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2202,6 +2668,14 @@
     "tags": [
       "application ontology",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2226,6 +2700,14 @@
       "techniques",
       "methods",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2258,6 +2740,14 @@
       "metadata",
       "curation",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2284,6 +2774,14 @@
       "addiction",
       "behavior",
       "psychiatry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2352,6 +2850,15 @@
       "PET",
       "file format",
       "volumetric images"
+    ],
+    "contributors": [
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "added",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -2379,6 +2886,15 @@
       "psychology",
       "schema.org",
       "data organization"
+    ],
+    "contributors": [
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "added",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -2417,6 +2933,15 @@
         "name": "Neo",
         "url": "https://github.com/NeuralEnsemble/python-neo/blob/master/neo/io/nixio.py",
         "note": "NixIO reads and writes NIX files"
+      }
+    ],
+    "contributors": [
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "added",
+        "date": "2026-10-27",
+        "pr": 3
       }
     ]
   },
@@ -2475,6 +3000,15 @@
       "federated search",
       "BIDS",
       "SNOMED CT"
+    ],
+    "contributors": [
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "added",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -2507,6 +3041,15 @@
       "electrophysiology",
       "behavior",
       "BIDS-inspired"
+    ],
+    "contributors": [
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "added",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   }
 ]

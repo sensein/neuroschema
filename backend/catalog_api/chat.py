@@ -251,6 +251,37 @@ async def stream(messages: list[dict], user_id: int | None = None, chat_id: str 
             yield ev(type="chat", id=chat_id, title=c["title"], new=True)
         else:
             yield ev(type="chat", id=chat_id, new=False)
+    # Credit questions ("who added NIfTI?", "what has Yaroslav contributed?", "who are the contributors?") are answered
+    # from the entries' contributor records, exactly, with or without the model: there is nothing for it to add.
+    from . import contributors
+    from .contributors import public as _public
+
+    cq = await contributors.question(question, users[:-1])
+    if cq:
+        a = await contributors.answer(cq)
+        items = await store.summaries(a["ids"])
+        for x in items:
+            x["why"] = a.get("why", {}).get(x["id"], []) + [f"Grade {x['grade']} ({x['score']}/100)" if x.get("grade") else "Not evaluated yet"]
+        credits = {"mode": cq["mode"], "people": [_public(p) for p in a["people"]], **({"resource": a["resource"]} if a.get("resource") else {})}
+        filters_ = {"contributors": cq["mode"]}
+        yield ev(type="filters", filters=filters_, relaxed=[], words=[])
+        yield ev(type="results", items=items)
+        yield ev(type="contributors", credits=credits)
+        yield ev(type="token", text=a["text"])
+        lid = None
+        if log:
+            from . import chatlog
+
+            lid = await chatlog.log_turn(session, question, filters_, [x["id"] for x in items], a["text"], None)
+            yield ev(type="log", id=lid)
+        if user_id and chat_id:
+            from . import chats
+
+            await chats.add_turn(chat_id, question, a["text"], {"items": items, "filters": filters_, "relaxed": [], "words": [], "model": None,
+                                                              "logId": lid, "credits": credits})
+        yield ev(type="done", model=None)
+        return
+
     filters = await parse(question, users[:-1])
     sort = filters.pop("sort", None) or sort
     if filters.pop("overview", False):

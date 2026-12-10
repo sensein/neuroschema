@@ -1,0 +1,60 @@
+name: Credit contributors
+
+# When a pull request that edits data/catalog.json directly is merged, credit its author on the entries it added or
+# changed ("contributors"), through a small follow-up pull request. Submissions made through the issue form are
+# credited when their PR is created (submission.yml), so their branches are skipped here.
+#
+# Security: pull_request_target runs this workflow from the base branch. It never checks out or runs the PR's code;
+# it only reads data/catalog.json from the merge commit.
+
+on:
+  pull_request_target:
+    types: [closed]
+    paths: [data/catalog.json]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  credit:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.user.type != 'Bot' &&
+      !startsWith(github.event.pull_request.head.ref, 'submission/') &&
+      !startsWith(github.event.pull_request.head.ref, 'credit/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Credit the author
+        id: credit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_DATE: ${{ github.event.pull_request.merged_at }}
+          MERGE: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          export PR_AUTHOR_NAME="$(gh api "users/$PR_AUTHOR" --jq '.name // ""' 2>/dev/null || true)"
+          node scripts/credit-pr.mjs apply "$MERGE^1" "$MERGE"
+          node scripts/validate.mjs
+
+      - name: Open the credit pull request
+        if: steps.credit.outputs.summary
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: credit/pr-${{ github.event.pull_request.number }}
+          commit-message: "${{ steps.credit.outputs.summary }}"
+          title: "${{ steps.credit.outputs.summary }}"
+          body: |
+            Credits @${{ github.event.pull_request.user.login }} on the entries #${{ github.event.pull_request.number }} added or changed, so they show on each resource's page and on /contributors/.
+          labels: credit
+          add-paths: data/catalog.json

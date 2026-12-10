@@ -298,6 +298,40 @@ async def get_connections(resource: str, kind: Optional[str] = Query(None, descr
     return r
 
 
+@api.get("/api/contributors", tags=["Catalog"], summary="Contributors")
+async def get_contributors():
+    """Everyone credited for adding or updating catalog entries, most contributions first: GitHub login, name, ORCID
+    iD, the ids they `added` and `updated`, their categories, first and latest contribution, and the average score
+    of what they added. The same data as /contributors/ on the site."""
+    from . import contributors
+
+    return await contributors.summary()
+
+
+@api.get("/api/contributors/{person}", tags=["Catalog"], summary="One contributor")
+async def get_contributor(person: str):
+    """One person by GitHub login, ORCID iD or name, with the resources they added and updated (label, kind,
+    category, score and grade)."""
+    from . import contributors
+
+    p = await contributors.person(person)
+    if p is None:
+        raise HTTPException(404, "No contributor by that login, ORCID iD or name")
+    return p
+
+
+@api.get("/api/entries/{entry_id}/contributors", tags=["Catalog"], summary="Contributors of a resource")
+async def get_entry_contributors(entry_id: str):
+    """Who added and updated one resource's catalog record (id, acronym or name), oldest credit first, with the date
+    and the GitHub issue or pull request it came from, and who maintains the resource itself."""
+    from . import contributors
+
+    r = await contributors.of_resource(entry_id)
+    if r is None:
+        raise HTTPException(404, "Entry not found")
+    return r
+
+
 class ChatMessage(BaseModel):
     role: str = Field(pattern="^(user|assistant)$")
     content: str = Field(max_length=2000)

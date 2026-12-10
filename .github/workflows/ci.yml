@@ -69,10 +69,19 @@ jobs:
           node scripts/evaluate.mjs
           node scripts/score-report.mjs > evaluation.md
 
+      # Direct pull requests (not from the issue form, whose bot PRs already credit the issue author): say how the
+      # author is credited. The Credit contributors workflow adds the credit when the PR is merged.
+      - name: Contributor credit
+        if: github.event_name == 'pull_request' && steps.changed.outputs.ids != '' && !startsWith(github.head_ref, 'submission/') && !startsWith(github.head_ref, 'credit/')
+        continue-on-error: true
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node scripts/credit-pr.mjs check "origin/${{ github.base_ref }}" > credit.md
+
       - name: Write summary
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         run: |
-          { cat validation.md 2>/dev/null || echo "### ✅ Catalog validation passed"; echo; cat evaluation.md 2>/dev/null || true; } > comment.md
+          { cat validation.md 2>/dev/null || echo "### ✅ Catalog validation passed"; echo; cat evaluation.md 2>/dev/null || true; echo; cat credit.md 2>/dev/null || true; } > comment.md
           cat comment.md >> "$GITHUB_STEP_SUMMARY"
 
       # Comments need write access, which PRs from forks don't get; the job summary above always works.

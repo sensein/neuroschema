@@ -204,8 +204,11 @@ OPS: dict[tuple[str, str], dict] = {
     ("post", "/api/submissions"): {
         "d": "Proposes a new resource for the catalog, or a correction to an existing one. The submission is recorded with "
              "your GitHub identity, so you are credited.\n\n"
+             "You are added as the entry's first contributor. To credit others, or to show your ORCID iD, give "
+             "`entry.contributors` as a list of `{\"github\", \"name\", \"orcid\"}` (each needs a GitHub login or a name); "
+             "they appear on the resource's page and on `/contributors/` once the entry is merged.\n\n"
              "The entry is checked first (a name, a description of at least 40 characters, a homepage or repository, valid "
-             "links). **Returns** a pre-filled GitHub issue link (`issueUrl`): open it to finish the submission; maintainers "
+             "links and ORCID iDs). **Returns** a pre-filled GitHub issue link (`issueUrl`): open it to finish the submission; maintainers "
              "review it there before it joins the catalog. Most people use the form at `/submit/` instead.",
     },
     # ---------- Admin ----------

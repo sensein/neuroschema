@@ -97,7 +97,27 @@ output. CI then:
 1. rejects the PR if it changes generated score files;
 2. validates the catalog and builds the site;
 3. for changed entries, checks links, DOIs and OLS ids and posts a score preview as a PR
-   comment (fork PRs get it in the job summary instead).
+   comment (fork PRs get it in the job summary instead);
+4. shows how you'll be credited on the entries you added or changed.
+
+### Credit
+
+Every entry lists who added or updated it (`contributors` in `data/catalog.json`), and the site
+shows it on the resource's page and on [/contributors/](https://neuroschema.org/contributors/),
+with how many resources each person added. You don't need to do anything to be credited:
+
+- **Submission form or GitHub issue form:** the issue author is credited when the bot opens the
+  pull request. List co-contributors in the form (or the issue's "Other contributors" field).
+- **Direct pull request:** when it is merged, the Credit contributors workflow opens a small
+  follow-up PR that credits you on the entries you added (`"role": "added"`) or changed (`"updated"`).
+
+To show your ORCID iD, or credit someone else, add them yourself:
+
+```json
+"contributors": [{ "github": "your-login", "name": "Your Name", "orcid": "0000-0002-1825-0097" }]
+```
+
+Each person needs a `github` login or a `name`; ORCID iDs are checked (including the check digit).
 
 If a generated file slipped in: `git restore --source=upstream/main data/evaluation.json data/runs data/quality`,
 then commit again.
