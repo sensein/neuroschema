@@ -25,15 +25,15 @@ answers with the ranked matches and their reasons.
   candidates from the recommender, one line each (about 450–600 tokens). The answer is capped at 180 tokens.
 - **Questions** (on the SchemaScope catalog):
   1. I need a well-maintained ontology for mouse brain anatomy
-  2. Which schema should I use to describe research datasets with an open licence?
+  2. Which schema should I use to describe research datasets with an open license?
   3. Best vocabulary for chemical compounds
   4. What should I use for cell types in single-cell RNA-seq data?
 - **Hardware:** Apple M4, **CPU only** (GPU off with `num_gpu: 0`), limited to **2 and 4 threads** to stand in for a
-  small server; Ollama 0.40, Q4_K_M quantised models, `num_ctx` 2048, temperature 0.2.
+  small server; Ollama 0.40, Q4_K_M quantized models, `num_ctx` 2048, temperature 0.2.
 - **Measured:** memory once loaded, time to the first word (cold: model not loaded yet; warm: already loaded), how fast
   the prompt is read and the answer written (tokens per second), and the total time per answer (warm, averaged over
   questions 2–4).
-- **Quality:** every answer was read by hand against the candidate list. (The script also counts capitalised words that
+- **Quality:** every answer was read by hand against the candidate list. (The script also counts capitalized words that
   are not candidate names; that count is noisy and only flags answers to read.)
 
 **How this maps to a server:** the M4's cores are fast. On a typical 2–4 vCPU cloud server, expect roughly **2–3× the

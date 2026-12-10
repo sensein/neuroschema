@@ -1,5 +1,5 @@
 // Recommendation chat (/recommend/ask/), in the style of a chat assistant: saved chats in a sidebar (signed in),
-// a centred conversation, and a composer at the bottom. Each turn streams from POST /api/recommend/chat as NDJSON:
+// a centered conversation, and a composer at the bottom. Each turn streams from POST /api/recommend/chat as NDJSON:
 // chat (saved chat id) → filters → results → token… → done. Answers carry the recommendations they were written from.
 (() => {
   const app = document.querySelector("[data-chatapp]");
@@ -9,7 +9,7 @@
   const log = $("[data-chat-log]"), scroller = $("[data-chat-scroll]"), empty = $("[data-chat-empty]"), list = $("[data-chat-list]");
   const form = $("[data-chat-form]"), input = form.elements.q, sendBtn = $(".cg-send");
   const KIND = { ontology: "Ontology", schema: "Schema", vocabulary: "Vocabulary", atlas: "Atlas", "data-standard": "Data standard", "knowledge-base": "Knowledge base" };
-  const LABEL = { maintained: "Actively maintained", open_license: "Open licence", used: "Used by other projects" };
+  const LABEL = { maintained: "Actively maintained", open_license: "Open license", used: "Used by other projects" };
   let user = null, chatId = null, history = [], busy = false, chats = [];
   // Signed out: chats live in this browser tab's session storage (shown in the sidebar until the browser closes).
   const store = {
@@ -50,17 +50,68 @@
         <span class="cg-rec-why">${(x.why || []).slice(0, 3).map(esc).join(" · ")}</span></span>
       ${x.grade ? `<span class="grade grade-${esc(x.grade)}"><b>${esc(x.grade)}</b><small>${x.score}</small></span>` : ""}
     </a>`;
+  // Linked resources that aren't in the catalog (from a "what connects to X" question).
+  function othersHtml(c) {
+    const o = (c && c.found && c.others) || [];
+    if (!o.length) return "";
+    return `<details class="cg-more"><summary>Also linked to ${esc(c.resource.label)}, not in the catalog (${o.length})</summary><ul class="cg-others">${o.map((x) => `<li>${x.homepage ? `<a href="${esc(x.homepage)}" rel="noopener">${esc(x.label)}</a>` : `<b>${esc(x.label)}</b>`} <small>${esc((x.relations || []).join("; "))} · ${esc(x.source || "")}</small></li>`).join("")}</ul></details>`;
+  }
+  // A picture of the graph for connection answers: the resource and its links, or the whole graph for an overview.
+  // The SVG is fetched and inlined (it is styled by the site's CSS); clicking it opens the interactive graph.
+  function snapHtml(c) {
+    if (!c || !c.found) return "";
+    const id = c.overview ? "all" : c.resource.id;
+    const href = c.overview ? "/ecosystem/" : `/ecosystem/?focus=${encodeURIComponent(id)}`;
+    const label = c.overview ? "The whole ecosystem graph" : `${c.resource.label} and the resources linked to it`;
+    return `<figure class="cg-snap"><a href="${href}" data-snap="/ecosystem/snap/${encodeURIComponent(id)}.svg" aria-label="${esc(label)}: open the interactive graph"></a>
+      <figcaption>${esc(label)} · <a href="${href}">Open the interactive graph →</a></figcaption></figure>`;
+  }
+  const snapCache = new Map();
+  function loadSnaps(el) {
+    for (const a of el.querySelectorAll("[data-snap]")) {
+      const url = a.dataset.snap;
+      if (!snapCache.has(url)) snapCache.set(url, fetch(url).then((r) => (r.ok ? r.text() : "")).catch(() => ""));
+      snapCache.get(url).then((svg) => {
+        if (svg.startsWith("<svg")) a.innerHTML = svg;
+        else a.closest(".cg-snap")?.remove();
+      });
+    }
+  }
+  // People cards for credit answers ("who added NIfTI?", "what has Yaroslav contributed?", "who are the contributors?").
+  function peopleHtml(cr) {
+    const ps = (cr && cr.people) || [];
+    if (!ps.length) return "";
+    const face = (p) => p.github ? `<img src="https://github.com/${encodeURIComponent(p.github)}.png?size=72" alt="" width="36" height="36" loading="lazy">` : `<span class="cg-initials">${esc((p.name || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join(""))}</span>`;
+    const head = cr.mode === "resource" ? `Credited for ${esc(cr.resource?.label || "this resource")}` : cr.mode === "person" ? "Contributor" : "Contributors";
+    return `<div class="cg-recs cg-people"><div class="cg-recs-head"><span>${head}</span><a href="/contributors/">All contributors →</a></div>
+      ${ps.map((p) => `<a class="cg-person" href="${esc(p.profile)}">${face(p)}<span><b>${esc(p.name || "@" + p.github)}</b>${p.github && p.name ? ` <small>@${esc(p.github)}</small>` : ""}<small>${p.added} added · ${p.updated} updated${p.first ? ` · since ${esc(new Date(p.first).toLocaleDateString("en-US", { month: "short", year: "numeric" }))}` : ""}</small></span></a>`).join("")}</div>`;
+  }
   function recsHtml(d) {
+    if (d.credits) {
+      const items = d.items || [];
+      const head = d.credits.mode === "person" ? "Their resources" : "Resource";
+      return `${peopleHtml(d.credits)}${items.length ? `<div class="cg-recs"><div class="cg-recs-head"><span>${head}</span></div>${items.slice(0, 3).map(card).join("")}${items.length > 3 ? `<details class="cg-more"><summary>Show ${items.length - 3} more</summary>${items.slice(3).map((x, i) => card(x, i + 3)).join("")}</details>` : ""}</div>` : ""}`;
+    }
     const items = d.items || [];
-    if (!items.length) return "";
+    const c = d.connects;
+    const graphLink = c && c.found && !c.overview ? `<a href="/ecosystem/?focus=${encodeURIComponent(c.resource.id)}">See ${esc(c.resource.label)} in the ecosystem graph →</a>` : "";
+    if (!items.length) return c && c.found ? `${snapHtml(c)}<div class="cg-recs"><div class="cg-recs-head"><span>Connections</span>${graphLink}</div>${othersHtml(c)}</div>` : "";
     const f = d.filters || {};
-    const tags = [f.kind && (KIND[f.kind] || f.kind), f.format, f.min_grade && `Grade ${f.min_grade}+`, ...["maintained", "open_license", "used"].filter((k) => f[k]).map((k) => LABEL[k])].filter(Boolean);
+    if (c && c.overview) {
+      return `${snapHtml(c)}<div class="cg-recs">
+        <div class="cg-recs-head"><span>Most connected in the catalog</span><a href="/ecosystem/">Explore the graph →</a></div>
+        ${items.slice(0, 3).map(card).join("")}
+        ${items.length > 3 ? `<details class="cg-more"><summary>Show ${items.length - 3} more</summary>${items.slice(3).map((x, i) => card(x, i + 3)).join("")}</details>` : ""}
+      </div>`;
+    }
+    const tags = [f.connects && c && c.found && `Linked to ${c.resource.label}`, f.kind && (KIND[f.kind] || f.kind), f.format, f.min_grade && `Grade ${f.min_grade}+`, ...["maintained", "open_license", "used"].filter((k) => f[k]).map((k) => LABEL[k])].filter(Boolean);
     const q = new URLSearchParams(Object.entries({ ...f, q: (d.words || []).join(" ") }).filter(([, v]) => v).map(([k, v]) => [k, v === true ? "true" : v]));
-    return `<div class="cg-recs">
+    return `${snapHtml(c)}<div class="cg-recs">
       <div class="cg-recs-head"><span>Recommendations${tags.length ? ` · ${tags.map(esc).join(" · ")}` : ""}</span><a href="/recommend/guided/?${q}">Refine these filters →</a></div>
       ${(d.relaxed || []).length ? `<p class="cg-relaxed">No exact match, so these were relaxed: ${esc(d.relaxed.join(", "))}</p>` : ""}
       ${items.slice(0, 3).map(card).join("")}
       ${items.length > 3 ? `<details class="cg-more"><summary>Show ${items.length - 3} more</summary>${items.slice(3).map((x, i) => card(x, i + 3)).join("")}</details>` : ""}
+      ${othersHtml(c)}${graphLink ? `<p class="cg-graph-link">${graphLink}</p>` : ""}
     </div>`;
   }
   const userMsg = (text) => {
@@ -82,6 +133,7 @@
     el.dataset.results = JSON.stringify((data.items || []).map((x) => x.id).slice(0, 20));
     el.querySelector(".cg-text").innerHTML = linkify(text, data.items);
     el.querySelector(".cg-extra").innerHTML = recsHtml(data);
+    loadSnaps(el);
     el.querySelector(".cg-actions").innerHTML = `<button type="button" data-copy-text title="Copy the answer">Copy</button>
       <span class="cg-fb" role="group" aria-label="Was this helpful?"><button type="button" data-rate="1" aria-pressed="${rating === 1}" title="Good answer">👍</button><button type="button" data-rate="-1" aria-pressed="${rating === -1}" title="Bad answer">👎</button><button type="button" data-comment>Comment</button></span>
       ${model ? `<span>Written by ${esc(model)}</span>` : ""}`;
@@ -177,6 +229,8 @@
             window.history.replaceState(null, "", `/recommend/ask/?chat=${encodeURIComponent(chatId)}`);
           } else if (ev.type === "filters") data = { ...data, filters: ev.filters, relaxed: ev.relaxed, words: ev.words };
           else if (ev.type === "results") data.items = ev.items;
+          else if (ev.type === "connections") data.connects = ev.connects;
+          else if (ev.type === "contributors") data.credits = ev.credits;
           else if (ev.type === "notice") notice = ev.text;
           else if (ev.type === "token") {
             text += ev.text;

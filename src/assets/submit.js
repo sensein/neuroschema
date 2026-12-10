@@ -26,8 +26,9 @@
       if (user) {
         const who = $("[data-submitter]");
         who.innerHTML = `${user.avatarUrl ? `<img src="${user.avatarUrl}&s=40" alt="" width="20" height="20">` : ""}<span></span>`;
-        who.querySelector("span").textContent = `Submitting as @${user.login}${user.name ? ` (${user.name})` : ""}. You'll be credited on the GitHub issue.`;
+        who.querySelector("span").textContent = `Submitting as @${user.login}${user.name ? ` (${user.name})` : ""}. You'll be credited on the resource's page and on Contributors.`;
         who.hidden = false;
+        render();
       }
     });
 
@@ -57,6 +58,42 @@
       .filter((u) => u.name || u.url || u.note)
       .map(({ name, url, note }) => ({ name, url, ...(note ? { note } : {}) }));
 
+  // ---------- Credit: the submitter (from the session) plus optional co-contributors ----------
+  const creditBox = $("[data-credit]");
+  const creditTpl = $("[data-credit-row]");
+  const addCredit = () => {
+    const row = creditTpl.content.firstElementChild.cloneNode(true);
+    creditBox.appendChild(row);
+    return row;
+  };
+  $("[data-credit-add]").addEventListener("click", () => {
+    addCredit().querySelector("input").focus();
+    render();
+  });
+  creditBox.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-credit-remove]")) return;
+    e.target.closest(".usedby-row").remove();
+    render();
+  });
+  const cleanOrcid = (s) => s.trim().replace(/^(https?:\/\/)?(www\.)?orcid\.org\//i, "").toUpperCase();
+  const cleanGithub = (s) => s.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, "").replace(/^@/, "").replace(/\/+$/, "");
+  // ORCID iDs end in an ISO 7064 MOD 11-2 check digit (same check as scripts/contributors-lib.mjs).
+  const orcidOk = (id) => {
+    if (!/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(id)) return false;
+    const d = id.replace(/-/g, "");
+    let t = 0;
+    for (const c of d.slice(0, -1)) t = (t + Number(c)) * 2;
+    const k = (12 - (t % 11)) % 11;
+    return d.at(-1) === (k === 10 ? "X" : String(k));
+  };
+  const contributors = () => {
+    const me = user ? [{ github: user.login, name: user.name || undefined, orcid: cleanOrcid(val("orcid")) || undefined }] : [];
+    const others = $$(".usedby-row", creditBox)
+      .map((r) => ({ name: r.querySelector('[data-f="name"]').value.trim() || undefined, github: cleanGithub(r.querySelector('[data-f="github"]').value) || undefined, orcid: cleanOrcid(r.querySelector('[data-f="orcid"]').value) || undefined }))
+      .filter((c) => c.name || c.github || c.orcid);
+    return [...me, ...others];
+  };
+
   function entry() {
     const e = {
       id: slug(val("acronym") || val("name")),
@@ -78,7 +115,9 @@
       publications: val("doi") ? [{ title: "(filled in by reviewer from Crossref)", doi: val("doi").replace(/^https?:\/\/(dx\.)?doi\.org\//, "") }] : [],
       usedBy: usedBy(),
       tags: list("tags"),
+      contributors: contributors(),
     };
+    if (!e.contributors.length) delete e.contributors;
     return JSON.parse(JSON.stringify(e)); // drop undefined
   }
 
@@ -93,6 +132,11 @@
     for (const u of e.usedBy) {
       if (!u.name) p.push("Each “Used by” project needs a name.");
       if (!u.url || !url(u.url)) p.push(`“Used by”: give an http(s) URL for ${u.name || "each project"}.`);
+    }
+    for (const c of e.contributors || []) {
+      if (!c.name && !c.github) p.push("Each co-contributor needs a name or a GitHub login.");
+      if (c.github && !/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(c.github)) p.push(`“${c.github}” is not a GitHub login.`);
+      if (c.orcid && !orcidOk(c.orcid)) p.push(`“${c.orcid}” is not a valid ORCID iD (check the digits).`);
     }
     return [...new Set(p)];
   }

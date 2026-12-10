@@ -54,6 +54,21 @@
       "anatomy",
       "cross-species",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -85,6 +100,14 @@
     "tags": [
       "anatomy",
       "human"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -123,7 +146,15 @@
       "brain regions",
       "mouse"
     ],
-    "download": "https://raw.githubusercontent.com/brain-bican/mouse_brain_atlas_ontology/main/mbao.owl"
+    "download": "https://raw.githubusercontent.com/brain-bican/mouse_brain_atlas_ontology/main/mbao.owl",
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
+    ]
   },
   {
     "id": "dmba",
@@ -157,7 +188,15 @@
       "development",
       "mouse"
     ],
-    "download": "https://raw.githubusercontent.com/brain-bican/developing_mouse_brain_atlas_ontology/main/dmbao.owl"
+    "download": "https://raw.githubusercontent.com/brain-bican/developing_mouse_brain_atlas_ontology/main/dmbao.owl",
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
+    ]
   },
   {
     "id": "hba",
@@ -190,7 +229,15 @@
       "brain regions",
       "human"
     ],
-    "download": "https://raw.githubusercontent.com/brain-bican/human_brain_atlas_ontology/main/hbao.owl"
+    "download": "https://raw.githubusercontent.com/brain-bican/human_brain_atlas_ontology/main/hbao.owl",
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
+    ]
   },
   {
     "id": "dhba",
@@ -224,7 +271,15 @@
       "development",
       "human"
     ],
-    "download": "https://raw.githubusercontent.com/brain-bican/developing_human_brain_atlas_ontology/main/dhbao.owl"
+    "download": "https://raw.githubusercontent.com/brain-bican/developing_human_brain_atlas_ontology/main/dhbao.owl",
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
+    ]
   },
   {
     "id": "neuronames",
@@ -263,6 +318,14 @@
       "brain regions",
       "nomenclature",
       "primate"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -298,6 +361,14 @@
       "anatomy",
       "zebrafish",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -346,6 +417,14 @@
       "drosophila",
       "connectomics",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -382,6 +461,14 @@
       "neurons",
       "c. elegans",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -423,6 +510,14 @@
       "reference space",
       "mouse",
       "registration"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -459,6 +554,14 @@
       "reference space",
       "rat",
       "MRI"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -495,6 +598,14 @@
       "parcellation",
       "human",
       "cytoarchitecture"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -553,6 +664,21 @@
       "neurons",
       "glia",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -590,6 +716,14 @@
       "cell types",
       "transcriptomics",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -626,6 +760,14 @@
     "tags": [
       "neuron types",
       "phenotypes"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -663,6 +805,14 @@
         "url": "https://github.com/brain-bican/taxonomy-development-tools",
         "note": "Build and edit Cell Annotation Schema taxonomies"
       }
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -698,6 +848,14 @@
       "cell types",
       "nomenclature",
       "taxonomy"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -726,6 +884,14 @@
     "tags": [
       "behavior",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -768,6 +934,21 @@
       "cognition",
       "tasks",
       "fMRI"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -809,6 +990,21 @@
       "paradigms",
       "tasks",
       "neuroimaging"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -837,6 +1033,14 @@
       "cognition",
       "mental processes",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -865,6 +1069,14 @@
       "emotion",
       "affect",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -873,7 +1085,7 @@
     "name": "Mental Disease Ontology",
     "category": "disease",
     "kind": "ontology",
-    "description": "Describes and categorises mental disorders, built on the Mental Functioning Ontology.",
+    "description": "Describes and categorizes mental disorders, built on the Mental Functioning Ontology.",
     "formats": [
       "OWL"
     ],
@@ -893,6 +1105,14 @@
       "psychiatry",
       "mental disorders",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -936,6 +1156,14 @@
       "disease",
       "neurology",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -970,7 +1198,7 @@
       {
         "name": "Genomics England",
         "url": "https://www.genomicsengland.co.uk/",
-        "note": "Phenotyping in rare-disease programmes"
+        "note": "Phenotyping in rare-disease programs"
       }
     ],
     "tags": [
@@ -978,6 +1206,14 @@
       "clinical",
       "rare disease",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1011,6 +1247,14 @@
       "alzheimer's",
       "neurodegeneration",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1034,6 +1278,14 @@
     "tags": [
       "neurology",
       "disease"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1058,6 +1310,14 @@
       "epilepsy",
       "seizure",
       "EEG"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1081,6 +1341,14 @@
     "tags": [
       "parkinson's",
       "neurodegeneration"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1124,6 +1392,14 @@
       "synapse",
       "function",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1132,7 +1408,7 @@
     "name": "SynGO – Synaptic Gene Ontologies and Annotations",
     "category": "molecular",
     "kind": "knowledge-base",
-    "description": "Expert-curated, evidence-based annotations of synaptic gene functions and locations, organised with Gene Ontology terms.",
+    "description": "Expert-curated, evidence-based annotations of synaptic gene functions and locations, organized with Gene Ontology terms.",
     "formats": [
       "Web",
       "Spreadsheet",
@@ -1157,6 +1433,14 @@
       "synapse",
       "genes",
       "annotation"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1194,6 +1478,14 @@
       "neurotransmitters",
       "drugs",
       "OBO Foundry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1202,7 +1494,7 @@
     "name": "Brain Imaging Data Structure",
     "category": "imaging",
     "kind": "data-standard",
-    "description": "A community standard for organising and describing neuroimaging and related data: MRI, EEG, MEG, iEEG, PET, microscopy, NIRS, motion, MRS, EMG, eye tracking, and derivatives such as atlases. Its rules are a machine-readable YAML schema, also exported as one JSON file, that renders the specification and drives the BIDS Validator. Metadata fields point to HED, Cognitive Atlas, CogPO, the Cell Ontology, NCBI Taxonomy and RRIDs.",
+    "description": "A community standard for organizing and describing neuroimaging and related data: MRI, EEG, MEG, iEEG, PET, microscopy, NIRS, motion, MRS, EMG, eye tracking, and derivatives such as atlases. Its rules are a machine-readable YAML schema, also exported as one JSON file, that renders the specification and drives the BIDS Validator. Metadata fields point to HED, Cognitive Atlas, CogPO, the Cell Ontology, NCBI Taxonomy and RRIDs.",
     "formats": [
       "YAML schema",
       "JSON",
@@ -1328,7 +1620,7 @@
       "PET",
       "microscopy",
       "NIRS",
-      "data organisation",
+      "data organization",
       "YAML schema"
     ],
     "download": "https://bids-specification.readthedocs.io/en/stable/schema.json",
@@ -1375,6 +1667,21 @@
         "url": "https://github.com/bids-standard/pybids",
         "note": "Python library for querying BIDS datasets"
       }
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -1419,6 +1726,14 @@
       "fMRI",
       "results",
       "RDF"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1464,6 +1779,14 @@
       "events",
       "EEG",
       "annotation"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1489,6 +1812,14 @@
       "ERP",
       "EEG",
       "MEG"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1578,6 +1909,21 @@
         "url": "https://github.com/NeurodataWithoutBorders/nwbinspector",
         "note": "Best-practice checks, used by DANDI on upload"
       }
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      },
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "updated",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -1615,6 +1961,14 @@
     "tags": [
       "metadata",
       "electrophysiology"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1658,6 +2012,14 @@
       "models",
       "simulation",
       "networks"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1682,6 +2044,14 @@
     "tags": [
       "models",
       "annotation"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1715,6 +2085,14 @@
       "knowledge graph",
       "atlases",
       "JSON-LD"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1819,6 +2197,14 @@
         "url": "https://github.com/brain-bican/bkbit",
         "note": "Brain Knowledge Base Interaction Toolkit: Pydantic models, validation and JSON-LD conversion (pip install bkbit)"
       }
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1898,6 +2284,14 @@
         "url": "https://github.com/dandi/dandi-cli",
         "note": "Command-line client that validates uploads against the schema"
       }
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1906,7 +2300,7 @@
     "name": "ReproSchema",
     "category": "metadata",
     "kind": "schema",
-    "description": "A JSON-LD schema for standardising assessments and questionnaires, with versioned items, scoring and provenance, plus a shared library of instruments.",
+    "description": "A JSON-LD schema for standardizing assessments and questionnaires, with versioned items, scoring and provenance, plus a shared library of instruments.",
     "formats": [
       "JSON-LD",
       "LinkML"
@@ -1929,6 +2323,14 @@
       "questionnaires",
       "assessments",
       "JSON-LD"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1960,6 +2362,14 @@
       "SHACL",
       "knowledge graph",
       "provenance"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -1968,7 +2378,7 @@
     "name": "SPARC Dataset Structure",
     "category": "metadata",
     "kind": "data-standard",
-    "description": "File and metadata structure for datasets in the NIH SPARC programme on the peripheral nervous system, with curation tooling that maps to InterLex terms.",
+    "description": "File and metadata structure for datasets in the NIH SPARC program on the peripheral nervous system, with curation tooling that maps to InterLex terms.",
     "formats": [
       "Spreadsheet",
       "JSON"
@@ -1990,6 +2400,14 @@
     "tags": [
       "peripheral nervous system",
       "dataset structure"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2032,6 +2450,14 @@
     "tags": [
       "neuroscience",
       "umbrella"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2067,6 +2493,14 @@
     "tags": [
       "term registry",
       "identifiers"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2094,6 +2528,14 @@
     "tags": [
       "connectivity",
       "brain regions"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2120,6 +2562,14 @@
       "primate",
       "Allen",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2146,6 +2596,14 @@
       "cross-species",
       "harmonization",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2169,6 +2627,14 @@
     "tags": [
       "spinal cord",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2202,6 +2668,14 @@
     "tags": [
       "application ontology",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2226,6 +2700,14 @@
       "techniques",
       "methods",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2258,6 +2740,14 @@
       "metadata",
       "curation",
       "BICAN"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2282,8 +2772,16 @@
     "usedBy": [],
     "tags": [
       "addiction",
-      "behaviour",
+      "behavior",
       "psychiatry"
+    ],
+    "contributors": [
+      {
+        "github": "tekrajchhetri",
+        "name": "Tek Raj Chhetri",
+        "role": "added",
+        "date": "2026-10-25"
+      }
     ]
   },
   {
@@ -2352,6 +2850,15 @@
       "PET",
       "file format",
       "volumetric images"
+    ],
+    "contributors": [
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "added",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -2360,7 +2867,7 @@
     "name": "Psych-DS",
     "category": "behavior",
     "kind": "data-standard",
-    "description": "A BIDS-inspired standard for organising datasets from psychological and behavioural research (experiments, surveys, assessments): CSV data files with keyword-formatted names and dataset metadata in schema.org JSON-LD. What counts as valid is defined by a versioned YAML schema model that the Psych-DS validators read.",
+    "description": "A BIDS-inspired standard for organizing datasets from psychological and behavioral research (experiments, surveys, assessments): CSV data files with keyword-formatted names and dataset metadata in schema.org JSON-LD. What counts as valid is defined by a versioned YAML schema model that the Psych-DS validators read.",
     "formats": [
       "YAML schema",
       "JSON-LD",
@@ -2375,10 +2882,19 @@
     "repository": "https://github.com/psych-ds/psych-DS",
     "publications": [],
     "tags": [
-      "behaviour",
+      "behavior",
       "psychology",
       "schema.org",
-      "data organisation"
+      "data organization"
+    ],
+    "contributors": [
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "added",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -2418,6 +2934,15 @@
         "url": "https://github.com/NeuralEnsemble/python-neo/blob/master/neo/io/nixio.py",
         "note": "NixIO reads and writes NIX files"
       }
+    ],
+    "contributors": [
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "added",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -2426,7 +2951,7 @@
     "name": "Neurobagel data model and vocabulary",
     "category": "metadata",
     "kind": "vocabulary",
-    "description": "An RDF vocabulary (nb:) and a JSON Schema for data dictionaries that harmonise participant-level metadata (age, sex, diagnosis, assessments, imaging modality, processing pipelines) by annotating BIDS participants.tsv columns with SNOMED CT, NCIt and NIDM terms. The resulting graphs power Neurobagel's federated search across datasets.",
+    "description": "An RDF vocabulary (nb:) and a JSON Schema for data dictionaries that harmonize participant-level metadata (age, sex, diagnosis, assessments, imaging modality, processing pipelines) by annotating BIDS participants.tsv columns with SNOMED CT, NCIt and NIDM terms. The resulting graphs power Neurobagel's federated search across datasets.",
     "formats": [
       "JSON Schema",
       "JSON-LD",
@@ -2471,10 +2996,19 @@
     ],
     "tags": [
       "phenotype",
-      "harmonisation",
+      "harmonization",
       "federated search",
       "BIDS",
       "SNOMED CT"
+    ],
+    "contributors": [
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "added",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   },
   {
@@ -2483,7 +3017,7 @@
     "name": "NeuroBlueprint",
     "category": "physiology",
     "kind": "data-standard",
-    "description": "A lightweight, BIDS-inspired specification for organising systems-neuroscience project folders by subject, session and datatype (ephys, behav, funcimg, anat) from acquisition onward. Developed by the Neuroinformatics Unit at the Sainsbury Wellcome Centre and implemented by datashuttle.",
+    "description": "A lightweight, BIDS-inspired specification for organizing systems-neuroscience project folders by subject, session and datatype (ephys, behav, funcimg, anat) from acquisition onward. Developed by the Neuroinformatics Unit at the Sainsbury Wellcome Centre and implemented by datashuttle.",
     "formats": [
       "Folder layout"
     ],
@@ -2503,10 +3037,19 @@
       }
     ],
     "tags": [
-      "data organisation",
+      "data organization",
       "electrophysiology",
-      "behaviour",
+      "behavior",
       "BIDS-inspired"
+    ],
+    "contributors": [
+      {
+        "github": "yarikoptic",
+        "name": "Yaroslav Halchenko",
+        "role": "added",
+        "date": "2026-10-27",
+        "pr": 3
+      }
     ]
   }
 ]

@@ -4,6 +4,8 @@ WORKDIR /app
 COPY scripts/ scripts/
 COPY src/ src/
 COPY web/ web/
+# The ecosystem graph's reference data (BBQS paper graph + alignment) is kept with the code, not in the database.
+COPY data/ecosystem/ data/ecosystem/
 COPY site.config.json vercel.json ./
 RUN mkdir -p /app/.local && chown node /app/.local
 ENV HOST=0.0.0.0 PORT=3000 NODE_ENV=production

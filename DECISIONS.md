@@ -16,7 +16,7 @@
 **Context** – Users asked for automated evaluation, community adoption and sources per entry.
 **Decision** – `scripts/evaluate.mjs` checks each entry (link health, GitHub activity/stars/license/releases, OLS term counts and versions, OBO Foundry status and registered usages) and writes `data/evaluation.json`. The build reads that file and shows a 0–100 score with a transparent breakdown. A scheduled GitHub Action re-runs it weekly and commits the result, which triggers a Vercel redeploy.
 **Why** – Running network checks during every Vercel build would be slow, flaky and rate-limited (GitHub allows 60 unauthenticated requests/hour). Committed results are reproducible and diffable. Rejected: client-side live checks (CORS, rate limits, slow pages).
-**Consequences** – Scores are as fresh as the last evaluation run (date shown on every page). Adoption = curated `usedBy` in the catalog + usages pulled from the OBO Foundry registry, each labelled with its source.
+**Consequences** – Scores are as fresh as the last evaluation run (date shown on every page). Adoption = curated `usedBy` in the catalog + usages pulled from the OBO Foundry registry, each labeled with its source.
 
 ## D-004: Vercel hosting, GitHub Actions for CI and scheduled evaluation   (2026-10-25, status: accepted)
 **Context** – The site is hosted on Vercel. Evaluation results must stay fresh without manual work (D-003).
@@ -26,25 +26,25 @@
 
 ## D-005: Visual design   (2026-10-25, status: accepted)
 **Context** – The site should feel premium and credible to researchers.
-**Decision** – Instrument Serif for display headings, Inter for body text and JetBrains Mono for code (Google Fonts). A dark hero with a deterministic, build-time SVG neural-network illustration (animated pulses that respect `prefers-reduced-motion`). Teal accent, A–D grade colours, light/dark themes with a toggle.
+**Decision** – Instrument Serif for display headings, Inter for body text and JetBrains Mono for code (Google Fonts). A dark hero with a deterministic, build-time SVG neural-network illustration (animated pulses that respect `prefers-reduced-motion`). Teal accent, A–D grade colors, light/dark themes with a toggle.
 **Why** – A serif display face with a restrained palette reads as editorial and scientific rather than generic SaaS. The SVG is generated at build time, so there's no image asset or JS animation library.
 **Consequences** – The only external request is to Google Fonts. Remove that `<link>` in `scripts/build.mjs` to fall back to system fonts.
 
 ## D-006: Brand — NeuroSchema navy & gold   (2026-10-25, status: accepted; supersedes the teal palette in D-005)
 **Context** – The owner supplied the NeuroSchema emblem (navy network mark, gold nodes, serif wordmark) and asked to move away from green.
-**Decision** – Logo assets are cut from the supplied PNG into transparent light/dark variants (`src/assets/brand/`), favicons, an apple-touch icon and a 1200×630 social image. The palette is navy `#13264f` / gold `#b8924f` on ivory, and the hero uses gold/ivory nodes on navy. Grades keep distinct semantic colours.
+**Decision** – Logo assets are cut from the supplied PNG into transparent light/dark variants (`src/assets/brand/`), favicons, an apple-touch icon and a 1200×630 social image. The palette is navy `#13264f` / gold `#b8924f` on ivory, and the hero uses gold/ivory nodes on navy. Grades keep distinct semantic colors.
 **Why** – It matches the logo and the existing serif display type. Rejected: keeping the teal accent, which clashed with the logo.
 **Consequences** – The header shows two `<img>`s and CSS picks one per theme, so the manual dark toggle switches the logo too.
 
 ## D-007: FAIR-based rubric with progressive inactivity penalty   (2026-10-25, status: accepted; rubric v2.2)
-**Context** – v1 scored accessibility, maintenance, license, interoperability and adoption. The owner asked to ground the scores in FAIR and to penalise inactive resources progressively.
+**Context** – v1 scored accessibility, maintenance, license, interoperability and adoption. The owner asked to ground the scores in FAIR and to penalize inactive resources progressively.
 **Decision** – `Score = max(0, F + A + I + R + M + U − P)`. FAIR is 4 × 15 points (F1/F4/F2, A1, I1/I2, R1.1/R1.2), M and U are 20 each, and P = min(30, min(20, 4·max(0, years − 1)) + 10·[archived/legacy/OBO-inactive]), or 5 if there's no activity evidence. Each criterion records its steps, so pages can show the working.
 **Why** – FAIR is the vocabulary this community already uses. A flat cap on maintenance didn't distinguish "slightly stale" from "abandoned". Rejected: automated FAIR tools such as F-UJI or FOOPS!, which are heavier, need a running service, and mostly target datasets or single ontologies.
 **Consequences** – `npm run rescore` re-derives scores from stored facts when weights change. Rubric changes show up as "rubric vX → vY" in entry change logs.
 
 ## D-008: Version tracking and run archive (provenance)   (2026-10-25, status: accepted; extends D-003)
 **Context** – The owner asked that each evaluation record which version was evaluated, keep old results, and expose provenance.
-**Decision** – The evaluator reads the start of each artefact for `owl:versionIRI`/`versionInfo`/`data-version`. It reads the default-branch commit and release tags from git's smart-HTTP endpoint, which uses no API quota. Every fact gets `source` and `fetchedAt`. Each run is written to `data/runs/<id>.json` and never rewritten. The build derives per-entry history, change logs and sparklines from these runs, and publishes them under `/runs/`. Entry JSON includes W3C PROV-O.
+**Decision** – The evaluator reads the start of each artifact for `owl:versionIRI`/`versionInfo`/`data-version`. It reads the default-branch commit and release tags from git's smart-HTTP endpoint, which uses no API quota. Every fact gets `source` and `fetchedAt`. Each run is written to `data/runs/<id>.json` and never rewritten. The build derives per-entry history, change logs and sparklines from these runs, and publishes them under `/runs/`. Entry JSON includes W3C PROV-O.
 **Why** – Scores are only meaningful against a specific version. Append-only snapshots in git give a free, auditable history. Rejected: a database, which is unnecessary when git already versions the files.
 **Consequences** – The repo grows by ~60 KB per run (~3 MB/year at weekly cadence). Failed lookups carry forward the last good value, with its original timestamp and a "carried forward" flag.
 
@@ -62,8 +62,8 @@
 
 ## D-011: Rubric v3 — strict, with ontology quality   (2026-10-25, status: accepted; supersedes D-007 weights)
 **Context** – The owner wants a strict rubric where 100 is barely reachable, and that checks upper-ontology alignment, consistency and OOPS! results.
-**Decision** – F/A/I/R are 12 points each. They add sub-criteria: number of registries (F4), metadata persistence (A2), imports (I3), version declared in the artefact (R1.2) and OBO principles pass rate (R1.3). Q (20) covers BFO/COB and RO imports, reasoner consistency, ROBOT report and OOPS! pitfalls. M (16) is recency plus release cadence, and U (16) is adopters, reuse and stars/citations. P is unchanged (progressive). Non-ontologies are scaled from 80 to 100, and grades now run A–E.
-**Why** – Consistency evidence comes from the OBO Dashboard for OBO ontologies, and from our own ROBOT + ELK run in CI for the rest. OOPS! is unreachable from some networks and rate-limited, so when it's unavailable its 4 points are excluded and Q is rescaled rather than penalised. Unchecked consistency scores 0, so ontologies are rewarded for being checkable. Rejected: running HermiT (too slow on large ontologies) and FOOPS! (same availability problem as OOPS!).
+**Decision** – F/A/I/R are 12 points each. They add sub-criteria: number of registries (F4), metadata persistence (A2), imports (I3), version declared in the artifact (R1.2) and OBO principles pass rate (R1.3). Q (20) covers BFO/COB and RO imports, reasoner consistency, ROBOT report and OOPS! pitfalls. M (16) is recency plus release cadence, and U (16) is adopters, reuse and stars/citations. P is unchanged (progressive). Non-ontologies are scaled from 80 to 100, and grades now run A–E.
+**Why** – Consistency evidence comes from the OBO Dashboard for OBO ontologies, and from our own ROBOT + ELK run in CI for the rest. OOPS! is unreachable from some networks and rate-limited, so when it's unavailable its 4 points are excluded and Q is rescaled rather than penalized. Unchecked consistency scores 0, so ontologies are rewarded for being checkable. Rejected: running HermiT (too slow on large ontologies) and FOOPS! (same availability problem as OOPS!).
 **Consequences** – After this change the best score is 99 (CL). Non-OBO ontologies get Q = 0 for consistency/ROBOT until the first CI quality run writes `data/quality/<id>.json`.
 
 ## D-012: Landing shows highlights; dedicated catalog and search pages   (2026-10-25, status: accepted)
@@ -71,7 +71,7 @@
 **Decision** – The home page shows the hero, domains, the top 6 by score and the 6 most recently updated. `/catalog/` holds the full filterable list, and `/search/?q=` is a ranked results page over `search-index.json`. Ranking weights matches by field: acronym > name > tags > modules > description. The schema.org SearchAction points to `/search/`.
 **Consequences** – Links to `/#explore` were replaced by `/catalog/`.
 
-## D-013: Consistency-centred quality, penalties for critical problems, local OOPS! + Python fallback   (2026-10-25, status: accepted; rubric v3.2)
+## D-013: Consistency-centered quality, penalties for critical problems, local OOPS! + Python fallback   (2026-10-25, status: accepted; rubric v3.2)
 **Context** – The public OOPS! service is often unreachable. The owner asked that logical consistency carry more weight, that critical problems count against a resource, and that processing not rely on one runtime or one external service.
 **Decision** –
 - Q is now "Ontology consistency & quality". Logical consistency is worth 10 of its 20 points; the rest is OWL 2 DL 2, BFO/COB 3, RO 1, ROBOT report 3 and a critical-pitfall check 1. Nothing is rescaled when a scanner is unavailable.
@@ -110,13 +110,13 @@
 **Consequences** – Removing `sister` from the config removes every link. Redirects are temporary (307) so they can change.
 
 ## D-017: Submission bot doesn't depend on the label existing   (2026-10-26, status: accepted)
-**Context** – `.github/workflows/submission.yml` only ran for issues labelled `submission`. The issue form (`.github/ISSUE_TEMPLATE/add-resource.yml`) adds that label, but GitHub silently drops a template label that doesn't exist in the repo, so submissions were skipped.
+**Context** – `.github/workflows/submission.yml` only ran for issues labeled `submission`. The issue form (`.github/ISSUE_TEMPLATE/add-resource.yml`) adds that label, but GitHub silently drops a template label that doesn't exist in the repo, so submissions were skipped.
 **Decision** – The job also runs when the issue body contains the form's `### Catalog entry (JSON)` field. Its first step creates the `submission` label if missing and adds it to the issue, using `GITHUB_TOKEN` so the label doesn't start the workflow again. The PR title for a correction now uses the saved entry's name.
 **Why** – A new repo or fork works without manual label setup. Rejected: documenting "create the label first", which is easy to miss.
-**Consequences** – Nothing to migrate. Existing unlabelled submission issues are picked up on their next edit.
+**Consequences** – Nothing to migrate. Existing unlabeled submission issues are picked up on their next edit.
 
 ## D-018: Check DOIs against several registries, and keep the optional score preview optional   (2026-10-27, status: accepted)
-**Context** – `scripts/validate.mjs --online` checked DOIs in Crossref only, with no timeout, and treated any failed request as "not found". On a PR, a valid DOI (10.1038/s41597-024-03559-8) failed because Crossref didn't answer the CI runner. In `.github/workflows/ci.yml` the "FAIR evaluation preview" step ran with `if: always()`, so it kept running after the checks had failed or the run was cancelled.
+**Context** – `scripts/validate.mjs --online` checked DOIs in Crossref only, with no timeout, and treated any failed request as "not found". On a PR, a valid DOI (10.1038/s41597-024-03559-8) failed because Crossref didn't answer the CI runner. In `.github/workflows/ci.yml` the "FAIR evaluation preview" step ran with `if: always()`, so it kept running after the checks had failed or the run was canceled.
 **Decision** – Look each DOI up in Crossref, DataCite, OpenAlex, Semantic Scholar and the doi.org handle API at once, with timeouts and one retry. Found in any of them: pass, and match the title against the closest one. Fail only when doi.org, or every source, says 404. If they're unreachable, warn and show ⚠️ in the report. OLS lookups and the download sniff also get timeouts. In CI, the preview runs only after the checks pass, can't fail the job, and has a 15-minute limit. The online checks get 10 minutes and the job 30. A new push cancels the older run.
 **Why** – One registry having an outage or rate-limiting CI shouldn't block a correct submission. Rejected: retrying Crossref only, since it's still a single point of failure and misses DataCite DOIs (Zenodo, figshare).
 **Consequences** – PR checks no longer fail on a DOI they couldn't reach. Those cases show as warnings for the reviewer to check. PRs whose checks fail no longer get a score preview.
@@ -129,8 +129,8 @@
 
 ## D-020: Rubric v4.0, source-neutral evidence   (2026-10-27, status: accepted)
 **Context** – Several v3 checks could only be scored from OBO infrastructure. F4 and A2 ignored LOV and most registries, and R1.3 used only the OBO Dashboard. Q scored 0 for checks that were never run. ROBOT errors and unsatisfiable classes cost points twice (in Q and in P). A draft proposal ("rubric v4.0 (draft): source-neutral evidence") measured the effect from stored facts.
-**Decision** – F4 counts LOV, and A2 accepts any of those registries. R1.3 is the better of the OBO principle pass rate (×3) and a FAIRsharing listing (2). LOV isn't counted under R1.3, so one listing isn't counted three times. A Q check that couldn't be run (no file, too large, tool timed out) is "not assessed": it's left out of the possible points, and the grade is marked *. A file ROBOT can't load still scores 0. The ROBOT report checks (errors, warning density) apply only to OBO-style ontologies. P no longer penalises unsatisfiable classes or ROBOT errors.
-**Why** – Missing evidence from a source that doesn't cover a resource isn't a failure. Rejected from the draft: counting LOV for R1.3 (triple counting), and treating unloadable files as "not assessed" (that would reward broken artefacts).
+**Decision** – F4 counts LOV, and A2 accepts any of those registries. R1.3 is the better of the OBO principle pass rate (×3) and a FAIRsharing listing (2). LOV isn't counted under R1.3, so one listing isn't counted three times. A Q check that couldn't be run (no file, too large, tool timed out) is "not assessed": it's left out of the possible points, and the grade is marked *. A file ROBOT can't load still scores 0. The ROBOT report checks (errors, warning density) apply only to OBO-style ontologies. P no longer penalizes unsatisfiable classes or ROBOT errors.
+**Why** – Missing evidence from a source that doesn't cover a resource isn't a failure. Rejected from the draft: counting LOV for R1.3 (triple counting), and treating unloadable files as "not assessed" (that would reward broken artifacts).
 **Consequences** – From the same stored facts as v3.5, 309 grades rise and none fall. The OBO mean goes 51.9 → 56.9 and the non-OBO mean 18.7 → 24.5. One score drops by 1 point through rounding. Most ontologies are marked * until quality checks have run on them. Run `npm run rescore` (no network) or the next refresh to apply it.
 
 ## D-021: Contact page with contributors from GitHub   (2026-10-27, status: accepted)
@@ -141,7 +141,7 @@
 
 ## D-022: Rubric v4.1: read imports from the ontology file, and check every ontology   (2026-10-27, status: accepted)
 **Context** – I3, upper-ontology alignment and RO use came only from OLS and Bioregistry import lists. Those cover few non-OBO ontologies, so most showed "no imported vocabularies found". Quality checks covered only a few dozen ontologies, because each run had a 2-hour limit and checked one ontology at a time.
-**Decision** – `scripts/artefact-scan.mjs` streams each downloaded file (up to 500 MB, `ARTEFACT_SCAN_MB`) and records `owl:imports` and the vocabularies it uses (at least 3 distinct terms). OBO terms are recognised by their `PREFIX_` IRIs, and other namespaces by LOV and a short list of well-known ones. The rubric (v4.1) adds these to the OLS/Bioregistry lists for I3, upper-ontology alignment (now also GFO and gUFO) and RO. `quality.mjs` runs `QUALITY_JOBS` ontologies at a time, sharing Docker's memory between them, and prints how many ontologies have been checked. `npm run quality:all` runs it with no time limit, skipping ontologies checked in the last 30 days so it can be stopped and resumed.
+**Decision** – `scripts/artefact-scan.mjs` streams each downloaded file (up to 500 MB, `ARTEFACT_SCAN_MB`) and records `owl:imports` and the vocabularies it uses (at least 3 distinct terms). OBO terms are recognized by their `PREFIX_` IRIs, and other namespaces by LOV and a short list of well-known ones. The rubric (v4.1) adds these to the OLS/Bioregistry lists for I3, upper-ontology alignment (now also GFO and gUFO) and RO. `quality.mjs` runs `QUALITY_JOBS` ontologies at a time, sharing Docker's memory between them, and prints how many ontologies have been checked. `npm run quality:all` runs it with no time limit, skipping ontologies checked in the last 30 days so it can be stopped and resumed.
 **Why** – Evidence from the file itself covers every ontology. Rejected: parsing each file with rdflib, which is too slow and memory-hungry for multi-GB ontologies.
 **Consequences** – The new evidence appears only after a quality run has read an ontology's file. Until then the old OLS/Bioregistry evidence is used.
 
@@ -195,7 +195,7 @@
 
 ## D-029: Account page redesign and a superadmin dashboard with submission review   (2026-10-31, status: accepted)
 **Context** – The account page (`scripts/site.mjs` accountPage, `src/assets/account.js`) was one long column of panels, with the superadmin tools (rate limits, users, audit log) appended at the bottom. Submissions were recorded but had no review state, so contributors never heard back on the site.
-**Decision** – The account page follows the supplied design in the site's own fonts and colours: profile row, tabs (Overview, Access tokens, Connections, Activity), stat cards, token creation in a dialog that shows the token once, revoke confirmation, and per-client connection snippets. Superadmins get a separate `/admin/` dashboard (`adminPage`, `src/assets/admin.js`): overview (coverage, queue, service health, score changes between the two latest runs, composition), submission review, catalog with CSV export, evaluation runs, users and rate limits, activity log. Submissions gain `status`, `reviewed_by`, `reviewed_at` and `review_notes`; new endpoints `/api/admin/overview`, `/api/admin/submissions`, `/api/admin/submissions/{id}/review`, `/api/admin/catalog.csv`.
+**Decision** – The account page follows the supplied design in the site's own fonts and colors: profile row, tabs (Overview, Access tokens, Connections, Activity), stat cards, token creation in a dialog that shows the token once, revoke confirmation, and per-client connection snippets. Superadmins get a separate `/admin/` dashboard (`adminPage`, `src/assets/admin.js`): overview (coverage, queue, service health, score changes between the two latest runs, composition), submission review, catalog with CSV export, evaluation runs, users and rate limits, activity log. Submissions gain `status`, `reviewed_by`, `reviewed_at` and `review_notes`; new endpoints `/api/admin/overview`, `/api/admin/submissions`, `/api/admin/submissions/{id}/review`, `/api/admin/catalog.csv`.
 **Why** – Tabs keep each task short; a separate admin page keeps operator tools out of every user's account. Review decisions on the site close the loop with contributors while merging stays on GitHub, where the data lives. Rejected: roles beyond superadmin (not needed yet); starting evaluation runs from the browser (the evaluator is a long Node job; listed on the roadmap instead).
 **Consequences** – The schema change is additive (`ALTER TABLE … ADD COLUMN IF NOT EXISTS`). The sandbox makes `test-user@example.org` a superadmin by default; production must set `SUPERADMIN_EMAILS`.
 

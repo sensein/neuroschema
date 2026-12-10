@@ -4,7 +4,8 @@
 #   docker compose -f infrastructure/production/docker-compose.yml --env-file infrastructure/production/.env up -d --build
 #   # with the recommendation chat's language model (adds ~1–2 GB of memory):
 #   docker compose -f infrastructure/production/docker-compose.yml --env-file infrastructure/production/.env --profile llm up -d --build
-#   # after each evaluation run (data/ updated by git pull):
+#   # data/ changes on GitHub (merged submissions, credits, evaluation runs) are pulled and loaded by the sync
+#   # service on their own. To load by hand instead:
 #   docker compose -f infrastructure/production/docker-compose.yml --env-file infrastructure/production/.env run --rm ingest
 name: neuroschema
 
@@ -69,6 +70,30 @@ services:
     volumes: ["${DATA_DIR:-../../data}:/app/data:ro"]
     depends_on: { db: { condition: service_healthy } }
     restart: "no"
+
+  # Keeps the site in step with GitHub (sync.sh): every SYNC_SECONDS it fast-forwards this server's checkout
+  # (REPO_DIR) to SYNC_BRANCH and, when data/ changed, loads it into the database. Merged submissions, contributor
+  # credits and evaluation runs then go live on their own; the web service picks up new data within a minute.
+  #   docker compose ... logs -f sync            what it did
+  #   docker compose ... exec sync sync.sh once  sync right now
+  # Runs as the checkout's owner (SYNC_UID:SYNC_GID) so the files it writes stay theirs.
+  sync:
+    build: { context: ../.., dockerfile: infrastructure/docker/api.Dockerfile, target: sync }
+    restart: always
+    user: "${SYNC_UID:-1000}:${SYNC_GID:-1000}"
+    environment:
+      <<: *api-env
+      CATALOG_DATA: /repo/data
+      SYNC_REPO_DIR: /repo
+      SYNC_BRANCH: ${SYNC_BRANCH:-main}
+      SYNC_SECONDS: ${SYNC_SECONDS:-300}
+      SYNC_REMOTE: ${SYNC_REMOTE:-}
+    volumes:
+      - ${REPO_DIR:-../..}:/repo
+      - ./sync.sh:/usr/local/bin/sync.sh:ro
+    depends_on:
+      db: { condition: service_healthy }
+      ingest: { condition: service_completed_successfully }
 
   api:
     build: { context: ../.., dockerfile: infrastructure/docker/api.Dockerfile }

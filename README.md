@@ -21,7 +21,10 @@ OOPS_IMAGE=neuroschema/oops ROBOT_JAR=robot.jar node scripts/quality.mjs   # qua
 python3 scripts/pitfalls.py scan ontology.owl   # Python pitfall scan (fallback when OOPS! can't run)
 npm run rescore           # recompute scores from stored facts after a rubric change (no network)
 npm run quality:all       # ROBOT, pitfalls and imports read from the file, for every ontology; resumable
+node scripts/sync-bbqs.mjs <ecokg output/graph.json> --commit <sha>   # refresh the BBQS paper graph behind /ecosystem/
 ```
+
+**Ecosystem graph (`/ecosystem/`).** Every catalog entry, placed by layer and research community, joined with the [BBQS standards paper](https://github.com/brain-bbqs/standards_paper)'s knowledge graph and the import/reuse links found by the evaluation. `data/ecosystem/bbqs-graph.json` is a vendored copy of the paper's graph (regenerate it with `ecokg report` in the paper's `knowledge_graph/`, then run the sync above). `data/ecosystem/alignment.json` is NeuroSchema's own: which paper node is which catalog entry, and where catalog-only entries sit. New entries fall back to defaults by category and kind.
 
 Requires Node ≥ 18. There's nothing to `npm install`. Set `GITHUB_TOKEN` locally to avoid GitHub's 60 requests/hour limit when running `npm run evaluate`.
 
@@ -32,9 +35,9 @@ Requires Node ≥ 18. There's nothing to `npm install`. Set `GITHUB_TOKEN` local
 | | Criterion | Max | Measures |
 |---|---|---|---|
 | F | Findable | 12 | PID, number of portals/registries indexing it (incl. LOV), citable reference |
-| A | Accessible | 12 | homepage, artefact over HTTP(S), metadata persists in any registry |
+| A | Accessible | 12 | homepage, artifact over HTTP(S), metadata persists in any registry |
 | I | Interoperable | 12 | formal format, semantic-web IRIs, imports other vocabularies |
-| R | Reusable | 12 | open license, version declared *inside* the artefact, OBO principles pass rate or a FAIRsharing listing |
+| R | Reusable | 12 | open license, version declared *inside* the artifact, OBO principles pass rate or a FAIRsharing listing |
 | Q | Ontology consistency & quality | 20 | **logical consistency (10)**, OWL 2 DL, BFO/COB + RO, ROBOT report (OBO-style ontologies only), critical pitfalls |
 | M | Maintenance | 16 | recency + releases in the last 12 months |
 | U | Adoption | 16 | adopting projects, reuse by other ontologies, stars/citations |
@@ -44,7 +47,7 @@ Grades: A ≥ 85, B ≥ 70, C ≥ 55, D ≥ 40, E < 40. The rules live in [`scri
 
 **Data sources:**
 - link checks
-- the artefact itself (version IRI)
+- the artifact itself (version IRI)
 - git refs (commit, tags)
 - GitHub
 - OLS v2 (classes, properties, individuals, imports/exports, IRIs, languages)
@@ -55,7 +58,7 @@ Grades: A ≥ 85, B ≥ 70, C ≥ 55, D ≥ 40, E < 40. The rules live in [`scri
 - Crossref
 - `scripts/quality.mjs` in CI: ROBOT ELK reasoning and report for every ontology (the OBO Dashboard's results are shown for comparison), plus the OOPS! pitfall scanner
 
-**Versions and provenance.** Each run records the exact version evaluated: the version IRI/info in the artefact, or else the OLS version, release tag or commit. Every fact stores its source URL and retrieval time. Runs are archived, unchanged, in `data/runs/`, which feeds the per-entry history. Failed lookups carry forward the last good value, flagged.
+**Versions and provenance.** Each run records the exact version evaluated: the version IRI/info in the artifact, or else the OLS version, release tag or commit. Every fact stores its source URL and retrieval time. Runs are archived, unchanged, in `data/runs/`, which feeds the per-entry history. Failed lookups carry forward the last good value, flagged.
 
 > **Evaluation runs locally.** Run `npm run refresh` (or `scripts/refresh.sh --push`) to update scores: it pulls, runs the OOPS!/ROBOT quality checks in Docker, evaluates, rebuilds and commits `data/evaluation.json`, `data/runs/` and `data/quality/`. Your local run is the only writer of those files, so they never conflict. GitHub Actions only handle submissions and their checks. Set `GITHUB_TOKEN` (or log in with `gh`) first.
 
@@ -129,8 +132,16 @@ open http://localhost:8390          # API on :8391, Postgres on 127.0.0.1:5434
 cp infrastructure/production/.env.example infrastructure/production/.env   # fill in domain, secrets, GitHub app
 sudo mkdir -p /srv/backups/neuroschema
 docker compose -f infrastructure/production/docker-compose.yml --env-file infrastructure/production/.env --profile llm up -d --build
-# after each evaluation run (git pull updated data/):
-docker compose -f infrastructure/production/docker-compose.yml --env-file infrastructure/production/.env run --rm ingest
+```
+
+**Staying in step with GitHub** (`sync` service, `infrastructure/production/sync.sh`): every 5 minutes it fast-forwards the server's checkout to `main` and, when `data/` changed, loads it into the database; the site re-renders within a minute. So a merged submission, a contributor credit or an evaluation run goes live with no one logging in to the server. It only fast-forwards (local commits or edits stop it, with a log line), retries a failed load on the next pass, and says when code outside `data/` changed, which needs `up -d --build` to run.
+
+```bash
+dc="docker compose -f infrastructure/production/docker-compose.yml --env-file infrastructure/production/.env"
+$dc logs -f sync                  # what it pulled and loaded
+$dc exec sync sync.sh once        # sync right now
+$dc exec sync sync.sh status      # checked-out commit and the commit whose data is loaded
+$dc run --rm ingest               # load data/ by hand
 ```
 
 Leave out `--profile llm` to run without the chat model (answers then list ranked matches only). Point the domain's `A` record at the server; Caddy gets the certificate.
@@ -154,4 +165,4 @@ Every page has a canonical URL, Open Graph/Twitter cards and a JSON-LD `@graph`.
 
 ## License
 
-The NeuroSchema code and site are licensed under the [Apache License 2.0](LICENSE). Catalogued ontologies and schemas belong to their maintainers and keep their own licences, which are shown on each record.
+The NeuroSchema code and site are licensed under the [Apache License 2.0](LICENSE). Cataloged ontologies and schemas belong to their maintainers and keep their own licenses, which are shown on each record.

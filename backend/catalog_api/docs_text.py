@@ -52,7 +52,7 @@ OPS: dict[tuple[str, str], dict] = {
         "p": {"entry_id": ENTRY_ID},
     },
     ("get", "/api/categories"): {
-        "d": "The domains the catalog is organised into, such as foundational ontologies or life sciences.\n\n"
+        "d": "The domains the catalog is organized into, such as foundational ontologies or life sciences.\n\n"
              "**Returns** every domain with its `id` (use it as the `category` filter in search), name, a one-line `blurb`, "
              "`count` (resources whose main domain it is) and `reach` (resources used in it, including those whose main domain "
              "is elsewhere).",
@@ -204,8 +204,11 @@ OPS: dict[tuple[str, str], dict] = {
     ("post", "/api/submissions"): {
         "d": "Proposes a new resource for the catalog, or a correction to an existing one. The submission is recorded with "
              "your GitHub identity, so you are credited.\n\n"
+             "You are added as the entry's first contributor. To credit others, or to show your ORCID iD, give "
+             "`entry.contributors` as a list of `{\"github\", \"name\", \"orcid\"}` (each needs a GitHub login or a name); "
+             "they appear on the resource's page and on `/contributors/` once the entry is merged.\n\n"
              "The entry is checked first (a name, a description of at least 40 characters, a homepage or repository, valid "
-             "links). **Returns** a pre-filled GitHub issue link (`issueUrl`): open it to finish the submission; maintainers "
+             "links and ORCID iDs). **Returns** a pre-filled GitHub issue link (`issueUrl`): open it to finish the submission; maintainers "
              "review it there before it joins the catalog. Most people use the form at `/submit/` instead.",
     },
     # ---------- Admin ----------
@@ -249,7 +252,7 @@ OPS: dict[tuple[str, str], dict] = {
     # ---------- Recommend ----------
     ("get", "/api/recommend/options"): {
         "d": "The choices for guided recommendations: the areas (domains), types and file formats in the catalog with how many "
-             "resources each has, and the must-haves you can ask for (actively maintained, open licence, used by other projects).",
+             "resources each has, and the must-haves you can ask for (actively maintained, open license, used by other projects).",
     },
     ("get", "/api/recommend"): {
         "d": "Recommends resources for a need, best first, with the reasons for each. Describe the need in a few words, choose "
@@ -266,7 +269,7 @@ OPS: dict[tuple[str, str], dict] = {
             "format": "Only resources available in this format, e.g. `OWL` or `JSON Schema`.",
             "min_grade": "Only resources graded this well or better: `A` (best) to `E`.",
             "maintained": "Only resources updated in the last two years.",
-            "open_license": "Only resources under an open licence (CC0, CC BY, MIT, Apache, BSD, GPL and similar).",
+            "open_license": "Only resources under an open license (CC0, CC BY, MIT, Apache, BSD, GPL and similar).",
             "used": "Only resources with at least one known adopter.",
             "limit": "How many recommendations per page, from 1 to 20.",
             "page": "Which page of recommendations, starting at 1 (the best 200 matches are ranked).",
