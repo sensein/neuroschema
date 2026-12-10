@@ -448,6 +448,24 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .gd .grade { grid-row: 1 / 3; padding: 8px 12px; }
 .gd .grade b { font-size: 1.6rem; font-family: var(--display); font-weight: 400; }
 .gd small { color: var(--muted); }
+.eval-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.es { display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); }
+.es span { font-size: .82rem; color: var(--muted); }
+.es b { font-size: 1.75rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.es small { color: var(--muted); }
+.es p { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.45; color: var(--muted); }
+.es-intro { margin: 0 0 12px; max-width: 760px; }
+.es-sub { margin: 22px 0 4px; font-size: 1rem; }
+.crit-avg { display: grid; gap: 8px; max-width: 760px; }
+.ca { display: grid; grid-template-columns: 250px 1fr 80px; gap: 12px; align-items: center; font-size: .9rem; }
+.ca-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.ca-bar i { display: block; height: 100%; border-radius: inherit; background: var(--muted); }
+.ca-fair .ca-bar i { background: var(--accent, #d6b26a); }
+.ca-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.ca-val b { color: var(--text, inherit); }
+#summary { scroll-margin-top: 80px; }
+#summary .grade-dist { margin-top: 10px; }
+@media (max-width: 640px) { .eval-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ca { grid-template-columns: 1fr 60px; } .ca-bar { grid-column: 1 / -1; grid-row: 2; } }
 .formula { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
 .math { font-family: var(--display); font-size: 1.35rem; margin: 8px 0; }
 .math.big { font-size: clamp(1.6rem, 3.5vw, 2.3rem); margin-top: 0; }

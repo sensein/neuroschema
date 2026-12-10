@@ -541,7 +541,7 @@ function homePage() {
       <div><dt><a href="/catalog/" title="Browse all resources">Resources</a></dt><dd>${catalog.length}</dd></div>
       <div><dt><a href="/categories/" title="Browse by category">Categories</a></dt><dd>${categories.length}</dd></div>
       <div><dt><a href="/catalog/?sort=adopt" title="Resources sorted by adoption">Adopting projects</a></dt><dd>${totalAdopters}</dd></div>
-      <div><dt><a href="/evaluation/" title="How scores are calculated">Avg. score</a></dt><dd>${avgScore ?? "—"}</dd></div>
+      <div><dt><a href="/evaluation/#summary" title="Score averages and how they are calculated">Avg. score</a></dt><dd>${avgScore ?? "—"}</dd></div>
     </dl>
   </div>
 </section>
@@ -1058,6 +1058,31 @@ function evaluationPage() {
     })
     .join("");
   const fairRubric = RUBRIC.filter((r) => r.fair);
+  const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+  const one = (x) => (x == null ? "—" : (Math.round(x * 10) / 10).toLocaleString("en-US"));
+  const sortedScores = scored.map((r) => r.score).sort((a, b) => a - b);
+  const median = sortedScores.length ? (sortedScores.length % 2 ? sortedScores[(sortedScores.length - 1) / 2] : (sortedScores[sortedScores.length / 2 - 1] + sortedScores[sortedScores.length / 2]) / 2) : null;
+  const avgFair = mean(scored.map((r) => r.fair).filter((x) => x != null));
+  const avgPen = mean(scored.map((r) => r.penalty?.score || 0));
+  const critAvg = RUBRIC.map((rb) => {
+    const xs = scored.map((r) => r.breakdown?.[rb.key]).filter((b) => b && b.applicable !== false && b.score != null).map((b) => b.score);
+    const m = mean(xs);
+    return { ...rb, avg: m, n: xs.length, pct: m == null ? 0 : Math.round((100 * m) / rb.max) };
+  });
+  const summaryHtml = `
+<section class="wrap section" id="summary">
+  <div class="section-head"><h2>Catalog at a glance</h2><span class="muted small">Across ${scored.length} evaluated resource${scored.length === 1 ? "" : "s"}, latest run</span></div>
+  <p class="small muted es-intro">These figures summarize the latest evaluation of every resource in the catalog. Each resource gets a score from 0 to 100 using the formula below; the numbers here describe how those scores are spread across the whole catalog.</p>
+  <div class="eval-summary">
+    <div class="es"><span>Average score</span><b>${one(mean(sortedScores))}</b><small>out of 100</small><p>The mean: all scores added up and divided by the number of resources. A few very high or very low scores can pull it up or down.</p></div>
+    <div class="es"><span>Median score</span><b>${one(median)}</b><small>range ${sortedScores.length ? `${sortedScores[0]}–${sortedScores[sortedScores.length - 1]}` : "—"}</small><p>The middle score: half the resources score at or below it, half at or above. When it sits below the average, a smaller group of high scorers is lifting the average.</p></div>
+    <div class="es"><span>Average FAIR</span><b>${one(avgFair)}</b><small>out of ${FAIR_MAX}</small><p>The mean of the FAIR subtotal (Findable + Accessible + Interoperable + Reusable), before quality, maintenance, adoption and penalties.</p></div>
+    <div class="es"><span>Average penalty</span><b>${avgPen ? one(avgPen).replace("-", "−") : "0"}</b><small>points per resource</small><p>How many points are deducted on average, mostly for inactivity, plus logical inconsistency and critical pitfalls. ${scored.filter((r) => !r.penalty?.score).length} of ${scored.length} resources have no penalty.</p></div>
+  </div>
+  <h3 class="es-sub">Average per criterion</h3>
+  <p class="small muted es-intro">The mean points each criterion earns, against its maximum. Short bars show where the catalog as a whole is weakest; the darker bars are the four FAIR criteria.</p>
+  <div class="crit-avg">${critAvg.map((c) => `<div class="ca${c.fair ? " ca-fair" : ""}" title="${attr(c.label)}: average over ${c.n} resource${c.n === 1 ? "" : "s"} where it applies"><span class="ca-label"><b>${esc(c.symbol)}</b> ${esc(c.label)}</span><span class="ca-bar"><i style="width:${c.pct}%"></i></span><span class="ca-val"><b>${one(c.avg)}</b> / ${c.max}</span></div>`).join("")}</div>
+  <p class="small muted">Criterion averages only count resources where the criterion applies (Q is ontologies only). Grade distribution:</p>`;
   const body = `
 <section class="page-head wrap">
   ${crumbsHtml(trail)}
@@ -1065,8 +1090,7 @@ function evaluationPage() {
   <p class="lede">Every resource is scored by a script against the <a href="https://doi.org/10.1038/sdata.2016.18" rel="noopener">FAIR principles</a>, ontology quality (upper-ontology alignment, reasoner consistency, ROBOT report, OOPS! pitfalls), maintenance and community adoption, minus a progressive inactivity penalty. The rubric is deliberately strict: 100 requires excellence on every axis. It queries OLS, TIB, BioPortal, Bioregistry, the OBO Foundry and its Dashboard, GitHub, git refs and Crossref, and reads the artefact itself to record exactly which version was evaluated. Scores describe how easy a resource is to find, trust and reuse today, not its scientific value.</p>
   <p class="muted">${evaluatedAt ? `Last run ${esc(fmtDateTime(evaluation.generatedAt))} · ` : ""}Rubric v${esc(RUBRIC_VERSION)} · ${runs.length} archived run${runs.length === 1 ? "" : "s"}</p>
 </section>
-
-<section class="wrap section">
+${summaryHtml}
   <div class="grade-dist">${dist.map((g) => `<div class="gd"><span class="grade grade-${g.grade}"><b>${g.grade}</b></span><span><b>${g.n}</b> resource${g.n === 1 ? "" : "s"}</span><small>${g.min}+ points</small></div>`).join("")}</div>
   <p class="small muted">* next to a grade means ontology quality (Q) was only partly assessed: checks NeuroSchema could not run are left out of the possible points rather than scored 0.</p>
 </section>
