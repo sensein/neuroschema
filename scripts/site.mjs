@@ -1343,7 +1343,7 @@ function submitPage() {
     </div>
   </form>
   <aside class="submit-side">
-    <div class="panel">
+    <div class="panel" data-entry-preview hidden>
       <h2>Entry preview</h2>
       <pre class="json-preview"><code id="json-preview">{}</code></pre>
     </div>

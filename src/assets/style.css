@@ -556,6 +556,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .submit-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; align-items: start; }
 .submit-side { display: grid; gap: 18px; position: sticky; top: 80px; min-width: 0; }
 .submit-form { display: grid; gap: 12px; }
+.submit-form[hidden], .signin-gate[hidden] { display: none; }
 .submit-form label { display: grid; gap: 4px; font-size: .85rem; font-weight: 550; min-width: 0; }
 .submit-form small { font-weight: 400; }
 .submit-form input, .submit-form select, .submit-form textarea { font: inherit; font-size: .925rem; color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }

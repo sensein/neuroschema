@@ -23,6 +23,7 @@
       user = s.user;
       gate.hidden = !!user;
       form.hidden = !user;
+      $("[data-entry-preview]").hidden = !user;
       if (user) {
         const who = $("[data-submitter]");
         who.innerHTML = `${user.avatarUrl ? `<img src="${user.avatarUrl}&s=40" alt="" width="20" height="20">` : ""}<span></span>`;
