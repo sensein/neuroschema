@@ -20,6 +20,7 @@ export function createSnapshot(data) {
     runs: s.runs || [],
     features: s.features || { checks: false, penalties: false, namedAdopters: false, adoptionEdges: false, runHistory: false, simulate: false },
     brand: data.brand || "the catalog",
+    site: s.site || null, passages: s.passages || [],
     kindLabels: data.kindLabels || {},
     categories: data.categories || [],
     entries, byId,
@@ -88,7 +89,7 @@ export function suggest(snap, mention, n = 3) {
   for (const x of scored.sort((a, b) => a.d - b.d)) if (!best.has(x.id)) best.set(x.id, x.d);
   return [...best.keys()].slice(0, n);
 }
-function osa(a, b) {
+export function osa(a, b) {
   if (Math.abs(a.length - b.length) > 2) return 9;
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
   for (let j = 1; j <= b.length; j++) d[0][j] = j;

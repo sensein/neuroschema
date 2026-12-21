@@ -24,7 +24,7 @@ const CLARIFY = {
   ambiguous_entity: (m) => `“${m}” could mean more than one resource. Which one do you mean?`,
   missing_target: () => "Which resources should I use? Name them, or ask for a list first and refer to it (for example “compare the first two”).",
   unclear_metric: (m) => `Which measure do you mean${m ? ` by “${m}”` : ""}: the overall score (out of 100), the FAIR subtotal (out of 48), or the grade?`,
-  unknown_id: (m) => `I couldn't find “${m}” in the catalog.`,
+  unknown_id: (m) => `“${m}” is not in the catalog: I couldn't find it by name or acronym.`,
   unsupported_filter: (m) => `I can't filter by “${m}”. Filters I can apply: type, area, grade, overall score, FAIR subtotal, components, adopters, penalty, format, license, species and status.`,
   conflict: (m) => `These conditions can't all hold: ${m}. Which one did you mean?`,
   impossible_range: (m) => `That range is impossible: ${m}.`,
@@ -208,7 +208,9 @@ function methodologyBlock(b, snap, T) {
   const facts = [];
   const add = (rx, text) => { if (rx.test(q)) facts.push(text); };
   add(/\bfair\b/, `FAIR stands for Findable, Accessible, Interoperable and Reusable. In rubric v${snap.rubric} each is worth 12 points, so the FAIR subtotal is out of ${snap.fairMax}; the overall score is out of ${snap.overallMax}.`);
-  add(/asterisk|star|\*|partial/, "An asterisk (*) next to a grade means ontology quality was only partly assessed: checks that could not run are left out of the possible points (a smaller denominator) rather than scored 0.");
+  add(/asterisk|star|\*|partial/, "An asterisk (*) next to a grade means partial assessment of ontology quality: checks that could not run are left out of the possible points (a smaller denominator) rather than scored 0.");
+  add(/relationship|correlat|related to (the )?score|adoption and (the )?(evaluation )?score/, `The catalog does not compute a correlation, and an observed one would not show cause. Community adoption is one component of the score (max ${snap.components.find((c) => c.key === "adoption")?.max ?? 16} of ${snap.overallMax}), so more adoption adds points directly; the other components are independent of it.`);
+  add(/oops|robot/, "Yes: ontology quality (Q) uses a ROBOT report (errors and warning density) and a pitfall scan with OOPS! (critical pitfalls; ROBOT is used when OOPS! cannot run), alongside a reasoner consistency check.");
   add(/missing|null|unscored|zero|\b0\b/, "A missing score means the resource has not been evaluated yet (unscored); it is not the same as a score of zero, which is a real result of 0 points.");
   add(/grade [a-e]|unreliable|scientific|merit|trust|reliab/, "No: scores and grades describe how easy a resource is to find, trust and reuse today (FAIRness, maintenance and adoption), not its scientific value. They come from automated checks, which have limits: some checks cannot run, and the evidence comes from public registries and repositories.");
   add(/calculat|computed|overall|formula|how is .* score/, `Score = max(0, 100 × (F + A + I + R + Q + M + U) / possible − P). Components: ${comps}. The FAIR subtotal (F + A + I + R) is out of ${snap.fairMax}. Quality (Q) applies only to ontologies; otherwise possible = 80 and the result is scaled to 100. P is the penalty (inactivity, inconsistency, pitfalls), up to ${snap.penalty?.cap ?? 50}.`);
@@ -241,9 +243,9 @@ function siteBlock(b, snap, T) {
       break;
     case "people":
       text = b.mention === "roles" ? `No, these are separate relationships. Catalog contributors added or updated entries in ${snap.brand}; each resource is developed by its own maintainers (for example the BIDS community or the Cell Ontology community), as recorded in its maintainer field.`
-        : `The site does not record a ${b.mention || "principal investigator"}.${creator ? ` It lists ${creator}.` : ""}${parent}`;
+        : `A ${b.mention || "principal investigator"} is not recorded anywhere on the site.${creator ? ` The site lists ${creator}.` : ""}${parent}`;
       break;
-    case "false_premise": text = `There is no record that ${snap.brand} was developed by ${b.mention}; that isn't stated anywhere on the site.${creator ? ` The site lists ${creator} as its creator and maintainer.` : ""}${parent}`; break;
+    case "false_premise": text = `No: there is no record of ${b.mention} being involved; the site does not name ${b.mention} anywhere.${creator ? ` It lists ${creator} as its creator and maintainer.` : ""}${parent}`; break;
     case "open_source": text = `Yes: ${snap.brand}'s code and data are open source on GitHub${s.repository ? ` (${s.repository})` : ""}. Each catalogued resource keeps its own license.`; break;
     case "submit": text = `To get a resource listed, use the submission form (${pages.submit || "/submit/"}): it opens a pre-filled GitHub issue that a bot turns into a pull request for review. You can also edit data/catalog.json and open a pull request.`; break;
     case "contribute": text = `You can contribute by suggesting or updating resources through the submission form (${pages.submit || "/submit/"}), which opens a GitHub issue, or by opening a pull request${s.repository ? ` on ${s.repository}` : ""}. Bugs and ideas can be reported as GitHub issues.`; break;

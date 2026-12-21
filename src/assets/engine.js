@@ -593,6 +593,8 @@ export function createEngine(data, { now = () => new Date() } = {}) {
       if (!n && /\b(it|its|this|that|them|those|these)\b/.test(t)) {
         for (const h of [...history].reverse()) { n = mentioned(h); if (n) break; }
       }
+      // "Resources related to Alzheimer's disease" names a topic, not a resource: a search, not the ecosystem overview.
+      if (!n && !/\b(ecosystem|landscape|fit together|connect\w*|link\w*|interoperat\w*|integrat\w*|work together|relate|bridg\w*)\b/.test(t)) return f;
       f = Object.fromEntries(Object.entries(f).filter(([k]) => k === "kind" || k === "sort"));
       for (const [key, rx] of Object.entries(NEEDS)) if (rx.test(t)) f[key] = true;
       if (n) f.connects = n.id;
@@ -667,7 +669,7 @@ export function createEngine(data, { now = () => new Date() } = {}) {
   // The topic shown to people is their own words, never the concept expansions used for retrieval.
   function userTopic(question) {
     // Kept as typed ("EEG", not "eeg").
-    return (String(question || "").match(/[A-Za-z0-9]+/g) || []).filter((x) => { const w = lower(x); return w.length > 1 && !STOPWORDS.has(w) && !FILLER.has(w) && !COMPARE_WORDS.has(w) && !NEED_WORDS.has(w) && !/^\d+$/.test(w); }).slice(0, 10).join(" ");
+    return (String(question || "").match(/[A-Za-z0-9]+/g) || []).filter((x) => { const w = lower(x); return w.length > 1 && !STOPWORDS.has(w) && !FILLER.has(w) && !["related", "relevant", "regarding", "concerning", "involving"].includes(w) && !COMPARE_WORDS.has(w) && !NEED_WORDS.has(w) && !/^\d+$/.test(w); }).slice(0, 10).join(" ");
   }
   function topicOf(rec, question = null) {
     if (question != null) { const t = userTopic(question); if (t) return t; }

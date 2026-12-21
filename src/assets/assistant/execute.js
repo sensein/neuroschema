@@ -54,7 +54,7 @@ export function checkFilters(filters, snap) {
   // Conflicts: two different equalities on one field, or bounds that cannot both hold.
   for (const [field, fs] of Object.entries(seen)) {
     const eqs = [...new Set(fs.filter((f) => f.op === "eq").map((f) => String(f.value)))];
-    if (eqs.length > 1) return clarify("conflict", `${field} ${eqs.join(" and ")}`);
+    if (eqs.length > 1 && !["format", "species"].includes(field)) return clarify("conflict", `${field} ${eqs.join(" and ")}`);
     if (FIELDS[field].type === "number") {
       let lo = -Infinity, hi = Infinity;
       for (const f of fs) {
@@ -377,14 +377,15 @@ function explainBlocks(e, ctx, F, block, improve) {
 }
 
 // Passages from the site's own pages and rubric that best match a question (local lexical match, no embeddings).
+const STOP_ = 0;
 const STOP = new Set("a an and are as at be by can do does for from has have how i if in is it its of on or the this to was what when where which who why will with you your neuroschema resource resources score scores".split(" "));
 const stem = (w) => w.replace(/(ies)$/, "y").replace(/(ing|ed|es|s)$/, "").replace(/ability$/, "ab").replace(/ility$/, "il");
 export function findPassages(snap, question, n = 2) {
-  const qs = (String(question).toLowerCase().match(/[a-z0-9!]+/g) || []).filter((w) => !STOP.has(w) && w.length > 1).map(stem);
+  const qs = (String(question).toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !STOP.has(w) && w.length > 1).map(stem);
   if (!qs.length) return [];
   const scored = (snap.passages || []).filter((p) => !/^(All scores|Run history)$/.test(p.section)).map((p) => {
-    const words = new Set((`${p.section} ${p.text}`.toLowerCase().match(/[a-z0-9!]+/g) || []).map(stem));
-    const head = new Set((p.section.toLowerCase().match(/[a-z0-9!]+/g) || []).map(stem));
+    const words = new Set((`${p.section} ${p.text}`.toLowerCase().match(/[a-z0-9]+/g) || []).map(stem));
+    const head = new Set((p.section.toLowerCase().match(/[a-z0-9]+/g) || []).map(stem));
     let s = 0;
     for (const w of qs) { if (words.has(w)) s += 1; if (head.has(w)) s += 1.5; }
     return { p, s };

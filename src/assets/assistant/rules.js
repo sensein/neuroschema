@@ -33,8 +33,8 @@ const KIND_RX = [["knowledge-base", /\bknowledge[- ]?bases?\b/], ["data-standard
 const NEG = /\b(not|non|no|excluding|except|without|other than|besides)[- ]+(an? )?(the )?$/;
 
 const CMP = [
-  ["gte", /\b(at least|no less than|minimum of|min(imum)?|>=|≥|or (more|higher|above|better))\b/],
-  ["lte", /\b(at most|no more than|maximum of|max(imum)?|<=|≤|or (less|lower|below|fewer))\b/],
+  ["gte", /\b((greater|more|higher) than or equal( to)?|at least|no less than|minimum of|min(imum)?|or (more|higher|above|better))\b|>=|≥/],
+  ["lte", /\b((less|fewer|lower) than or equal( to)?|at most|no more than|maximum of|max(imum)?|or (less|lower|below|fewer))\b|<=|≤/],
   ["gt", /\b(above|over|more than|greater than|higher than|exceeding|>)\s*$/],
   ["lt", /\b(below|under|less than|lower than|fewer than|<)\s*$/],
 ];
@@ -59,6 +59,17 @@ export function parse(question, { snap, session }) {
   });
   for (const m of mentions) { const rx = new RegExp(`\\b${m.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[^a-z0-9]+")}\\b`, "i"); mark(rx.exec(t)); }
   let ids = [...new Set(mentions.map((m) => m.id))];
+
+  // ---------- follow-ups that expand the previous structured answer ("go ahead", "show moer") ----------
+  if (session?.lastPlan?.kind === "query" && isExpand(t) && !ids.length) {
+    const lp = session.lastPlan;
+    if (!lp.actions.some((a) => ["recommend", "search", "connections", "credits"].includes(a))) {
+      const actions = lp.actions.some((a) => ["list", "rank"].includes(a)) ? [...new Set([...lp.actions.filter((a) => a !== "count"), "more"])] : ["list", "more"];
+      return { discover: false, plan: { ...lp, scope: lp.scope === "ids" ? "catalog" : lp.scope, actions: actions.slice(0, 4) } };
+    }
+  }
+  const special = compositional(t, snap);
+  if (special) return { discover: false, plan: special };
 
   // ---------- questions about the site, people and methodology (before scores and discovery) ----------
   const pre = sitePlan(t, raw, ids, mentions, snap, session);
@@ -117,9 +128,36 @@ export function parse(question, { snap, session }) {
     if (filters.some((f) => f.field === "category")) break;
   }
   for (const f of formatHits) { filters.push({ field: "format", op: "eq", value: f }); }
-  for (const f of snap.formats) { const m = new RegExp(`\\b(?:in|only|available in)\\s+(${f.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\b`).exec(t); if (m && !filters.some((x) => x.field === "format")) { filters.push({ field: "format", op: "eq", value: f }); mark(m); } }
-  if (has(/\blegacy\b|\barchived\b/)) { filters.push({ field: "status", op: has(/\bnot legacy|non-legacy|active\b/) ? "ne" : "eq", value: "legacy" }); mark(/\b(not |non-)?legacy\b|\barchived\b/.exec(t)); }
-  if (has(/\bunscored\b|\bnot (yet )?(scored|evaluated)\b|\bwithout (a )?score\b/)) { filters.push({ field: "evaluated", op: "eq", value: false }); mark(/\bunscored\b|\bnot (yet )?(scored|evaluated)\b|\bwithout (a )?score\b/.exec(t)); }
+  for (const f of snap.formats) {
+    if (filters.some((x) => x.field === "format" && x.value === f)) continue;
+    const esc = f.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const m = new RegExp(`(?<![\\w-])${esc}(?![\\w-])`).exec(t);
+    if (!m) continue;
+    // A format that is also a catalog entry (NWB, BIDS, NIfTI) counts as a format only when used like one.
+    const isEntry = mentions.some((x) => x.text === f.toLowerCase());
+    if (isEntry && !new RegExp(`\\b(in|as|only|available in|support\\w*|using|uses?|with)\\s+(both\\s+)?${esc}\\b|\\b${esc}\\s+(format|files?)\\b`).test(t)) continue;
+    if (isEntry) { ids = ids.filter((id) => !mentions.some((x) => x.id === id && x.text === f.toLowerCase())); }
+    filters.push({ field: "format", op: "eq", value: f }); mark(m);
+  }
+  const legacyM = /\b(?:(not|non|excluding|except|without|exclude|no)[- ]+(?:the\s+)?)?(legacy|archived)\b/.exec(t);
+  if (legacyM) { filters.push({ field: "status", op: legacyM[1] ? "ne" : "eq", value: "legacy" }); mark(legacyM); }
+  else { const am = /\bactive\b(?! maintain)/.exec(t); if (am && !/\bactively\b/.test(t)) { filters.push({ field: "status", op: "eq", value: "active" }); mark(am); } }
+  const unsc = /\bunscored\b|\b(not|never)( yet)?( been)? (scored|evaluated|assessed)\b|\bwithout (a )?score\b|\bnot evaluated yet\b/;
+  if (has(unsc)) { filters.push({ field: "evaluated", op: "eq", value: false }); mark(unsc.exec(t)); }
+  // "perfect FAIR", "full marks": the maximum of that metric.
+  const perf = /\b(perfect|full|maximum|max) (fair|overall)( scores?| subtotals?)?\b/.exec(t);
+  if (perf) { filters.push({ field: perf[2], op: "eq", value: perf[2] === "fair" ? snap.fairMax : snap.overallMax }); mark(perf); }
+  // "no recorded adopters", "without adopters".
+  const noAd = /\b(no|zero|without)( recorded)? adopters\b/.exec(t);
+  if (noAd) { filters.push({ field: "adopters", op: "eq", value: 0 }); mark(noAd); }
+  // Excluded resources: "but not UBERON", "exclude the Cell Ontology".
+  const excl = [];
+  for (const m of mentions) {
+    const at = t.indexOf(m.text);
+    const before = t.slice(Math.max(0, at - 28), at);
+    if (/\b(not|except|excluding|exclude|without|other than|besides|apart from|remove|drop|minus)\s+(the\s+)?$/.test(before)) { excl.push(m.id); }
+  }
+  if (excl.length) { ids = ids.filter((id) => !excl.includes(id)); filters.push(excl.length === 1 ? { field: "id", op: "ne", value: excl[0] } : { field: "id", op: "nin", value: excl }); used.push(...excl.map(() => [0, 0])); }
 
   // Numbers with comparators.
   let limit = null, ordinals = [];
@@ -170,7 +208,14 @@ export function parse(question, { snap, session }) {
   const actions = [];
   const add = (a, rx) => { const m = rx ? rx.exec(t) : true; if (m) { if (!actions.includes(a)) actions.push(a); if (rx) mark(m); } return !!m; };
   const countQ = add("count", /\bhow many\b|\bnumber of\b|\bcount\b|\bhow much\b/);
-  if (countQ) add("group", /\b(per|by|for each|each) (grade|type|kind|area|category)\b|\bdistribution\b|\bbreakdown\b/);
+  const groupM = /\b(per|by|for each|each) (grade|type|kind|area|category)\b|\bdistribution\b|\bbreakdown\b|\bhow many (categories|areas|types|kinds)\b|\b(what|which) (types|kinds) of resources\b|\b(which|what) (category|area|type|kind)\b.*\b(most|fewest|least|largest|biggest|smallest)\b/.exec(t);
+  let groupBy = null;
+  if (groupM) {
+    if (!actions.includes("count")) actions.push("count");
+    add("group");
+    mark(groupM);
+    groupBy = /grade/.test(groupM[0]) ? "grade" : /type|kind/.test(groupM[0]) ? "type" : "category";
+  }
   add("aggregate", /\b(average|mean|median|typical)\b/);
   const methodQ = add("methodology", /\bhow (is|are|was|were|do you|does it)\b.*\b(scored|score|calculated|computed|graded|grade|evaluated|rated|measured)\b|\brubric\b|\bmethodology\b|\bwhat (does|do) (grade|fair|the grades?|the score)\b.*\bmean\b|\bgrade (boundar|threshold|cut)|\bwhat is (a|the) fair\b/);
   const changesQ = add("changes", /\bchang(e|ed|es)\b|\btrends?\b|\bover time\b|\bhistory\b|\bprevious (run|evaluation)\b|\blast (run|evaluation)\b|\bimproved since\b/);
@@ -184,8 +229,11 @@ export function parse(question, { snap, session }) {
   if (!actions.length || (actions.length === 1 && actions[0] === "rank")) {
     if (/\b(list|show|which|what are|give me|name)\b/.test(t) && (filters.length || rankQ)) add("list");
   }
-  const othersQ = /\b(others?|more|rest|next|remaining|else)\b/.test(t) && session?.lastPlan && /\b(show|any|what|more|others?|rest|next)\b/.test(t) && !ids.length;
-  const refineQ = session?.matchIds?.length && /\b(of (those|these|them)|among (those|these|them)|from (those|these|them)|those that|which of (those|these|them)|only)\b/.test(t);
+  const moreMetric = /\bmore (adopters|adoption|fair|points|users)\b|\b(higher|lower|better|worse) (score|fair|grade|adoption)\b/.test(t);
+  const othersQ = !moreMetric && /\b(others?|more|rest|next|remaining|else)\b/.test(t) && session?.lastPlan && /\b(show|any|what|more|others?|rest|next)\b/.test(t) && !ids.length;
+  const refineQ = session?.matchIds?.length && (/\b(of (those|these|them)|among (those|these|them)|from (those|these|them)|those that|which of (those|these|them)|only|are left|is left|remaining|left over)\b/.test(t) || (excl.length && !filters.some((f) => f.field === "type")) || (/^\s*(how many|exclude|remove|drop|without|only)\b/.test(t) && !ids.length && /\b(they|them|those|these|left|remaining|ones)\b/.test(t)));
+  // "Which one has more adopters?" over the two just compared.
+  const whichOne = shown.length >= 2 && /\bwhich (one|of (the|these|those|them)( two| both)?)\b/.test(t) && (moreMetric || distinct.length);
 
   // ---------- order ----------
   let order = null, ties = false;

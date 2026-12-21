@@ -79,7 +79,7 @@ const abortError = () => Object.assign(new Error("canceled"), { name: "AbortErro
 // What kind of question this was, in the acceptance-test vocabulary (also shown in the debug panel).
 export function intentOf(plan, result) {
   if (!plan) return null;
-  if (plan.kind === "site") return plan.topic;
+  if (plan.kind === "site") return { people: "about", open_source: "about" }[plan.topic] || plan.topic;
   if (plan.kind === "help") return "help";
   if (plan.kind === "off_topic") return "off_topic";
   if (plan.kind === "clarify") return "clarify";
@@ -169,7 +169,7 @@ export function createAssistant({ data, engine = null, adapters = {}, fallback =
     // ---- discovery questions go to the engine's pipeline (rules reading, BM25F, connections, credits) ----
     if (discover || (plan && plan.kind === "query" && execute(plan, { snap, session }).status === "delegate")) {
       if (!engine) { turn.result = { status: "error", category: "unavailable" }; return finish("error"); }
-      const msgs = discover || turn.planner === "rules" ? [...history, { role: "user", content: question }] : [{ role: "user", content: synthesize(plan, question, snap) }];
+      const msgs = discover ? [...history, { role: "user", content: question }] : [{ role: "user", content: synthesize(plan, question, snap) }];
       const events = [];
       for await (const ev of engine.chat(msgs)) { if (stale()) return finish("stale"); events.push(ev); }
       const it = events.find((e) => e.type === "intent");
@@ -233,6 +233,6 @@ function searchIds(engine, text, ids) {
   return (r.items || []).map((x) => x.id);
 }
 function mapEngineIntent(intent, plan) {
-  if (plan?.kind === "site") return plan.topic;
+  if (plan?.kind === "site") return { people: "about", open_source: "about" }[plan.topic] || plan.topic;
   return { offtopic: "off_topic", greeting: "greeting", expand: "expand" }[intent] || intent || null;
 }
