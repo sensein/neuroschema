@@ -6,7 +6,21 @@
 //     "role": "added" | "updated", "date": "YYYY-MM-DD", "issue": 12, "pr": 34 }
 // Each needs a GitHub login or a name. "issue"/"pr" point at the GitHub discussion the credit came from.
 
+import { readFileSync } from "node:fs";
+
 export const ROLES = ["added", "updated"];
+
+// Accounts that are never credited: GitHub Apps ("…[bot]"), well-known automation, and the accounts in
+// site.config.json "contributorsExclude" (the BOT_TOKEN account that opens submission and credit PRs, AI assistants
+// named in Co-Authored-By lines). CONTRIBUTORS_EXCLUDE=a,b adds more.
+const EXCLUDED = (() => {
+  let cfg = [];
+  try {
+    cfg = JSON.parse(readFileSync(new URL("../site.config.json", import.meta.url), "utf8")).contributorsExclude || [];
+  } catch {}
+  return new Set([...cfg, ...String(process.env.CONTRIBUTORS_EXCLUDE || "").split(",")].map((x) => x.trim().toLowerCase()).filter(Boolean));
+})();
+export const isBot = (login) => !login || /\[bot\]$/i.test(login) || /^(github-actions|dependabot|renovate)$/i.test(login) || EXCLUDED.has(String(login).toLowerCase());
 const GITHUB = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
 const ORCID = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -82,6 +96,7 @@ export function contributorIndex(catalog) {
   const people = [];
   for (const e of catalog)
     for (const c of e.contributors || []) {
+      if (c.github && isBot(c.github)) continue;
       let p = people.find((x) => samePerson(x, c));
       if (!p) people.push((p = { github: c.github, name: c.name, orcid: c.orcid, added: [], updated: [], first: null, last: null }));
       p.github ||= c.github;

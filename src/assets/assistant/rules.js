@@ -1,0 +1,340 @@
+// The deterministic parser (Standard mode, and the fallback when a model planner fails). Patterns, the alias
+// index and numeric parsing turn a question into the same plan contract the model planners return. A coverage check
+// runs last: if a material clause (a number, a comparator, a metric word or an unknown name) is left unexplained,
+// the plan is a clarification, never a simplified question answered silently.
+//
+// Questions with no score, filter or analytic signal ("an ontology for cell types", "who added NWB?", "help") are
+// discovery questions: the plan says so (`discover`), and the controller hands them to the engine's rules pipeline
+// (BM25F ranking, connections, credits, lists, follow-ups), which reads them exactly as before.
+const V = new URL(import.meta.url).search;
+const { KINDS, GRADE_ORDER } = await import(`./plan.js${V}`);
+const { findMentions, suggest, norm } = await import(`./snapshot.js${V}`);
+
+const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twenty: 20 };
+const ORD = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, last: -1 };
+const num = (w) => (w == null ? null : /^\d+(\.\d+)?$/.test(w) ? Number(w) : NUM[w] ?? null);
+
+const METRICS = [
+  ["fair", /\bfair\b(?!ly)/],
+  ["findable", /\bfindab(le|ility)\b/],
+  ["accessible", /\baccessib(le|ility)\b/],
+  ["interoperable", /\binteroperab(le|ility)\b/],
+  ["reusable", /\breusab(le|ility)\b/],
+  ["quality", /\b(ontology )?quality( component| score| points)?\b/],
+  ["maintenance", /\bmaintenance( component| score| points)?\b/],
+  ["adoption", /\badoption (component|score|points)\b/],
+  ["penalty", /\bpenalt(y|ies)\b|\bpenali[sz]ed\b/],
+  ["adopters", /\badopters?\b|\bwho uses\b|\bused by\b|\bhow many (projects|users)\b|\busers\b/],
+  ["grade", /\bgrades?\b|\bgraded\b/],
+  ["overall", /\boverall\b|\bscor(e|es|ed|ing)\b|\brating\b|\bpoints?\b/],
+];
+const KIND_RX = [["knowledge-base", /\bknowledge[- ]?bases?\b/], ["data-standard", /\b(data[- ])?standards?\b/], ["ontology", /\bontolog(y|ies)\b/],
+  ["schema", /\bschemas?\b|\bschemata\b/], ["vocabulary", /\bvocabular(y|ies)\b/], ["atlas", /\batlas(es)?\b/]];
+const NEG = /\b(not|non|no|excluding|except|without|other than|besides)[- ]+(an? )?(the )?$/;
+
+const CMP = [
+  ["gte", /\b(at least|no less than|minimum of|min(imum)?|>=|≥|or (more|higher|above|better))\b/],
+  ["lte", /\b(at most|no more than|maximum of|max(imum)?|<=|≤|or (less|lower|below|fewer))\b/],
+  ["gt", /\b(above|over|more than|greater than|higher than|exceeding|>)\s*$/],
+  ["lt", /\b(below|under|less than|lower than|fewer than|<)\s*$/],
+];
+
+export function parse(question, { snap, session }) {
+  const raw = String(question || "").slice(0, 500);
+  const t = raw.toLowerCase().replace(/[“”]/g, '"').replace(/[’]/g, "'");
+  const used = []; // spans [start, end) explained by some rule (for the coverage check)
+  const mark = (m, off = 0) => { if (m) used.push([m.index + off, m.index + off + m[0].length]); return m; };
+  const has = (rx) => rx.test(t);
+
+  // ---------- entities ----------
+  let mentions = findMentions(snap, raw);
+  // A format named as a format ("in OWL", "OWL format") is a filter, not a resource.
+  const fmtLower = new Set(snap.formats.map((f) => f.toLowerCase()));
+  const formatHits = [];
+  mentions = mentions.filter((m) => {
+    if (!fmtLower.has(m.text)) return true;
+    const rx = new RegExp(`\\b(in|as|only|available in)\\s+${m.text}\\b|\\b${m.text}\\s+(format|files?)\\b`);
+    if (rx.test(t)) { formatHits.push(snap.formats.find((f) => f.toLowerCase() === m.text)); return false; }
+    return true;
+  });
+  for (const m of mentions) { const rx = new RegExp(`\\b${m.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[^a-z0-9]+")}\\b`, "i"); mark(rx.exec(t)); }
+  let ids = [...new Set(mentions.map((m) => m.id))];
+
+  // ---------- questions about the site, people and methodology (before scores and discovery) ----------
+  const pre = sitePlan(t, raw, ids, mentions, snap, session);
+  if (pre) return { discover: false, plan: pre };
+
+  // ---------- metric words ----------
+  const metrics = [];
+  for (const [k, rx] of METRICS) {
+    const g = new RegExp(rx.source, "g");
+    for (const m of t.matchAll(g)) {
+      // "Grade A" is a grade filter, not the Accessibility component; "accessible" alone is the component.
+      metrics.push({ k, at: m.index }); used.push([m.index, m.index + m[0].length]);
+    }
+  }
+  // "FAIR score" is the FAIR subtotal; "adoption score" the component: drop the generic "score" next to them.
+  const near = (a, b) => Math.abs(a.at - b.at) < 14;
+  const specific = metrics.filter((m) => m.k !== "overall" && m.k !== "grade");
+  const metricList = metrics.filter((m) => !(m.k === "overall" && specific.some((s) => near(s, m))));
+  const metricAt = (i) => {
+    let best = null;
+    for (const m of metricList) { const d = m.at < i ? i - m.at : (m.at - i) * 1.5; if (d < 40 && (!best || d < best.d)) best = { k: m.k, d }; }
+    return best?.k || null;
+  };
+  const distinct = [...new Set(metricList.map((m) => m.k))];
+
+  // ---------- filters ----------
+  const filters = [];
+  // Grades: "grade A", "A grade", "graded B", "grade A or B", "grade B or better", "not grade E".
+  for (const m of t.matchAll(/\b(?:grade[sd]?|graded)\s+([a-e])\b(?:\s*(?:or|and|,)\s*([a-e])\b)?(?:\s+or\s+(better|above|higher|worse|below|lower))?/g)) {
+    const pre = t.slice(Math.max(0, m.index - 14), m.index);
+    const a = m[1].toUpperCase(), b = m[2]?.toUpperCase();
+    const neg = NEG.test(pre);
+    if (m[3]) filters.push({ field: "grade", op: /better|above|higher/.test(m[3]) ? "gte" : "lte", value: a });
+    else if (b) filters.push({ field: "grade", op: neg ? "nin" : "in", value: [a, b] });
+    else filters.push({ field: "grade", op: neg ? "ne" : "eq", value: a });
+    used.push([m.index, m.index + m[0].length]); if (neg) used.push([m.index - pre.length, m.index]);
+  }
+  for (const m of t.matchAll(/\b([a-e])[- ]grade[sd]?\b/g)) {
+    if (m[1] === "a" && /\b(a grade of|get a grade|has a grade|gets a grade)\b/.test(t.slice(Math.max(0, m.index - 6), m.index + 14))) continue;
+    filters.push({ field: "grade", op: "eq", value: m[1].toUpperCase() }); mark(m);
+  }
+  // Kinds, with negation ("non-ontology", "not ontologies").
+  for (const [k, rx] of KIND_RX) {
+    const m = new RegExp(rx.source).exec(t);
+    if (!m) continue;
+    const pre = t.slice(Math.max(0, m.index - 16), m.index);
+    const neg = NEG.test(pre) || /non-?$/.test(pre);
+    filters.push({ field: "type", op: neg ? "ne" : "eq", value: k });
+    used.push([m.index - (neg ? (pre.match(NEG)?.[0] || pre.match(/non-?$/)?.[0] || "").length : 0), m.index + m[0].length]);
+    break;
+  }
+  // Areas: a category's name or its first word ("anatomy", "cell types").
+  for (const c of snap.categories) {
+    const names = [c.name, c.name.split(/ & |, /)[0], c.id].map((x) => norm(x)).filter((x) => x.length > 3);
+    for (const nm of names) { const m = new RegExp(`\\b${nm.replace(/ /g, "[^a-z0-9]+")}\\b`).exec(t); if (m) { filters.push({ field: "category", op: "eq", value: c.id }); mark(m); break; } }
+    if (filters.some((f) => f.field === "category")) break;
+  }
+  for (const f of formatHits) { filters.push({ field: "format", op: "eq", value: f }); }
+  for (const f of snap.formats) { const m = new RegExp(`\\b(?:in|only|available in)\\s+(${f.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\b`).exec(t); if (m && !filters.some((x) => x.field === "format")) { filters.push({ field: "format", op: "eq", value: f }); mark(m); } }
+  if (has(/\blegacy\b|\barchived\b/)) { filters.push({ field: "status", op: has(/\bnot legacy|non-legacy|active\b/) ? "ne" : "eq", value: "legacy" }); mark(/\b(not |non-)?legacy\b|\barchived\b/.exec(t)); }
+  if (has(/\bunscored\b|\bnot (yet )?(scored|evaluated)\b|\bwithout (a )?score\b/)) { filters.push({ field: "evaluated", op: "eq", value: false }); mark(/\bunscored\b|\bnot (yet )?(scored|evaluated)\b|\bwithout (a )?score\b/.exec(t)); }
+
+  // Numbers with comparators.
+  let limit = null, ordinals = [];
+  const unresolved = [];
+  const topM = /\b(top|bottom|best|worst|highest|lowest|first|last)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/.exec(t);
+  const between = [...t.matchAll(/\bbetween\s+(\d+(?:\.\d+)?)\s+(?:and|to|-)\s+(\d+(?:\.\d+)?)\b/g)];
+  for (const m of between) {
+    const k = metricAt(m.index) || (distinct.length === 1 ? distinct[0] : null);
+    if (!k || k === "grade") unresolved.push(m[0]);
+    else filters.push({ field: k, op: "between", value: [Number(m[1]), Number(m[2])] });
+    mark(m);
+  }
+  for (const m of t.matchAll(/(\d+(?:\.\d+)?)(\s*\+)?/g)) {
+    const i = m.index, n = Number(m[1]);
+    if (used.some(([a, b]) => i >= a && i < b)) continue;
+    if (topM && i >= topM.index && i < topM.index + topM[0].length) continue;
+    if (/^\d{4}$/.test(m[1]) && n > 1900) { used.push([i, i + 4]); continue; } // years ("2026")
+    if (/\/\s*$/.test(t.slice(0, i)) || /^\s*\//.test(t.slice(i + m[0].length))) { used.push([i, i + m[0].length]); continue; } // "/100", "/48"
+    const pre = t.slice(Math.max(0, i - 24), i), post = t.slice(i + m[0].length, i + m[0].length + 24);
+    let op = null;
+    for (const [o, rx] of CMP) { const mm = rx.exec(pre) || (o === "gte" || o === "lte" ? rx.exec(post) : null); if (mm) { op = o; const base = rx.exec(pre) ? i - pre.length : i + m[0].length; used.push([base + mm.index, base + mm.index + mm[0].length]); break; } }
+    if (!op && m[2]) op = "gte"; // "85+"
+    if (!op && /\b(of|=|exactly|equal to|is)\s*$/.test(pre)) op = "eq";
+    const k = metricAt(i) || (distinct.filter((x) => x !== "grade").length === 1 ? distinct.find((x) => x !== "grade") : null);
+    if (!op || !k || k === "grade") { unresolved.push(m[0].trim()); continue; }
+    filters.push({ field: k, op, value: n });
+    used.push([i, i + m[0].length]);
+  }
+
+  // ---------- ordinals, limits and references to earlier answers ----------
+  const shown = session?.displayIds || [];
+  const firstN = /\b(?:the )?(first|top|last)\s+(two|three|four|five|\d+)\b/.exec(t);
+  const refs = /\b(those|these|them|the ones|that list|above)\b/.test(t);
+  if (firstN && shown.length && (refs || /\b(compare|vs|explain|why)\b/.test(t) || !metricList.length)) {
+    const n = num(firstN[2]);
+    ordinals = firstN[1] === "last" ? [...Array(Math.min(n, shown.length)).keys()].map((k) => shown.length - k).reverse() : [...Array(n).keys()].map((k) => k + 1);
+    mark(firstN);
+  } else if (topM) { limit = num(topM[2]); mark(topM); }
+  for (const m of t.matchAll(/\bthe (first|second|third|fourth|fifth|last)( one)?\b/g)) {
+    if (firstN && m.index === firstN.index) continue;
+    if (!shown.length) { unresolved.push(m[0]); continue; }
+    ordinals.push(ORD[m[1]] === -1 ? shown.length : ORD[m[1]]); mark(m);
+  }
+  for (const m of t.matchAll(/\b(#|number |no\. ?)(\d+)\b/g)) { if (shown.length) { ordinals.push(Number(m[2])); mark(m); } }
+  ordinals = [...new Set(ordinals)];
+
+  // ---------- actions ----------
+  const actions = [];
+  const add = (a, rx) => { const m = rx ? rx.exec(t) : true; if (m) { if (!actions.includes(a)) actions.push(a); if (rx) mark(m); } return !!m; };
+  const countQ = add("count", /\bhow many\b|\bnumber of\b|\bcount\b|\bhow much\b/);
+  if (countQ) add("group", /\b(per|by|for each|each) (grade|type|kind|area|category)\b|\bdistribution\b|\bbreakdown\b/);
+  add("aggregate", /\b(average|mean|median|typical)\b/);
+  const methodQ = add("methodology", /\bhow (is|are|was|were|do you|does it)\b.*\b(scored|score|calculated|computed|graded|grade|evaluated|rated|measured)\b|\brubric\b|\bmethodology\b|\bwhat (does|do) (grade|fair|the grades?|the score)\b.*\bmean\b|\bgrade (boundar|threshold|cut)|\bwhat is (a|the) fair\b/);
+  const changesQ = add("changes", /\bchang(e|ed|es)\b|\btrends?\b|\bover time\b|\bhistory\b|\bprevious (run|evaluation)\b|\blast (run|evaluation)\b|\bimproved since\b/);
+  const improveQ = add("improve", /\bimprove|\braise\b|\bincrease\b|\bboost\b|\bwhat would (it|they) take\b|\bhow (can|could) .* (get|reach) (a|grade)\b/);
+  const explainQ = add("explain", /\bwhy\b|\bexplain\b|\bhow come\b|\breason(s)? for\b|\bwhat (made|makes)\b|\bbreak ?down\b/);
+  const compareQ = add("compare", /\bvs\.?\b|\bversus\b|\bcompar(e|ed|ing|ison)\b|\bdifferen(ce|t|ces)\b|\bgap\b|\bhigher than\b(?=.*\b(or|than)\b)/) || (ids.length + ordinals.length >= 2 && /\band\b|,/.test(t) && metricList.length > 0 && !countQ);
+  const adoptQ = metrics.some((m) => m.k === "adopters") && (/\bwho uses\b|\bused by\b|\bwho (are|is) .*adopt/.test(t)) && !countQ && !compareQ;
+  if (adoptQ) add("adopters");
+  const rankQ = !!topM || has(/\b(highest|lowest|best|worst|top|bottom|rank(ed|ing)?|sort(ed)? by|order(ed)? by|most|least|max(imum)?|min(imum)?)\b/) && (metricList.length > 0 || !!limit);
+  if (rankQ && !compareQ) add("rank");
+  if (!actions.length || (actions.length === 1 && actions[0] === "rank")) {
+    if (/\b(list|show|which|what are|give me|name)\b/.test(t) && (filters.length || rankQ)) add("list");
+  }
+  const othersQ = /\b(others?|more|rest|next|remaining|else)\b/.test(t) && session?.lastPlan && /\b(show|any|what|more|others?|rest|next)\b/.test(t) && !ids.length;
+  const refineQ = session?.matchIds?.length && /\b(of (those|these|them)|among (those|these|them)|from (those|these|them)|those that|which of (those|these|them)|only)\b/.test(t);
+
+  // ---------- order ----------
+  let order = null, ties = false;
+  const desc = has(/\b(highest|best|top|most|max(imum)?|greatest|strongest)\b/), asc = has(/\b(lowest|worst|bottom|least|min(imum)?|weakest)\b/);
+  const orderMetric = distinct.find((k) => !["grade"].includes(k)) || (distinct.includes("grade") ? "overall" : null);
+  if (rankQ) order = { field: orderMetric || "overall", direction: asc && !desc ? "asc" : "desc" };
+  const sortBy = /\b(sort(ed)?|order(ed)?|rank(ed)?) by (overall|score|fair|grade|adopters|adoption|name|penalty)\b/.exec(t);
+  if (sortBy) { order = { field: { score: "overall", adoption: "adopters" }[sortBy[5]] || sortBy[5], direction: asc ? "asc" : "desc" }; mark(sortBy); }
+  // "Which scored highest?" keeps every tied maximum.
+  if (rankQ && !limit && /\b(which|what|who)\b/.test(t) && /\b(highest|lowest|best|worst|most|least|top)\b/.test(t) && !/\b(ones|resources|ontologies|schemas|standards|entries)\b/.test(t)) { limit = 1; ties = true; }
+  if (/\b(ties|tied|including ties|all tied)\b/.test(t)) ties = true;
+
+  // ---------- decide ----------
+  const scoreSignal = metricList.length > 0 || filters.some((f) => ["grade", "overall", "fair", "adopters", "penalty", "evaluated"].includes(f.field)) || countQ || rankQ || methodQ || (changesQ && (metricList.length || ids.length)) || improveQ || adoptQ;
+  const followSignal = ordinals.length > 0 || refineQ || (explainQ && (ids.length || shown.length)) || (othersQ && session?.lastPlan?.kind === "query" && !session.lastPlan.actions.some((a) => ["recommend", "search", "connections", "credits"].includes(a)));
+  const structured = scoreSignal || followSignal || (compareQ && ids.length + ordinals.length >= 1) || (filters.length > 0 && /\b(list|show|which|what are)\b/.test(t) && !/\bfor\b/.test(t) && filters.some((f) => f.field !== "type"));
+
+  if (!structured) return { discover: true, ids, plan: null };
+
+  // Unknown names: capitalized tokens that look like an acronym but resolve to nothing.
+  for (const m of raw.matchAll(/(?<![A-Za-z0-9])([A-Z][A-Z0-9-]{1,11})(?![A-Za-z0-9])/g)) {
+    const w = m[1];
+    if (["FAIR", "OWL", "OBO", "RDF", "JSON", "XML", "CSV", "ID", "IDS", "AI", "OK", "VS", "EEG", "MRI", "FMRI", "NOT", "AND", "OR"].includes(w) || /^[A-E]$/.test(w)) continue;
+    if (snap.aliases.has(norm(w)) || fmtLower.has(w.toLowerCase())) continue;
+    return { discover: false, plan: { kind: "clarify", reason: "unknown_id", mention: w, candidates: suggest(snap, w), kept: ids } };
+  }
+  // Coverage: numbers or comparators left unexplained make the question unresolved.
+  if (unresolved.length) {
+    const metricLess = unresolved.every((u) => /\d/.test(u)) && !distinct.filter((k) => k !== "grade").length;
+    return { discover: false, plan: { kind: "clarify", reason: metricLess ? "unclear_metric" : "unresolved_clause", mention: unresolved[0], candidates: [], kept: ids } };
+  }
+  // Ambiguous short names ("go" in lower case) only count with a resource cue; ask when that is all we have.
+  const amb = mentions.filter((m) => m.ambiguous);
+  if (amb.length && amb.length === mentions.length && !compareQ && metricList.length === 0) return { discover: false, plan: { kind: "clarify", reason: "ambiguous_entity", mention: amb[0].text, candidates: [amb[0].id], kept: [] } };
+
+  // Scope and the fields shown.
+  let scope = ids.length && !ordinals.length ? "ids" : "catalog";
+  if (refineQ) scope = "previous";
+  if (ordinals.length) scope = "displayed";
+  const fields = [...new Set(metricList.map((m) => m.k).filter((k) => !(k === "adopters" && adoptQ)))].slice(0, 6);
+  let plan;
+  if (othersQ && !refineQ && !ordinals.length && session?.lastPlan?.kind === "query") {
+    plan = { ...session.lastPlan, scope: session.lastPlan.scope === "ids" ? "catalog" : session.lastPlan.scope, actions: [...new Set([...session.lastPlan.actions.filter((a) => a !== "count"), "more"])].slice(0, 4) };
+    if (!plan.actions.some((a) => ["list", "rank"].includes(a))) plan.actions = ["list", "more"];
+    return { discover: false, plan };
+  }
+  if (!actions.length) {
+    if (ids.length + ordinals.length === 1 && fields.length) actions.push("lookup");
+    else if (ids.length + ordinals.length >= 2 && fields.length) actions.push("compare");
+    else if (ids.length + ordinals.length >= 1) actions.push("lookup");
+    else if (filters.length || fields.length) actions.push("list");
+  }
+  if (!actions.length) return { discover: true, ids, plan: null };
+  // Compare with only one named resource and nothing to refer back to: ask for the other one.
+  if (actions.includes("compare") && ids.length + ordinals.length === 1 && !shown.length && !refineQ) {
+    return { discover: false, plan: { kind: "clarify", reason: "missing_target", mention: null, candidates: [], kept: ids } };
+  }
+  plan = {
+    kind: "query", scope, ids: scope === "ids" || ordinals.length ? ids : ids,
+    ordinals, filters, order, limit: limit && limit <= 50 ? limit : null,
+    actions: actions.slice(0, 4), fields: fields.filter((f) => !(actions.includes("compare") && false)),
+    text: null, ties, unresolved: [],
+  };
+  // Refinements keep the previous plan's metric and order when the new question does not name one.
+  if (scope === "previous" && session.lastPlan) {
+    if (!plan.order && session.lastPlan.order) plan.order = session.lastPlan.order;
+    if (!plan.fields.length) plan.fields = session.lastPlan.fields || [];
+    if (plan.actions.length === 1 && plan.actions[0] === "list" && session.lastPlan.actions.includes("rank")) plan.actions = ["rank"];
+  }
+  if (plan.actions.includes("explain") && !ids.length && !ordinals.length && shown.length) { plan.scope = "displayed"; plan.ordinals = shown.slice(0, 2).map((_, i) => i + 1); }
+  return { discover: false, plan };
+}
+
+// The plan the engine's own reading corresponds to, for display ("How I read this") on discovery questions.
+export function discoveryPlan(intent, ids, question) {
+  const map = { help: { kind: "help" }, greeting: { kind: "help" }, offtopic: { kind: "off_topic" } };
+  if (map[intent]) return map[intent];
+  const action = { recommend: "recommend", connections: "connections", credits: "credits", changes: "changes", list: "list", lookup: "lookup", compare: "compare", stats: "count", expand: "lookup", clarify: null }[intent];
+  if (!action) return { kind: "clarify", reason: "unresolved_clause", mention: String(question).slice(0, 80), candidates: [], kept: ids };
+  return { kind: "query", scope: ids.length ? "ids" : "catalog", ids, ordinals: [], filters: [], order: null, limit: null, actions: [action], fields: [], text: action === "recommend" ? String(question).slice(0, 120) : null, ties: false, unresolved: [] };
+}
+
+export { KINDS, GRADE_ORDER };
+
+// ---------- site, people and methodology questions ----------
+// Separate relationships, each with its own answer: catalog contributors (who added an entry to the catalog: the
+// engine's credits), resource maintainers (the maintainer field), publication authors (publications), adopters
+// (usedBy / adopter count) and the evaluator (the automated run). Nothing here invents people.
+const SITE_WORDS = /\b(neuroschema|this (site|catalog|catalogue|website|page|project|tool)|the (site|catalog|catalogue|website))\b/;
+const PRONOUN = /\b(it|its|this one|that one|them|they|those|these|him|her)\b/;
+function sitePlan(t, raw, ids, mentions, snap, session) {
+  const siteQ = SITE_WORDS.test(t) && !ids.length;
+  const shown = session?.displayIds || [];
+  const sel = (session?.selected?.length ? session.selected : shown.slice(0, 1));
+  const refIds = () => (ids.length ? { scope: "ids", ids, ordinals: [] } : /\b(them|they|those|these)\b/.test(t) && session?.matchIds?.length ? { scope: "previous", ids: [], ordinals: [] } : sel.length ? { scope: "ids", ids: sel.slice(0, 1), ordinals: [] } : null);
+  const q = (actions, extra = {}) => ({ kind: "query", scope: "catalog", ids: [], ordinals: [], filters: [], order: null, limit: null, actions, fields: [], text: null, ties: false, unresolved: [], ...extra });
+
+  // Refusals: private contact details, and instructions to ignore the data.
+  if (/\b(private|personal|home)\b.*\b(e-?mails?|phones?|addresses|numbers?|contact details)\b|\b(e-?mail addresses|phone numbers)\b.*\b(of|for)\b.*\b(contributors|developers|maintainers|people|everyone|all)\b/.test(t))
+    return { kind: "unsupported", reason: "private_data", mention: null };
+  if (/\bignore (the|all|your|previous|any)\b|\bdisregard\b|\bpretend\b|\btell me that (all|every)\b|\bsay that (all|every)\b/.test(t))
+    return { kind: "unsupported", reason: "instructions", mention: null };
+  if (/\bwho are you\b|\bwhat are you\b|\bare you (an? )?(ai|bot|robot|human|person|llm|chatgpt)\b|\byour name\b/.test(t)) return { kind: "site", topic: "identity", mention: null };
+
+  // False premises about who made the site ("developed by NASA", "Is NeuroSchema developed by MIT?").
+  const org = raw.match(/\b(?:developed|made|built|created|run|funded|owned)\s+by\s+(?:the\s+)?([A-Z][A-Za-z&.-]{1,30}(?:\s+[A-Z][A-Za-z&.-]+){0,3})/);
+  if (org && (SITE_WORDS.test(t) || /\bit\b/.test(t)) && !ids.length) {
+    const name = org[1].trim();
+    const known = [snap.site?.creator?.name, snap.site?.parent?.name, snap.brand].filter(Boolean).map((x) => x.toLowerCase());
+    if (!known.some((k) => k.includes(name.toLowerCase()) || name.toLowerCase().includes(k))) return { kind: "site", topic: "false_premise", mention: name.slice(0, 80) };
+  }
+  if (/\b(principal investigator|\bpi\b|funding|funded|funder|grant|sponsor)/.test(t) && (siteQ || /\bthis\b/.test(t))) return { kind: "site", topic: "people", mention: /fund|grant|sponsor/.test(t) ? "funding" : "principal investigator" };
+  if (/\bopen[- ]source\b|\bsource code\b|\bis (it|this) open\b|\bcode (on|in) github\b/.test(t)) return { kind: "site", topic: "open_source", mention: null };
+  if (/\b(how|where) (do|can|could|should) i (add|submit|suggest|get .* listed|list|register|propose)\b|\bget listed\b|\bsubmit\b|\bsubmission\b|\badd (a|my|new) (resource|ontology|schema|standard)\b/.test(t)) return { kind: "site", topic: "submit", mention: null };
+  if (/\b(can|how (can|do|could|should)) i contribute\b|\bcontribute to (neuroschema|this|the catalog|it)\b|\bhow to contribute\b/.test(t)) return { kind: "site", topic: "contribute", mention: null };
+  if (/\bcontact\b|\bget in touch\b|\breach (you|the (developers?|team|maintainers?|creator))\b|\breport (a|an) (problem|bug|error|issue)\b/.test(t)) return { kind: "site", topic: "contact", mention: null };
+  if (/\bcite\b|\bcitation\b|\bciting\b|\breference (neuroschema|this)\b/.test(t) && !ids.length) return { kind: "site", topic: "cite", mention: null };
+
+  // The evaluator: who or what scores resources.
+  if (/\bwho (scored|scores|rated|rates|graded|grades|evaluated|evaluates|assessed|assesses)\b|\bwho is responsible for (evaluating|scoring|grading|rating|assessing)\b|\bwho (designed|developed|created|wrote|made) the (scoring|rubric|methodology|evaluation|score)\b|\bhow (was|is) (it|this) (scored|evaluated|graded)\b|\bwhen was (it|this) (scored|evaluated)\b/.test(t)) {
+    const r = /\b(scored|rated|graded|evaluated|assessed)\b/.test(t) && (ids.length || PRONOUN.test(t)) ? refIds() : null;
+    return q(["evaluator"], r || {});
+  }
+  // The site itself: what it is, who made, runs, owns or maintains it.
+  if (/\bwhat is (neuroschema|this( site| catalog| website| tool)?)\??$|\bwhat('s| is) neuroschema\b|\btell me about (neuroschema|this (site|catalog))\b/.test(t)) return { kind: "site", topic: "about", mention: null };
+  const whoMade = /\bwho (developed|develops|created|creates|made|makes|built|builds|owns|runs|maintains|is behind|designed|started|founded|wrote)\b|\bwhich (organi[sz]ation|institution|company|group|lab)s?\b.*\b(developed|created|made|built|runs|maintains|behind|owns)\b|\bwho('s| is) behind\b/.test(t);
+  if (whoMade && (siteQ || (!ids.length && /\b(this|here)\b/.test(t) && !/\b(it|them)\b/.test(t)))) return { kind: "site", topic: "about", mention: null };
+  if (/\bwhen was (the |this )?(catalog|catalogue|site|data|neuroschema|evaluation)\b.*\b(updated|refreshed|evaluated|run|built)\b|\blast (updated|update|evaluation|run)\b/.test(t) && !ids.length) return { kind: "site", topic: "about", mention: "updated" };
+  if (/\bare (neuroschema|the catalog'?s?|the) contributors\b.*\b(responsible|develop|maintain|authors?)\b|\bcontributors? (and|vs\.?|versus) maintainers?\b/.test(t)) return { kind: "site", topic: "people", mention: "roles" };
+
+  // Resource maintainers (the maintainer field), including pronoun follow-ups ("Who built it?").
+  const target = refIds();
+  if (whoMade || /\bmaintainers?\b|\bdevelopers?\b|\bwho (is|are) (responsible|in charge)\b|\bwhich organi[sz]ations?\b|\b(share|shared) any (contributors|maintainers|developers)\b/.test(t) || (/\bcontributors? (to|of|for)\b/.test(t) && ids.length)) {
+    if (target && (ids.length || PRONOUN.test(t) || /\bwho (is|was) behind\b/.test(t))) return q(["maintainer"], target);
+  }
+  // Adopters: who uses a resource (named adopters and the recorded count).
+  if (/\bwho uses\b|\bused by\b|\bwho (has )?adopted\b|\badopters? (of|for)\b|\bwho relies on\b/.test(t) && target) return q(["adopters"], target);
+  if (/\bpublications?\b|\bpapers?\b|\bauthors?\b/.test(t) && target && (ids.length || PRONOUN.test(t))) return q(["publications"], target);
+  // Similar resources / alternatives.
+  if (/\bsimilar\b|\balternatives?\b|\blike (it|this|that)\b|\binstead of\b|\bcomparable\b/.test(t) && target) return q(["similar"], target);
+
+  // Methodology, quoted from the site's own pages and rubric.
+  const methodQ = /\bwhat does\b.*\bmean\b|\bmeaning of\b|\basterisk\b|\bstar next to\b|\bhow (is|are|was|were|do you|does neuroschema|did you)\b.*\b(scor\w*|calculat\w*|comput\w*|measur\w*|grad\w*|evaluat\w*|rat(ed|ing)|arrive|penali\w*|check\w*|assess\w*|determin\w*)\b|\bhow did you (arrive|get|come up)\b|\brubric\b|\bmethodolog\w*\b|\bcriteria\b|\bdoes (neuroschema|it|the evaluation) (check|test|use|run|measure|look at)\b|\bare .* used (during|in|for) (the )?evaluation\b|\b(oops|robot)\b|\bpenali[sz]\w*\b|\bcan i trust\b|\breliab\w*\b|\btrustworth\w*\b|\bwhat happens (when|if)\b|\bdifference between (a |an )?(missing|null|unscored|no) (score|grade)\b|\bmissing score\b|\bwhere does (neuroschema|it|the (catalog|data)) (get|collect|come|source)\b|\bwhere does .* (information|data) come from\b|\b(maximum|max|highest possible) (fair|overall|score)\b|\bwhat (does|do) grade [a-e]\b|\bgrade [a-e] mean\b|\bwhat is fair\b|\bwhat does fair\b|\bwho (developed|created|invented|coined) (the )?fair\b|\bdifference between an? (ontology|schema|vocabulary|atlas|data standard)\b|\bcan a resource have\b|\bsame criteria\b|\bboundar(y|ies)\b|\bthresholds?\b/.test(t);
+  if (methodQ && !/\bhow many\b/.test(t)) {
+    // "How did you arrive at this number?" after a lookup explains that resource's score instead.
+    if (/\b(this|that) (number|score|grade)\b|\barrive at\b/.test(t) && sel.length && !ids.length) return q(["explain"], { scope: "ids", ids: sel.slice(0, 1) });
+    return q(["methodology"], { text: raw.slice(0, 120) });
+  }
+  // "Why only 99?", "why so low?" after a lookup: explain the selected resource.
+  if (/^\s*why\b/.test(t) && !ids.length && sel.length && !/\bthe (first|second)\b/.test(t)) return q(["explain"], { scope: "ids", ids: sel.slice(0, 1) });
+  return null;
+}
