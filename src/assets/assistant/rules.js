@@ -249,15 +249,30 @@ export function parse(question, { snap, session }) {
   // ---------- decide ----------
   const scoreSignal = metricList.length > 0 || filters.some((f) => ["grade", "overall", "fair", "adopters", "penalty", "evaluated"].includes(f.field)) || countQ || rankQ || methodQ || (changesQ && (metricList.length || ids.length)) || improveQ || adoptQ;
   const followSignal = ordinals.length > 0 || refineQ || (explainQ && (ids.length || shown.length)) || (othersQ && session?.lastPlan?.kind === "query" && !session.lastPlan.actions.some((a) => ["recommend", "search", "connections", "credits"].includes(a)));
-  const structured = scoreSignal || followSignal || (compareQ && ids.length + ordinals.length >= 1) || (filters.length > 0 && /\b(list|show|which|what are)\b/.test(t) && !/\bfor\b/.test(t) && filters.some((f) => f.field !== "type"));
+  const structured = scoreSignal || followSignal || whichOne || !!groupBy || (compareQ && ids.length + ordinals.length >= 1) || (filters.length > 0 && /\b(list|show|which|what are|find|give)\b/.test(t) && filters.some((f) => f.field !== "type"));
 
+  // Unknown names in any question: an acronym-like or CamelCase token, or "X Ontology/Schema", resolving to nothing.
+  const unknown = unknownName(raw, snap, fmtLower);
+  if (unknown && (structured || /\b(what is|tell me about|score|grade|describe)\b/.test(t))) return { discover: false, plan: { kind: "clarify", reason: "unknown_id", mention: unknown, candidates: suggest(snap, unknown), kept: ids } };
   if (!structured) return { discover: true, ids, plan: null };
+  // Group-wise rankings ("top three in each category") are not supported: say so rather than answer something else.
+  if (/\b(in|per|for|within) each (category|area|type|kind|grade)\b/.test(t) && (rankQ || limit)) return { discover: false, plan: { kind: "unsupported", reason: "capability", mention: "rankings within each group" } };
+  // Pair-wise conditions across resources ("identical overall scores but different FAIR") are not supported either.
+  if (/\b(identical|same|equal)\b.*\b(scores?|grades?)\b.*\bbut\b.*\bdifferent\b/.test(t)) return { discover: false, plan: { kind: "unsupported", reason: "capability", mention: "conditions that pair resources with each other" } };
+  // "Why did … give BIDS a score of 100?": the number is a premise, not a filter; the explanation shows the real score.
+  if (explainQ && ids.length) for (let i = filters.length - 1; i >= 0; i--) if (["overall", "fair"].includes(filters[i].field) && filters[i].op === "eq") filters.splice(i, 1);
+  if (whichOne && !compareQ) {
+    const k = /adopt|users/.test(t) ? "adopters" : distinct.find((x) => x !== "grade") || "overall";
+    const lower = /\b(fewer|less|lower|worse)\b/.test(t);
+    return { discover: false, plan: { kind: "query", scope: "displayed", ids: [], ordinals: shown.slice(0, Math.min(shown.length, 2)).map((_, i) => i + 1), filters: [], order: { field: k, direction: lower ? "asc" : "desc" }, limit: null, actions: ["compare"], fields: [k], text: null, ties: false, unresolved: [] } };
+  }
 
   // Unknown names: capitalized tokens that look like an acronym but resolve to nothing.
   for (const m of raw.matchAll(/(?<![A-Za-z0-9])([A-Z][A-Z0-9-]{1,11})(?![A-Za-z0-9])/g)) {
     const w = m[1];
     if (["FAIR", "OWL", "OBO", "RDF", "JSON", "XML", "CSV", "ID", "IDS", "AI", "OK", "VS", "EEG", "MRI", "FMRI", "NOT", "AND", "OR"].includes(w) || /^[A-E]$/.test(w)) continue;
     if (snap.aliases.has(norm(w)) || fmtLower.has(w.toLowerCase())) continue;
+    if (!structured) break;
     return { discover: false, plan: { kind: "clarify", reason: "unknown_id", mention: w, candidates: suggest(snap, w), kept: ids } };
   }
   // Coverage: numbers or comparators left unexplained make the question unresolved.
@@ -273,7 +288,9 @@ export function parse(question, { snap, session }) {
   let scope = ids.length && !ordinals.length ? "ids" : "catalog";
   if (refineQ) scope = "previous";
   if (ordinals.length) scope = "displayed";
-  const fields = [...new Set(metricList.map((m) => m.k).filter((k) => !(k === "adopters" && adoptQ)))].slice(0, 6);
+  const fields = [...new Set([...(groupBy ? [groupBy] : []), ...metricList.map((m) => m.k).filter((k) => !(k === "adopters" && adoptQ))])].slice(0, 6);
+  if (groupBy && /\b(most|largest|biggest)\b/.test(t)) order = { field: "name", direction: "desc" };
+  if (groupBy && /\b(fewest|least|smallest)\b/.test(t)) order = { field: "name", direction: "asc" };
   let plan;
   if (othersQ && !refineQ && !ordinals.length && session?.lastPlan?.kind === "query") {
     plan = { ...session.lastPlan, scope: session.lastPlan.scope === "ids" ? "catalog" : session.lastPlan.scope, actions: [...new Set([...session.lastPlan.actions.filter((a) => a !== "count"), "more"])].slice(0, 4) };
@@ -384,5 +401,61 @@ function sitePlan(t, raw, ids, mentions, snap, session) {
   }
   // "Why only 99?", "why so low?" after a lookup: explain the selected resource.
   if (/^\s*why\b/.test(t) && !ids.length && sel.length && !/\bthe (first|second)\b/.test(t)) return q(["explain"], { scope: "ids", ids: sel.slice(0, 1) });
+  return null;
+}
+
+// Short follow-ups that ask for more of the same answer, with typo tolerance ("show moer", "detials", "mroe").
+const EXPAND_RX = /^(please |ok |okay |yes |sure )?(go ahead|go on|keep going|continue|carry on|more|show more|show me more|give me more|more please|show details|details|more details|tell me more|expand|next|next page|the rest|show the rest|show all|see more|and\??)( please)?[.!?]*$/;
+const EXPAND_WORDS = ["go", "ahead", "on", "keep", "going", "continue", "more", "show", "me", "give", "details", "detail", "tell", "expand", "next", "page", "rest", "all", "see", "please", "the"];
+export function isExpand(t) {
+  const s = t.trim().toLowerCase();
+  if (EXPAND_RX.test(s)) return true;
+  const toks = s.replace(/[.!?]+$/, "").split(/\s+/).filter(Boolean);
+  if (!toks.length || toks.length > 4) return false;
+  const fixed = toks.map((w) => { if (EXPAND_WORDS.includes(w) || w.length < 3) return w; let best = w, bd = w.length >= 6 ? 2 : 1; for (const v of EXPAND_WORDS) { if (v.length < 3) continue; const d = osaDist(w, v); if (d <= bd) { best = v; bd = d - 0.5; } } return best; });
+  return EXPAND_RX.test(fixed.join(" "));
+}
+function osaDist(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+// An unknown resource name: CamelCase ("XYZFakeBrainOntology"), "Foo Ontology", or an acronym nothing resolves to.
+function unknownName(raw, snap, fmtLower) {
+  const skip = new Set(["FAIR", "OWL", "OBO", "RDF", "JSON", "XML", "CSV", "ID", "IDS", "AI", "OK", "VS", "EEG", "MRI", "FMRI", "NOT", "AND", "OR", "NASA", "MIT", "PI", "DOI", "URL", "API", "LLM", "UK", "US", "USA", "EU", "NIH", "OOPS", "ROBOT", "PR", "RNA", "DNA", "ECOG", "MEG", "FBBT"]);
+  for (const m of raw.matchAll(/(?<![A-Za-z0-9-])([A-Z][a-z0-9]*[A-Z][A-Za-z0-9]*|[A-Z][A-Za-z0-9]+(?:Ontology|Schema|Atlas|Standard))(?![A-Za-z0-9-])/g)) {
+    const w = m[1];
+    if (skip.has(w.toUpperCase()) || /^[A-E]$/.test(w)) continue;
+    if (snap.aliases.has(norm(w)) || fmtLower.has(w.toLowerCase()) || snap.aliases.has(norm(w.replace(/s$/, "")))) continue;
+    if (/^[A-Z]{2,}s?$/.test(w) && w.length <= 3) continue;
+    if (snap.entries.some((e) => norm(e.name).replace(/ /g, "") === norm(w).replace(/ /g, ""))) continue;
+    return w;
+  }
+  return null;
+}
+// Questions that combine two superlatives ("the highest-scoring ontology with the highest-scoring schema", "highest
+// adoption but not the highest overall score"): the parts are resolved here, in code, before planning.
+const KIND_WORD = { ontology: "ontology", ontologies: "ontology", schema: "schema", schemas: "schema", vocabulary: "vocabulary", atlas: "atlas", standard: "data-standard", "data standard": "data-standard", "knowledge base": "knowledge-base" };
+function compositional(t, snap) {
+  const top = (kind, field) => snap.entries.filter((e) => (!kind || e.kind === kind) && typeof (field === "adopters" ? e.adopterCount ?? e.adopters : field === "fair" ? e.fair : e.score) === "number")
+    .sort((a, b) => { const v = (e) => (field === "adopters" ? e.adopterCount ?? e.adopters : field === "fair" ? e.fair : e.score); return v(b) - v(a) || (a.id < b.id ? -1 : 1); })[0];
+  const pair = /\bhighest[- ](?:scoring|scored|rated|ranked) (ontology|schema|vocabulary|atlas|data standard|standard|knowledge base)\b.*\b(?:with|and|vs\.?|versus|to)\s+(?:the\s+)?highest[- ](?:scoring|scored|rated|ranked) (ontology|schema|vocabulary|atlas|data standard|standard|knowledge base)\b/.exec(t);
+  if (pair) {
+    const a = top(KIND_WORD[pair[1]], "overall"), b = top(KIND_WORD[pair[2]], "overall");
+    if (a && b) return { kind: "query", scope: "ids", ids: [a.id, b.id], ordinals: [], filters: [], order: null, limit: null, actions: ["compare"], fields: ["overall", "fair", "grade", "adopters"], text: null, ties: false, unresolved: [] };
+  }
+  const but = /\b(?:highest|most) (adoption|adopters|fair|overall score|score)\b.*\bbut\b.*\bnot\b.*\b(?:the )?highest (overall score|score|fair|adoption|adopters)\b/.exec(t);
+  if (but) {
+    const f = (w) => (/adopt/.test(w) ? "adopters" : /fair/.test(w) ? "fair" : "overall");
+    const kindM = /\b(ontology|ontologies|schemas?|vocabular(y|ies)|atlas(es)?)\b/.exec(t);
+    const kind = kindM ? KIND_WORD[kindM[1].replace(/ies$/, "y").replace(/es$/, "").replace(/s$/, "")] || null : null;
+    const ex = top(kind, f(but[2]));
+    const filters = [...(kind ? [{ field: "type", op: "eq", value: kind }] : []), ...(ex ? [{ field: "id", op: "ne", value: ex.id }] : [])];
+    return { kind: "query", scope: "catalog", ids: [], ordinals: [], filters, order: { field: f(but[1]), direction: "desc" }, limit: 1, actions: ["rank"], fields: [f(but[1]), f(but[2])], text: null, ties: true, unresolved: [] };
+  }
   return null;
 }

@@ -224,10 +224,11 @@ export function execute(plan, ctx) {
     if (groupBy) {
       const groups = {};
       for (const e of rows) { const k = groupBy === "grade" ? e.grade || "unscored" : groupBy === "type" ? e.kind : e.category; groups[k] = (groups[k] || 0) + 1; }
-      const keys = groupBy === "grade" ? [...GRADE_ORDER, "unscored"].filter((k) => groups[k] != null) : Object.keys(groups).sort();
+      let keys = groupBy === "grade" ? [...GRADE_ORDER, "unscored"].filter((k) => groups[k] != null) : Object.keys(groups).sort();
+      if (plan.order) keys = keys.slice().sort((x, y) => (plan.order.direction === "asc" ? groups[x] - groups[y] : groups[y] - groups[x]) || (x < y ? -1 : 1));
       const gf = { id: `group.${groupBy}`, subject: "selection", predicate: `count_by_${groupBy}`, value: keys.map((k) => [k, groups[k]]), unit: "entries", run: snap.run?.id || null, source: snap.sources.rubric || null, derivation: { op: "group_count", inputs: rows.map((e) => e.id) } };
       out.facts.push(gf);
-      block("groups", [gf.id], { by: groupBy });
+      block("groups", [gf.id], { by: groupBy, ordered: plan.order?.direction || null });
     }
     out.displayIds = []; out.writer = false;
     if (!act.some((a) => ["list", "rank", "compare", "aggregate"].includes(a))) return out;

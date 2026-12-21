@@ -91,8 +91,11 @@ export function renderBlock(b, facts, snap) {
     case "groups": {
       const f = fx(b.evidence[0]);
       const name = (k) => (b.by === "type" ? snap.kindLabels[k] || k : b.by === "category" ? snap.categories.find((c) => c.id === k)?.name || k : k === "unscored" ? "Unscored" : `Grade ${k}`);
-      const text = f.value.map(([k, n]) => `${name(k)}: ${n}`).join(", ");
-      return T(text, `<ul class="cg-ai-groups">${f.value.map(([k, n]) => `<li>${esc(name(k))}: <b>${n}</b></li>`).join("")}</ul>`);
+      const noun = { type: ["type", "types"], category: ["area (category)", "areas (categories)"], grade: ["grade", "grades"] }[b.by] || ["group", "groups"];
+      const n = f.value.length;
+      const lead = b.ordered && n ? `${name(f.value[0][0])} has the ${b.ordered === "asc" ? "fewest" : "most"} resources (${f.value[0][1]}). ` : "";
+      const text = `${lead}${n} ${n === 1 ? noun[0] : noun[1]}: ${f.value.map(([k, c]) => `${name(k)}: ${c}`).join(", ")}.`;
+      return T(text, `<p>${esc(lead)}${n} ${n === 1 ? noun[0] : noun[1]}:</p><ul class="cg-ai-groups">${f.value.map(([k, c]) => `<li>${esc(name(k))}: <b>${c}</b></li>`).join("")}</ul>`);
     }
     case "aggregate": {
       const f = fx(b.evidence[0]), v = f.value;
