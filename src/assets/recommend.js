@@ -1,12 +1,10 @@
-// Guided recommendations (/recommend/guided/): questions → ranked resources, ten per page with page numbers.
-// Ranking runs in this browser (engine.js over /assist.json, the same ranking the API used); nothing is sent anywhere.
-// Filters and the page live in the URL, so a chat answer can link here with its filters.
+// Guided recommendations (/recommend/guided/): questions → GET /api/recommend, ten per page with page numbers.
+// While a new page or filter loads, the current results stay in place (dimmed) instead of being replaced, so the list
+// doesn't flicker or jump. Filters and the page live in the URL, so a chat answer can link here with its filters.
 (() => {
   const root = document.querySelector("[data-recommend]");
   const guide = root?.querySelector("[data-guide]");
   if (!guide) return;
-  const V = (document.currentScript?.src || "").split("?")[1] || "";
-  const enginePromise = import(`/assets/engine.js${V ? `?${V}` : ""}`).then((m) => m.loadEngine());
   const $ = (s, r = root) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const list = $("[data-rec-results]"), summary = $("[data-rec-summary]"), understood = $("[data-understood]");
@@ -44,7 +42,7 @@
       <div class="rec-rank">${i}</div>
       <div class="rec-body">
         <div class="rec-title"><a href="/o/${esc(x.id)}/"><b>${esc(x.acronym || x.name)}</b></a>${x.acronym ? `<span class="muted">${esc(x.name)}</span>` : ""}</div>
-        <div class="rec-meta">${x.grade ? `<span class="grade grade-${esc(x.grade)}"><b>${esc(x.grade)}</b><small>${x.score}</small></span>` : '<span class="muted small" title="Scored in the next evaluation run">Not evaluated yet</span>'}<span>${esc(x.kindLabel || x.kind || "")}</span><span>${esc(x.categoryName || "")}</span></div>
+        <div class="rec-meta">${x.grade ? `<span class="grade grade-${esc(x.grade)}"><b>${esc(x.grade)}</b><small>${x.score}</small></span>` : '<span class="muted small">Not evaluated</span>'}<span>${esc(x.kindLabel || x.kind || "")}</span><span>${esc(x.categoryName || "")}</span></div>
         ${x.description ? `<p class="rec-desc">${esc(x.description)}</p>` : ""}
         <ul class="rec-why">${(x.why || []).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
       </div>
@@ -89,9 +87,7 @@
     list.classList.add("loading");
     list.setAttribute("aria-busy", "true");
     try {
-      const engine = await enginePromise;
-      const opts = Object.fromEntries([...p].map(([k, v]) => [k, v === "true" ? true : v]));
-      const r = engine.recommend({ ...opts, limit: SIZE, page, browse: true });
+      const r = await (await fetch(`/api/recommend?${p}&limit=${SIZE}&page=${page}`)).json();
       if (n !== seq) return;
       render(r);
       if (page === 1) {

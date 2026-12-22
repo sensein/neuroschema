@@ -1,6 +1,5 @@
-// Submission form: builds a catalog entry, validates it, and opens a pre-filled GitHub issue that the submission
-// workflow turns into a pull request. The issue's author is credited (scripts/issue-to-entry.mjs); the ORCID iD typed
-// here goes into the issue form's ORCID field, and co-contributors into the entry's "contributors".
+// Submission form (signed in with GitHub): builds a catalog entry, validates it, records it with the contributor's
+// GitHub identity (POST /api/submissions) and opens the pre-filled GitHub issue that a workflow turns into a pull request.
 (() => {
   const form = document.getElementById("submit-form");
   if (!form) return;
@@ -12,6 +11,26 @@
   const list = (n) => val(n).split(",").map((s) => s.trim()).filter(Boolean);
   const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
   const updateId = new URLSearchParams(location.search).get("update");
+  let user = null;
+
+  // ---------- sign-in gate ----------
+  const gate = $("[data-signin-gate]");
+  $("[data-signin-link]").href = `/api/auth/github/login?next=${encodeURIComponent(location.pathname + location.search)}`;
+  fetch("/api/auth/session", { credentials: "same-origin" })
+    .then((r) => (r.ok ? r.json() : { user: null }))
+    .catch(() => ({ user: null }))
+    .then((s) => {
+      user = s.user;
+      gate.hidden = !!user;
+      form.hidden = !user;
+      if (user) {
+        const who = $("[data-submitter]");
+        who.innerHTML = `${user.avatarUrl ? `<img src="${user.avatarUrl}&s=40" alt="" width="20" height="20">` : ""}<span></span>`;
+        who.querySelector("span").textContent = `Submitting as @${user.login}${user.name ? ` (${user.name})` : ""}. You'll be credited on the resource's page and on Contributors.`;
+        who.hidden = false;
+        render();
+      }
+    });
 
   // ---------- "Used by": one row per project ----------
   const rowsBox = $("[data-usedby]");
@@ -67,11 +86,13 @@
     const k = (12 - (t % 11)) % 11;
     return d.at(-1) === (k === 10 ? "X" : String(k));
   };
-  // Co-contributors only: the submitter is the issue's GitHub author, credited by the workflow.
-  const contributors = () =>
-    $$(".usedby-row", creditBox)
+  const contributors = () => {
+    const me = user ? [{ github: user.login, name: user.name || undefined, orcid: cleanOrcid(val("orcid")) || undefined }] : [];
+    const others = $$(".usedby-row", creditBox)
       .map((r) => ({ name: r.querySelector('[data-f="name"]').value.trim() || undefined, github: cleanGithub(r.querySelector('[data-f="github"]').value) || undefined, orcid: cleanOrcid(r.querySelector('[data-f="orcid"]').value) || undefined }))
       .filter((c) => c.name || c.github || c.orcid);
+    return [...me, ...others];
+  };
 
   function entry() {
     const e = {
@@ -112,8 +133,6 @@
       if (!u.name) p.push("Each “Used by” project needs a name.");
       if (!u.url || !url(u.url)) p.push(`“Used by”: give an http(s) URL for ${u.name || "each project"}.`);
     }
-    const mine = cleanOrcid(val("orcid"));
-    if (mine && !orcidOk(mine)) p.push(`Your ORCID iD “${mine}” is not valid (check the digits).`);
     for (const c of e.contributors || []) {
       if (!c.name && !c.github) p.push("Each co-contributor needs a name or a GitHub login.");
       if (c.github && !/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(c.github)) p.push(`“${c.github}” is not a GitHub login.`);
@@ -157,36 +176,31 @@
   form.addEventListener("change", render);
   render();
 
-  // The pre-filled issue: the same fields the GitHub issue form (.github/ISSUE_TEMPLATE/add-resource.yml) has.
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const e = check();
     if (!e) return;
-    const repo = form.dataset.repo;
-    if (!repo) return showErrors(["No GitHub repository is configured for submissions."]);
-    const upd = val("update");
-    const notes = val("notes");
-    const body = [
-      "```json",
-      JSON.stringify(e, null, 2),
-      "```",
-      ...(notes ? ["", "**Notes from submitter**", "", notes] : []),
-    ].join("\n");
-    const params = new URLSearchParams({
-      template: "add-resource.yml",
-      title: `${upd ? "Update" : "Add"}: ${e.acronym || e.name}`,
-      entry: body,
-      "update-id": upd,
-      orcid: cleanOrcid(val("orcid")),
-    });
-    const url = `${repo}/issues/new?${params}`;
-    showErrors([]);
-    // GitHub limits URL length; long entries fall back to copy-paste.
-    if (url.length > 7500) {
-      await navigator.clipboard?.writeText(body).catch(() => {});
-      alert("This entry is too long for a pre-filled link. The entry was copied: paste it into the “Catalog entry” field of the form that opens next.");
-      window.open(`${repo}/issues/new?template=add-resource.yml`, "_blank", "noopener");
-    } else window.open(url, "_blank", "noopener");
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    try {
+      const r = await fetch("/api/submissions", {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entry: e, notes: val("notes") || null, updateId: val("update") || null }),
+      });
+      const res = await r.json().catch(() => ({}));
+      if (r.status === 401) return (location.href = `/api/auth/github/login?next=${encodeURIComponent(location.pathname + location.search)}`);
+      if (!r.ok) return showErrors([res.detail || `Submission failed (HTTP ${r.status}).`]);
+      // GitHub limits URL length; long entries fall back to copy-paste.
+      if (res.tooLong) {
+        await navigator.clipboard?.writeText(res.issueBody).catch(() => {});
+        alert("This entry is too long for a pre-filled link. The issue text was copied: paste it into the form that opens next.");
+        window.open(res.issueUrl.split("?")[0] + "?template=add-resource.yml", "_blank", "noopener");
+      } else window.open(res.issueUrl, "_blank", "noopener");
+      showErrors([]);
+      $("[data-submitter] span").textContent = `Thanks, @${user.login}! Your submission is recorded; finish it on GitHub in the tab that opened. Track it on your account page.`;
+    } finally {
+      btn.disabled = false;
+    }
   });
 
   document.getElementById("copy-json")?.addEventListener("click", async (ev) => {

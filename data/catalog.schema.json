@@ -51,7 +51,8 @@
             "behavior",
             "disease",
             "molecular",
-            "neurodata",
+            "imaging",
+            "physiology",
             "modeling",
             "metadata",
             "terminology"

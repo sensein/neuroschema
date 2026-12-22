@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping shape NeuroSchema. Check open issues first to see if it has already been suggested.
+        Thanks for helping shape NeuroSchema. You can see what's already planned on the [roadmap](https://schemascope.org/roadmap/), shared with SchemaScope.
   - type: dropdown
     id: area
     attributes:

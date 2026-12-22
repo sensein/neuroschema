@@ -8,7 +8,7 @@ import { RUBRIC, PENALTY, GRADES, RUBRIC_VERSION, FAIR_MAX, T, UPPER_ONTOLOGIES,
 import { validateCatalog, KINDS } from "./validate-lib.mjs";
 import { trackedData, localData } from "./paths.mjs";
 import { loadEcosystemData, buildEcosystem, layoutEcosystem, ecosystemSvg, ecosystemSnapshot, ecosystemHeroSvg } from "./ecosystem.mjs";
-import { contributorIndex, isBot } from "./contributors-lib.mjs";
+import { contributorIndex } from "./contributors-lib.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -150,7 +150,7 @@ const logo = (cls = "") =>
 
 function gradeBadge(e, size = "") {
   const r = ev(e.id);
-  if (!r) return `<span class="grade grade-none ${size}" title="Not evaluated yet: scores will be updated at the next evaluation run">–</span>`;
+  if (!r) return `<span class="grade grade-none ${size}" title="Not evaluated yet">–</span>`;
   const partial = r.qualityPartial ? `; quality partially assessed (${r.qualityNotAssessed} of 20 Q points could not be checked)` : "";
   return `<span class="grade grade-${r.grade} ${size}" title="Evaluation score ${r.score}/100${partial}"><b>${r.grade}</b><small>${r.score}</small>${r.qualityPartial ? '<sup class="q-partial" aria-label="quality partially assessed">*</sup>' : ""}</span>`;
 }
@@ -352,6 +352,7 @@ function page({ title, description, pathname, body, graph = [], noindex = false,
   const desc = description || config.description;
   const canonical = abs(pathname);
   const ld = { "@context": "https://schema.org", "@graph": [...baseGraph(), ...graph] };
+  const SIS = config.sister;
   const nav = (href, label) => `<a href="${href}"${pathname.startsWith(href) ? ' aria-current="page"' : ""}>${label}</a>`;
   // A menu group: opens on hover or focus on wide screens (click or tap toggles it); on small screens the items are listed under the label.
   const group = (label, items, extra = "") => {
@@ -412,13 +413,14 @@ ${gtmBody}
       ${eco ? nav("/ecosystem/", "Ecosystem") : ""}
       <a class="nav-find" href="/recommend/"${pathname.startsWith("/recommend/") ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Find a resource</a>
       ${nav("/evaluation/", "Evaluation")}
-      ${nav("/api-docs/", "Data &amp; API")}
-      ${group("About", [["/about/", "About", "What this is, who runs it and how"], ["/contributors/", "Contributors", "Who added and updated each resource"],["/contact/", "Contact", "Questions, corrections and partnerships"]])}
+      ${nav("/mcp-docs/", "Use with AI")}
+      ${group("About", [["/about/", "About", "What this is, who runs it and how"], ["/contributors/", "Contributors", "Who added and updated each resource"], ["/roadmap/", "Roadmap", "What's available and what's next"], ["/contact/", "Contact", "Questions, corrections and partnerships"]], SIS ? `<a class="nav-ext" href="${attr(SIS.url)}"><b>Other domains ↗</b><small>Ontologies for every other domain, on ${esc(SIS.name)}</small></a>` : "")}
       <a class="nav-submit" href="/submit/"${pathname.startsWith("/submit/") ? ' aria-current="page"' : ""}>Submit</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </button>
+      <a class="nav-account" href="/api/auth/github/login" data-account${pathname.startsWith("/account/") ? ' aria-current="page"' : ""}><span data-account-label>Sign in</span></a>
     </nav>
   </div>
 </header>
@@ -437,14 +439,17 @@ ${body}
         <a href="/recommend/">Find a resource</a>
         <a href="/evaluation/">How evaluation works</a>
         <a href="/evaluation/#runs">Run history</a>
-        ${config.parent ? `<a href="${attr(config.parent.url)}" rel="noopener">${esc(config.parent.name)} ↗</a>` : ""}</div>
+        ${SIS ? `<a href="${attr(SIS.url)}">${esc(SIS.name)}: all domains ↗</a>` : ""}</div>
         <div><h2>Developers</h2>
-        <a href="/api-docs/">Data &amp; API</a>
+        <a href="/api-docs/">REST API</a>
+        <a href="/mcp-docs/">Use with AI (MCP)</a>
+        <a href="/llms-full.txt">Docs for LLMs</a>
         <a href="/catalog.json">catalog.json</a>
         <a href="/catalog.jsonld">DCAT JSON-LD</a></div>
         <div><h2>Community</h2>
         <a href="/submit/">Submit a resource</a>
         <a href="/contributors/">Contributors</a>
+        <a href="/roadmap/">Roadmap</a>
         ${config.repository ? `<a href="${attr(config.repository)}">GitHub</a>` : ""}
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a></div>
@@ -604,7 +609,14 @@ ${eco ? homeEcosystem() : ""}
 
 <section class="wrap section browse-all"><a class="btn" href="/catalog/">Browse the full catalog</a> <a class="btn-ghost" href="/evaluation/">How we score</a></section>
 
-<section class="wrap section cta">
+${config.sister ? `<section class="wrap section sister">
+  <div class="sister-inner">
+    <div><p class="eyebrow">Beyond neuroscience</p><h2>Looking for another domain?</h2><p class="muted">NeuroSchema covers neuroscience. For ontologies and schemas in every other field, from life sciences, chemistry and earth science to engineering, privacy, law and computing, use our sister catalog ${esc(config.sister.name)}. It is scored with the same rubric.</p></div>
+    <a class="btn" href="${attr(config.sister.url)}">Explore ${esc(config.sister.name)} ↗</a>
+  </div>
+</section>
+
+` : ""}<section class="wrap section cta">
   <div class="cta-inner">
     <div><h2>Missing a schema or ontology?</h2><p class="muted">Submit it through ${config.repository ? `<a href="${attr(config.repository)}" rel="noopener">GitHub</a>` : "GitHub"}. Every addition is reviewed, validated and evaluated automatically before it is merged.</p></div>
     <a class="btn" href="/submit/">Submit a resource</a>
@@ -890,7 +902,7 @@ function entryPage(e) {
       <ul class="bd-steps">${(b.steps || []).map((s) => `<li${s.notAssessed ? ' class="na"' : ""}><span>${esc(s.label)}</span><span class="muted">${esc(s.detail)}</span><b>${s.notAssessed ? `n/a<span class="muted"> (${s.outOf})</span>` : `${s.pts > 0 ? "+" : ""}${s.pts}`}</b></li>`).join("")}</ul>
     </div>`;
       }).join("")
-    : `<p class="muted">Not evaluated yet. This resource was added after the latest evaluation run${evaluation.generatedAt ? ` (${esc(fmtDate(evaluation.generatedAt))})` : ""}; its scores will be updated at the next run.</p>`;
+    : `<p class="muted">Not evaluated yet. Run <code>npm run evaluate</code>.</p>`;
 
   const linkHealth = r
     ? Object.entries(r.links)
@@ -924,7 +936,7 @@ function entryPage(e) {
       ${r ? `<p class="fair-line"><span class="fair-tag">FAIR</span> <b>${r.fair}</b>/${FAIR_MAX}</p>` : ""}
       ${r?.qualityPartial ? `<p class="small q-partial-note">* Q partially assessed: ${r.qualityNotAssessed} of 20 points could not be checked and are left out of the total.</p>` : ""}
       ${versionLabel(r) ? `<p class="muted small">Version ${esc(versionLabel(r).length > 28 ? versionLabel(r).slice(0, 27) + "…" : versionLabel(r))}</p>` : ""}
-      <p class="muted small">${r ? `Evaluated ${fmtDate(r.evaluatedAt || evaluation.generatedAt)}` : "Not evaluated yet: scores will be updated at the next evaluation run"}</p>
+      <p class="muted small">${r ? `Evaluated ${fmtDate(r.evaluatedAt || evaluation.generatedAt)}` : "Not evaluated"}</p>
       <a class="small" href="/evaluation/#formula">How scores work</a>
     </div>
   </div>
@@ -1250,15 +1262,20 @@ function submitPage() {
   <ol class="flow">
     <li><b>1. Describe it</b><span>Fill in the form below, or open the ${issueUrl ? `<a href="${attr(issueUrl)}" rel="noopener">GitHub issue form</a>` : "GitHub issue form"} directly.</span></li>
     <li><b>2. Issue → pull request</b><span>A bot turns your issue into a pull request that adds the entry to <code>data/catalog.json</code>.</span></li>
-    <li><b>3. Automated checks</b><span>CI validates the entry, checks for duplicates and checks its links and DOIs, and posts the results on the PR.</span></li>
-    <li><b>4. Review &amp; merge</b><span>A maintainer reviews and merges. The site redeploys and lists the resource right away; its scores appear after the next evaluation run.</span></li>
+    <li><b>3. Automated checks</b><span>CI validates the entry, checks links and DOIs for duplicates, runs the FAIR evaluation and posts the score on the PR.</span></li>
+    <li><b>4. Review &amp; merge</b><span>A maintainer reviews and merges. The site redeploys, and the next evaluation run archives it.</span></li>
   </ol>
 </section>
 
 <section class="wrap section submit-grid">
-  <form id="submit-form" class="panel submit-form" novalidate data-repo="${attr(config.repository || "")}" data-categories="${attr(categories.map((c) => c.id).join(","))}">
+  <div class="panel signin-gate" data-signin-gate hidden>
+    <h2>Sign in to submit</h2>
+    <p>Submissions are made with your GitHub account, so reviewers can credit you and follow up. We only read your public profile and email.</p>
+    <p><a class="btn" data-signin-link href="/api/auth/github/login?next=/submit/">Sign in with GitHub</a></p>
+  </div>
+  <form id="submit-form" class="panel submit-form" novalidate hidden data-repo="${attr(config.repository || "")}" data-categories="${attr(categories.map((c) => c.id).join(","))}">
     <h2>Resource details</h2>
-    <p class="small muted">Submitting opens a pre-filled issue on GitHub, so you need a GitHub account to finish. You're credited with it as the issue's author.</p>
+    <p class="submitter small" data-submitter hidden></p>
     <input type="hidden" name="update">
     <div class="row2">
       <label>Name *<input name="name" required placeholder="Uber-anatomy Ontology"></label>
@@ -1304,7 +1321,7 @@ function submitPage() {
     <label>Tags <small class="muted">comma-separated</small><input name="tags" placeholder="brain regions, mouse"></label>
     <fieldset class="usedby credit">
       <legend>Credit <small class="muted">shown on the resource's page and on <a href="/contributors/">Contributors</a></small></legend>
-      <p class="small muted">You're credited with the GitHub account you open the issue with. Add your ORCID iD and anyone who helped, if you like.</p>
+      <p class="small muted">You're credited with your GitHub account. Add your ORCID iD and anyone who helped, if you like.</p>
       <label class="credit-orcid">Your ORCID iD <small class="muted">optional</small><input name="orcid" placeholder="0000-0002-1825-0097" autocomplete="off" inputmode="text"></label>
       <div class="usedby-rows" data-credit></div>
       <button type="button" class="btn-ghost btn-sm" data-credit-add>+ Add a co-contributor</button>
@@ -1353,9 +1370,8 @@ const CONTACT = {
 
 // Contributors, pulled from the GitHub API at build time (bots left out). The last good list is cached in
 // .local/ so an offline build, or one that hits the rate limit, still shows it.
-// Accounts not to list: bots, the BOT_TOKEN account and AI assistants (site.config.json "contributorsExclude",
-// CONTRIBUTORS_EXCLUDE=a,b), via isBot from contributors-lib.mjs.
-const EXCLUDE = { has: (login) => isBot(login) };
+// Accounts not to list, e.g. AI assistants credited through Co-Authored-By lines (CONTRIBUTORS_EXCLUDE=a,b).
+const EXCLUDE = new Set((process.env.CONTRIBUTORS_EXCLUDE ?? "claude").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean));
 async function githubContributors() {
   const m = String(config.repository || "").match(/github\.com\/([^/]+)\/([^/#?]+)/);
   if (!m) return null;
@@ -1517,7 +1533,7 @@ function contributorsPage() {
 <section class="wrap section">
   <h2>How to get credited</h2>
   <div class="credit-ways">
-    <div class="panel"><h3>Submission form</h3><p class="small">Fill in the form on <a href="/submit/">Submit</a>; it opens a pre-filled GitHub issue, and you're credited as its author. Add your ORCID iD and any co-contributors in the form.</p></div>
+    <div class="panel"><h3>Submission form</h3><p class="small">Sign in with GitHub on <a href="/submit/">Submit</a>. You're credited automatically. Add your ORCID iD and any co-contributors in the form.</p></div>
     <div class="panel"><h3>GitHub issue</h3><p class="small">Open the ${issueUrl ? `<a href="${attr(issueUrl)}" rel="noopener">issue form</a>` : "issue form"}. When the bot turns it into a pull request, the issue author, and anyone listed under "Other contributors", is credited.</p></div>
     <div class="panel"><h3>Pull request</h3><p class="small">Edit <code>data/catalog.json</code> directly. The PR's checks show the credit, and it is added to the entries you changed when the PR is merged. Add <code>"contributors": [{ "github": "you", "orcid": "…" }]</code> yourself to include your ORCID iD.</p></div>
   </div>
@@ -1545,13 +1561,9 @@ function aboutPage() {
   <h2>What this is</h2>
   <p>Neuroscience data is described with dozens of ontologies, controlled vocabularies, metadata schemas and data standards, maintained by different communities and registries. NeuroSchema brings them into one catalog, organized by domain, so you can see what exists, which version is current, how FAIR and well maintained it is, and who already uses it.</p>
   <p>Each resource stays with its maintainers. This catalog links to the canonical homepage, repository, download PURL and ontology browsers; it does not copy or re-license their files.</p>
-${config.parent ? `
-  <h2 id="brainkb">Part of ${esc(config.parent.name)}</h2>
-  <a class="about-parent" href="${attr(config.parent.url)}" rel="noopener"><img src="${attr(config.parent.logo)}" alt="${attr(config.parent.name)}: Connecting knowledge. Enabling discovery." width="${config.parent.logoWidth || 320}" height="${config.parent.logoHeight || 80}" loading="lazy"></a>
-  <p>NeuroSchema is part of <a href="${attr(config.parent.url)}" rel="noopener">${esc(config.parent.name)}</a>, a platform that connects neuroscience knowledge in knowledge graphs, so that data, publications and the people behind them can be found and linked together. NeuroSchema is the catalog of the vocabularies and standards that make that linking possible: the shared terms and formats that let datasets and facts from different sources be described the same way.</p>
-` : ""}
+
   <h2 id="contribute">Contributing</h2>
-  <p>Everything is tracked in Git. Use the <a href="/submit/">submission form</a>, which opens a pre-filled GitHub issue that a bot converts into a pull request, or edit <code>data/catalog.json</code> and open a pull request yourself on ${config.repository ? `<a href="${attr(config.repository)}" rel="noopener">GitHub</a>` : "GitHub"}. Every pull request is validated, link-checked and de-duplicated in CI before a maintainer reviews and merges it. New resources are listed right away and scored at the next evaluation run.</p>
+  <p>Everything is tracked in Git. Use the <a href="/submit/">submission form</a>, which opens a pre-filled GitHub issue that a bot converts into a pull request, or edit <code>data/catalog.json</code> and open a pull request yourself on ${config.repository ? `<a href="${attr(config.repository)}" rel="noopener">GitHub</a>` : "GitHub"}. Every pull request is validated, link-checked, de-duplicated and FAIR-evaluated in CI before a maintainer reviews and merges it.</p>
 
   <h2>Use the data</h2>
   <ul>
@@ -1577,6 +1589,8 @@ function privacyPage() {
     <nav data-doc-toc>
       <a href="#summary">In short</a>
       <a href="#chat">Search and chat</a>
+      <a href="#account">Accounts and sign-in</a>
+      <a href="#limits">Rate limits and abuse</a>
       <a href="#submissions">Submissions</a>
       <a href="#analytics">Analytics and cookies</a>
       <a href="#browser">Stored in your browser</a>
@@ -1589,37 +1603,57 @@ function privacyPage() {
     <header class="doc-hero">
       <p class="doc-eyebrow"><span></span>Privacy</p>
       <h1>Your data, <em>plainly.</em></h1>
-      <p>What ${esc(brand)} stores, why, and what you can do about it. There are no accounts, and ${esc(brand)} has no server of its own that could store anything about you.</p>
-      <p class="doc-updated">Last updated 21 December 2026</p>
+      <p>What ${esc(brand)} stores, why, and what you can do about it. Reading the catalog needs no account and stores nothing about you.</p>
+      <p class="doc-updated">Last updated 31 October 2026</p>
     </header>
     <section class="doc-sec" id="summary">
       <h2>In short</h2>
       <div class="doc-cards">
-        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><b>No accounts</b><p>The catalog, search, the chat and the data files work without signing in. The site is static files on GitHub Pages.</p></div>
-        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Chat runs on your device</b><p>Your questions are answered in your browser and never sent to us; to an AI provider only if you add your own key.</p></div>
-        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg></span><b>Nothing logged</b><p>We keep no log of searches or chats. Chat history stays in your browser until you clear it.</p></div>
-        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Never sold</b><p>We never sell data. Analytics load only if you accept them.</p></div>
+        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Browsing is anonymous</b><p>The catalog, search, the API and the documentation work without an account and store nothing about you.</p></div>
+        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></span><b>Accounts use GitHub</b><p>Signing in stores your public GitHub profile and email, to show your account, credit submissions and raise your rate limit.</p></div>
+        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg></span><b>Logs without identity</b><p>Searches and chat answers are logged without who asked, to improve search. Signed in, turn it off in <a href='/account/#settings'>Settings</a>.</p></div>
+        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Never sold, never sent out</b><p>We never sell data, and chat questions are answered by a model on our own server, not an outside AI service.</p></div>
       </div>
     </section>
     <section class="doc-sec" id="chat">
       <h2>Search and the recommendation chat</h2>
-  <p>Search, the guided questions and the assistant on <a href="/recommend/ask/">Find a resource</a> run in your browser, on the catalog's published data. Your questions are never sent to ${esc(brand)}, and nothing you type is logged. The assistant has three modes, and you choose one:</p>
+  <p>When you ask the assistant on <a href="/recommend/ask/">Find a resource</a>, your question is turned into a search of the catalog and a small language model running on our server writes the answer. Nothing is sent to an outside AI provider.</p>
+  <h3>The anonymous chat and search log</h3>
+  <p>To improve search and recommendations (for example to see which questions and searches return poor or no results, and to evaluate and train better ranking and models), we keep a log. For each <b>chat answer</b> it holds:</p>
   <ul>
-    <li><b>Standard</b> (the default): fixed rules read your question and answer from the catalog. No AI model is used and nothing leaves your browser.</li>
-    <li><b>Local AI</b>: an open AI model runs on your device. Nothing you type leaves your browser.</li>
-    <li><b>Your own token</b>: a provider you choose interprets your question (below).</li>
+    <li>the question you typed, what the assistant understood (filters), the resources it showed and the answer it wrote, and which model wrote it;</li>
+    <li>your feedback, if you give it: 👍 or 👎 and any comment;</li>
+    <li>a random id for your browser session, so turns of one conversation stay together; and the time.</li>
   </ul>
-  <p>In every mode, facts such as scores, grades and counts come from the catalog's data, never from the AI model.</p>
-  <h3>Local AI</h3>
-  <p>If you choose <i>Local AI</i>, your browser downloads the open model you pick (roughly 0.5–2 GB) from Hugging Face, the code that runs it on your GPU from GitHub, and the WebLLM library from the jsDelivr CDN. The download starts only after you confirm it. Like any download, those hosts see your IP address and the files requested, under their own privacy policies; they never see your questions. The model is cached by your browser; you can delete it from the assistant's settings or by clearing the site's data.</p>
-  <h3>Using your own token</h3>
-  <p>If you choose <i>Your own token</i>, you connect a provider (OpenAI, Anthropic, Mistral, OpenRouter or any OpenAI-compatible server) with your own API key. Your question, a short summary of the recent conversation, and the catalog's names, categories and contributors are then sent <b>directly from your browser to that provider</b>, under its terms and privacy policy. The provider may charge you for this. Nothing passes through ${esc(brand)}. Your key is kept only for the current tab: it is never saved permanently, put in a web address, sent to us or logged. Closing the tab or choosing <i>Forget token</i> removes it.</p>
-  <h3>Chat history</h3>
-  <p>Your conversations are kept in your browser's local storage so you can return to them. They never leave your device. Delete them in the chat's sidebar or by clearing the site's data.</p>
+  <p>For each <b>search</b> (the guided questions on Find a resource, the search bar, and the catalog's filters) it holds the words and filters used, how many results there were, the top results, which result you opened, the session id and the time. Searches are logged once you stop typing, not every keystroke.</p>
+  <p>For each <b>MCP tool call</b> (an AI assistant using the catalog through <a href="/mcp-docs/">MCP</a>) it holds the tool used, its search words or the resource it looked up, the filters, how many results there were, the top results and the time. Your access token, account and IP address are not stored with it, and calls are not logged if you turned <i>Help improve recommendations</i> off.</p>
+  <p>The log does <b>not</b> contain your name, account, email, IP address or browser details, and it is not linked to your saved chats. Because it can't be traced back to you, we can't find or delete your entries later, so <b>please don't type personal or confidential information</b> into the chat.</p>
+  <h3>When chats are logged</h3>
+  <ul>
+    <li><b>Signed out:</b> chat answers and searches are logged as above. Your chats are also kept in your browser for the current session only (session storage), so you can go back to them until you close the browser.</li>
+    <li><b>Signed in:</b> logging is <b>on by default</b>. Turn it off at any time with <i>Help improve recommendations</i> in your account's <a href="/account/#settings">Settings</a>; after that, your chats and searches are no longer logged. If you rate or comment on an answer while logging is off, that one question and answer are logged (still without your identity) together with your feedback.</li>
+  </ul>
+  <h3>Saved chats (signed in)</h3>
+  <p>Signed in, your chats are saved to your account so you can return to them. Only you can see them. Rename or delete them in the chat's sidebar; deleting removes the chat and its messages from your account.</p>
+    </section>
+    <section class="doc-sec" id="account">
+      <h2>Accounts and sign-in</h2>
+  <p>Signing in uses GitHub. We store your GitHub user id, login, name, avatar and profile link, and your verified email address (used to identify administrators and to contact you about your submissions). We set a session cookie (<code>HttpOnly</code>, valid for a limited time) to keep you signed in. You can sign out at any time.</p>
+  <p><b>Personal access tokens</b> you create are stored only as a one-way hash, with their name, access, expiry and when they were last used. You can revoke them on your account page.</p>
+  <p><b>Activity log:</b> for security and accountability we record sign-ins and sign-outs, token changes, submissions, reviews and administrative changes, with the time, your account, the IP address and the browser's user agent. You can see your own activity on your account page; administrators can see the full log.</p>
+    </section>
+    <section class="doc-sec" id="limits">
+      <h2>Rate limits and abuse protection</h2>
+  <p>To share the service fairly and protect it from abuse, we count requests per minute: <b>per account</b> when you are signed in (your session and all your tokens together), and <b>per IP address</b> when you are not. Every request also counts toward a ceiling per IP address.</p>
+  <ul>
+    <li>Counts are stored per minute and kept for 7 days, so all our servers enforce the same limits and abuse can be investigated. You can see your own usage on your account page.</li>
+    <li>IP addresses are <b>not stored as such</b>: we keep a one-way, keyed hash of them, enough to count and block but not to recover the address.</li>
+    <li>Sending far more than the limit blocks the account or address automatically for a short time; administrators can also block and unblock. Blocks are recorded in the activity log.</li>
+  </ul>
     </section>
     <section class="doc-sec" id="submissions">
       <h2>Submissions</h2>
-  <p>You submit or correct a resource as a GitHub issue or pull request, which are public and subject to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. You are credited on the resource's page and on <a href="/contributors/">Contributors</a> with your GitHub login, and with your name and ORCID iD if you give them.</p>
+  <p>When you submit or correct a resource, the entry is recorded with your account so you are credited, and you finish it as a GitHub issue and pull request, which are public and subject to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. Reviewers' decisions and notes are shown to you on your account page.</p>
     </section>
     <section class="doc-sec" id="analytics">
       <h2>Analytics and cookies</h2>
@@ -1630,24 +1664,24 @@ function privacyPage() {
     <section class="doc-sec" id="browser">
       <h2>Stored in your browser</h2>
   <ul>
-    <li><b>Local storage:</b> your theme (light or dark), cookie choice, your chat history, your assistant mode and chosen models (never your key).</li>
-    <li><b>Session storage</b> (cleared when you close the tab): your AI provider key, if you use your own token.</li>
-    <li><b>Browser cache:</b> the Local AI model files, if you chose Local AI.</li>
-    <li><b>Cookies:</b> none of our own; analytics cookies only if you accept them (see above).</li>
+    <li><b>Server:</b> per-minute request counts per account or hashed IP address (7 days), see <a href="#limits">Rate limits</a>.</li>
+    <li><b>Local storage:</b> your theme (light or dark), cookie choice, and a few display preferences of the developer docs.</li>
+    <li><b>Session storage</b> (cleared when you close the browser): signed-out chats and the chat session id, a token you paste on the API docs page, and a newly created token so the setup instructions can show it.</li>
+    <li><b>Cookies:</b> the sign-in session cookie, and a short-lived cookie during GitHub sign-in to protect against forged requests.</li>
   </ul>
     </section>
     <section class="doc-sec" id="hosting">
       <h2>Hosting</h2>
-  <p>The site is served by <a href="https://pages.github.com/" rel="noopener">GitHub Pages</a>. GitHub may log technical request data, such as IP addresses, for security and operations, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. ${esc(brand)} has no access to those logs.</p>
+  <p>The site runs on our own server. Its web server and hosting provider may log technical request data (such as IP addresses) for security and operations; these logs are kept briefly and not used for anything else.</p>
     </section>
     <section class="doc-sec" id="contact">
       <h2>Questions and requests</h2>
-  <p>For anything on this page, <a href="/contact/">contact us</a>. Public GitHub contributions (issues, pull requests and the credits they create) can be corrected or removed on request.</p>
+  <p>To ask what we hold about your account, to have it deleted, or about anything on this page, <a href="/contact/">contact us</a>. Deleting your account removes your profile, tokens and saved chats; the anonymous chat log and public GitHub contributions are not linked to your account and stay as they are.</p>
   
     </section>
   </article>
 </div>`;
-  return page({ title: "Privacy", pathname: "/privacy/", body, description: `How ${brand} handles chats, submissions, analytics, cookies and your data.`, graph: [webPage("WebPage", "/privacy/", "Privacy", "Privacy and cookies"), breadcrumbs(trail)] });
+  return page({ title: "Privacy", pathname: "/privacy/", body, description: `How ${brand} handles accounts, chats, analytics, cookies and your data.`, graph: [webPage("WebPage", "/privacy/", "Privacy", "Privacy and cookies"), breadcrumbs(trail)] });
 }
 
 function notFound() {
@@ -1734,6 +1768,125 @@ ${paths.map((p) => `  <url><loc>${esc(abs(p))}</loc><lastmod>${lastmod}</lastmod
 `;
 }
 
+
+// ---------- accounts: sign-in, account, API docs ----------
+// These pages are filled in by /assets/account.js and /assets/apidocs.js from the API (same origin).
+
+function accountPage() {
+  const trail = [["Home", "/"], ["Account", "/account/"]];
+  const brand = config.brand || config.name || "Catalog";
+  const brandSlug = brand.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const I = {
+    key: ic('<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l3 3M14 9l2 2"/>'),
+    box: ic('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>'),
+    gauge: ic('<path d="M4 15a8 8 0 1 1 16 0"/><path d="m12 15 4-5"/>'),
+    code: ic('<path d="m8 6-6 6 6 6m8-12 6 6-6 6"/>'),
+    mcp: ic('<path d="M8 3h8v6H8zM2 15h8v6H2zm12 0h8v6h-8zM12 9v3M6 15v-3h12v3"/>'),
+    shield: ic('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>'),
+  };
+  const body = `
+<section class="wrap acc" data-account-page>
+  ${crumbsHtml(trail)}
+  <div class="acc-title"><div><h1>Your account</h1><p class="lede" data-account-intro>Manage your access, connect your tools and follow your contributions.</p></div></div>
+  <div data-account-body hidden>
+  <div class="acc-profile" data-profile></div>
+
+  <div class="acc-tabs" role="tablist" aria-label="Account sections">
+    <button role="tab" id="tab-overview" aria-controls="overview" data-tab="overview">Overview</button>
+    <button role="tab" id="tab-tokens" aria-controls="tokens" data-tab="tokens">Access tokens <span class="acc-count" data-token-count>0</span></button>
+    <button role="tab" id="tab-connections" aria-controls="connections" data-tab="connections">Connections</button>
+    <button role="tab" id="tab-activity" aria-controls="activity" data-tab="activity">Activity</button>
+    <button role="tab" id="tab-settings" aria-controls="settings" data-tab="settings">Settings</button>
+  </div>
+
+  <section class="acc-panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="acc-stats">
+      <div class="acc-stat"><span class="acc-eyebrow">Active tokens</span><span class="acc-stat-icon">${I.key}</span><strong data-stat-tokens>—</strong><p>For the API and MCP</p></div>
+      <div class="acc-stat"><span class="acc-eyebrow">Your submissions</span><span class="acc-stat-icon">${I.box}</span><strong data-stat-subs>—</strong><p data-stat-subs-note>Your contributions to the catalog</p></div>
+      <div class="acc-stat"><span class="acc-eyebrow">Rate limit</span><span class="acc-stat-icon">${I.gauge}</span><strong><span data-my-limit>—</span> <small>req / min</small></strong><p>Shared by your session and tokens. Signed out: <span data-anon-limit>—</span>.</p></div>
+    </div>
+    <div class="acc-grid">
+      <article class="acc-card" id="submissions"><div class="acc-card-head"><h2>Your submissions</h2><a class="acc-link" href="/submit/">Submit a resource →</a></div><div data-submissions></div></article>
+      <article class="acc-card"><div class="acc-card-head"><h2>Connect your workflow</h2></div><div class="acc-setup"><p>Bring ${esc(brand)} into the tools you already use.</p>
+        <button type="button" class="acc-setup-item" data-open-connection="api"><span class="acc-symbol">${I.code}</span><span><b>Build with the API</b><small>Query the catalog from your code</small></span><span class="acc-arrow">→</span></button>
+        <button type="button" class="acc-setup-item" data-open-connection="mcp"><span class="acc-symbol">${I.mcp}</span><span><b>Connect an AI client</b><small>Explore resources through MCP</small></span><span class="acc-arrow">→</span></button>
+        <a class="acc-setup-item" href="/llms-full.txt" target="_blank" rel="noopener"><span class="acc-symbol">${ic('<path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h5"/>')}</span><span><b>Docs for your AI assistant</b><small>Copy the API reference as Markdown</small></span><span class="acc-arrow">→</span></a>
+      </div></article>
+    </div>
+    <article class="acc-card acc-recent"><div class="acc-card-head"><h2>Recent activity</h2><button type="button" class="acc-link" data-go-tab="activity">View all activity →</button></div><div data-recent></div></article>
+    <p class="acc-foot">${I.shield} Your access tokens act on your behalf. Keep them private and revoke any you no longer use.</p>
+  </section>
+
+  <section class="acc-panel" id="tokens" role="tabpanel" aria-labelledby="tab-tokens" hidden>
+    <div class="acc-intro"><div><h2>Personal access tokens</h2><p>For your scripts, applications and AI clients. Send one as <code>Authorization: Bearer …</code>.</p></div><button type="button" class="btn" data-create-token>＋ Create token</button></div>
+    <div class="acc-card acc-tablewrap"><table class="acc-table"><thead><tr><th>Name</th><th>Token</th><th>Access</th><th>Last used</th><th>Expires</th><th></th></tr></thead><tbody data-tokens></tbody></table></div>
+    <p class="acc-note">A token is shown only once, when you create it. Use a separate token for each application, so you can revoke one without affecting the others.</p>
+  </section>
+
+  <section class="acc-panel" id="connections" role="tabpanel" aria-labelledby="tab-connections" hidden>
+    <div class="acc-intro"><div><h2>One catalog. Two ways to connect.</h2><p>Call the REST API from your code, or connect ${esc(brand)} to an AI client.</p></div><button type="button" class="btn-ghost" data-go-tab="tokens">Manage tokens →</button></div>
+    <div class="acc-switch" role="group" aria-label="Connection type"><button type="button" data-conn="api">REST API</button><button type="button" data-conn="mcp">MCP</button></div>
+    <article class="acc-card acc-connection">
+      <span class="acc-eyebrow" data-conn-eyebrow></span>
+      <h2 data-conn-title></h2>
+      <p data-conn-desc></p>
+      <label class="acc-client" data-client-wrap hidden>Client <select data-client>
+        <option value="claude-code">Claude Code</option><option value="claude-desktop">Claude Desktop</option><option value="cursor">Cursor</option><option value="vscode">VS Code</option><option value="codex">Codex</option><option value="json">Other clients (JSON)</option>
+      </select></label>
+      <div class="acc-code"><div class="acc-code-head"><span data-code-label></span><button type="button" data-copy-code>Copy</button></div><pre data-conn-code></pre></div>
+      <p class="acc-note" data-conn-note></p>
+    </article>
+  </section>
+
+  <section class="acc-panel" id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <div class="acc-intro"><div><h2>Settings</h2><p>How your data is used. Changes are saved straight away.</p></div></div>
+    <article class="acc-card acc-pad">
+      <h3>Privacy &amp; data</h3>
+      <label class="acc-setting"><input type="checkbox" data-improve><span><b>Help improve recommendations</b><small>Log my chat questions and answers and my searches, <b>without my identity</b>, so search and recommendations can be improved. When off, nothing is logged and your chats are only saved to your account. <a href="/privacy/#chat">How this works</a></small></span></label>
+      <p class="small muted" data-improve-status></p>
+    </article>
+  </section>
+
+  <section class="acc-panel" id="activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
+    <div class="acc-intro"><div><h2>Account activity</h2><p>Sign-ins, token changes and contributions, newest first.</p></div></div>
+    <div class="acc-filters"><input type="search" data-activity-search aria-label="Search activity" placeholder="Search activity…"><select data-activity-filter aria-label="Filter by event type"><option value="">All events</option><option value="auth.">Sign-ins &amp; sign-outs</option><option value="token.">Token changes</option><option value="submission.">Submissions</option></select></div>
+    <article class="acc-card" data-activity></article>
+    <p><button type="button" class="btn-ghost btn-sm" data-activity-more hidden>Older activity</button></p>
+  </section>
+
+  </div>
+</section>
+
+<dialog class="acc-dialog" data-create-dialog aria-labelledby="create-title">
+  <form method="dialog" data-token-form>
+    <h2 id="create-title">Create an access token</h2>
+    <p>Give it a name you'll recognize and choose what it can access.</p>
+    <label class="acc-field">Token name<input name="name" required maxlength="80" placeholder="e.g. Claude Code on my laptop" autocomplete="off"></label>
+    <fieldset class="acc-field"><legend>Access</legend><div class="acc-checks">
+      <label><input type="checkbox" name="scope" value="api" checked> REST API</label>
+      <label><input type="checkbox" name="scope" value="mcp" checked> MCP</label></div></fieldset>
+    <label class="acc-field">Expires<select name="expires"><option value="30">in 30 days</option><option value="90" selected>in 90 days</option><option value="365">in 1 year</option><option value="">never</option></select></label>
+    <p class="acc-error" data-token-error hidden></p>
+    <div class="acc-actions"><button type="button" class="btn-ghost" data-close>Cancel</button><button type="submit" class="btn" value="create">Create token</button></div>
+  </form>
+</dialog>
+<dialog class="acc-dialog" data-secret-dialog aria-labelledby="secret-title">
+  <h2 id="secret-title">Copy your new token</h2>
+  <p>This is the only time it is shown. Store it somewhere safe, such as an environment variable or your client's settings.</p>
+  <div class="acc-code"><div class="acc-code-head"><span>Token</span><button type="button" data-copy-secret>Copy</button></div><pre data-token-value></pre></div>
+  <p class="small muted" data-secret-next></p>
+  <div class="acc-actions"><button type="button" class="btn-ghost" data-open-connection="mcp">Set up a client</button><button type="button" class="btn" data-close>Done</button></div>
+</dialog>
+<dialog class="acc-dialog" data-revoke-dialog aria-labelledby="revoke-title">
+  <h2 id="revoke-title">Revoke this token?</h2>
+  <p data-revoke-text>Anything using it stops working immediately.</p>
+  <div class="acc-actions"><button type="button" class="btn-ghost" data-close>Cancel</button><button type="button" class="btn acc-danger" data-confirm-revoke>Revoke token</button></div>
+</dialog>
+<div class="acc-toast" role="status" aria-live="polite" data-toast></div>
+<template data-brand-slug>${esc(brandSlug)}</template>`;
+  return page({ title: "Account", pathname: "/account/", body, noindex: true, description: "Your account: tokens, connections, submissions and activity.", scripts: ["/assets/account.js"] });
+}
 
 // Recommend: a landing page that sends people to the guided questions or the chat (two pages, one engine).
 function recommendData() {
@@ -1873,60 +2026,162 @@ function recommendAskPage() {
         <textarea id="cg-input" name="q" rows="1" maxlength="600" placeholder="Ask about ontologies, schemas or standards…" required></textarea>
         <button type="submit" class="cg-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       </div>
-      <p class="cg-fine">Answers come from ${esc(brand)}'s own data. Choose a mode: Standard (rules, the default), Local AI (a model on your device) or your own token (your question goes from your browser to that provider). Check resource pages before relying on answers. <span data-save-note></span></p>
+      <p class="cg-fine">Answers are written by a small AI model from ${esc(brand)}'s own data; check resource pages before relying on them. <span data-save-note></span></p>
     </form>
   </section>
 </div>`;
-  return page({ title: "Ask: find a resource", pathname: "/recommend/ask/", body, noindex: false, description: `Describe what you need and get ${brand} recommendations for ontologies, schemas and standards, with optional on-device AI explanations.`, scripts: ["/assets/chat.js"] });
+  return page({ title: "Ask: find a resource", pathname: "/recommend/ask/", body, noindex: false, description: `Describe what you need and get ${brand} recommendations for ontologies, schemas and standards, explained by an AI assistant.`, scripts: ["/assets/chat.js"] });
 }
 
-// ---------- developer docs: the static data files ----------
-// The site is static (GitHub Pages), so "the API" is a set of JSON files rebuilt on every deploy. GitHub Pages
-// serves them with open CORS, so they can be fetched from any origin.
-function dataDocsPage() {
-  const trail = [["Home", "/"], ["Data & API", "/api-docs/"]];
+function adminPage() {
   const brand = config.brand || config.name || "Catalog";
-  const top = [...catalog].sort(byScore)[0] || { id: "example" };
-  const lastRun = runs.length ? runs[runs.length - 1].run.id : null;
-  const site = (config.url || "").replace(/\/$/, "");
-  const dataFiles = [
-    ["/catalog.json", "Every resource with its full record: metadata, latest evaluation, score history, changes and provenance, plus the categories."],
-    ["/catalog.jsonld", "The catalog as DCAT JSON-LD, for data catalogs and linked-data tools."],
-    [`/o/${top.id}/entry.json`, "One resource's full record. Every resource page has one at <code>/o/&lt;id&gt;/entry.json</code>."],
-    ["/search-index.json", "A compact list for search and filtering: name, acronym, category, type, tags, formats, grade and score."],
-    ["/contributors.json", "Everyone credited for adding or updating resources, with GitHub login, name, ORCID iD and what they contributed."],
-    ["/ecosystem.json", "The ecosystem graph: resources by layer and community, and the links between them with their sources."],
-    ["/runs/index.json", "Every archived evaluation run, newest first."],
-    ...(lastRun ? [[`/runs/${lastRun}.json`, "One run's full snapshot (replace the run id)."]] : []),
-    ["/catalog.schema.json", "JSON Schema for a catalog entry (what a submission must look like)."],
+  const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const NAV = [
+    ["overview", "Overview", ic('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>')],
+    ["submissions", "Submissions", ic('<path d="M4 4h16v16H4zM4 14h5l2 3h2l2-3h5M8 8h8"/>')],
+    ["catalog", "Catalog", ic('<path d="M4 4h16v16H4zM8 4v16M11 8h6M11 12h6M11 16h4"/>')],
+    ["evaluations", "Evaluations", ic('<path d="m4 12 5 5L20 6M4 5h7M14 20h6"/>')],
+    ["users", "Users &amp; access", ic('<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"/>')],
+    ["logs", "Logs &amp; feedback", ic('<path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/>')],
+    ["activity", "Activity log", ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>')],
   ];
   const body = `
-<section class="page-head wrap">
-  ${crumbsHtml(trail)}
-  <h1>Data &amp; API</h1>
-  <p class="lede">Everything on ${esc(brand)} is available as open JSON files. There are no keys, accounts or rate limits: fetch them directly from scripts, notebooks or AI tools. They are rebuilt whenever the catalog or an evaluation run changes.</p>
-</section>
-<section class="wrap section">
-  <div class="panel">
-    <h2>Files</h2>
-    <table class="data-table"><thead><tr><th>File</th><th>What it holds</th></tr></thead><tbody>
-      ${dataFiles.map(([p, d]) => `<tr><td><a href="${attr(p)}"><code>${esc(p)}</code></a></td><td class="small">${d}</td></tr>`).join("")}
-    </tbody></table>
+<div class="adm" data-admin-page>
+  <aside class="adm-side" data-adm-side>
+    <div class="acc-eyebrow">Administration</div>
+    <nav class="adm-nav" aria-label="Administration">${NAV.map(([id, label, icon]) => `<a href="#${id}" data-view-link="${id}">${icon}<span>${label}</span>${id === "submissions" ? '<b class="adm-count" data-queue-badge hidden></b>' : ""}</a>`).join("")}</nav>
+    <div class="adm-side-foot"><a href="/catalog/">↗ Open the public catalog</a><a href="/account/">Your account</a><div class="adm-me" data-admin-me></div><button type="button" class="btn-ghost btn-sm adm-signout" data-adm-signout>Sign out</button></div>
+  </aside>
+  <div class="adm-main">
+    <div class="adm-bar"><button type="button" class="btn-ghost btn-sm adm-menu" data-adm-menu aria-expanded="false">☰ Menu</button><div class="adm-crumb">Administration <span>/</span> <b data-adm-crumb>Overview</b></div><span class="adm-date" data-adm-date></span><button type="button" class="adm-bar-signout" data-adm-signout>Sign out</button></div>
+    <p class="adm-denied" data-adm-denied hidden>This page is for ${esc(brand)} superadmins. <a href="/account/">Back to your account</a></p>
+    <div data-adm-views hidden>
+
+    <section class="adm-view" id="overview">
+      <div class="adm-title"><div><div class="acc-eyebrow adm-accent">Catalog operations</div><h1>Admin dashboard</h1><p>Review contributions, follow evaluations and keep the catalog reliable.</p></div>
+        <div class="adm-actions"><a class="btn-ghost" href="/api/admin/catalog.csv" download>↓ Export catalog</a><a class="btn" href="#evaluations">Evaluation runs</a></div></div>
+      <div class="adm-stats" data-stats></div>
+      <div class="adm-alert" data-alert hidden></div>
+      <div class="adm-grid">
+        <article class="acc-card"><div class="acc-card-head"><div><h2>Submission queue <span class="acc-badge" data-queue-count></span></h2><p class="adm-sub">New resources and corrections waiting for review.</p></div><a class="acc-link" href="#submissions">View all →</a></div><div class="acc-tablewrap"><table class="acc-table"><thead><tr><th>Resource</th><th>Type</th><th>Received</th><th></th></tr></thead><tbody data-queue></tbody></table></div></article>
+        <article class="acc-card"><div class="acc-card-head"><div><h2>Service health</h2><p class="adm-sub">Checked when this page loaded.</p></div><span class="adm-pill" data-health-pill>…</span></div><div class="adm-health" data-health></div></article>
+      </div>
+      <div class="adm-grid adm-below">
+        <article class="acc-card"><div class="acc-card-head"><div><h2>Score changes in the latest run</h2><p class="adm-sub" data-changes-sub></p></div><a class="acc-link" href="#evaluations">All runs →</a></div><div class="acc-tablewrap"><table class="acc-table"><thead><tr><th>Resource</th><th>Grade</th><th>Score</th><th>Change</th></tr></thead><tbody data-changes></tbody></table></div></article>
+        <article class="acc-card"><div class="acc-card-head"><h2>Catalog composition</h2><span class="adm-sub" data-comp-total></span></div><div class="adm-bars" data-composition></div></article>
+      </div>
+    </section>
+
+    <section class="adm-view" id="submissions" hidden>
+      <div class="adm-vtitle"><h2>Submission review</h2><p>Read each proposed resource or correction and record a decision. The contributor sees your decision and notes on their account page; the entry itself is merged through its pull request on GitHub.</p></div>
+      <div class="acc-filters"><input type="search" data-sub-search placeholder="Search by name, id or contributor…" aria-label="Search submissions"><select data-sub-status aria-label="Status"><option value="pending">Pending</option><option value="changes_requested">Changes requested</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All</option></select></div>
+      <div class="acc-card acc-tablewrap"><table class="acc-table"><thead><tr><th>Resource</th><th>Type</th><th>Contributor</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody data-subs></tbody></table><div class="adm-listfoot" data-subs-foot></div></div>
+    </section>
+
+    <section class="adm-view" id="catalog" hidden>
+      <div class="acc-intro"><div class="adm-vtitle"><h2>Resource catalog</h2><p>Search every published resource, check its evaluation and open its page.</p></div><a class="btn-ghost" href="/api/admin/catalog.csv" download>↓ Export CSV</a></div>
+      <div class="acc-filters"><input type="search" data-cat-search placeholder="Search name, acronym, tag or domain…" aria-label="Search catalog"><select data-cat-kind aria-label="Type"><option value="">All types</option><option value="ontology">Ontology</option><option value="schema">Schema</option><option value="vocabulary">Vocabulary</option><option value="atlas">Atlas</option><option value="data-standard">Data standard</option><option value="knowledge-base">Knowledge base</option></select><select data-cat-grade aria-label="Grade"><option value="">All grades</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option value="none">Not evaluated</option></select></div>
+      <div class="acc-card acc-tablewrap"><table class="acc-table"><thead><tr><th>Resource</th><th>Type</th><th>Domain</th><th>Grade</th><th>Score</th><th></th></tr></thead><tbody data-cat></tbody></table><div class="adm-listfoot"><span data-cat-foot></span> <button type="button" class="btn-ghost btn-sm" data-cat-more hidden>Load more</button></div></div>
+    </section>
+
+    <section class="adm-view" id="evaluations" hidden>
+      <div class="adm-vtitle"><h2>Evaluation runs</h2><p>Each run re-checks every resource against its sources and scores it with the rubric. Runs are produced by the evaluator (<code>npm run evaluate</code>, locally or in the scheduled workflow) and loaded into the API with <code>npm run ingest</code>.</p></div>
+      <div class="acc-card acc-tablewrap"><table class="acc-table"><thead><tr><th>Run</th><th>Finished</th><th>Scope</th><th class="num">Resources</th><th>Rubric</th><th>Trigger</th><th></th></tr></thead><tbody data-runs></tbody></table></div>
+      <p class="acc-note">To start a new run, use the evaluator from the repository. Starting runs from this page is on the <a href="/roadmap/">roadmap</a>.</p>
+    </section>
+
+    <section class="adm-view" id="users" hidden>
+      <div class="adm-vtitle"><h2>Users &amp; access</h2><p>Rate limits for everyone, and per-user limits for people or projects that need more. Superadmins are set by email in the server's <code>SUPERADMIN_EMAILS</code> setting.</p></div>
+      <article class="acc-card acc-pad"><h3>Default rate limits</h3>
+        <form class="limits-form" data-limits-form>
+          <label>Anonymous, per IP<input type="number" name="anonymousPerMinute" min="1" required></label>
+          <label>Signed in or token, per user<input type="number" name="authenticatedPerMinute" min="1" required></label>
+          <span class="small muted">requests per minute</span>
+          <button class="btn" type="submit">Save</button>
+        </form>
+        <p class="small muted" data-limit-defaults></p>
+      </article>
+      <article class="acc-card acc-pad">
+        <h3>Usage &amp; blocks</h3>
+        <p class="small muted">Who used the API most in the last hour (signed-out visitors appear as a hash of their IP address). Anyone far over their limit is blocked automatically for a short time; block or unblock here.</p>
+        <form class="limits-form" data-block-form>
+          <label>Block<input name="target" required placeholder="@login, an IP address, or a key"></label>
+          <label>For (minutes)<input type="number" name="minutes" min="1" value="60" required></label>
+          <label>Reason<input name="reason" placeholder="optional"></label>
+          <button class="btn" type="submit">Block</button>
+        </form>
+        <div class="acc-tablewrap"><table class="acc-table"><thead><tr><th>Blocked</th><th>Until</th><th>Reason</th><th></th></tr></thead><tbody data-blocks></tbody></table></div>
+        <div class="acc-tablewrap"><table class="acc-table"><thead><tr><th>Caller (last hour)</th><th class="num">Requests</th><th class="num">Peak / minute</th><th></th></tr></thead><tbody data-usage></tbody></table></div>
+      </article>
+      <div class="acc-filters"><input type="search" data-user-search placeholder="Search users by login, name or email…" aria-label="Search users"></div>
+      <div class="acc-card acc-tablewrap"><table class="acc-table"><thead><tr><th>User</th><th>Email</th><th>Last sign-in</th><th class="num">Tokens</th><th>Rate limit (per minute)</th></tr></thead><tbody data-users></tbody></table></div>
+    </section>
+
+    <section class="adm-view" id="logs" hidden>
+      <div class="adm-vtitle"><h2>Logs &amp; feedback</h2><p>What people ask the assistant and search for, without their identity, and how they rate the answers. Use it to find questions with poor or no results, and export it to evaluate and improve ranking, prompts and models.</p></div>
+      <div class="adm-stats" data-log-stats></div>
+      <div class="adm-grid adm-even">
+        <article class="acc-card"><div class="acc-card-head"><h2>Most common queries</h2></div><ol class="adm-qlist" data-top-queries></ol></article>
+        <article class="acc-card"><div class="acc-card-head"><h2>Queries that found nothing</h2></div><ol class="adm-qlist" data-empty-queries></ol></article>
+      </div>
+      <div class="acc-intro adm-below"><div><h3 class="adm-h3">Chat answers</h3></div><div class="adm-actions"><a class="btn-ghost btn-sm" href="/api/admin/logs/export/chats.csv" download>↓ CSV</a><a class="btn-ghost btn-sm" href="/api/admin/logs/export/chats.jsonl" download>↓ JSONL</a></div></div>
+      <div class="acc-filters"><input type="search" data-chatlog-q placeholder="Search questions…" aria-label="Search questions"><select data-chatlog-rating aria-label="Feedback"><option value="">All answers</option><option value="rated">With any feedback</option><option value="bad">👎 Bad</option><option value="good">👍 Good</option><option value="comment">With a comment</option></select></div>
+      <div class="acc-card acc-tablewrap"><table class="acc-table adm-logtable"><thead><tr><th>When</th><th>Question</th><th>Answer</th><th>Shown</th><th>Feedback</th></tr></thead><tbody data-chatlog></tbody></table></div>
+      <p><button type="button" class="btn-ghost btn-sm" data-chatlog-more hidden>Older</button></p>
+      <div class="acc-intro adm-below"><div><h3 class="adm-h3">Searches</h3></div><div class="adm-actions"><a class="btn-ghost btn-sm" href="/api/admin/logs/export/searches.csv" download>↓ CSV</a><a class="btn-ghost btn-sm" href="/api/admin/logs/export/searches.jsonl" download>↓ JSONL</a></div></div>
+      <div class="acc-filters"><input type="search" data-searchlog-q placeholder="Search queries…" aria-label="Search queries"><select data-searchlog-source aria-label="Source"><option value="">All sources</option><option value="guided">Guided</option><option value="search">Search bar</option><option value="catalog">Catalog filters</option><option value="mcp">MCP (AI agents)</option></select><label class="adm-check"><input type="checkbox" data-searchlog-empty> No results only</label></div>
+      <div class="acc-card acc-tablewrap"><table class="acc-table adm-logtable"><thead><tr><th>When</th><th>Source</th><th>Query</th><th>Filters</th><th class="num">Results</th><th>Opened</th></tr></thead><tbody data-searchlog></tbody></table></div>
+      <p><button type="button" class="btn-ghost btn-sm" data-searchlog-more hidden>Older</button></p>
+    </section>
+
+    <section class="adm-view" id="activity" hidden>
+      <div class="adm-vtitle"><h2>Activity log</h2><p>Who signed in or out, created or revoked tokens, submitted or reviewed entries, changed settings, and every data load.</p></div>
+      <div class="acc-filters"><input type="search" data-audit-search placeholder="Search loaded activity…" aria-label="Search activity"><select data-audit-action aria-label="Action"><option value="">All actions</option><option value="auth.*">Sign-in &amp; sign-out</option><option value="token.*">Tokens</option><option value="submission.*">Submissions &amp; reviews</option><option value="admin.*">Admin changes</option><option value="catalog.*">Data loads</option></select></div>
+      <article class="acc-card" data-audit></article>
+      <p><button type="button" class="btn-ghost btn-sm" data-audit-more hidden>Older entries</button></p>
+    </section>
+    </div>
   </div>
-  <div class="panel note">
-    <h3>Examples</h3>
-    <pre class="json-preview"><code>curl -s ${esc(site)}/catalog.json | jq '.entries[] | {id, name, grade: .evaluation.grade}'</code></pre>
-    <pre class="json-preview"><code>import requests
-catalog = requests.get("${esc(site)}/catalog.json").json()
-best = sorted(catalog["entries"], key=lambda e: (e["evaluation"] or {}).get("score") or 0, reverse=True)[:5]</code></pre>
-    <pre class="json-preview"><code>const { entries } = await (await fetch("${esc(site)}/catalog.json")).json();</code></pre>
-    <h3>Fair use</h3>
-    <p class="small">Cache what you download: the files change only when the catalog or an evaluation changes. A resource added since the latest evaluation run is listed with <code>"evaluation": null</code> until the next run.</p>
-    <h3>Using it with AI assistants</h3>
-    <p class="small">Point an assistant at <a href="/catalog.json"><code>catalog.json</code></a>, or one resource's <code>entry.json</code>, and ask about the resources. Or ask on <a href="/recommend/ask/">Find a resource</a>, where the assistant runs in your browser.</p>
+</div>
+
+<dialog class="acc-dialog adm-dialog" data-review-dialog aria-labelledby="review-title">
+  <form data-review-form>
+    <div class="acc-eyebrow">Submission review</div>
+    <h2 id="review-title" data-review-title></h2>
+    <div class="adm-details" data-review-details></div>
+    <label class="acc-field">Decision<select name="decision"><option value="approved">Approve</option><option value="changes_requested">Request changes</option><option value="rejected">Reject</option><option value="pending">Move back to pending</option></select></label>
+    <label class="acc-field">Notes for the contributor<textarea name="notes" rows="4" maxlength="4000" placeholder="Explain your decision or what should change…"></textarea></label>
+    <p class="acc-error" data-review-error hidden></p>
+    <div class="acc-actions"><button type="button" class="btn-ghost" data-close>Cancel</button><button type="submit" class="btn">Save decision</button></div>
+  </form>
+</dialog>
+<div class="acc-toast" role="status" aria-live="polite" data-toast></div>`;
+  return page({ title: "Administration", pathname: "/admin/", body, noindex: true, description: `${brand} administration: submissions, catalog, evaluations, users and activity.`, scripts: ["/assets/admin.js"] });
+}
+
+function apiDocsPage(section = "api") {
+  const mcp = section === "mcp";
+  const brand = config.brand || config.name || "Catalog";
+  // Examples use this catalog's own best-scored entry and first category, so every request works as written.
+  const top = [...catalog].sort(byScore)[0] || { id: "example", name: "Example" };
+  const lastRun = runs.length ? runs[runs.length - 1].run.id : "";
+  const body = `
+<div class="devhub" data-devhub data-brand="${attr(brand)}" data-slug="${attr(brand.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}"
+  data-entry="${attr(top.id)}" data-entry-name="${attr(top.acronym || top.name)}" data-topic="${attr((top.tags || [])[0] || "ontology")}"
+  data-category="${attr(categories[0]?.id || "")}" data-run="${attr(lastRun)}" data-repo="${attr(config.repository || "")}" data-section="${section}">
+  <button class="dh-menu" type="button" data-dh-menu aria-expanded="false">☰ ${mcp ? "MCP docs" : "API docs"}</button>
+  <aside class="dh-side" data-dh-side>
+    <input class="dh-search" type="search" placeholder="Search documentation…" aria-label="Search documentation" data-dh-search>
+    <nav data-dh-nav aria-label="Developer documentation"></nav>
+  </aside>
+  <div class="dh-main" data-dh-content>
+    <noscript><p>The developer documentation needs JavaScript. The API reference is also at <a href="/docs">/docs</a> and <a href="/openapi.json">/openapi.json</a>.</p></noscript>
   </div>
-</section>`;
-  return page({ title: "Data & API", pathname: "/api-docs/", body, description: `Open JSON files for ${brand}: the full catalog, each resource, evaluations, runs, contributors and the ecosystem graph. No keys or accounts.`, graph: [webPage("WebPage", "/api-docs/", "Data & API", "Open data files"), breadcrumbs(trail)] });
+  <aside class="dh-rail" data-dh-rail aria-label="On this page"></aside>
+</div>`;
+  return mcp
+    ? page({ title: "MCP server", pathname: "/mcp-docs/", body, description: `Connect AI assistants to ${brand} with the Model Context Protocol: what MCP is, step-by-step setup for Claude, Cursor, VS Code and Codex, the available tools and troubleshooting.`, scripts: ["/assets/apidocs.js"] })
+    : page({ title: "REST API", pathname: "/api-docs/", body, description: `Build on ${brand} with the REST API: quickstart, authentication, rate limits and fair use, every endpoint with a live "Try it", and code in cURL, Python and JavaScript.`, scripts: ["/assets/apidocs.js"] });
 }
 
 // ---------- ecosystem graph ----------
@@ -2117,19 +2372,20 @@ put(
   )
 );
 put("submit/index.html", () => submitPage());
+put("account/index.html", () => accountPage());
+put("admin/index.html", () => adminPage());
 put("recommend/index.html", () => recommendPage());
 put("recommend/guided/index.html", () => recommendGuidedPage());
 put("recommend/ask/index.html", () => recommendAskPage());
-put("api-docs/index.html", () => dataDocsPage());
-// The MCP server needed the old backend; old links land on the data page.
-put("mcp-docs/index.html", () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Data &amp; API</title><meta name="robots" content="noindex"><link rel="canonical" href="${abs("/api-docs/")}"><meta http-equiv="refresh" content="0; url=/api-docs/"></head><body><p>Moved to <a href="/api-docs/">Data &amp; API</a>.</p></body></html>`);
-// Neuroimaging & Events and Neurophysiology Data were merged into one category (issue #8, D-037).
-for (const [from, to] of [["imaging", "neurodata"], ["physiology", "neurodata"]])
-  if (catById[to] && !catById[from]) put(`category/${from}/index.html`, () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(catById[to].name)}</title><meta name="robots" content="noindex"><link rel="canonical" href="${abs(`/category/${to}/`)}"><meta http-equiv="refresh" content="0; url=/category/${to}/"></head><body><p>Moved to <a href="/category/${to}/">${esc(catById[to].name)}</a>.</p></body></html>`);
+put("api-docs/index.html", () => apiDocsPage("api"));
+put("mcp-docs/index.html", () => apiDocsPage("mcp"));
 put("about/index.html", () => aboutPage());
 put("contact/index.html", () => contactPage());
 put("contributors/index.html", () => contributorsPage());
 put("contributors.json", () => JSON.stringify({ name: "NeuroSchema contributors", url: abs("/contributors/"), contributors: peopleJson() }, null, 2));
+// NeuroSchema shares SchemaScope's development plan, so /roadmap/ redirects there.
+const ROADMAP_URL = "https://schemascope.org/roadmap/";
+put("roadmap/index.html", () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Roadmap · NeuroSchema</title><meta name="robots" content="noindex"><link rel="canonical" href="${ROADMAP_URL}"><meta http-equiv="refresh" content="0; url=${ROADMAP_URL}"></head><body><p>NeuroSchema's roadmap is shared with SchemaScope: <a href="${ROADMAP_URL}">schemascope.org/roadmap</a>.</p></body></html>`);
 put("404.html", () => notFound());
 put("privacy/index.html", () => privacyPage());
 put("catalog.json", () => JSON.stringify({ name: "NeuroSchema", url: config.url, generatedAt: evaluation.generatedAt || null, run: evaluation.run || null, rubricVersion: RUBRIC_VERSION, categories, entries: catalog.map(record) }, null, 2));
@@ -2138,7 +2394,7 @@ put("catalog.schema.json", () => data.catalogSchema);
 for (const x of runs) put(`runs/${x.run.id}.json`, () => JSON.stringify(x));
 put("runs/index.json", () => JSON.stringify({ runs: [...runs].reverse().map((x) => ({ ...x.run, snapshot: abs(`/runs/${x.run.id}.json`) })) }, null, 2));
 put("site.webmanifest", () => JSON.stringify({ name: "NeuroSchema", short_name: "NeuroSchema", start_url: "/", display: "standalone", background_color: "#faf8f3", theme_color: "#0b1530", icons: [{ src: "/assets/brand/logo-mark.png", sizes: "512x512", type: "image/png" }, { src: "/assets/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] }, null, 2));
-const htmlPaths = [...files.keys()].filter((p) => p.endsWith("index.html") && !/^(mcp-docs|roadmap)\//.test(p)).map((p) => "/" + p.replace(/index\.html$/, ""));
+const htmlPaths = [...files.keys()].filter((p) => p.endsWith("index.html") && !/^(login|account|admin)\//.test(p)).map((p) => "/" + p.replace(/index\.html$/, ""));
 put("sitemap.xml", () => sitemap(htmlPaths));
 put("robots.txt", () => `User-agent: *\nAllow: /\nDisallow: /404\n\nSitemap: ${abs("/sitemap.xml")}\n`);
 

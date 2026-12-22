@@ -22,9 +22,5 @@ for (const [p, render] of files) {
   await mkdir(path.dirname(out), { recursive: true });
   await writeFile(out, content);
 }
-// Data for the in-browser recommender and chat (src/assets/engine.js).
-{ const m = await import("./assist-data.mjs"), assist = await m.assistData(data);
-  await writeFile(path.join(dist, "assist.json"), JSON.stringify(assist));
-  await writeFile(path.join(dist, "assist-checks.json"), JSON.stringify(m.assistChecks(data, assist))); }
-if (existsSync(path.join(localData, "evaluation.json"))) console.log(`Note: previewing local evaluation data from .local/data (not committed). Deploys use data/ as committed by scripts/refresh.sh.`);
+if (existsSync(path.join(localData, "evaluation.json"))) console.log(`Note: previewing local evaluation data from .local/data (not committed). Deploys use data/ from the Evaluate catalog Action.`);
 console.log(`Built ${files.size} files into dist/ (${catalog.length} entries, ${categories.length} categories, ${runs.length} archived run${runs.length === 1 ? "" : "s"}${evaluatedAt ? `, latest evaluation ${evaluatedAt}` : ""})`);

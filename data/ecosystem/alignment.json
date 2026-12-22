@@ -80,7 +80,8 @@
     "terminology": ["biology"],
     "behavior": ["psychology"],
     "disease": ["clinical"],
-    "neurodata": ["neurophysiology"],
+    "imaging": ["neuroimaging"],
+    "physiology": ["neurophysiology"],
     "modeling": ["modeling"],
     "metadata": ["general"]
   },

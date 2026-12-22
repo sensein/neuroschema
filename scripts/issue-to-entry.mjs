@@ -8,7 +8,7 @@ import { readFile, writeFile, appendFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { validateCatalog } from "./validate-lib.mjs";
-import { credit, cleanOrcid, cleanGithub, isBot, orcidOk } from "./contributors-lib.mjs";
+import { credit, cleanOrcid, cleanGithub, orcidOk } from "./contributors-lib.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const catalogPath = path.join(root, "data/catalog.json");
@@ -63,8 +63,7 @@ const offered = Array.isArray(entry.contributors) ? entry.contributors : [];
 delete entry.contributors; // credits are kept and extended below, never replaced by a submission
 const people = [];
 const bad = [];
-// An issue opened by a bot account (never credited) credits only the people listed in it.
-const author = process.env.ISSUE_AUTHOR && !isBot(process.env.ISSUE_AUTHOR) ? { github: process.env.ISSUE_AUTHOR, name: process.env.ISSUE_AUTHOR_NAME || undefined } : null;
+const author = process.env.ISSUE_AUTHOR ? { github: process.env.ISSUE_AUTHOR, name: process.env.ISSUE_AUTHOR_NAME || undefined } : null;
 const authorOrcid = cleanOrcid(none(field("Your ORCID iD \\(optional\\)")));
 if (author) {
   const self = offered.find((c) => cleanGithub(c.github).toLowerCase() === author.github.toLowerCase());
@@ -75,7 +74,7 @@ if (author) {
 for (const c of offered) {
   const p = { github: cleanGithub(c.github) || undefined, name: String(c.name || "").trim() || undefined, orcid: cleanOrcid(c.orcid) || undefined };
   if (author && p.github?.toLowerCase() === author.github.toLowerCase()) continue;
-  if ((p.github || p.name) && !(p.github && isBot(p.github))) people.push(p);
+  if (p.github || p.name) people.push(p);
 }
 for (const line of none(field("Other contributors \\(optional\\)")).split("\n").map((s) => s.replace(/^[-*]\s*/, "").trim()).filter(Boolean)) {
   const [who, orcid] = line.split(",").map((s) => s.trim());
