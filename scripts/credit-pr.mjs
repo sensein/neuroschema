@@ -10,7 +10,7 @@
 // working tree's catalog is used. Bot accounts are skipped. Writes `summary` to $GITHUB_OUTPUT when there is one.
 import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { changedEntries, credit, samePerson } from "./contributors-lib.mjs";
+import { changedEntries, credit, isBot, samePerson } from "./contributors-lib.mjs";
 
 const [mode, beforeRef, afterRef] = process.argv.slice(2);
 if (!["check", "apply"].includes(mode) || !beforeRef) {
@@ -29,7 +29,7 @@ const at = (ref) => {
   }
 };
 const login = process.env.PR_AUTHOR || "";
-const bot = !login || /\[bot\]$/i.test(login) || /^(github-actions|dependabot|renovate)$/i.test(login);
+const bot = isBot(login);
 const before = at(beforeRef);
 const merged = afterRef ? at(afterRef) : JSON.parse(readFileSync(FILE, "utf8"));
 const changes = changedEntries(before, merged);

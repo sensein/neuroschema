@@ -1,0 +1,53 @@
+name: Deploy to GitHub Pages
+
+# Builds the static site (scripts/build.mjs → dist/) and publishes it on GitHub Pages on every push to main:
+# merged submissions and credit PRs, and the evaluation results the maintainer pushes after a local run
+# (scripts/refresh.sh). Nothing is evaluated here.
+#
+# One-time setup: Settings → Pages → Source: "GitHub Actions"; custom domain neuroschema.org (public/CNAME).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push replaces a queued one, but a running deploy finishes.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate catalog
+        run: node scripts/validate.mjs
+      # GITHUB_TOKEN lifts GitHub's anonymous rate limit for the contributor list on the contact page.
+      - name: Build site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

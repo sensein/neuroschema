@@ -1492,7 +1492,7 @@
     "id": "bids",
     "acronym": "BIDS",
     "name": "Brain Imaging Data Structure",
-    "category": "imaging",
+    "category": "neurodata",
     "kind": "data-standard",
     "description": "A community standard for organizing and describing neuroimaging and related data: MRI, EEG, MEG, iEEG, PET, microscopy, NIRS, motion, MRS, EMG, eye tracking, and derivatives such as atlases. Its rules are a machine-readable YAML schema, also exported as one JSON file, that renders the specification and drives the BIDS Validator. Metadata fields point to HED, Cognitive Atlas, CogPO, the Cell Ontology, NCBI Taxonomy and RRIDs.",
     "formats": [
@@ -1688,7 +1688,7 @@
     "id": "nidm",
     "acronym": "NIDM",
     "name": "Neuroimaging Data Model",
-    "category": "imaging",
+    "category": "neurodata",
     "kind": "schema",
     "description": "A family of W3C PROV-based specifications for describing neuroimaging experiments, workflows and results (NIDM-Experiment, NIDM-Workflows, NIDM-Results).",
     "formats": [
@@ -1740,7 +1740,7 @@
     "id": "hed",
     "acronym": "HED",
     "name": "Hierarchical Event Descriptors",
-    "category": "imaging",
+    "category": "neurodata",
     "kind": "vocabulary",
     "description": "A structured vocabulary and annotation system for describing experimental events in time-series data such as EEG, MEG, fMRI and behavior.",
     "formats": [
@@ -1793,7 +1793,7 @@
     "id": "nemo",
     "acronym": "NEMO",
     "name": "Neural ElectroMagnetic Ontologies",
-    "category": "imaging",
+    "category": "neurodata",
     "kind": "ontology",
     "description": "Ontologies for event-related potential (ERP) data and analysis in EEG and MEG studies. A legacy resource.",
     "formats": [
@@ -1826,7 +1826,7 @@
     "id": "nwb",
     "acronym": "NWB",
     "name": "Neurodata Without Borders Schema",
-    "category": "physiology",
+    "category": "neurodata",
     "kind": "data-standard",
     "description": "A data standard and schema for neurophysiology: extracellular and intracellular electrophysiology, optical physiology, behavior and stimuli, extensible via neurodata extensions (NDX).",
     "formats": [
@@ -1930,7 +1930,7 @@
     "id": "odml",
     "acronym": "odML",
     "name": "odML Terminologies",
-    "category": "physiology",
+    "category": "neurodata",
     "kind": "vocabulary",
     "description": "Terminologies for the odML metadata format, giving standard keys for describing electrophysiology experiments, subjects and hardware.",
     "formats": [
@@ -2788,7 +2788,7 @@
     "id": "nifti",
     "acronym": "NIfTI",
     "name": "Neuroimaging Informatics Technology Initiative format",
-    "category": "imaging",
+    "category": "neurodata",
     "kind": "data-standard",
     "description": "The standard file format for volumetric neuroimaging data. A fixed binary header (NIfTI-1, or NIfTI-2 for large dimensions) carries voxel-to-world affines (qform/sform), units, intent codes and extensions, followed by the image array. Defined by the NIfTI Data Format Working Group; CIFTI-2 builds on NIfTI-2 for grayordinate data.",
     "formats": [
@@ -2865,7 +2865,7 @@
     "id": "psych-ds",
     "acronym": "Psych-DS",
     "name": "Psych-DS",
-    "category": "behavior",
+    "category": "neurodata",
     "kind": "data-standard",
     "description": "A BIDS-inspired standard for organizing datasets from psychological and behavioral research (experiments, surveys, assessments): CSV data files with keyword-formatted names and dataset metadata in schema.org JSON-LD. What counts as valid is defined by a versioned YAML schema model that the Psych-DS validators read.",
     "formats": [
@@ -2901,7 +2901,7 @@
     "id": "nix",
     "acronym": "NIX",
     "name": "Neuroscience Information Exchange format",
-    "category": "physiology",
+    "category": "neurodata",
     "kind": "data-standard",
     "description": "A generic data model and HDF5-based file format, started in the INCF Electrophysiology Task Force, that stores neuroscience data (time series, images, events, regions of interest) together with their metadata in one container. Metadata follow the odML model, and Neo reads and writes NIX files.",
     "formats": [
@@ -3015,7 +3015,7 @@
     "id": "neuroblueprint",
     "acronym": "NeuroBlueprint",
     "name": "NeuroBlueprint",
-    "category": "physiology",
+    "category": "neurodata",
     "kind": "data-standard",
     "description": "A lightweight, BIDS-inspired specification for organizing systems-neuroscience project folders by subject, session and datatype (ephys, behav, funcimg, anat) from acquisition onward. Developed by the Neuroinformatics Unit at the Sainsbury Wellcome Centre and implemented by datashuttle.",
     "formats": [

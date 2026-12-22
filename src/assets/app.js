@@ -70,95 +70,8 @@
     links.forEach((a) => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) spy.observe(t); });
   }
 
-  // Account link: "Sign in", or the signed-in user's avatar and name (from the API on this origin).
-  const account = $("[data-account]");
-  if (account) account.href = `/api/auth/github/login?next=${encodeURIComponent(location.pathname + location.search)}`;
-  const signinError = new URLSearchParams(location.search).get("signin_error");
-  if (signinError) {
-    const note = document.createElement("p");
-    note.className = "signin-notice";
-    note.setAttribute("role", "alert");
-    note.textContent = signinError === "access_denied" ? "Sign-in was canceled on GitHub." : `Sign-in didn't work (${signinError}). Please try again.`;
-    document.querySelector("main")?.prepend(note);
-    setTimeout(() => note.remove(), 8000);
-  }
-  if (account && location.protocol.startsWith("http")) {
-    fetch("/api/auth/session", { credentials: "same-origin" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((s) => {
-        if (!s?.user) return;
-        const u = s.user;
-        account.href = "/account/";
-        account.classList.add("signed-in");
-        account.title = `Signed in as @${u.login}`;
-        account.innerHTML = (u.avatarUrl ? `<img src="${u.avatarUrl}&s=48" alt="" width="22" height="22">` : "") + `<span data-account-label></span>`;
-        account.querySelector("[data-account-label]").textContent = u.name?.split(" ")[0] || u.login;
-        // Signed in: the name opens a small menu (your account, tokens, admin for superadmins, sign out).
-        const wrap = document.createElement("div");
-        wrap.className = "nav-group nav-user";
-        wrap.dataset.navGroup = "";
-        account.replaceWith(wrap);
-        account.classList.add("nav-group-btn");
-        account.setAttribute("aria-haspopup", "true");
-        wrap.append(account);
-        const menu = document.createElement("div");
-        menu.className = "nav-menu";
-        const item = (href, title, sub) => `<a href="${href}"><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</a>`;
-        menu.innerHTML = `<div class="nav-user-head"><b></b><small></small></div>` +
-          item("/account/", "Your account", "Overview, submissions and activity") +
-          item("/account/#tokens", "Access tokens", "For the API and AI assistants") +
-          (u.superadmin ? item("/admin/", "Admin dashboard", "Review submissions, users and limits") : "") +
-          `<button type="button" class="nav-signout" data-nav-signout>Sign out</button>`;
-        menu.querySelector(".nav-user-head b").textContent = u.name || u.login;
-        menu.querySelector(".nav-user-head small").textContent = `@${u.login}`;
-        wrap.append(menu);
-        menu.querySelector("[data-nav-signout]").addEventListener("click", async () => {
-          await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
-          location.href = "/";
-        });
-        document.dispatchEvent(new CustomEvent("session", { detail: s }));
-      })
-      .catch(() => {});
-  }
-
-  // Anonymous search log (privacy policy: /privacy/#chat): what people searched for, how many results, the top results,
-  // and which one they opened. Logged once typing pauses; a click before that is sent with the log entry.
-  const logSession = () => {
-    try {
-      let id = JSON.parse(sessionStorage.getItem("chat-session"));
-      if (!id) { id = crypto.randomUUID?.() || String(Math.random()).slice(2); sessionStorage.setItem("chat-session", JSON.stringify(id)); }
-      return id;
-    } catch { return null; }
-  };
-  const logState = new WeakMap();
-  const postLog = (path, body) => fetch(path, { method: "POST", credentials: "same-origin", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  window.searchLog = (source, q, filters, ids, count, container) => {
-    if (!container || !location.protocol.startsWith("http")) return;
-    const clean = Object.fromEntries(Object.entries(filters || {}).filter(([, v]) => v !== "" && v != null && v !== false));
-    let st = logState.get(container);
-    if (!st) {
-      st = {};
-      logState.set(container, st);
-      container.addEventListener("click", (e) => {
-        const a = e.target.closest('a[href^="/o/"]');
-        if (!a) return;
-        const entry = decodeURIComponent(a.getAttribute("href").split("/")[2] || "");
-        if (st.id) postLog(`/api/logs/search/${encodeURIComponent(st.id)}/click`, { entryId: entry }).catch(() => {});
-        else if (st.body) { clearTimeout(st.timer); postLog("/api/logs/search", { ...st.body, clicked: [entry] }).catch(() => {}); st.body = null; }
-      });
-    }
-    clearTimeout(st.timer);
-    st.id = null;
-    st.body = null;
-    if (!(q || "").trim() && !Object.keys(clean).length) return;
-    st.body = { source, q: (q || "").trim() || null, filters: clean, resultCount: count, resultIds: ids.slice(0, 20), session: logSession() };
-    st.timer = setTimeout(() => {
-      const body = st.body;
-      if (!body) return;
-      st.body = null;
-      postLog("/api/logs/search", body).then((r) => r.json()).then((d) => { st.id = d.id; }).catch(() => {});
-    }, 1500);
-  };
+  // The site is static (no accounts, no server): searches are not logged. Kept as a no-op so callers stay simple.
+  window.searchLog = () => {};
 
   // Catalog explorer (home page)
   const grid = $("#cards");
@@ -204,8 +117,6 @@
       empty.hidden = n > 0;
       window.searchLog?.("catalog", q.value, { category: f.cat.value, kind: f.kind.value, species: f.species.value, grade: f.grade.value, activeOnly: f.active.checked },
         cards.filter((c) => !c.hidden).slice(0, 20).map((c) => (c.querySelector('a[href^="/o/"]')?.getAttribute("href") || "").split("/")[2]).filter(Boolean), n, grid);
-      const sis = $("#sister-link");
-      if (sis && n === 0) sis.href = q.value.trim() ? `${sis.origin}/search/?q=${encodeURIComponent(q.value.trim())}` : `${sis.origin}/catalog/`;
       if (push) {
         const p = new URLSearchParams();
         if (q.value.trim()) p.set("q", q.value.trim());
