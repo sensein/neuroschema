@@ -2,10 +2,10 @@
  "source": {
   "repository": "https://github.com/brain-bbqs/standards_paper",
   "path": "knowledge_graph/",
-  "commit": "a3b43b9",
+  "commit": "2600595",
   "generatedBy": "ecokg report (output/graph.json)",
-  "syncedAt": "2026-12-10",
-  "status": "Draft: 0 of 101 curated edges expert-verified."
+  "syncedAt": "2026-12-22",
+  "status": "Draft: 0 of 103 curated edges expert-verified."
  },
  "nodes": [
   {
@@ -1710,6 +1710,32 @@
    "provenance": "expert",
    "evidence": "GIN (G-Node) hosts NIX/odML data; general-purpose otherwise.",
    "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "gin",
+   "target": "nwb",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "GIN is a generic, format-agnostic (git-annex based) archive: it accepts NWB data, not only NIX.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "gin",
+   "target": "bids",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "GIN is a generic, format-agnostic (git-annex based) archive: it accepts BIDS datasets, not only NIX.",
+   "confidence": "high",
    "verified": false,
    "registry_labels": []
   },
