@@ -100,6 +100,47 @@ def domain_graph(catalog: list[dict], categories: list[dict], ev: dict) -> dict:
     }
 
 
+ECOSYSTEM_JS = REPO_ROOT / "scripts" / "ecosystem.mjs"
+# Builds the ecosystem graph (catalog + BBQS standards paper + import/reuse links) with the site's own code.
+ECOSYSTEM_CODE = """
+import { readFileSync } from "node:fs";
+import { loadEcosystemData, buildEcosystem } from %s;
+const catalog = JSON.parse(readFileSync(process.argv[1], "utf8"));
+const evaluation = JSON.parse(readFileSync(process.argv[2], "utf8"));
+const d = await loadEcosystemData();
+if (!d) { process.stdout.write("null"); process.exit(0); }
+const g = buildEcosystem({ catalog, evaluation, ...d });
+if (g.problems.length) console.error(g.problems.join("\\n"));
+process.stdout.write(JSON.stringify({
+  source: g.source, relations: g.relations,
+  layers: g.layers.map((l) => ({ id: l.id, label: l.label })),
+  communities: g.communities.map((c) => ({ id: c.id, label: c.label, crossCutting: !!c.crossCutting })),
+  nodes: g.nodes.map((n) => ({ id: n.id, label: n.label, name: n.name, layer: n.layer, communities: n.communities, entry: n.entry, bbqs: n.bbqs, homepage: n.homepage })),
+  edges: g.edges.map((e) => ({ s: e.s, t: e.t, scope: e.scope, bbqs: e.bbqs, ns: e.ns, rels: e.rels })),
+}));
+"""
+
+
+def ecosystem_graph(catalog_path: Path, evaluation_text: str) -> dict | None:
+    """The ecosystem graph exactly as /ecosystem/ shows it (scripts/ecosystem.mjs), or None without the files."""
+    if not ECOSYSTEM_JS.exists() or not catalog_path.exists():
+        return None
+    import tempfile
+
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        f.write(evaluation_text)
+        ev_path = f.name
+    try:
+        out = subprocess.run(["node", "--input-type=module", "-e", ECOSYSTEM_CODE % json.dumps(ECOSYSTEM_JS.as_uri()), str(catalog_path), ev_path],
+                             capture_output=True, text=True, check=True, timeout=120)
+        return json.loads(out.stdout)
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as err:
+        print(f"warning: could not build the ecosystem graph ({err}); connection answers are off", file=sys.stderr)
+        return None
+    finally:
+        Path(ev_path).unlink(missing_ok=True)
+
+
 SITE_JS = REPO_ROOT / "scripts" / "site.mjs"
 # Computes every entry's history point for one run file with the templates' own historyPoint().
 HISTORY_JS = """
@@ -153,6 +194,8 @@ def ingest(rebuild: bool = False) -> dict:
         "content:roadmap": _read(DATA_DIR / "roadmap.json"),
         "content:validation": _read(DATA_DIR / "validation" / "report.json"),
         "domainGraph": domain_graph(catalog, categories, ev),
+        # How standards connect (/ecosystem/): powers connection answers in recommendations, the API and MCP.
+        "ecosystem": ecosystem_graph(DATA_DIR / "catalog.json", evaluation_text),
     }
     raw = {
         "config": text(REPO_ROOT / "site.config.json"),

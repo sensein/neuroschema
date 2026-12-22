@@ -3,7 +3,7 @@
 // only the first ARTEFACT_SCAN_MB (default 500) are read, which covers the header and a large sample of terms.
 import { createReadStream } from "node:fs";
 
-// Well-known namespaces that aren't OBO PURLs (OBO ones are recognised by their PREFIX_ pattern).
+// Well-known namespaces that aren't OBO PURLs (OBO ones are recognized by their PREFIX_ pattern).
 const KNOWN_NS = {
   "http://www.ontologydesignpatterns.org/ont/dul/dul.owl#": "dolce",
   "http://www.loa-cnr.it/ontologies/dolce-lite.owl#": "dolce",

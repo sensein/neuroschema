@@ -34,12 +34,12 @@ export const RUBRIC = [
   {
     key: "findable", symbol: "F", label: "Findable", fair: true, max: 12,
     formula: "4·[persistent identifier] + r(registries) + 3·[citable reference]",
-    how: "F1 — the artefact has a persistent identifier: PURL, w3id or DOI (4). F4 — it is indexed in searchable services; counted across OLS, TIB, BioPortal, OBO Foundry, Bioregistry, FAIRsharing and LOV: ≥ 4 → 5, 3 → 4, 2 → 3, 1 → 1. F2 — a citable reference publication with a DOI (3).",
+    how: "F1 — the artifact has a persistent identifier: PURL, w3id or DOI (4). F4 — it is indexed in searchable services; counted across OLS, TIB, BioPortal, OBO Foundry, Bioregistry, FAIRsharing and LOV: ≥ 4 → 5, 3 → 4, 2 → 3, 1 → 1. F2 — a citable reference publication with a DOI (3).",
   },
   {
     key: "accessible", symbol: "A", label: "Accessible", fair: true, max: 12,
-    formula: "3·[homepage reachable] + 6·[artefact retrievable over HTTP(S)] + 3·[metadata persists in a registry]",
-    how: "A1 — the machine-readable artefact (download PURL or repository) is retrievable over HTTP(S) (6) and the homepage resolves (3). A2 — metadata stays available even if the resource disappears, because it has a persistent record in a registry: OLS, TIB, BioPortal, OBO Foundry, Bioregistry, FAIRsharing or LOV (3). Hosts that refuse automated checks count as reachable.",
+    formula: "3·[homepage reachable] + 6·[artifact retrievable over HTTP(S)] + 3·[metadata persists in a registry]",
+    how: "A1 — the machine-readable artifact (download PURL or repository) is retrievable over HTTP(S) (6) and the homepage resolves (3). A2 — metadata stays available even if the resource disappears, because it has a persistent record in a registry: OLS, TIB, BioPortal, OBO Foundry, Bioregistry, FAIRsharing or LOV (3). Hosts that refuse automated checks count as reachable.",
   },
   {
     key: "interoperable", symbol: "I", label: "Interoperable", fair: true, max: 12,
@@ -48,13 +48,13 @@ export const RUBRIC = [
   },
   {
     key: "reusable", symbol: "R", label: "Reusable", fair: true, max: 12,
-    formula: "license(5 open / 2 other) + version(4 in artefact / 2 elsewhere) + max(3·OBO principles pass rate, 2·[in FAIRsharing])",
-    how: "R1.1 — a clear license: a recognised open license scores 5, any other stated license 2. R1.2 — provenance of releases: a version IRI or version info inside the artefact scores 4; a release tag or registry version only, 2. R1.3 — meets community standards: the better of the share of OBO Foundry principle checks passed on the OBO Dashboard (× 3) and a listing in FAIRsharing, a standards registry that reviews what it includes (2). LOV is counted under F4 and A2 only, so one listing isn't counted three times.",
+    formula: "license(5 open / 2 other) + version(4 in artifact / 2 elsewhere) + max(3·OBO principles pass rate, 2·[in FAIRsharing])",
+    how: "R1.1 — a clear license: a recognized open license scores 5, any other stated license 2. R1.2 — provenance of releases: a version IRI or version info inside the artifact scores 4; a release tag or registry version only, 2. R1.3 — meets community standards: the better of the share of OBO Foundry principle checks passed on the OBO Dashboard (× 3) and a listing in FAIRsharing, a standards registry that reviews what it includes (2). LOV is counted under F4 and A2 only, so one listing isn't counted three times.",
   },
   {
     key: "quality", symbol: "Q", label: "Ontology consistency & quality", fair: false, max: 20, ontologyOnly: true,
     formula: "c(logical consistency) + 2·[OWL 2 DL] + u(upper ontology) + q(quality report)",
-    how: "Applies to ontologies (OWL/OBO/RDF artefacts). Logical consistency carries half the weight: a reasoner run (ROBOT + ELK, run by NeuroSchema on every ontology; the OBO Dashboard's result is used only if ours is missing) that finds the ontology consistent with no unsatisfiable classes scores 10; consistent with 1–5 unsatisfiable classes 5; more than 5 → 2; inconsistent, or the file could not be loaded, 0. OWL 2 DL profile 2. Upper-ontology alignment: imports or uses terms from BFO, COB, DOLCE, GFO or gUFO 3, the Relation Ontology 1 (read from the file as well as OLS and Bioregistry). Quality report: no ROBOT errors 2, warnings per class ≤ 0.05 → 1 (both only for OBO-style ontologies, since the ROBOT report checks OBO conventions), and a pitfall scan with no critical pitfalls 1. A check that could not be run (no retrievable artefact, file too large, tool timed out) is not assessed: its points are left out of the possible total, and the grade is flagged \"Q partially assessed\". Schemas, atlases and other non-ontology resources are not scored on Q; their total is scaled to 100 from the remaining 80 points.",
+    how: "Applies to ontologies (OWL/OBO/RDF artifacts). Logical consistency carries half the weight: a reasoner run (ROBOT + ELK, run by NeuroSchema on every ontology; the OBO Dashboard's result is used only if ours is missing) that finds the ontology consistent with no unsatisfiable classes scores 10; consistent with 1–5 unsatisfiable classes 5; more than 5 → 2; inconsistent, or the file could not be loaded, 0. OWL 2 DL profile 2. Upper-ontology alignment: imports or uses terms from BFO, COB, DOLCE, GFO or gUFO 3, the Relation Ontology 1 (read from the file as well as OLS and Bioregistry). Quality report: no ROBOT errors 2, warnings per class ≤ 0.05 → 1 (both only for OBO-style ontologies, since the ROBOT report checks OBO conventions), and a pitfall scan with no critical pitfalls 1. A check that could not be run (no retrievable artifact, file too large, tool timed out) is not assessed: its points are left out of the possible total, and the grade is flagged \"Q partially assessed\". Schemas, atlases and other non-ontology resources are not scored on Q; their total is scaled to 100 from the remaining 80 points.",
   },
   {
     key: "maintenance", symbol: "M", label: "Maintenance", fair: false, max: 16,
@@ -72,7 +72,7 @@ export const PENALTY = {
   key: "inactivity", symbol: "P", label: "Penalties (inactivity & inconsistency)",
   perYear: 4, graceYears: 1, timeCap: 20, status: 10, unknown: 5, inconsistent: 20, perCritical: 3, criticalCap: 12, cap: 50, inconsistentCap: 54,
   formula: "min(50, inactivity + 10·[archived/legacy/OBO-inactive] + 20·[inconsistent] + min(12, 3·critical pitfall types)). Inconsistent ontologies are capped at 54 (grade D).",
-  how: "Problems are marked down, not just left unrewarded. Inactivity: after a one-year grace period every further year without public activity deducts 4 points (up to 20); archived, legacy or OBO-inactive resources lose a further 10; with no activity evidence at all, 5. Consistency: a logically inconsistent ontology loses 20 and can score no higher than 54 (grade D). Critical pitfalls (OOPS!, e.g. cycles in the class hierarchy, multiple domains/ranges, ambiguous namespace) cost 3 per pitfall type, up to 12. Unsatisfiable classes and ROBOT report errors already cost Q points, so they are not penalised again here. The penalty is capped at 50 and the total never drops below 0.",
+  how: "Problems are marked down, not just left unrewarded. Inactivity: after a one-year grace period every further year without public activity deducts 4 points (up to 20); archived, legacy or OBO-inactive resources lose a further 10; with no activity evidence at all, 5. Consistency: a logically inconsistent ontology loses 20 and can score no higher than 54 (grade D). Critical pitfalls (OOPS!, e.g. cycles in the class hierarchy, multiple domains/ranges, ambiguous namespace) cost 3 per pitfall type, up to 12. Unsatisfiable classes and ROBOT report errors already cost Q points, so they are not penalized again here. The penalty is capped at 50 and the total never drops below 0.",
 };
 
 export const FAIR_MAX = RUBRIC.filter((r) => r.fair).reduce((s, r) => s + r.max, 0);
@@ -150,8 +150,8 @@ export function lastActivity(facts) {
 export function evaluatedVersion(facts) {
   const art = facts.artifact || {};
   const c = [
-    art.versionIri && { label: art.versionIri.match(/(\d{4}-\d{2}-\d{2}|v?\d+(?:\.\d+)+)/)?.[1] || art.versionIri.match(/\/(v?\d+)\/[^/]+$/)?.[1] || art.versionIri, from: "version IRI in the artefact", value: art.versionIri, inArtefact: true },
-    art.versionInfo && { label: art.versionInfo, from: "version info in the artefact", value: art.versionInfo, inArtefact: true },
+    art.versionIri && { label: art.versionIri.match(/(\d{4}-\d{2}-\d{2}|v?\d+(?:\.\d+)+)/)?.[1] || art.versionIri.match(/\/(v?\d+)\/[^/]+$/)?.[1] || art.versionIri, from: "version IRI in the artifact", value: art.versionIri, inArtefact: true },
+    art.versionInfo && { label: art.versionInfo, from: "version info in the artifact", value: art.versionInfo, inArtefact: true },
     facts.ols?.version && { label: String(facts.ols.version), from: "OLS", value: facts.ols.versionIri || String(facts.ols.version) },
     facts.github?.latestRelease?.tag && { label: facts.github.latestRelease.tag, from: "latest GitHub release", value: facts.github.latestRelease.url || facts.github.latestRelease.tag },
     facts.bioportal?.version && { label: facts.bioportal.version, from: "BioPortal", value: facts.bioportal.version },
@@ -196,11 +196,11 @@ export function scoreEntry(entry, facts) {
   const quality = facts.quality && !facts.quality.error ? facts.quality : null;
 
   // F
-  // An artefact "works" only if the download resolves to the file itself, not to an HTML page.
+  // An artifact "works" only if the download resolves to the file itself, not to an HTML page.
   const artBroken = !!facts.artifact?.isHtml;
   const pid = isPid(entry.download) ? entry.download : entry.obo ? `http://purl.obolibrary.org/obo/${entry.obo}.owl` : null;
   const pidBroken = pid && pid === entry.download && artBroken;
-  add("findable", "Persistent identifier (F1)", pid && !pidBroken ? 4 : 0, 4, !pid ? "no PURL / w3id / DOI for the artefact" : pidBroken ? `${hostOf(pid)} PURL does not resolve to the artefact (redirects to a web page)` : hostOf(pid));
+  add("findable", "Persistent identifier (F1)", pid && !pidBroken ? 4 : 0, 4, !pid ? "no PURL / w3id / DOI for the artifact" : pidBroken ? `${hostOf(pid)} PURL does not resolve to the artifact (redirects to a web page)` : hostOf(pid));
   add("findable", "Indexed in services (F4)", tier(T.registries, regs.length), 5, regs.length ? `${regs.length}: ${regs.join(", ")}` : "not indexed anywhere");
   add("findable", "Citable reference (F2)", entry.publications?.length ? 3 : 0, 3, entry.publications?.length ? `doi:${entry.publications[0].doi}` : "no reference publication listed");
 
@@ -223,10 +223,10 @@ export function scoreEntry(entry, facts) {
   // R
   const license = entry.license || facts.obo?.license || facts.bioregistry?.license || facts.github?.license;
   const open = license && OPEN_LICENSES.test(license);
-  add("reusable", "Clear license (R1.1)", license ? (open ? 5 : 2) : 0, 5, license ? `${license}${open ? "" : " (not a recognised open license)"}` : "none found");
+  add("reusable", "Clear license (R1.1)", license ? (open ? 5 : 2) : 0, 5, license ? `${license}${open ? "" : " (not a recognized open license)"}` : "none found");
   const ver = evaluatedVersion(facts);
   const verPts = ver?.inArtefact ? 4 : ver && (ver.release || ["OLS", "latest GitHub release", "BioPortal", "git tag on the evaluated commit"].includes(ver.from)) ? 2 : 0;
-  add("reusable", "Release provenance (R1.2)", verPts, 4, verPts === 4 ? `${ver.label} (${ver.from})` : verPts ? `${ver.release || ver.label} (${ver.release ? "release tag" : ver.from}); not declared inside the artefact` : "no version in artefact, registry or release tags");
+  add("reusable", "Release provenance (R1.2)", verPts, 4, verPts === 4 ? `${ver.label} (${ver.from})` : verPts ? `${ver.release || ver.label} (${ver.release ? "release tag" : ver.from}); not declared inside the artifact` : "no version in artifact, registry or release tags");
   {
     const vals = dash?.checks ? Object.entries(dash.checks).filter(([k]) => /^FP\d/.test(k)).map(([, v]) => v) : [];
     const pass = vals.filter((v) => v === "PASS").length;
@@ -255,7 +255,7 @@ export function scoreEntry(entry, facts) {
     if (cons != null || loadFailed) {
       const cPts = cons === true ? (!unsat ? 10 : unsat <= 5 ? 5 : 2) : 0;
       add("quality", "Logical consistency", cPts, 10, cons == null ? `ROBOT could not load or reason over the file (${reasonErr.slice(0, 120)})` : `${cons ? "consistent" : "INCONSISTENT"}, ${unsat ?? 0} unsatisfiable classes (${consSrc})`);
-    } else na("Logical consistency", 10, reasonErr ? "the reasoner timed out" : "no reasoner run yet (no retrievable artefact, file too large, or not checked yet)");
+    } else na("Logical consistency", 10, reasonErr ? "the reasoner timed out" : "no reasoner run yet (no retrievable artifact, file too large, or not checked yet)");
     const dl = quality?.owl2dl ?? dash?.owl2dl ?? null;
     if (dl != null || loadFailed) add("quality", "OWL 2 DL profile", dl === true ? 2 : 0, 2, dl == null ? "profile not checked: file could not be loaded" : dl ? "in OWL 2 DL" : "outside OWL 2 DL");
     else na("OWL 2 DL profile", 2, "profile not checked yet");
@@ -287,7 +287,7 @@ export function scoreEntry(entry, facts) {
     }
   } else {
     b.quality.applicable = false;
-    b.quality.steps.push({ label: "Not applicable", pts: 0, max: 0, detail: `${entry.kind} without an OWL/OBO/RDF artefact; total scaled from 80 to 100` });
+    b.quality.steps.push({ label: "Not applicable", pts: 0, max: 0, detail: `${entry.kind} without an OWL/OBO/RDF artifact; total scaled from 80 to 100` });
   }
 
   // M

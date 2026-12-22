@@ -91,7 +91,7 @@ if (online) {
         const r = await get(e[k], { headers: { Range: "bytes=0-2047", Accept: "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, */*;q=0.1", "User-Agent": "neuroschema-validator/1.0" } });
         const t = r ? (await r.text().catch(() => "")).trimStart().toLowerCase() : "";
         if (t.startsWith("<!doctype html") || t.startsWith("<html")) {
-          checks.push({ id: e.id, what: "download is the artefact", ok: false, detail: `${e[k]} → HTML page (${r.url})` });
+          checks.push({ id: e.id, what: "download is the artifact", ok: false, detail: `${e[k]} → HTML page (${r.url})` });
           errors.push(`entry "${e.id}": download ${e[k]} resolves to an HTML page (${r.url}), not the ontology/schema file`);
           continue;
         }

@@ -6,5 +6,7 @@
 dist
 .local
 data
+# …except the ecosystem graph's reference data, which the site server reads (infrastructure/docker/web.Dockerfile).
+!data/ecosystem
 .env
 infrastructure/*/.env

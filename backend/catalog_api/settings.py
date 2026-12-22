@@ -76,7 +76,7 @@ def is_trusted_proxy(host: str) -> bool:
         except ValueError:
             continue
     return False
-# Token prefix, so leaked tokens are recognisable (e.g. by secret scanners).
+# Token prefix, so leaked tokens are recognizable (e.g. by secret scanners).
 TOKEN_PREFIX = os.environ.get("TOKEN_PREFIX", f"{site_config().get('brand', 'cat')[:3].lower()}_pat_")
 
 

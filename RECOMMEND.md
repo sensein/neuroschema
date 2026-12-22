@@ -45,11 +45,11 @@ Both are also available to programs: `GET /api/recommend`, `POST /api/recommend/
      results (at least 60% as relevant as the best) are ordered by evaluation score; the rest follow.
    - With no words (Guided with only filters), results are ordered by quality.
 5. **Filters** are hard: area (any of a resource's domains), type, format, minimum grade, actively maintained (updated
-   in the last two years), open licence (CC0, CC BY, MIT, Apache, BSD, GPL, …), used by other projects. Legacy
+   in the last two years), open license (CC0, CC BY, MIT, Apache, BSD, GPL, …), used by other projects. Legacy
    resources are never recommended.
 6. **Relaxing.** If the filters leave nothing, they are dropped one at a time, most specific first (format, used,
-   open licence, maintained, minimum grade, type, area), and the response lists what was relaxed.
-7. **Reasons.** Each result carries `why`: the words it matched, its grade, adopters, last update, licence and
+   open license, maintained, minimum grade, type, area), and the response lists what was relaxed.
+7. **Reasons.** Each result carries `why`: the words it matched, its grade, adopters, last update, license and
    formats; and `relevance` and `match` (0–1).
 
 Example: "gdpr data sharing" → SMASHHIT Core (matches all three words, including the rare "gdpr" and "sharing")
@@ -62,7 +62,7 @@ One chat turn, streamed to the browser as newline-delimited JSON (NDJSON):
 | Step | What happens | Event |
 |---|---|---|
 | 0 | Signed in: continue or start a saved chat | `chat` (id, title) |
-| 1 | The question becomes filters by **rules**, not a model: area, type (only ontology, schema, atlas and knowledge base are strict; "vocabulary" and "standard" are used loosely), format, must-haves ("maintained", "open licence", "widely used"), "high quality" → minimum grade B, "best rated" → order by score. Earlier questions in the chat count as context. | `filters` |
+| 1 | The question becomes filters by **rules**, not a model: area, type (only ontology, schema, atlas and knowledge base are strict; "vocabulary" and "standard" are used loosely), format, must-haves ("maintained", "open license", "widely used"), "high quality" → minimum grade B, "best rated" → order by score. Earlier questions in the chat count as context. | `filters` |
 | 2 | `recommend()` with those filters, top 6 | `results` |
 | 3 | The model writes a short answer (≤180 tokens) from the top 5 results only, one line each; it is told to use only the facts given | `token` … |
 | 4 | Save the turn to the account (signed in); log it anonymously (if allowed) | `log` (id for feedback) |
@@ -71,7 +71,7 @@ One chat turn, streamed to the browser as newline-delimited JSON (NDJSON):
 **Why rules for step 1:** a second model call would double the time on a CPU server, and small models make mistakes
 turning text into filters. Rules are instant and predictable; the model only does what it is good at, writing.
 
-**Grounding:** the model sees only the candidates (name, type, grade, adopters, last update, licence, description) and
+**Grounding:** the model sees only the candidates (name, type, grade, adopters, last update, license, description) and
 must not mention anything else. Resource names in its answer are turned into links in the browser, and the results it
 used are always shown under the answer, so every claim can be checked.
 
@@ -111,7 +111,7 @@ line, for evaluation and training; exports are audit-logged). The privacy policy
 
 - `src/assets/recommend.js`: Guided. Live results, ten per page with page numbers; while loading, the current results
   stay (dimmed) so nothing flickers; filters and page live in the URL so the chat can link to "Refine these filters".
-- `src/assets/chat.js`: Ask. Sidebar of chats (account or session), centred conversation, composer at the bottom
+- `src/assets/chat.js`: Ask. Sidebar of chats (account or session), centered conversation, composer at the bottom
   (Enter sends, Shift+Enter new line), streamed answers, recommendation cards under each answer, feedback.
 - Questions started elsewhere (the landing page) are handed over in `sessionStorage`, never in the URL.
 

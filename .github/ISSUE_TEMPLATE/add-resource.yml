@@ -39,6 +39,24 @@ body:
     attributes:
       label: Existing entry id (for corrections)
       description: Leave empty for a new resource. For a correction, the id from the page URL, e.g. "uberon" for /o/uberon/.
+  - type: markdown
+    attributes:
+      value: |
+        **Credit.** You're credited on the resource's page and on https://neuroschema.org/contributors/ under your GitHub account. Add your ORCID iD and anyone who helped, if you like.
+  - type: input
+    id: orcid
+    attributes:
+      label: Your ORCID iD (optional)
+      description: Shown with your credit, e.g. 0000-0002-1825-0097.
+      placeholder: 0000-0000-0000-0000
+  - type: textarea
+    id: co-contributors
+    attributes:
+      label: Other contributors (optional)
+      description: 'One person per line: "@github-login" or "Full Name", optionally followed by ", ORCID iD".'
+      placeholder: |
+        @octocat
+        Jane Doe, 0000-0002-1825-0097
   - type: checkboxes
     id: confirm
     attributes:

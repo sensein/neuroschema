@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Run the full evaluation locally, rebuild the static site, and (optionally) commit + push the results.
 # The maintainer's local run is the only writer of data/evaluation.json, data/runs/ and data/quality/;
-# GitHub Actions only handle submissions, so these files never conflict.
+# GitHub Actions only handle submissions, credits and deploying the site, so these files never conflict.
+# Entries merged since the last run are listed on the site as "not evaluated yet" until this runs again.
 #
 #   scripts/refresh.sh              quality checks + evaluation + build, then commit (no push)
 #   scripts/refresh.sh --push       ... and push to origin
@@ -57,12 +58,6 @@ node scripts/evaluate.mjs | grep -v -E '^\s+[0-9]+ [A-E] ' || true
 step "Building static site"
 node scripts/build.mjs
 
-# Load the new results into the API database (backend/), if the Python stack is set up here.
-if command -v uv >/dev/null 2>&1 && [ -f backend/pyproject.toml ]; then
-  step "Loading results into the API database"
-  (cd backend && uv run -q python -m catalog_api.ingest)
-fi
-
 step "Committing results"
 git add data/evaluation.json data/runs data/quality 2>/dev/null || true
 if git diff --cached --quiet; then
@@ -76,6 +71,7 @@ fi
 if [ "$PUSH" = 1 ]; then
   step "Pushing"
   git push origin "$(git branch --show-current)"
+  echo "Pushed. On main, the Deploy to GitHub Pages workflow publishes the new scores in a minute or two."
 else
-  echo; echo "Done. Preview: npm run serve   Publish: git push"
+  echo; echo "Done. Preview: npm run serve   Publish: git push (to main; GitHub Pages redeploys automatically)"
 fi

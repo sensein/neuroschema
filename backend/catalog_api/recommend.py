@@ -21,7 +21,9 @@ OPEN_LICENSE = re.compile(r"\b(CC0|CC[- ]BY(?![- ]?NC)(?![- ]?ND)|MIT|Apache|BSD
 STOPWORDS = set("""a an and are as at be best but by can do does for from good have i if in into is it its looking me my need
 needs of on or our please recommend recommendation should some something suggest that the their them there these this to
 use used using want we what which with would you your ontology ontologies schema schemas vocabulary vocabularies standard
-standards resource resources find show give""".split())
+standards resource resources find show give they how who why where when was were has had any all about other others
+each between together tell know exist exists available here also just than then will could may might many much very one
+ones did way ways list kind kinds there's what's it they're""".split())
 GRADES = ["A", "B", "C", "D", "E"]
 MAINTAINED_YEARS = 2
 
@@ -43,7 +45,7 @@ async def options() -> dict:
         "formats": [{"id": r["k"], "count": r["n"]} for r in formats],
         "needs": [
             {"id": "maintained", "name": "Actively maintained", "help": f"Updated in the last {MAINTAINED_YEARS} years"},
-            {"id": "open_license", "name": "Open licence", "help": "CC0, CC BY, MIT, Apache, BSD, GPL and similar"},
+            {"id": "open_license", "name": "Open license", "help": "CC0, CC BY, MIT, Apache, BSD, GPL and similar"},
             {"id": "used", "name": "Used by other projects", "help": "At least one known adopter"},
         ],
         "grades": GRADES,
@@ -100,6 +102,9 @@ async def _candidates(weights: dict[str, float], f: dict, limit: int = 200) -> l
         args.append(since)
     if f.get("used"):
         where.append("e.adopters > 0")
+    if f.get("_ids") is not None:  # resources linked to a "connects" resource
+        where.append("e.id = ANY(%s)")
+        args.append(list(f["_ids"]))
     rows = await db.rows(
         f"SELECT e.*, {rel} AS rel, {hits} AS hits FROM entries e WHERE {' AND '.join(where)} "
         f"ORDER BY rel DESC, e.score DESC NULLS LAST LIMIT %s",
@@ -164,24 +169,65 @@ def _reasons(s: dict, hits: list[str]) -> list[str]:
     if s.get("lastActivity"):
         why.append(f"Last updated {s['lastActivity'][:7]}")
     if s.get("license"):
-        why.append(f"{'Open licence' if OPEN_LICENSE.search(str(s['license'])) else 'Licence'}: {s['license']}")
+        why.append(f"{'Open license' if OPEN_LICENSE.search(str(s['license'])) else 'Licence'}: {s['license']}")
     if s.get("formats"):
         why.append("Formats: " + ", ".join(s["formats"][:3]))
     return why
 
 
-RELAX_ORDER = [("format", "format"), ("used", "used by other projects"), ("open_license", "open licence"),
+RELAX_ORDER = [("format", "format"), ("used", "used by other projects"), ("open_license", "open license"),
                ("maintained", "actively maintained"), ("min_grade", "minimum grade"), ("kind", "type"), ("category", "area")]
 
 
-async def recommend(q: str | None = None, limit: int = 8, page: int = 1, sort: str | None = None, **filters) -> dict:
+async def _connected(connects: str, kind: str | None) -> dict | None:
+    """For connects=<resource>: the resource, its links, and which catalog entries they reach."""
+    from . import ecosystem
+
+    g = await ecosystem.graph()
+    n = ecosystem.resolve(g, connects)
+    if not n:
+        return None
+    links = ecosystem.connections(g, n["id"])
+    return {"node": n, "links": links, "kind": kind,
+            "by_entry": {x["entry"]: x for x in links if x["entry"]}}
+
+
+def _link_reasons(link: dict) -> list[str]:
+    """“BIDS uses terms from HED (BBQS paper, curated)”: the first reasons on a connected result."""
+    return [f"{r['text']} ({r['source']})" for r in link["relations"][:2]] + [f"Link: {link['scopeLabel']}"]
+
+
+async def recommend(q: str | None = None, limit: int = 8, page: int = 1, sort: str | None = None, connects: str | None = None, **filters) -> dict:
     """Ranked recommendations with reasons: relevance to the words first, quality to break ties (or to order the
-    relevant results, with sort="score"). Empty results relax the filters one at a time (most specific first)."""
+    relevant results, with sort="score"). Empty results relax the filters one at a time (most specific first).
+
+    connects=<resource> (an id, acronym or name from the ecosystem graph) keeps only resources linked to it, with
+    the links as the first reasons; linked resources that aren't in the catalog are listed under `others`."""
     f = {k: v for k, v in filters.items() if v not in (None, "", False)}
     words = _words(q)
+    conn = await _connected(connects, f.get("kind")) if connects else None
+    if conn:
+        f["connects"] = conn["node"]["id"]
+        # A type among the links means the graph's layer (an "ontology" includes vocabularies such as HED), so the
+        # list matches /api/ecosystem/…/connections?kind=…; the catalog kind would be stricter than the question.
+        from . import ecosystem
+
+        layers = ecosystem.KIND_LAYERS.get(f.get("kind") or "")
+        f["_ids"] = [i for i, x in conn["by_entry"].items() if not layers or x["layer"] in layers]
+        if layers:
+            f["_kind"] = f.pop("kind")
+        # The resource's own name says what to connect to, not what to look for.
+        own = set(_words(f"{conn['node']['label']} {conn['node']['name']} {conn['node']['id']}"))
+        intent = ("connect", "link", "relat", "work", "compat", "interop", "integrat", "bridg", "import", "reus", "depend")
+        words = [w for w in words if w not in own and not w.startswith(intent)]
     weights = await _weights(words)
     relaxed: list[str] = []
     rows = await _candidates(weights, f)
+    if not rows and f.get("_kind"):  # no linked resource of that type: show every linked one, and say so
+        f["_ids"] = list(conn["by_entry"])
+        f.pop("_kind")
+        relaxed.append("type")
+        rows = await _candidates(weights, f)
     for key, label in RELAX_ORDER:
         if rows:
             break
@@ -192,7 +238,41 @@ async def recommend(q: str | None = None, limit: int = 8, page: int = 1, sort: s
     size = max(1, min(limit, 20))
     page = max(1, page)
     ranked = await _rank(rows, weights, sort)
+    if conn:
+        from . import ecosystem
+
+        for x in ranked:
+            link = conn["by_entry"].get(x["id"])
+            if link:
+                x["why"] = _link_reasons(link) + x["why"]
+                x["link"] = {"scope": link["scope"], "relations": link["relations"]}
+        # Bridges between communities first, then the usual ranking.
+        if not weights and sort != "score":
+            ranked.sort(key=lambda x: (ecosystem.SCOPE_ORDER.get((x.get("link") or {}).get("scope"), 9), -x["match"]))
+    f.pop("_ids", None)
+    if f.get("_kind"):
+        f["kind"] = f.pop("_kind")
     items = ranked[(page - 1) * size: page * size]
-    return {"query": q or "", "words": list(weights) or words, "filters": f, "relaxed": relaxed, "sort": sort or "relevance",
-            "total": len(ranked), "page": page, "size": size, "pages": max(1, -(-len(ranked) // size)),
-            "capped": len(ranked) >= 200, "items": items}
+    out = {"query": q or "", "words": list(weights) or words, "filters": f, "relaxed": relaxed, "sort": sort or "relevance",
+           "total": len(ranked), "page": page, "size": size, "pages": max(1, -(-len(ranked) // size)),
+           "capped": len(ranked) >= 200, "items": items}
+    if connects:
+        out["connects"] = _connects_summary(conn, f.get("kind")) if conn else {"query": connects, "found": False}
+    return out
+
+
+def _connects_summary(conn: dict, kind: str | None) -> dict:
+    """The resource asked about, how many links it has, and the linked resources outside the catalog."""
+    from . import ecosystem
+
+    layers = ecosystem.KIND_LAYERS.get(kind or "")
+    others = [x for x in conn["links"] if not x["entry"] and (not layers or x["layer"] in layers)]
+    return {
+        "found": True,
+        "kind": kind,
+        "resource": ecosystem.node_summary(conn["node"]),
+        "count": len(conn["links"]),
+        "inCatalog": len(conn["by_entry"]),
+        "others": [{"label": x["label"], "name": x["name"], "homepage": x["homepage"], "scope": x["scope"],
+                    "relations": [r["text"] for r in x["relations"][:2]], "source": x["relations"][0]["source"]} for x in others],
+    }

@@ -1,0 +1,2715 @@
+{
+ "source": {
+  "repository": "https://github.com/brain-bbqs/standards_paper",
+  "path": "knowledge_graph/",
+  "commit": "a3b43b9",
+  "generatedBy": "ecokg report (output/graph.json)",
+  "syncedAt": "2026-12-10",
+  "status": "Draft: 0 of 101 curated edges expert-verified."
+ },
+ "nodes": [
+  {
+   "id": "dandi",
+   "label": "DANDI",
+   "name": "Distributed Archives for Neurophysiology Data Integration",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology",
+    "behavior",
+    "microscopy"
+   ],
+   "rrid": "SCR_017571",
+   "fairsharing": "FAIRsharing.f2c119",
+   "homepage": "https://dandiarchive.org"
+  },
+  {
+   "id": "ember",
+   "label": "EMBER",
+   "name": "Ecosystem for Multi-modal Brain-behavior Experimentation and Research",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "behavior",
+    "neuroimaging",
+    "neurophysiology",
+    "psychology"
+   ],
+   "rrid": "SCR_026700",
+   "fairsharing": "FAIRsharing.f74c9d",
+   "homepage": "https://emberarchive.org"
+  },
+  {
+   "id": "openneuro",
+   "label": "OpenNeuro",
+   "name": "OpenNeuro",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neuroimaging",
+    "electromagnetic"
+   ],
+   "rrid": "SCR_005031",
+   "fairsharing": "FAIRsharing.s1r9bw",
+   "homepage": "https://openneuro.org"
+  },
+  {
+   "id": "nemar",
+   "label": "NEMAR",
+   "name": "NeuroElectroMagnetic data Archive and tools Resource",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "electromagnetic"
+   ],
+   "rrid": "SCR_019100",
+   "fairsharing": "FAIRsharing.9e34ec",
+   "homepage": "https://nemar.org"
+  },
+  {
+   "id": "dabi",
+   "label": "DABI",
+   "name": "Data Archive for the BRAIN Initiative",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology",
+    "clinical",
+    "electromagnetic"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.86b807",
+   "homepage": "https://dabi.loni.usc.edu"
+  },
+  {
+   "id": "bil",
+   "label": "BIL",
+   "name": "Brain Image Library",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "microscopy"
+   ],
+   "rrid": "SCR_017272",
+   "fairsharing": "FAIRsharing.88520c",
+   "homepage": "https://www.brainimagelibrary.org"
+  },
+  {
+   "id": "bossdb",
+   "label": "BossDB",
+   "name": "Brain Observatory Storage Service and Database",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "microscopy"
+   ],
+   "rrid": "SCR_017273",
+   "fairsharing": "FAIRsharing.980d94",
+   "homepage": "https://bossdb.org"
+  },
+  {
+   "id": "nemo",
+   "label": "NeMO",
+   "name": "Neuroscience Multi-omic Archive",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "omics"
+   ],
+   "rrid": "SCR_016152",
+   "fairsharing": null,
+   "homepage": "https://nemoarchive.org"
+  },
+  {
+   "id": "ebrains",
+   "label": "EBRAINS",
+   "name": "EBRAINS Knowledge Graph",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology",
+    "biology",
+    "microscopy",
+    "neuroimaging"
+   ],
+   "rrid": "SCR_019260",
+   "fairsharing": "FAIRsharing.XO6ppp",
+   "homepage": "https://search.kg.ebrains.eu"
+  },
+  {
+   "id": "sparc_portal",
+   "label": "SPARC",
+   "name": "SPARC Portal",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology",
+    "microscopy"
+   ],
+   "rrid": "SCR_017041",
+   "fairsharing": "FAIRsharing.d0307c",
+   "homepage": "https://sparc.science"
+  },
+  {
+   "id": "tcia",
+   "label": "TCIA",
+   "name": "The Cancer Imaging Archive",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "clinical",
+    "neuroimaging"
+   ],
+   "rrid": "SCR_008927",
+   "fairsharing": "FAIRsharing.jrfd8y",
+   "homepage": "https://www.cancerimagingarchive.net"
+  },
+  {
+   "id": "odc_tbi",
+   "label": "ODC-TBI",
+   "name": "Open Data Commons for Traumatic Brain Injury",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "clinical"
+   ],
+   "rrid": "SCR_021736",
+   "fairsharing": "FAIRsharing.fac30d",
+   "homepage": "https://odc-tbi.org"
+  },
+  {
+   "id": "odc_sci",
+   "label": "ODC-SCI",
+   "name": "Open Data Commons for Spinal Cord Injury",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "clinical"
+   ],
+   "rrid": "SCR_016673",
+   "fairsharing": "FAIRsharing.M6Ruz3",
+   "homepage": "https://odc-sci.org"
+  },
+  {
+   "id": "nda",
+   "label": "NDA",
+   "name": "NIMH Data Archive",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "clinical",
+    "neuroimaging",
+    "psychology"
+   ],
+   "rrid": "SCR_004434",
+   "fairsharing": "FAIRsharing.L13TT5",
+   "homepage": "https://nda.nih.gov"
+  },
+  {
+   "id": "gin",
+   "label": "GIN",
+   "name": "G-Node Infrastructure",
+   "layer": "archive",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology"
+   ],
+   "rrid": "SCR_015864",
+   "fairsharing": "FAIRsharing.nv6mrg",
+   "homepage": "https://gin.g-node.org"
+  },
+  {
+   "id": "bids",
+   "label": "BIDS",
+   "name": "Brain Imaging Data Structure",
+   "layer": "dataset_organization",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neuroimaging",
+    "behavior",
+    "electromagnetic",
+    "microscopy",
+    "neurophysiology"
+   ],
+   "rrid": "SCR_016124",
+   "fairsharing": "FAIRsharing.rd1j6t",
+   "homepage": "https://bids.neuroimaging.io"
+  },
+  {
+   "id": "psych_ds",
+   "label": "Psych-DS",
+   "name": "Psych-DS",
+   "layer": "dataset_organization",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "psychology",
+    "behavior"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://psych-ds.github.io"
+  },
+  {
+   "id": "dandi_layout",
+   "label": "DANDI Layout",
+   "name": "DANDI Layout",
+   "layer": "dataset_organization",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://www.dandiarchive.org/handbook/"
+  },
+  {
+   "id": "sparc_sds",
+   "label": "SPARC SDS",
+   "name": "SPARC Dataset Structure",
+   "layer": "dataset_organization",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology",
+    "microscopy"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.d58ea3",
+   "homepage": "https://sparc.science/help/3FXikFXC8shPRd8xZqhjVT"
+  },
+  {
+   "id": "neuroblueprint",
+   "label": "NeuroBlueprint",
+   "name": "NeuroBlueprint",
+   "layer": "dataset_organization",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology",
+    "behavior",
+    "microscopy"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://neuroblueprint.neuroinformatics.dev"
+  },
+  {
+   "id": "bossdb_dm",
+   "label": "BossDB DM",
+   "name": "BossDB Data Model",
+   "layer": "dataset_organization",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "microscopy"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://bossdb.org"
+  },
+  {
+   "id": "nwb",
+   "label": "NWB",
+   "name": "Neurodata Without Borders",
+   "layer": "data_standard",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology",
+    "behavior"
+   ],
+   "rrid": "SCR_015242",
+   "fairsharing": "FAIRsharing.nPfuTE",
+   "homepage": "https://nwb.org"
+  },
+  {
+   "id": "ome_tiff",
+   "label": "OME-TIFF",
+   "name": "OME-TIFF",
+   "layer": "data_standard",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "microscopy"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.cq8tg2",
+   "homepage": "https://ome-model.readthedocs.io/en/stable/ome-tiff/"
+  },
+  {
+   "id": "ome_zarr",
+   "label": "OME-Zarr",
+   "name": "OME-Zarr (OME-NGFF)",
+   "layer": "data_standard",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "microscopy"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.9af712",
+   "homepage": "https://ngff.openmicroscopy.org"
+  },
+  {
+   "id": "dicom",
+   "label": "DICOM",
+   "name": "Digital Imaging and Communications in Medicine",
+   "layer": "data_standard",
+   "also_layers": [
+    "data_format"
+   ],
+   "kind": null,
+   "communities": [
+    "clinical",
+    "neuroimaging"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.b7z8by",
+   "homepage": "https://www.dicomstandard.org"
+  },
+  {
+   "id": "nix",
+   "label": "NIX",
+   "name": "Neuroscience Information Exchange format",
+   "layer": "data_standard",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology"
+   ],
+   "rrid": "SCR_016196",
+   "fairsharing": "FAIRsharing.kK7dbW",
+   "homepage": "https://github.com/G-Node/nix"
+  },
+  {
+   "id": "odml",
+   "label": "odML",
+   "name": "Open metadata Markup Language",
+   "layer": "data_standard",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neurophysiology"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.pg4NHk",
+   "homepage": "https://g-node.github.io/python-odml/"
+  },
+  {
+   "id": "openminds",
+   "label": "openMINDS",
+   "name": "openMINDS metadata framework",
+   "layer": "data_standard",
+   "also_layers": [
+    "ontology_terminology"
+   ],
+   "kind": null,
+   "communities": [
+    "neurophysiology",
+    "biology",
+    "microscopy",
+    "neuroimaging"
+   ],
+   "rrid": "SCR_023173",
+   "fairsharing": "FAIRsharing.6ac6aa",
+   "homepage": "https://openminds.ebrains.eu"
+  },
+  {
+   "id": "edf",
+   "label": "EDF",
+   "name": "European Data Format (EDF/EDF+)",
+   "layer": "data_standard",
+   "also_layers": [
+    "data_format"
+   ],
+   "kind": null,
+   "communities": [
+    "electromagnetic",
+    "clinical"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.21d998",
+   "homepage": "https://www.edfplus.info"
+  },
+  {
+   "id": "uberon",
+   "label": "Uberon",
+   "name": "Uberon multi-species anatomy ontology",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "ontology",
+   "communities": [
+    "biology"
+   ],
+   "rrid": "SCR_010668",
+   "fairsharing": "FAIRsharing.4c0b6b",
+   "homepage": "http://obophenotype.github.io/uberon/"
+  },
+  {
+   "id": "ncbi_taxonomy",
+   "label": "NCBI Taxonomy",
+   "name": "NCBI Taxonomy",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "terminology",
+   "communities": [
+    "biology"
+   ],
+   "rrid": "SCR_003256",
+   "fairsharing": null,
+   "homepage": "https://www.ncbi.nlm.nih.gov/taxonomy"
+  },
+  {
+   "id": "gene_ontology",
+   "label": "GO",
+   "name": "Gene Ontology",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "ontology",
+   "communities": [
+    "biology",
+    "omics"
+   ],
+   "rrid": "SCR_002811",
+   "fairsharing": "FAIRsharing.6xq0ee",
+   "homepage": "https://geneontology.org"
+  },
+  {
+   "id": "cell_ontology",
+   "label": "CL",
+   "name": "Cell Ontology",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "ontology",
+   "communities": [
+    "biology"
+   ],
+   "rrid": "SCR_004251",
+   "fairsharing": "FAIRsharing.j9y503",
+   "homepage": "https://obophenotype.github.io/cell-ontology/"
+  },
+  {
+   "id": "protein_ontology",
+   "label": "PRO",
+   "name": "Protein Ontology",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "ontology",
+   "communities": [
+    "biology",
+    "omics"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.4ndncv",
+   "homepage": "https://proconsortium.org"
+  },
+  {
+   "id": "neurolex",
+   "label": "NeuroLex",
+   "name": "NeuroLex",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "terminology",
+   "communities": [
+    "biology"
+   ],
+   "rrid": "SCR_005402",
+   "fairsharing": null,
+   "homepage": "https://scicrunch.org/scicrunch/interlex/"
+  },
+  {
+   "id": "interlex",
+   "label": "InterLex",
+   "name": "InterLex",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "terminology",
+   "communities": [
+    "biology"
+   ],
+   "rrid": "SCR_016178",
+   "fairsharing": "FAIRsharing.67sssf",
+   "homepage": "https://scicrunch.org/scicrunch/interlex/"
+  },
+  {
+   "id": "nifstd",
+   "label": "NIFSTD",
+   "name": "Neuroscience Information Framework Standard Ontologies",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "ontology",
+   "communities": [
+    "biology"
+   ],
+   "rrid": "SCR_005414",
+   "fairsharing": "FAIRsharing.vgw1m6",
+   "homepage": "https://github.com/SciCrunch/NIF-Ontology"
+  },
+  {
+   "id": "obo_foundry",
+   "label": "OBO Foundry",
+   "name": "OBO Foundry",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "ontology",
+   "communities": [
+    "biology",
+    "general"
+   ],
+   "rrid": "SCR_007083",
+   "fairsharing": "FAIRsharing.847069",
+   "homepage": "https://obofoundry.org"
+  },
+  {
+   "id": "mrio",
+   "label": "MRIO",
+   "name": "Magnetic Resonance Imaging Ontology",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "ontology",
+   "communities": [
+    "neuroimaging"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://bioportal.bioontology.org/ontologies/MRIO"
+  },
+  {
+   "id": "radlex",
+   "label": "RadLex",
+   "name": "RadLex radiology lexicon",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "terminology",
+   "communities": [
+    "clinical",
+    "neuroimaging"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.shm2f2",
+   "homepage": "https://radlex.org"
+  },
+  {
+   "id": "cognitive_atlas",
+   "label": "Cognitive Atlas",
+   "name": "Cognitive Atlas",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "ontology",
+   "communities": [
+    "psychology",
+    "neuroimaging"
+   ],
+   "rrid": "SCR_002793",
+   "fairsharing": "FAIRsharing.aef0q5",
+   "homepage": "https://www.cognitiveatlas.org"
+  },
+  {
+   "id": "cogpo",
+   "label": "CogPO",
+   "name": "Cognitive Paradigm Ontology",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "ontology",
+   "communities": [
+    "psychology",
+    "neuroimaging"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.xyj0nr",
+   "homepage": "http://www.cogpo.org"
+  },
+  {
+   "id": "hed",
+   "label": "HED",
+   "name": "Hierarchical Event Descriptors",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "metadata_vocabulary",
+   "communities": [
+    "electromagnetic",
+    "behavior",
+    "neuroimaging",
+    "neurophysiology"
+   ],
+   "rrid": "SCR_014074",
+   "fairsharing": "FAIRsharing.b4929b",
+   "homepage": "https://www.hedtags.org"
+  },
+  {
+   "id": "nidm",
+   "label": "NIDM",
+   "name": "NeuroImaging Data Model",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "metadata_vocabulary",
+   "communities": [
+    "neuroimaging"
+   ],
+   "rrid": "SCR_013667",
+   "fairsharing": "FAIRsharing.75nsn6",
+   "homepage": "http://nidm.nidash.org"
+  },
+  {
+   "id": "datacite_schema",
+   "label": "DataCite",
+   "name": "DataCite Metadata Schema",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "metadata_vocabulary",
+   "communities": [
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.me4qwe",
+   "homepage": "https://schema.datacite.org"
+  },
+  {
+   "id": "nbo",
+   "label": "NBO",
+   "name": "Neuro Behavior Ontology",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "ontology",
+   "communities": [
+    "behavior"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.pktgc6",
+   "homepage": "https://github.com/obo-behavior/behavior-ontology"
+  },
+  {
+   "id": "allen_ccf",
+   "label": "Allen CCF",
+   "name": "Allen Mouse Brain Common Coordinate Framework",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "atlas",
+   "communities": [
+    "biology",
+    "microscopy",
+    "neurophysiology"
+   ],
+   "rrid": "SCR_020999",
+   "fairsharing": null,
+   "homepage": "https://atlas.brain-map.org"
+  },
+  {
+   "id": "allen_human_atlas",
+   "label": "Allen Human",
+   "name": "Allen Human Brain Atlas",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "atlas",
+   "communities": [
+    "biology",
+    "neuroimaging"
+   ],
+   "rrid": "SCR_007416",
+   "fairsharing": null,
+   "homepage": "https://human.brain-map.org"
+  },
+  {
+   "id": "waxholm",
+   "label": "Waxholm (WHS)",
+   "name": "Waxholm Space Atlas of the Sprague Dawley Rat Brain",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "atlas",
+   "communities": [
+    "biology",
+    "microscopy",
+    "neuroimaging"
+   ],
+   "rrid": "SCR_017124",
+   "fairsharing": null,
+   "homepage": "https://www.nitrc.org/projects/whs-sd-atlas"
+  },
+  {
+   "id": "julich_brain",
+   "label": "Julich-Brain",
+   "name": "EBRAINS Julich-Brain human atlas",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "atlas",
+   "communities": [
+    "biology",
+    "neuroimaging"
+   ],
+   "rrid": "SCR_023277",
+   "fairsharing": null,
+   "homepage": "https://www.ebrains.eu/tools/human-brain-atlas"
+  },
+  {
+   "id": "hcp_atlas",
+   "label": "HCP-MMP",
+   "name": "HCP Multi-Modal Parcellation",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "atlas",
+   "communities": [
+    "neuroimaging"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://balsa.wustl.edu/study/RVVG"
+  },
+  {
+   "id": "cde",
+   "label": "CDEs",
+   "name": "Common Data Elements (NIH/NINDS)",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "common_data_elements",
+   "communities": [
+    "clinical"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://cde.nlm.nih.gov"
+  },
+  {
+   "id": "neurobagel",
+   "label": "Neurobagel",
+   "name": "Neurobagel",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "annotation_framework",
+   "communities": [
+    "neuroimaging",
+    "clinical",
+    "psychology"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://neurobagel.org"
+  },
+  {
+   "id": "herd",
+   "label": "HERD",
+   "name": "HDMF External Resources Data structure",
+   "layer": "ontology_terminology",
+   "also_layers": [],
+   "kind": "annotation_framework",
+   "communities": [
+    "neurophysiology",
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://hdmf.readthedocs.io"
+  },
+  {
+   "id": "hdf5",
+   "label": "HDF5",
+   "name": "Hierarchical Data Format 5",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.wvgta9",
+   "homepage": "https://www.hdfgroup.org/solutions/hdf5/"
+  },
+  {
+   "id": "zarr",
+   "label": "Zarr",
+   "name": "Zarr",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://zarr.dev"
+  },
+  {
+   "id": "tiff",
+   "label": "TIFF",
+   "name": "Tagged Image File Format",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general",
+    "microscopy"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.h1drng",
+   "homepage": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml"
+  },
+  {
+   "id": "nifti",
+   "label": "NIfTI",
+   "name": "Neuroimaging Informatics Technology Initiative format",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "neuroimaging"
+   ],
+   "rrid": "SCR_007117",
+   "fairsharing": "FAIRsharing.jgzts3",
+   "homepage": "https://nifti.nimh.nih.gov"
+  },
+  {
+   "id": "json",
+   "label": "JSON",
+   "name": "JavaScript Object Notation",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.5bbab9",
+   "homepage": "https://www.json.org"
+  },
+  {
+   "id": "tsv_csv",
+   "label": "TSV/CSV",
+   "name": "Delimited text tables (TSV/CSV)",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.1943d4",
+   "homepage": "https://www.rfc-editor.org/rfc/rfc4180"
+  },
+  {
+   "id": "yaml",
+   "label": "YAML",
+   "name": "YAML",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.288192",
+   "homepage": "https://yaml.org"
+  },
+  {
+   "id": "mp4",
+   "label": "MP4",
+   "name": "MPEG-4 Part 14 video container",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general",
+    "behavior"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000155.shtml"
+  },
+  {
+   "id": "swc",
+   "label": "SWC",
+   "name": "SWC neuron morphology format",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "microscopy"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://swc-specification.readthedocs.io"
+  },
+  {
+   "id": "precomputed",
+   "label": "Precomputed",
+   "name": "Neuroglancer Precomputed format",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "microscopy"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://github.com/google/neuroglancer/tree/master/src/datasource/precomputed"
+  },
+  {
+   "id": "fastq",
+   "label": "FASTQ",
+   "name": "FASTQ",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "omics"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.r2ts5t",
+   "homepage": "https://en.wikipedia.org/wiki/FASTQ_format"
+  },
+  {
+   "id": "bam_cram",
+   "label": "BAM/CRAM",
+   "name": "BAM/CRAM sequence alignment formats",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "omics"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://samtools.github.io/hts-specs/"
+  },
+  {
+   "id": "loom",
+   "label": "Loom",
+   "name": "Loom",
+   "layer": "data_format",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "omics"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "http://loompy.org"
+  },
+  {
+   "id": "linkml",
+   "label": "LinkML",
+   "name": "Linked data Modeling Language",
+   "layer": "schema_language",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.cb7086",
+   "homepage": "https://linkml.io"
+  },
+  {
+   "id": "json_schema",
+   "label": "JSON Schema",
+   "name": "JSON Schema",
+   "layer": "schema_language",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://json-schema.org"
+  },
+  {
+   "id": "xml_schema",
+   "label": "XSD",
+   "name": "XML Schema",
+   "layer": "schema_language",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": "FAIRsharing.df383c",
+   "homepage": "https://www.w3.org/XML/Schema"
+  },
+  {
+   "id": "rdf_owl",
+   "label": "RDFS/OWL",
+   "name": "RDF Schema / OWL",
+   "layer": "schema_language",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general"
+   ],
+   "rrid": null,
+   "fairsharing": null,
+   "homepage": "https://www.w3.org/OWL/"
+  },
+  {
+   "id": "hdmf_spec",
+   "label": "HDMF",
+   "name": "HDMF specification language / Hierarchical Data Modeling Framework",
+   "layer": "schema_language",
+   "also_layers": [],
+   "kind": null,
+   "communities": [
+    "general",
+    "neurophysiology"
+   ],
+   "rrid": "SCR_021303",
+   "fairsharing": null,
+   "homepage": "https://hdmf-schema-language.readthedocs.io"
+  }
+ ],
+ "edges": [
+  {
+   "source": "dandi",
+   "target": "nwb",
+   "relation": "accepts",
+   "sources": [
+    "curated",
+    "fairsharing"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: DANDI key standards NWB, DANDI Layout, BIDS, OME.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": [
+    "fairsharing:implements"
+   ]
+  },
+  {
+   "source": "dandi",
+   "target": "nwb",
+   "relation": "related_to",
+   "sources": [
+    "fairsharing"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "fairsharing:related_to"
+   ]
+  },
+  {
+   "source": "dandi",
+   "target": "dandi_layout",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dandi",
+   "target": "bids",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dandi",
+   "target": "ome_zarr",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table (OME TIFF/Zarr).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dandi",
+   "target": "ncbi_taxonomy",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "notes",
+   "evidence": "Notes: 'DANDI/NWB uses NCBI Taxonomy'.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dandi",
+   "target": "json_schema",
+   "relation": "defined_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "DANDI metadata model published as JSON Schema (dandischema).",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dandi",
+   "target": "datacite_schema",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "Published Dandisets receive DataCite DOIs.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dandi",
+   "target": "ember",
+   "relation": "related_to",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  },
+  {
+   "source": "ember",
+   "target": "nwb",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: EMBER key standards NWB, BIDS, Psych-DS, DANDI Layout.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "ember",
+   "target": "nwb",
+   "relation": "related_to",
+   "sources": [
+    "fairsharing"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "fairsharing:related_to"
+   ]
+  },
+  {
+   "source": "ember",
+   "target": "bids",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "ember",
+   "target": "psych_ds",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "ember",
+   "target": "dandi_layout",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "openneuro",
+   "target": "bids",
+   "relation": "accepts",
+   "sources": [
+    "curated",
+    "rrid"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: OpenNeuro key standards BIDS, NIfTI, HED, NWB.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": [
+    "rrid:uses"
+   ]
+  },
+  {
+   "source": "openneuro",
+   "target": "nifti",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "openneuro",
+   "target": "hed",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "openneuro",
+   "target": "hed",
+   "relation": "uses_terminology",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:uses"
+   ]
+  },
+  {
+   "source": "openneuro",
+   "target": "nwb",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "openneuro",
+   "target": "datacite_schema",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "OpenNeuro datasets receive DataCite DOIs.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nemar",
+   "target": "bids",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: NEMAR key standards BIDS, HED.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nemar",
+   "target": "hed",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nemar",
+   "target": "openneuro",
+   "relation": "interoperates_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "NEMAR mirrors OpenNeuro EEG/MEG/iEEG datasets.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dabi",
+   "target": "nwb",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: invasive neurophysiology, NWB, BIDS.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dabi",
+   "target": "bids",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bil",
+   "target": "tiff",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: BIL key standards TIFF, SWC.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bil",
+   "target": "swc",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bossdb",
+   "target": "bossdb_dm",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: BossDB Data Model, Precomputed.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bossdb",
+   "target": "precomputed",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bossdb",
+   "target": "ember",
+   "relation": "related_to",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  },
+  {
+   "source": "nemo",
+   "target": "fastq",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: FASTQ, BAM/CRAM, VCF, Loom.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nemo",
+   "target": "bam_cram",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nemo",
+   "target": "loom",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "ebrains",
+   "target": "openminds",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "EBRAINS Knowledge Graph metadata uses openMINDS.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "ebrains",
+   "target": "openminds",
+   "relation": "related_to",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  },
+  {
+   "source": "ebrains",
+   "target": "julich_brain",
+   "relation": "related_to",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  },
+  {
+   "source": "ebrains",
+   "target": "nwb",
+   "relation": "accepts",
+   "sources": [
+    "fairsharing"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "fairsharing:implements"
+   ]
+  },
+  {
+   "source": "sparc_portal",
+   "target": "sparc_sds",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: SPARC SDS, NWB.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "sparc_portal",
+   "target": "nwb",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "sparc_portal",
+   "target": "bids",
+   "relation": "accepts",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:uses"
+   ]
+  },
+  {
+   "source": "sparc_portal",
+   "target": "interlex",
+   "relation": "uses_terminology",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:uses"
+   ]
+  },
+  {
+   "source": "tcia",
+   "target": "dicom",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: TCIA key standard DICOM.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "odc_tbi",
+   "target": "cde",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster archive table: ODC-TBI uses Common Data Elements.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "odc_sci",
+   "target": "cde",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster: SCI Common Data Elements.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nda",
+   "target": "cde",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "NDA data dictionaries / data structures function as CDEs.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nda",
+   "target": "hed",
+   "relation": "uses_terminology",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:uses"
+   ]
+  },
+  {
+   "source": "gin",
+   "target": "nix",
+   "relation": "accepts",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "GIN (G-Node) hosts NIX/odML data; general-purpose otherwise.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bids",
+   "target": "nifti",
+   "relation": "organizes",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "MRI data stored as NIfTI in BIDS (poster, guideline).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bids",
+   "target": "json",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Sidecar metadata in JSON.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bids",
+   "target": "tsv_csv",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Tabular metadata (participants, events) in TSV.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bids",
+   "target": "edf",
+   "relation": "organizes",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "EDF is a permitted EEG/iEEG format in BIDS.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bids",
+   "target": "nwb",
+   "relation": "organizes",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "NWB permitted for iEEG; proposed for microelectrode electrophysiology in BEP032.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bids",
+   "target": "nwb",
+   "relation": "related_to",
+   "sources": [
+    "fairsharing"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "fairsharing:related_to"
+   ]
+  },
+  {
+   "source": "bids",
+   "target": "nwb",
+   "relation": "extends",
+   "sources": [
+    "fairsharing"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "fairsharing:extends"
+   ]
+  },
+  {
+   "source": "bids",
+   "target": "ome_tiff",
+   "relation": "organizes",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "BIDS microscopy permits OME-TIFF.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bids",
+   "target": "ome_zarr",
+   "relation": "organizes",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "BIDS microscopy permits OME-Zarr.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bids",
+   "target": "hed",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "HED annotation of BIDS events.tsv (poster archive table, BBQS inventory).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bids",
+   "target": "dicom",
+   "relation": "interoperates_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "Standard conversion path DICOM -> BIDS (dcm2niix, heudiconv, ezBIDS).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bids",
+   "target": "yaml",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "Machine-readable BIDS schema is maintained in YAML.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "psych_ds",
+   "target": "tsv_csv",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "guideline",
+   "evidence": "Standardized CSV data files (BBQS guideline).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "psych_ds",
+   "target": "json",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "guideline",
+   "evidence": "dataset_description.json metadata (schema.org JSON-LD).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "psych_ds",
+   "target": "linkml",
+   "relation": "defined_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "notes",
+   "evidence": "Notes: 'PsychDS uses LinkML'.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "psych_ds",
+   "target": "bids",
+   "relation": "inspired_by",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster: 'BIDS-inspired standard'.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dandi_layout",
+   "target": "nwb",
+   "relation": "organizes",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster: 'Neurophysiology data organization using NWB and inspired by BIDS'.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dandi_layout",
+   "target": "bids",
+   "relation": "inspired_by",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster: 'inspired by BIDS'.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "sparc_sds",
+   "target": "nwb",
+   "relation": "organizes",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "SPARC archive key standards: SPARC SDS, NWB (poster).",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "sparc_sds",
+   "target": "tsv_csv",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "SDS metadata files (dataset_description, subjects, samples) as tabular files.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "neuroblueprint",
+   "target": "bids",
+   "relation": "inspired_by",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster: 'Simplified, BIDS-inspired organization standard'.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "bossdb_dm",
+   "target": "precomputed",
+   "relation": "organizes",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "BossDB key standards: BossDB Data Model, Precomputed (poster).",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nwb",
+   "target": "hdf5",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "notes",
+   "evidence": "NWB files are stored in HDF5 (poster, notes).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nwb",
+   "target": "zarr",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "NWB supports Zarr storage via hdmf-zarr (guideline glossary).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nwb",
+   "target": "hdmf_spec",
+   "relation": "defined_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "notes",
+   "evidence": "NWB schema is defined with the HDMF specification language (notes: 'NWB uses HDMF').",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nwb",
+   "target": "ncbi_taxonomy",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "notes",
+   "evidence": "Subject species recommended as NCBI Taxonomy terms (notes: 'DANDI/NWB uses NCBI Taxonomy').",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nwb",
+   "target": "mp4",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "guideline",
+   "evidence": "Behavior video stored externally (MP4/AVI) and linked via ImageSeries (BBQS guideline).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nwb",
+   "target": "hed",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "ndx-hed extension adds HED annotations to NWB event tables.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nwb",
+   "target": "allen_ccf",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "Electrode/ROI locations commonly annotated with Allen CCF regions; recommended, not required.",
+   "confidence": "low",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "ome_tiff",
+   "target": "tiff",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "notes",
+   "evidence": "OME-TIFF stores OME-XML metadata within TIFF.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "ome_tiff",
+   "target": "xml_schema",
+   "relation": "defined_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "OME data model is defined as OME-XML schema.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "ome_zarr",
+   "target": "zarr",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "notes",
+   "evidence": "OME-NGFF specification over Zarr.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "ome_zarr",
+   "target": "json_schema",
+   "relation": "defined_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "OME-NGFF metadata validated with JSON Schema.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "dicom",
+   "target": "radlex",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "Radiology reporting uses RadLex; DICOM primarily uses its own DCM/SNOMED codes.",
+   "confidence": "low",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nix",
+   "target": "hdf5",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Poster: 'NIX provides ... data models for storing scientific data ... in HDF5'.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nix",
+   "target": "odml",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "NIX embeds odML-style metadata sections.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "openminds",
+   "target": "json_schema",
+   "relation": "defined_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "openMINDS schemas are expressed as JSON-Schema-like templates, serialized as JSON-LD.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "openminds",
+   "target": "uberon",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "openMINDS controlled terms map to Uberon and other ontologies.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "openminds",
+   "target": "ncbi_taxonomy",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "openMINDS species terms map to NCBI Taxonomy.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "openminds",
+   "target": "julich_brain",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "openMINDS SANDS references EBRAINS atlases.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "openminds",
+   "target": "waxholm",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "openMINDS SANDS includes the Waxholm Space rat atlas as a brain atlas/common coordinate space.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "openminds",
+   "target": "allen_ccf",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "openMINDS SANDS includes the Allen Mouse Brain CCF as a common coordinate space.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "uberon",
+   "target": "obo_foundry",
+   "relation": "part_of",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Uberon is an OBO Foundry ontology.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "gene_ontology",
+   "target": "obo_foundry",
+   "relation": "part_of",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "GO is an OBO Foundry ontology.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "gene_ontology",
+   "target": "obo_foundry",
+   "relation": "related_to",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  },
+  {
+   "source": "gene_ontology",
+   "target": "uberon",
+   "relation": "related_to",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  },
+  {
+   "source": "cell_ontology",
+   "target": "obo_foundry",
+   "relation": "part_of",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "CL is an OBO Foundry ontology.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "cell_ontology",
+   "target": "obo_foundry",
+   "relation": "related_to",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  },
+  {
+   "source": "protein_ontology",
+   "target": "obo_foundry",
+   "relation": "part_of",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "PRO is an OBO Foundry ontology.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "neurolex",
+   "target": "nifstd",
+   "relation": "related_to",
+   "sources": [
+    "curated",
+    "rrid"
+   ],
+   "provenance": "expert",
+   "evidence": "NeuroLex terms were integrated into NIFSTD/InterLex.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  },
+  {
+   "source": "interlex",
+   "target": "neurolex",
+   "relation": "extends",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "InterLex grew out of NeuroLex and absorbed its terms (RRID records link the two).",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "interlex",
+   "target": "neurolex",
+   "relation": "related_to",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  },
+  {
+   "source": "interlex",
+   "target": "nifstd",
+   "relation": "related_to",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  },
+  {
+   "source": "nifstd",
+   "target": "uberon",
+   "relation": "extends",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "NIFSTD imports/bridges to community ontologies including Uberon.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "obo_foundry",
+   "target": "rdf_owl",
+   "relation": "defined_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "OBO ontologies are released in OWL.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "cognitive_atlas",
+   "target": "cogpo",
+   "relation": "related_to",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "Both describe cognitive tasks/paradigms; partially mapped.",
+   "confidence": "low",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "hed",
+   "target": "tsv_csv",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "HED annotations live in events TSV files / JSON sidecars.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "hed",
+   "target": "nwb",
+   "relation": "related_to",
+   "sources": [
+    "fairsharing"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "fairsharing:related_to"
+   ]
+  },
+  {
+   "source": "nidm",
+   "target": "bids",
+   "relation": "annotates",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "NIDM-Experiment / PyNIDM annotate BIDS datasets with semantic metadata.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nidm",
+   "target": "rdf_owl",
+   "relation": "defined_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "NIDM is an RDF/PROV-based model.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "nbo",
+   "target": "obo_foundry",
+   "relation": "part_of",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "NBO is an OBO Foundry ontology.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "allen_ccf",
+   "target": "uberon",
+   "relation": "interoperates_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "Mappings exist between Allen mouse structures and Uberon.",
+   "confidence": "low",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "hcp_atlas",
+   "target": "nifti",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "expert",
+   "evidence": "HCP-MMP is distributed as CIFTI (NIfTI-2 based) label files and volumetric NIfTI versions.",
+   "confidence": "low",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "neurobagel",
+   "target": "bids",
+   "relation": "annotates",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "Neurobagel annotates BIDS phenotypic data (poster 'Linked Data and Annotation').",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "neurobagel",
+   "target": "cognitive_atlas",
+   "relation": "uses_terminology",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "Neurobagel uses Cognitive Atlas terms for assessments.",
+   "confidence": "medium",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "herd",
+   "target": "nwb",
+   "relation": "annotates",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "poster",
+   "evidence": "HERD links NWB (meta)data to external ontology terms (poster 'Linked Data and Annotation').",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "herd",
+   "target": "hdmf_spec",
+   "relation": "part_of",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "HERD is part of HDMF common.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "hdf5",
+   "target": "nwb",
+   "relation": "related_to",
+   "sources": [
+    "fairsharing"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "fairsharing:related_to"
+   ]
+  },
+  {
+   "source": "linkml",
+   "target": "yaml",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "LinkML schemas are authored in YAML.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "linkml",
+   "target": "rdf_owl",
+   "relation": "interoperates_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "LinkML generates OWL/RDF.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "json_schema",
+   "target": "linkml",
+   "relation": "interoperates_with",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "LinkML generates JSON Schema.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "hdmf_spec",
+   "target": "yaml",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "HDMF/NWB specifications are authored in YAML (or JSON).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "hdmf_spec",
+   "target": "hdf5",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "HDMF maps specifications to HDF5 (and Zarr).",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "hdmf_spec",
+   "target": "zarr",
+   "relation": "uses_format",
+   "sources": [
+    "curated"
+   ],
+   "provenance": "docs",
+   "evidence": "hdmf-zarr backend.",
+   "confidence": "high",
+   "verified": false,
+   "registry_labels": []
+  },
+  {
+   "source": "hdmf_spec",
+   "target": "nwb",
+   "relation": "related_to",
+   "sources": [
+    "rrid"
+   ],
+   "provenance": null,
+   "evidence": null,
+   "confidence": null,
+   "verified": false,
+   "registry_labels": [
+    "rrid:is_related_to"
+   ]
+  }
+ ]
+}

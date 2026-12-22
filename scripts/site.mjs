@@ -7,6 +7,8 @@ import path from "node:path";
 import { RUBRIC, PENALTY, GRADES, RUBRIC_VERSION, FAIR_MAX, T, UPPER_ONTOLOGIES, adopters, imports as importsOf, reusedBy } from "./rubric.mjs";
 import { validateCatalog, KINDS } from "./validate-lib.mjs";
 import { trackedData, localData } from "./paths.mjs";
+import { loadEcosystemData, buildEcosystem, layoutEcosystem, ecosystemSvg, ecosystemSnapshot, ecosystemHeroSvg } from "./ecosystem.mjs";
+import { contributorIndex, isBot } from "./contributors-lib.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -82,6 +84,15 @@ if (problems.length) {
   if (data.strict !== false) process.exit(1);
 }
 
+// ---------- ecosystem graph (catalog + BBQS standards paper reference; data/ecosystem/) ----------
+// Read from the repository in both the static build and the web server: it is reference data kept with the code.
+const ecoData = data.ecosystem ?? (await loadEcosystemData());
+const eco = ecoData ? buildEcosystem({ catalog, evaluation, ...ecoData }) : null;
+if (eco?.problems.length) {
+  console.error(eco.problems.map((p) => `✗ ${p}`).join("\n"));
+  if (data.strict !== false) process.exit(1);
+}
+
 // ---------- helpers ----------
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const attr = esc;
@@ -139,7 +150,7 @@ const logo = (cls = "") =>
 
 function gradeBadge(e, size = "") {
   const r = ev(e.id);
-  if (!r) return `<span class="grade grade-none ${size}" title="Not evaluated yet">–</span>`;
+  if (!r) return `<span class="grade grade-none ${size}" title="Not evaluated yet: scores will be updated at the next evaluation run">–</span>`;
   const partial = r.qualityPartial ? `; quality partially assessed (${r.qualityNotAssessed} of 20 Q points could not be checked)` : "";
   return `<span class="grade grade-${r.grade} ${size}" title="Evaluation score ${r.score}/100${partial}"><b>${r.grade}</b><small>${r.score}</small>${r.qualityPartial ? '<sup class="q-partial" aria-label="quality partially assessed">*</sup>' : ""}</span>`;
 }
@@ -250,6 +261,34 @@ const webPage = (type, pathname, name, description, extra = {}) => ({
   ...extra,
 });
 
+// ---------- contributors (people credited for adding or updating entries; scripts/contributors-lib.mjs) ----------
+const personSlug = (p) => (p.github ? p.github.toLowerCase() : p.orcid ? `orcid-${p.orcid}` : String(p.name).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""));
+const personName = (p) => p.name || `@${p.github}`;
+const avatarUrl = (p, size = 80) => (p.github ? `https://github.com/${encodeURIComponent(p.github)}.png?size=${size}` : null);
+const initials = (p) => personName(p).replace(/^@/, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+const avatar = (p, size = 40) =>
+  avatarUrl(p) ? `<img class="avatar" src="${attr(avatarUrl(p, size * 2))}" alt="" width="${size}" height="${size}" loading="lazy">` : `<span class="avatar avatar-initials" style="width:${size}px;height:${size}px" aria-hidden="true">${esc(initials(p))}</span>`;
+const ORCID_ICON = '<svg class="orcid-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#a6ce39"/><path fill="#fff" d="M7.6 17.4H6.1V7.1h1.5zM6.85 5.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2M9.7 7.1h4c3.8 0 5.5 2.7 5.5 5.15 0 2.67-2.08 5.15-5.48 5.15H9.7zm1.5 8.95h2.4c3.4 0 4.18-2.58 4.18-3.8 0-1.98-1.27-3.8-4.06-3.8H11.2z"/></svg>';
+const orcidLink = (p) => (p.orcid ? `<a class="orcid" href="https://orcid.org/${attr(p.orcid)}" rel="noopener" title="ORCID ${attr(p.orcid)}">${ORCID_ICON}<span class="sr-only">ORCID ${esc(p.orcid)}</span></a>` : "");
+// One row per person on an entry, oldest credit first (an "added" and an "updated" credit become one person).
+const uniqPeople = (list) => contributorIndex([{ id: "_", contributors: list }]);
+const personLd = (p) => ({
+  "@type": "Person",
+  name: personName(p).replace(/^@/, ""),
+  url: abs(`/contributors/#${personSlug(p)}`),
+  sameAs: [p.github && `https://github.com/${p.github}`, p.orcid && `https://orcid.org/${p.orcid}`].filter(Boolean),
+  ...(p.orcid ? { identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: p.orcid } } : {}),
+});
+const ghRef = (c) => (config.repository && (c.pr || c.issue) ? ` · <a href="${attr(`${config.repository}/${c.pr ? "pull" : "issues"}/${c.pr || c.issue}`)}" rel="noopener">#${c.pr || c.issue}</a>` : "");
+
+function creditPanel(e) {
+  const list = e.contributors || [];
+  const items = list.length
+    ? `<ul class="credits">${list.map((c) => `<li>${avatar(c, 32)}<span><a href="/contributors/#${attr(personSlug(c))}"><b>${esc(personName(c))}</b></a>${orcidLink(c)}<small class="muted">${esc(c.role === "updated" ? "Updated" : "Added")}${c.date ? ` ${esc(fmtDate(c.date))}` : ""}${ghRef(c)}</small></span></li>`).join("")}</ul>`
+    : `<p class="small muted">Not credited yet.</p>`;
+  return `<div class="panel" id="contributors"><h2>Contributors</h2>${items}<p class="small muted">Credited for this catalog record. <a href="/submit/?update=${attr(e.id)}">Improve it</a> to be credited too.</p></div>`;
+}
+
 function datasetLd(e) {
   const r = ev(e.id);
   const lic = licenseOf(e);
@@ -266,6 +305,8 @@ function datasetLd(e) {
     isAccessibleForFree: true,
     keywords: [...(e.tags || []), catById[e.category].name, "neuroscience"],
     ...(e.maintainer ? { creator: { "@type": "Organization", name: e.maintainer } } : {}),
+    // People who added or updated this catalog record (not the resource's own authors).
+    ...(e.contributors?.length ? { contributor: uniqPeople(e.contributors).map(personLd) } : {}),
     ...(versionLabel(r) ? { version: versionLabel(r) } : {}),
     ...(r?.lastActivity ? { dateModified: r.lastActivity } : {}),
     encodingFormat: e.formats,
@@ -311,7 +352,6 @@ function page({ title, description, pathname, body, graph = [], noindex = false,
   const desc = description || config.description;
   const canonical = abs(pathname);
   const ld = { "@context": "https://schema.org", "@graph": [...baseGraph(), ...graph] };
-  const SIS = config.sister;
   const nav = (href, label) => `<a href="${href}"${pathname.startsWith(href) ? ' aria-current="page"' : ""}>${label}</a>`;
   // A menu group: opens on hover or focus on wide screens (click or tap toggles it); on small screens the items are listed under the label.
   const group = (label, items, extra = "") => {
@@ -369,16 +409,16 @@ ${gtmBody}
       </button>
       <div class="nav-links" id="nav-links">
       ${group("Catalog", [["/catalog/", "Browse the catalog", "Search and filter every resource"], ["/categories/", "Categories", "Resources grouped by domain"]])}
+      ${eco ? nav("/ecosystem/", "Ecosystem") : ""}
       <a class="nav-find" href="/recommend/"${pathname.startsWith("/recommend/") ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Find a resource</a>
       ${nav("/evaluation/", "Evaluation")}
-      ${nav("/mcp-docs/", "Use with AI")}
-      ${group("About", [["/about/", "About", "What this is, who runs it and how"], ["/roadmap/", "Roadmap", "What's available and what's next"], ["/contact/", "Contact", "Questions, corrections and partnerships"]], SIS ? `<a class="nav-ext" href="${attr(SIS.url)}"><b>Other domains ↗</b><small>Ontologies for every other domain, on ${esc(SIS.name)}</small></a>` : "")}
+      ${nav("/api-docs/", "Data &amp; API")}
+      ${group("About", [["/about/", "About", "What this is, who runs it and how"], ["/contributors/", "Contributors", "Who added and updated each resource"],["/contact/", "Contact", "Questions, corrections and partnerships"]])}
       <a class="nav-submit" href="/submit/"${pathname.startsWith("/submit/") ? ' aria-current="page"' : ""}>Submit</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </button>
-      <a class="nav-account" href="/api/auth/github/login" data-account${pathname.startsWith("/account/") ? ' aria-current="page"' : ""}><span data-account-label>Sign in</span></a>
     </nav>
   </div>
 </header>
@@ -393,30 +433,30 @@ ${body}
         <div><h2>Explore</h2>
         <a href="/catalog/">Catalog</a>
         <a href="/categories/">Categories</a>
+        ${eco ? `<a href="/ecosystem/">Ecosystem graph</a>` : ""}
         <a href="/recommend/">Find a resource</a>
         <a href="/evaluation/">How evaluation works</a>
         <a href="/evaluation/#runs">Run history</a>
-        ${SIS ? `<a href="${attr(SIS.url)}">${esc(SIS.name)}: all domains ↗</a>` : ""}</div>
+        ${config.parent ? `<a href="${attr(config.parent.url)}" rel="noopener">${esc(config.parent.name)} ↗</a>` : ""}</div>
         <div><h2>Developers</h2>
-        <a href="/api-docs/">REST API</a>
-        <a href="/mcp-docs/">Use with AI (MCP)</a>
-        <a href="/llms-full.txt">Docs for LLMs</a>
+        <a href="/api-docs/">Data &amp; API</a>
         <a href="/catalog.json">catalog.json</a>
         <a href="/catalog.jsonld">DCAT JSON-LD</a></div>
         <div><h2>Community</h2>
         <a href="/submit/">Submit a resource</a>
-        <a href="/roadmap/">Roadmap</a>
+        <a href="/contributors/">Contributors</a>
         ${config.repository ? `<a href="${attr(config.repository)}">GitHub</a>` : ""}
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a></div>
       </nav>
     </div>
+    ${footerPeople()}
     <div class="footer-bottom">
       <div class="footer-legal">
         <span>© ${new Date().getFullYear()} ${esc(config.brand || config.name || "")}</span>
         <a href="/privacy/">Privacy</a>
         ${GTM ? `<a href="#" data-consent-open>Cookie settings</a>` : ""}
-        <span class="footer-note">Descriptions are summaries; each resource keeps its own licence.${evaluatedAt ? ` Last evaluated ${evaluatedAt}.` : ""}</span>
+        <span class="footer-note">Descriptions are summaries; each resource keeps its own license.${evaluatedAt ? ` Last evaluated ${evaluatedAt}.` : ""}</span>
       </div>
       ${config.parent ? `<a class="footer-parent" href="${attr(config.parent.url)}" rel="noopener"><span>${esc(config.parent.label || "Part of")}</span><img src="${attr(config.parent.logo)}" alt="${attr(config.parent.name)}" width="${config.parent.logoWidth || 320}" height="${config.parent.logoHeight || 80}" loading="lazy"></a>` : ""}
     </div>
@@ -526,7 +566,7 @@ function homePage() {
   const recent = [...catalog].filter((e) => ev(e.id)?.lastActivity && !top.includes(e)).sort((a, b) => ev(b.id).lastActivity.localeCompare(ev(a.id).lastActivity)).slice(0, 6);
   const body = `
 <section class="hero">
-  ${heroArt()}
+  ${eco ? ecosystemHeroSvg(eco) : heroArt()}
   <div class="wrap hero-inner">
     <p class="eyebrow">Neuroscience ontologies, schemas &amp; standards</p>
     <h1>The map of <em>neuroscience</em> ontologies &amp; schemas.</h1>
@@ -538,10 +578,10 @@ function homePage() {
       <a class="find-box" href="/recommend/ask/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><span><b>Ask in your own words</b><small>An AI assistant suggests and explains</small></span><i aria-hidden="true">→</i></a>
     </div>
     <dl class="stats">
-      <div><dt>Resources</dt><dd>${catalog.length}</dd></div>
-      <div><dt>Categories</dt><dd>${categories.length}</dd></div>
-      <div><dt>Adopting projects</dt><dd>${totalAdopters}</dd></div>
-      <div><dt>Avg. score</dt><dd>${avgScore ?? "—"}</dd></div>
+      <div><dt><a href="/catalog/" title="Browse all resources">Resources</a></dt><dd>${catalog.length}</dd></div>
+      <div><dt><a href="/categories/" title="Browse by category">Categories</a></dt><dd>${categories.length}</dd></div>
+      <div><dt><a href="/catalog/?sort=adopt" title="Resources sorted by adoption">Adopting projects</a></dt><dd>${totalAdopters}</dd></div>
+      <div><dt><a href="/evaluation/#summary" title="Score averages and how they are calculated">Avg. score</a></dt><dd>${avgScore ?? "—"}</dd></div>
     </dl>
   </div>
 </section>
@@ -550,6 +590,7 @@ function homePage() {
   <div class="section-head"><h2>Browse by domain</h2><a href="/categories/">All categories →</a></div>
   <div class="cat-grid">${categories.map(categoryTile).join("")}</div>
 </section>
+${eco ? homeEcosystem() : ""}
 
 <section class="wrap section">
   <div class="section-head"><h2>Highest rated</h2><a href="/catalog/?sort=score">See all ${catalog.length} →</a></div>
@@ -563,14 +604,7 @@ function homePage() {
 
 <section class="wrap section browse-all"><a class="btn" href="/catalog/">Browse the full catalog</a> <a class="btn-ghost" href="/evaluation/">How we score</a></section>
 
-${config.sister ? `<section class="wrap section sister">
-  <div class="sister-inner">
-    <div><p class="eyebrow">Beyond neuroscience</p><h2>Looking for another domain?</h2><p class="muted">NeuroSchema covers neuroscience. For ontologies and schemas in every other field, from life sciences, chemistry and earth science to engineering, privacy, law and computing, use our sister catalog ${esc(config.sister.name)}. It is scored with the same rubric.</p></div>
-    <a class="btn" href="${attr(config.sister.url)}">Explore ${esc(config.sister.name)} ↗</a>
-  </div>
-</section>
-
-` : ""}<section class="wrap section cta">
+<section class="wrap section cta">
   <div class="cta-inner">
     <div><h2>Missing a schema or ontology?</h2><p class="muted">Submit it through ${config.repository ? `<a href="${attr(config.repository)}" rel="noopener">GitHub</a>` : "GitHub"}. Every addition is reviewed, validated and evaluated automatically before it is merged.</p></div>
     <a class="btn" href="/submit/">Submit a resource</a>
@@ -715,7 +749,7 @@ function provenanceRows(r) {
   const stale = (x) => (x?.stale ? ` <span class="pill-stale" title="${attr(`Last attempt ${fmtDateTime(x.lastAttemptAt)} failed: ${x.staleReason}`)}">carried forward</span>` : "");
   const rows = [];
   for (const [k, l] of Object.entries(r.links || {})) if (l) rows.push(row(`${k[0].toUpperCase() + k.slice(1)} link check (HTTP ${l.code || l.error})`, l.url, l.checkedAt));
-  if (r.artifact && !r.artifact.error) rows.push(row(`Artefact header${r.artifact.versionIri ? " (version IRI)" : r.artifact.versionInfo ? " (version info)" : ""}`, r.artifact.source, r.artifact.fetchedAt, stale(r.artifact)));
+  if (r.artifact && !r.artifact.error) rows.push(row(`Artifact header${r.artifact.versionIri ? " (version IRI)" : r.artifact.versionInfo ? " (version info)" : ""}`, r.artifact.source, r.artifact.fetchedAt, stale(r.artifact)));
   if (r.git && !r.git.error) rows.push(row(`Git refs (commit ${r.git.commit.slice(0, 7)}${r.git.latestTag ? `, latest tag ${r.git.latestTag.name}` : ""})`, r.git.url, r.git.fetchedAt, stale(r.git)));
   if (r.github && !r.github.error) rows.push(row("GitHub repository statistics", r.github.source, r.github.fetchedAt, stale(r.github)));
   if (r.ols && !r.ols.error) rows.push(row("OLS classes, imports, version & release", r.ols.source, r.ols.fetchedAt, stale(r.ols)));
@@ -806,7 +840,7 @@ function portalsPanel(e, r) {
 
 function versionPanel(r) {
   const v = r?.evaluatedVersion;
-  if (!v) return `<div class="panel version"><h2>Version evaluated</h2><p class="muted small">No version information could be detected for this resource: it has no machine-readable artefact, release tag or registry entry to read a version from.</p></div>`;
+  if (!v) return `<div class="panel version"><h2>Version evaluated</h2><p class="muted small">No version information could be detected for this resource: it has no machine-readable artifact, release tag or registry entry to read a version from.</p></div>`;
   const isUrl = (s) => /^https?:\/\//.test(s || "");
   return `<div class="panel version">
     <h2>Version evaluated</h2>
@@ -814,7 +848,7 @@ function versionPanel(r) {
     <p class="small muted">Detected from: ${esc(v.from)} · evaluated ${esc(fmtDateTime(r.evaluatedAt))}</p>
     <dl class="facts compact">${v.all
       .map((c) => `<div><dt>${esc(c.from)}</dt><dd>${isUrl(c.value) ? `<a href="${attr(c.value)}" rel="noopener">${esc(c.value)}</a>` : esc(c.value)}</dd></div>`)
-      .join("")}${r.artifact?.etag ? `<div><dt>Artefact ETag</dt><dd><code>${esc(r.artifact.etag)}</code></dd></div>` : ""}</dl>
+      .join("")}${r.artifact?.etag ? `<div><dt>Artifact ETag</dt><dd><code>${esc(r.artifact.etag)}</code></dd></div>` : ""}</dl>
   </div>`;
 }
 
@@ -856,7 +890,7 @@ function entryPage(e) {
       <ul class="bd-steps">${(b.steps || []).map((s) => `<li${s.notAssessed ? ' class="na"' : ""}><span>${esc(s.label)}</span><span class="muted">${esc(s.detail)}</span><b>${s.notAssessed ? `n/a<span class="muted"> (${s.outOf})</span>` : `${s.pts > 0 ? "+" : ""}${s.pts}`}</b></li>`).join("")}</ul>
     </div>`;
       }).join("")
-    : `<p class="muted">Not evaluated yet. Run <code>npm run evaluate</code>.</p>`;
+    : `<p class="muted">Not evaluated yet. This resource was added after the latest evaluation run${evaluation.generatedAt ? ` (${esc(fmtDate(evaluation.generatedAt))})` : ""}; its scores will be updated at the next run.</p>`;
 
   const linkHealth = r
     ? Object.entries(r.links)
@@ -890,7 +924,7 @@ function entryPage(e) {
       ${r ? `<p class="fair-line"><span class="fair-tag">FAIR</span> <b>${r.fair}</b>/${FAIR_MAX}</p>` : ""}
       ${r?.qualityPartial ? `<p class="small q-partial-note">* Q partially assessed: ${r.qualityNotAssessed} of 20 points could not be checked and are left out of the total.</p>` : ""}
       ${versionLabel(r) ? `<p class="muted small">Version ${esc(versionLabel(r).length > 28 ? versionLabel(r).slice(0, 27) + "…" : versionLabel(r))}</p>` : ""}
-      <p class="muted small">${r ? `Evaluated ${fmtDate(r.evaluatedAt || evaluation.generatedAt)}` : "Not evaluated"}</p>
+      <p class="muted small">${r ? `Evaluated ${fmtDate(r.evaluatedAt || evaluation.generatedAt)}` : "Not evaluated yet: scores will be updated at the next evaluation run"}</p>
       <a class="small" href="/evaluation/#formula">How scores work</a>
     </div>
   </div>
@@ -930,6 +964,8 @@ function entryPage(e) {
       }
       <p class="small muted">Know a project that uses ${esc(e.acronym || e.name)}? <a href="/submit/?update=${attr(e.id)}">Suggest it</a>.</p>
     </div>
+
+    ${connectionsPanel(e)}
 
     ${e.tools?.length ? `<div class="panel"><h2>Tooling</h2><ul class="modules">${e.tools.map((t) => `<li><a href="${attr(t.url)}" rel="noopener">${esc(t.name)}${ext}</a><span class="muted">${esc(t.note || "")}</span></li>`).join("")}</ul></div>` : ""}
 
@@ -973,6 +1009,7 @@ function entryPage(e) {
       <h2>At a glance</h2>
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
     </div>
+    ${creditPanel(e)}
     <div class="panel">
       <h2>Machine-readable</h2>
       <p class="small"><a href="/o/${attr(e.id)}/entry.json"><code>/o/${esc(e.id)}/entry.json</code></a></p>
@@ -1058,15 +1095,39 @@ function evaluationPage() {
     })
     .join("");
   const fairRubric = RUBRIC.filter((r) => r.fair);
+  const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+  const one = (x) => (x == null ? "—" : (Math.round(x * 10) / 10).toLocaleString("en-US"));
+  const sortedScores = scored.map((r) => r.score).sort((a, b) => a - b);
+  const median = sortedScores.length ? (sortedScores.length % 2 ? sortedScores[(sortedScores.length - 1) / 2] : (sortedScores[sortedScores.length / 2 - 1] + sortedScores[sortedScores.length / 2]) / 2) : null;
+  const avgFair = mean(scored.map((r) => r.fair).filter((x) => x != null));
+  const avgPen = mean(scored.map((r) => r.penalty?.score || 0));
+  const critAvg = RUBRIC.map((rb) => {
+    const xs = scored.map((r) => r.breakdown?.[rb.key]).filter((b) => b && b.applicable !== false && b.score != null).map((b) => b.score);
+    const m = mean(xs);
+    return { ...rb, avg: m, n: xs.length, pct: m == null ? 0 : Math.round((100 * m) / rb.max) };
+  });
+  const summaryHtml = `
+<section class="wrap section" id="summary">
+  <div class="section-head"><h2>Catalog at a glance</h2><span class="muted small">Across ${scored.length} evaluated resource${scored.length === 1 ? "" : "s"}, latest run</span></div>
+  <p class="small muted es-intro">These figures summarize the latest evaluation of every resource in the catalog. Each resource gets a score from 0 to 100 using the formula below; the numbers here describe how those scores are spread across the whole catalog.</p>
+  <div class="eval-summary">
+    <div class="es"><span>Average score</span><b>${one(mean(sortedScores))}</b><small>out of 100</small><p>The mean: all scores added up and divided by the number of resources. A few very high or very low scores can pull it up or down.</p></div>
+    <div class="es"><span>Median score</span><b>${one(median)}</b><small>range ${sortedScores.length ? `${sortedScores[0]}–${sortedScores[sortedScores.length - 1]}` : "—"}</small><p>The middle score: half the resources score at or below it, half at or above. When it sits below the average, a smaller group of high scorers is lifting the average.</p></div>
+    <div class="es"><span>Average FAIR</span><b>${one(avgFair)}</b><small>out of ${FAIR_MAX}</small><p>The mean of the FAIR subtotal (Findable + Accessible + Interoperable + Reusable), before quality, maintenance, adoption and penalties.</p></div>
+    <div class="es"><span>Average penalty</span><b>${avgPen ? one(avgPen).replace("-", "−") : "0"}</b><small>points per resource</small><p>How many points are deducted on average, mostly for inactivity, plus logical inconsistency and critical pitfalls. ${scored.filter((r) => !r.penalty?.score).length} of ${scored.length} resources have no penalty.</p></div>
+  </div>
+  <h3 class="es-sub">Average per criterion</h3>
+  <p class="small muted es-intro">The mean points each criterion earns, against its maximum. Short bars show where the catalog as a whole is weakest; the darker bars are the four FAIR criteria.</p>
+  <div class="crit-avg">${critAvg.map((c) => `<div class="ca${c.fair ? " ca-fair" : ""}" title="${attr(c.label)}: average over ${c.n} resource${c.n === 1 ? "" : "s"} where it applies"><span class="ca-label"><b>${esc(c.symbol)}</b> ${esc(c.label)}</span><span class="ca-bar"><i style="width:${c.pct}%"></i></span><span class="ca-val"><b>${one(c.avg)}</b> / ${c.max}</span></div>`).join("")}</div>
+  <p class="small muted">Criterion averages only count resources where the criterion applies (Q is ontologies only). Grade distribution:</p>`;
   const body = `
 <section class="page-head wrap">
   ${crumbsHtml(trail)}
   <h1>Automated evaluation</h1>
-  <p class="lede">Every resource is scored by a script against the <a href="https://doi.org/10.1038/sdata.2016.18" rel="noopener">FAIR principles</a>, ontology quality (upper-ontology alignment, reasoner consistency, ROBOT report, OOPS! pitfalls), maintenance and community adoption, minus a progressive inactivity penalty. The rubric is deliberately strict: 100 requires excellence on every axis. It queries OLS, TIB, BioPortal, Bioregistry, the OBO Foundry and its Dashboard, GitHub, git refs and Crossref, and reads the artefact itself to record exactly which version was evaluated. Scores describe how easy a resource is to find, trust and reuse today, not its scientific value.</p>
+  <p class="lede">Every resource is scored by a script against the <a href="https://doi.org/10.1038/sdata.2016.18" rel="noopener">FAIR principles</a>, ontology quality (upper-ontology alignment, reasoner consistency, ROBOT report, OOPS! pitfalls), maintenance and community adoption, minus a progressive inactivity penalty. The rubric is deliberately strict: 100 requires excellence on every axis. It queries OLS, TIB, BioPortal, Bioregistry, the OBO Foundry and its Dashboard, GitHub, git refs and Crossref, and reads the artifact itself to record exactly which version was evaluated. Scores describe how easy a resource is to find, trust and reuse today, not its scientific value.</p>
   <p class="muted">${evaluatedAt ? `Last run ${esc(fmtDateTime(evaluation.generatedAt))} · ` : ""}Rubric v${esc(RUBRIC_VERSION)} · ${runs.length} archived run${runs.length === 1 ? "" : "s"}</p>
 </section>
-
-<section class="wrap section">
+${summaryHtml}
   <div class="grade-dist">${dist.map((g) => `<div class="gd"><span class="grade grade-${g.grade}"><b>${g.grade}</b></span><span><b>${g.n}</b> resource${g.n === 1 ? "" : "s"}</span><small>${g.min}+ points</small></div>`).join("")}</div>
   <p class="small muted">* next to a grade means ontology quality (Q) was only partly assessed: checks NeuroSchema could not run are left out of the possible points rather than scored 0.</p>
 </section>
@@ -1098,11 +1159,11 @@ function evaluationPage() {
   <div class="rubric">${RUBRIC.map((r) => `<div class="rb${r.fair ? " rb-fair" : ""}"><div class="rb-head"><h3>${esc(r.symbol)} · ${esc(r.label)}</h3><span class="rb-max">${r.max} pts</span></div><p>${esc(r.how)}</p></div>`).join("")}<div class="rb rb-penalty"><div class="rb-head"><h3>P · ${esc(PENALTY.label)}</h3><span class="rb-max">0 to −50</span></div><p>${esc(PENALTY.how)}</p></div></div>
   <div class="panel note">
     <h3>Which version is evaluated?</h3>
-    <p class="small">Each run records the exact version it looked at, in this order of preference: the <code>owl:versionIRI</code> or <code>owl:versionInfo</code> declared inside the artefact (or <code>data-version</code> / <code>version</code> for OBO, YAML and JSON files); the version reported by OLS; the latest GitHub release; a git tag on the evaluated commit; and otherwise the exact commit of the default branch. The artefact's ETag is stored too. Every entry page shows this under “Version evaluated”, and each run's snapshot keeps it permanently.</p>
+    <p class="small">Each run records the exact version it looked at, in this order of preference: the <code>owl:versionIRI</code> or <code>owl:versionInfo</code> declared inside the artifact (or <code>data-version</code> / <code>version</code> for OBO, YAML and JSON files); the version reported by OLS; the latest GitHub release; a git tag on the evaluated commit; and otherwise the exact commit of the default branch. The artifact's ETag is stored too. Every entry page shows this under “Version evaluated”, and each run's snapshot keeps it permanently.</p>
     <h3>Sources &amp; provenance</h3>
     <ul>
       <li><b>Links</b>: HTTP checks of each homepage, repository and download URL.</li>
-      <li><b>Artefact</b>: the first 256 KB of the download, read for version IRI / version info.</li>
+      <li><b>Artifact</b>: the first 256 KB of the download, read for version IRI / version info.</li>
       <li><b>Git refs</b>: default-branch commit and release tags via git's HTTP endpoint.</li>
       <li><b>GitHub REST API</b>: stars, forks, open issues, last push, latest release, detected license.</li>
       <li><b>OLS (EMBL-EBI) v2 API</b>: classes, properties, individuals, imports and exports, ontology and version IRI, languages, load time.</li>
@@ -1111,7 +1172,7 @@ function evaluationPage() {
       <li><b>Bioregistry</b>: cross-portal identifiers (OLS, BioPortal, TIB, FAIRsharing, Wikidata…), dependencies and reuse.</li>
       <li><b>OBO Foundry registry</b>: activity status, license and registered usages (shown as adopters).</li>
       <li><b>OBO Dashboard</b>: OBO principle checks and the ontologies that reuse it. Its ROBOT report and reasoner results are shown next to ours for comparison, and used only when our own check is missing.</li>
-      <li><b>NeuroSchema's own checks</b>: ROBOT reasons (ELK) and reports on every ontology's artefact, OBO Dashboard ones included; every ontology is also sent to the <a href="https://oops.linkeddata.es" rel="noopener">OOPS!</a> pitfall scanner.</li>
+      <li><b>NeuroSchema's own checks</b>: ROBOT reasons (ELK) and reports on every ontology's artifact, OBO Dashboard ones included; every ontology is also sent to the <a href="https://oops.linkeddata.es" rel="noopener">OOPS!</a> pitfall scanner.</li>
       <li><b>Crossref</b>: citation counts of each resource's reference paper.</li>
       <li><b>Curated data</b>: adopting projects, modules and tooling submitted through GitHub and reviewed before merge.</li>
     </ul>
@@ -1189,20 +1250,15 @@ function submitPage() {
   <ol class="flow">
     <li><b>1. Describe it</b><span>Fill in the form below, or open the ${issueUrl ? `<a href="${attr(issueUrl)}" rel="noopener">GitHub issue form</a>` : "GitHub issue form"} directly.</span></li>
     <li><b>2. Issue → pull request</b><span>A bot turns your issue into a pull request that adds the entry to <code>data/catalog.json</code>.</span></li>
-    <li><b>3. Automated checks</b><span>CI validates the entry, checks links and DOIs for duplicates, runs the FAIR evaluation and posts the score on the PR.</span></li>
-    <li><b>4. Review &amp; merge</b><span>A maintainer reviews and merges. The site redeploys, and the next evaluation run archives it.</span></li>
+    <li><b>3. Automated checks</b><span>CI validates the entry, checks for duplicates and checks its links and DOIs, and posts the results on the PR.</span></li>
+    <li><b>4. Review &amp; merge</b><span>A maintainer reviews and merges. The site redeploys and lists the resource right away; its scores appear after the next evaluation run.</span></li>
   </ol>
 </section>
 
 <section class="wrap section submit-grid">
-  <div class="panel signin-gate" data-signin-gate hidden>
-    <h2>Sign in to submit</h2>
-    <p>Submissions are made with your GitHub account, so reviewers can credit you and follow up. We only read your public profile and email.</p>
-    <p><a class="btn" data-signin-link href="/api/auth/github/login?next=/submit/">Sign in with GitHub</a></p>
-  </div>
-  <form id="submit-form" class="panel submit-form" novalidate hidden data-repo="${attr(config.repository || "")}" data-categories="${attr(categories.map((c) => c.id).join(","))}">
+  <form id="submit-form" class="panel submit-form" novalidate data-repo="${attr(config.repository || "")}" data-categories="${attr(categories.map((c) => c.id).join(","))}">
     <h2>Resource details</h2>
-    <p class="submitter small" data-submitter hidden></p>
+    <p class="small muted">Submitting opens a pre-filled issue on GitHub, so you need a GitHub account to finish. You're credited with it as the issue's author.</p>
     <input type="hidden" name="update">
     <div class="row2">
       <label>Name *<input name="name" required placeholder="Uber-anatomy Ontology"></label>
@@ -1246,6 +1302,21 @@ function submitPage() {
       </template>
     </fieldset>
     <label>Tags <small class="muted">comma-separated</small><input name="tags" placeholder="brain regions, mouse"></label>
+    <fieldset class="usedby credit">
+      <legend>Credit <small class="muted">shown on the resource's page and on <a href="/contributors/">Contributors</a></small></legend>
+      <p class="small muted">You're credited with the GitHub account you open the issue with. Add your ORCID iD and anyone who helped, if you like.</p>
+      <label class="credit-orcid">Your ORCID iD <small class="muted">optional</small><input name="orcid" placeholder="0000-0002-1825-0097" autocomplete="off" inputmode="text"></label>
+      <div class="usedby-rows" data-credit></div>
+      <button type="button" class="btn-ghost btn-sm" data-credit-add>+ Add a co-contributor</button>
+      <template data-credit-row>
+        <div class="usedby-row">
+          <label>Name<input data-f="name" placeholder="e.g. Jane Doe" autocomplete="off"></label>
+          <label>GitHub login<input data-f="github" placeholder="optional" autocomplete="off"></label>
+          <label class="usedby-note">ORCID iD <small class="muted">optional</small><input data-f="orcid" placeholder="0000-0000-0000-0000" autocomplete="off"></label>
+          <button type="button" class="usedby-remove" data-credit-remove aria-label="Remove this person" title="Remove">×</button>
+        </div>
+      </template>
+    </fieldset>
     <label>Anything else reviewers should know?<textarea name="notes" rows="2"></textarea></label>
     <p class="form-errors" id="form-errors" role="alert" hidden></p>
     <div class="form-actions">
@@ -1282,8 +1353,9 @@ const CONTACT = {
 
 // Contributors, pulled from the GitHub API at build time (bots left out). The last good list is cached in
 // .local/ so an offline build, or one that hits the rate limit, still shows it.
-// Accounts not to list, e.g. AI assistants credited through Co-Authored-By lines (CONTRIBUTORS_EXCLUDE=a,b).
-const EXCLUDE = new Set((process.env.CONTRIBUTORS_EXCLUDE ?? "claude").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean));
+// Accounts not to list: bots, the BOT_TOKEN account and AI assistants (site.config.json "contributorsExclude",
+// CONTRIBUTORS_EXCLUDE=a,b), via isBot from contributors-lib.mjs.
+const EXCLUDE = { has: (login) => isBot(login) };
 async function githubContributors() {
   const m = String(config.repository || "").match(/github\.com\/([^/]+)\/([^/#?]+)/);
   if (!m) return null;
@@ -1364,6 +1436,103 @@ function contactPage() {
   return page({ title: "Contact", pathname: "/contact/", body, description, graph: [webPage("ContactPage", "/contact/", "Contact NeuroSchema", description), breadcrumbs(trail)] });
 }
 
+// People credited on catalog entries, with what each added and updated (issue #10).
+const people = () => {
+  const byId = new Map(catalog.map((e) => [e.id, e]));
+  return contributorIndex(catalog)
+    .map((p) => {
+      const added = p.added.map((id) => byId.get(id));
+      const scores = added.map((e) => ev(e.id)?.score).filter((s) => s != null);
+      return {
+        ...p,
+        slug: personSlug(p),
+        categories: [...new Set([...p.added, ...p.updated].map((id) => byId.get(id).category))],
+        kinds: [...new Set(added.map((e) => e.kind))],
+        avgScore: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null,
+      };
+    })
+    .sort((a, b) => b.added.length + b.updated.length - (a.added.length + a.updated.length) || personName(a).localeCompare(personName(b)));
+};
+const peopleJson = () =>
+  people().map((p) => ({
+    github: p.github || null, name: p.name || null, orcid: p.orcid || null, profile: abs(`/contributors/#${p.slug}`),
+    added: p.added, updated: p.updated, categories: p.categories, averageScoreOfAdded: p.avgScore, firstContribution: p.first, latestContribution: p.last,
+  }));
+
+// Footer: the people credited on the catalog, as a row of faces linking to /contributors/ (same on every page).
+let footerPeopleHtml;
+function footerPeople() {
+  if (footerPeopleHtml != null) return footerPeopleHtml;
+  const ps = people();
+  const shown = ps.slice(0, 16);
+  footerPeopleHtml = ps.length
+    ? `<div class="footer-people"><span>Catalog contributors</span><ul>${shown.map((p) => `<li><a href="/contributors/#${attr(p.slug)}" title="${attr(`${personName(p)}: ${p.added.length} added, ${p.updated.length} updated`)}">${avatar(p, 30)}<span class="sr-only">${esc(personName(p))}</span></a></li>`).join("")}</ul><a href="/contributors/">${ps.length > shown.length ? `+${ps.length - shown.length} more · ` : ""}See all contributors →</a></div>`
+    : "";
+  return footerPeopleHtml;
+}
+
+function contributorsPage() {
+  const trail = [["Home", "/"], ["Contributors", "/contributors/"]];
+  const ps = people();
+  const credited = catalog.filter((e) => e.contributors?.length).length;
+  const adds = ps.reduce((n, p) => n + p.added.length, 0);
+  const updates = ps.reduce((n, p) => n + p.updated.length, 0);
+  const byId = new Map(catalog.map((e) => [e.id, e]));
+  const chips = (ids) => ids.map((id) => byId.get(id)).sort((a, b) => (a.acronym || a.name).localeCompare(b.acronym || b.name)).map((e) => `<a class="chip chip-link" href="/o/${attr(e.id)}/">${esc(e.acronym || e.name)}</a>`).join("");
+  const list = (label, ids) => (ids.length ? `<div class="pc-list"><h3>${label} <span class="count">${ids.length}</span></h3>${ids.length > 14 ? `<details><summary>Show all ${ids.length}</summary><div class="chips">${chips(ids)}</div></details>` : `<div class="chips">${chips(ids)}</div>`}</div>` : "");
+  const stat = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
+  const cards = ps
+    .map(
+      (p) => `<article class="person-card" id="${attr(p.slug)}">
+    <header>${avatar(p, 56)}<div>
+      <h2>${esc(personName(p))}${orcidLink(p)}</h2>
+      <p class="small muted">${p.github ? `<a href="https://github.com/${attr(p.github)}" rel="noopener">@${esc(p.github)}</a>` : ""}${p.orcid ? `${p.github ? " · " : ""}<a href="https://orcid.org/${attr(p.orcid)}" rel="noopener">${esc(p.orcid)}</a>` : ""}${p.first ? `${p.github || p.orcid ? " · " : ""}Contributing since ${esc(fmtDate(p.first))}` : ""}</p>
+    </div></header>
+    <div class="pc-stats">${stat(p.added.length, `resource${p.added.length === 1 ? "" : "s"} added`)}${stat(p.updated.length, `update${p.updated.length === 1 ? "" : "s"}`)}${stat(p.categories.length, `categor${p.categories.length === 1 ? "y" : "ies"}`)}${stat(p.avgScore ?? "—", `<span title="Average NeuroSchema score of the resources they added">avg. score added</span>`)}</div>
+    ${p.categories.length ? `<p class="small pc-cats">${p.categories.map((c) => `<a href="/category/${attr(c)}/">${esc(catById[c].name)}</a>`).join(" · ")}</p>` : ""}
+    ${list("Added", p.added)}${list("Updated", p.updated)}
+  </article>`,
+    )
+    .join("");
+  const body = `
+<section class="page-head wrap">
+  ${crumbsHtml(trail)}
+  <h1>Contributors</h1>
+  <p class="lede">The people who added and keep improving the resources in NeuroSchema. Every addition and correction is credited to whoever made it.</p>
+</section>
+
+<section class="wrap section">
+  <div class="eval-summary eco-stats">
+    <div class="es"><span>Contributors</span><b>${ps.length}</b><small>people</small><p>Credited on at least one catalog entry.</p></div>
+    <div class="es"><span>Resources credited</span><b>${credited}</b><small>of ${catalog.length}</small><p>Entries that name who added them.</p></div>
+    <div class="es"><span>Additions</span><b>${adds}</b><small>resources added</small><p>New entries, from the form, a GitHub issue or a pull request.</p></div>
+    <div class="es"><span>Updates</span><b>${updates}</b><small>corrections</small><p>Improvements to existing entries: links, metadata, projects that use them.</p></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  ${ps.length ? `<div class="people-grid">${cards}</div>` : `<p class="muted">No credited contributions yet. Be the first: <a href="/submit/">submit a resource</a>.</p>`}
+</section>
+
+<section class="wrap section">
+  <h2>How to get credited</h2>
+  <div class="credit-ways">
+    <div class="panel"><h3>Submission form</h3><p class="small">Fill in the form on <a href="/submit/">Submit</a>; it opens a pre-filled GitHub issue, and you're credited as its author. Add your ORCID iD and any co-contributors in the form.</p></div>
+    <div class="panel"><h3>GitHub issue</h3><p class="small">Open the ${issueUrl ? `<a href="${attr(issueUrl)}" rel="noopener">issue form</a>` : "issue form"}. When the bot turns it into a pull request, the issue author, and anyone listed under "Other contributors", is credited.</p></div>
+    <div class="panel"><h3>Pull request</h3><p class="small">Edit <code>data/catalog.json</code> directly. The PR's checks show the credit, and it is added to the entries you changed when the PR is merged. Add <code>"contributors": [{ "github": "you", "orcid": "…" }]</code> yourself to include your ORCID iD.</p></div>
+  </div>
+  <p class="small muted">Credits are part of each entry (<code>contributors</code> in <a href="/catalog.schema.json">catalog.schema.json</a>) and are published in <a href="/contributors.json"><code>/contributors.json</code></a> and in each resource's JSON-LD. Contributors to the site's code are listed on the <a href="/contact/#contributors">contact page</a>.</p>
+</section>`;
+  const description = `${ps.length} people credited for adding and updating ${credited} neuroscience ontologies, schemas and standards in NeuroSchema, with what each contributed.`;
+  return page({
+    title: "Contributors",
+    pathname: "/contributors/",
+    body,
+    description,
+    graph: [webPage("CollectionPage", "/contributors/", "NeuroSchema contributors", description, { mainEntity: { "@type": "ItemList", itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: personLd(p) })) } }), breadcrumbs(trail)],
+  });
+}
+
 function aboutPage() {
   const trail = [["Home", "/"], ["About", "/about/"]];
   const body = `
@@ -1374,11 +1543,15 @@ function aboutPage() {
 </section>
 <section class="wrap section prose">
   <h2>What this is</h2>
-  <p>Neuroscience data is described with dozens of ontologies, controlled vocabularies, metadata schemas and data standards, maintained by different communities and registries. NeuroSchema brings them into one catalog, organised by domain, so you can see what exists, which version is current, how FAIR and well maintained it is, and who already uses it.</p>
+  <p>Neuroscience data is described with dozens of ontologies, controlled vocabularies, metadata schemas and data standards, maintained by different communities and registries. NeuroSchema brings them into one catalog, organized by domain, so you can see what exists, which version is current, how FAIR and well maintained it is, and who already uses it.</p>
   <p>Each resource stays with its maintainers. This catalog links to the canonical homepage, repository, download PURL and ontology browsers; it does not copy or re-license their files.</p>
-
+${config.parent ? `
+  <h2 id="brainkb">Part of ${esc(config.parent.name)}</h2>
+  <a class="about-parent" href="${attr(config.parent.url)}" rel="noopener"><img src="${attr(config.parent.logo)}" alt="${attr(config.parent.name)}: Connecting knowledge. Enabling discovery." width="${config.parent.logoWidth || 320}" height="${config.parent.logoHeight || 80}" loading="lazy"></a>
+  <p>NeuroSchema is part of <a href="${attr(config.parent.url)}" rel="noopener">${esc(config.parent.name)}</a>, a platform that connects neuroscience knowledge in knowledge graphs, so that data, publications and the people behind them can be found and linked together. NeuroSchema is the catalog of the vocabularies and standards that make that linking possible: the shared terms and formats that let datasets and facts from different sources be described the same way.</p>
+` : ""}
   <h2 id="contribute">Contributing</h2>
-  <p>Everything is tracked in Git. Use the <a href="/submit/">submission form</a>, which opens a pre-filled GitHub issue that a bot converts into a pull request, or edit <code>data/catalog.json</code> and open a pull request yourself on ${config.repository ? `<a href="${attr(config.repository)}" rel="noopener">GitHub</a>` : "GitHub"}. Every pull request is validated, link-checked, de-duplicated and FAIR-evaluated in CI before a maintainer reviews and merges it.</p>
+  <p>Everything is tracked in Git. Use the <a href="/submit/">submission form</a>, which opens a pre-filled GitHub issue that a bot converts into a pull request, or edit <code>data/catalog.json</code> and open a pull request yourself on ${config.repository ? `<a href="${attr(config.repository)}" rel="noopener">GitHub</a>` : "GitHub"}. Every pull request is validated, link-checked and de-duplicated in CI before a maintainer reviews and merges it. New resources are listed right away and scored at the next evaluation run.</p>
 
   <h2>Use the data</h2>
   <ul>
@@ -1404,8 +1577,6 @@ function privacyPage() {
     <nav data-doc-toc>
       <a href="#summary">In short</a>
       <a href="#chat">Search and chat</a>
-      <a href="#account">Accounts and sign-in</a>
-      <a href="#limits">Rate limits and abuse</a>
       <a href="#submissions">Submissions</a>
       <a href="#analytics">Analytics and cookies</a>
       <a href="#browser">Stored in your browser</a>
@@ -1418,85 +1589,65 @@ function privacyPage() {
     <header class="doc-hero">
       <p class="doc-eyebrow"><span></span>Privacy</p>
       <h1>Your data, <em>plainly.</em></h1>
-      <p>What ${esc(brand)} stores, why, and what you can do about it. Reading the catalog needs no account and stores nothing about you.</p>
-      <p class="doc-updated">Last updated 31 October 2026</p>
+      <p>What ${esc(brand)} stores, why, and what you can do about it. There are no accounts, and ${esc(brand)} has no server of its own that could store anything about you.</p>
+      <p class="doc-updated">Last updated 21 December 2026</p>
     </header>
     <section class="doc-sec" id="summary">
       <h2>In short</h2>
       <div class="doc-cards">
-        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Browsing is anonymous</b><p>The catalog, search, the API and the documentation work without an account and store nothing about you.</p></div>
-        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></span><b>Accounts use GitHub</b><p>Signing in stores your public GitHub profile and email, to show your account, credit submissions and raise your rate limit.</p></div>
-        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg></span><b>Logs without identity</b><p>Searches and chat answers are logged without who asked, to improve search. Signed in, turn it off in <a href='/account/#settings'>Settings</a>.</p></div>
-        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Never sold, never sent out</b><p>We never sell data, and chat questions are answered by a model on our own server, not an outside AI service.</p></div>
+        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><b>No accounts</b><p>The catalog, search, the chat and the data files work without signing in. The site is static files on GitHub Pages.</p></div>
+        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Chat runs on your device</b><p>Your questions are answered in your browser and never sent to us; to an AI provider only if you add your own key.</p></div>
+        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg></span><b>Nothing logged</b><p>We keep no log of searches or chats. Chat history stays in your browser until you clear it.</p></div>
+        <div class="doc-card"><span class="doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Never sold</b><p>We never sell data. Analytics load only if you accept them.</p></div>
       </div>
     </section>
     <section class="doc-sec" id="chat">
       <h2>Search and the recommendation chat</h2>
-  <p>When you ask the assistant on <a href="/recommend/ask/">Find a resource</a>, your question is turned into a search of the catalog and a small language model running on our server writes the answer. Nothing is sent to an outside AI provider.</p>
-  <h3>The anonymous chat and search log</h3>
-  <p>To improve search and recommendations (for example to see which questions and searches return poor or no results, and to evaluate and train better ranking and models), we keep a log. For each <b>chat answer</b> it holds:</p>
+  <p>Search, the guided questions and the assistant on <a href="/recommend/ask/">Find a resource</a> run in your browser, on the catalog's published data. Your questions are never sent to ${esc(brand)}, and nothing you type is logged. The assistant has three modes, and you choose one:</p>
   <ul>
-    <li>the question you typed, what the assistant understood (filters), the resources it showed and the answer it wrote, and which model wrote it;</li>
-    <li>your feedback, if you give it: 👍 or 👎 and any comment;</li>
-    <li>a random id for your browser session, so turns of one conversation stay together; and the time.</li>
+    <li><b>Standard</b> (the default): fixed rules read your question and answer from the catalog. No AI model is used and nothing leaves your browser.</li>
+    <li><b>Local AI</b>: an open AI model runs on your device. Nothing you type leaves your browser.</li>
+    <li><b>Your own token</b>: a provider you choose interprets your question (below).</li>
   </ul>
-  <p>For each <b>search</b> (the guided questions on Find a resource, the search bar, and the catalog's filters) it holds the words and filters used, how many results there were, the top results, which result you opened, the session id and the time. Searches are logged once you stop typing, not every keystroke.</p>
-  <p>For each <b>MCP tool call</b> (an AI assistant using the catalog through <a href="/mcp-docs/">MCP</a>) it holds the tool used, its search words or the resource it looked up, the filters, how many results there were, the top results and the time. Your access token, account and IP address are not stored with it, and calls are not logged if you turned <i>Help improve recommendations</i> off.</p>
-  <p>The log does <b>not</b> contain your name, account, email, IP address or browser details, and it is not linked to your saved chats. Because it can't be traced back to you, we can't find or delete your entries later, so <b>please don't type personal or confidential information</b> into the chat.</p>
-  <h3>When chats are logged</h3>
-  <ul>
-    <li><b>Signed out:</b> chat answers and searches are logged as above. Your chats are also kept in your browser for the current session only (session storage), so you can go back to them until you close the browser.</li>
-    <li><b>Signed in:</b> logging is <b>on by default</b>. Turn it off at any time with <i>Help improve recommendations</i> in your account's <a href="/account/#settings">Settings</a>; after that, your chats and searches are no longer logged. If you rate or comment on an answer while logging is off, that one question and answer are logged (still without your identity) together with your feedback.</li>
-  </ul>
-  <h3>Saved chats (signed in)</h3>
-  <p>Signed in, your chats are saved to your account so you can return to them. Only you can see them. Rename or delete them in the chat's sidebar; deleting removes the chat and its messages from your account.</p>
-    </section>
-    <section class="doc-sec" id="account">
-      <h2>Accounts and sign-in</h2>
-  <p>Signing in uses GitHub. We store your GitHub user id, login, name, avatar and profile link, and your verified email address (used to identify administrators and to contact you about your submissions). We set a session cookie (<code>HttpOnly</code>, valid for a limited time) to keep you signed in. You can sign out at any time.</p>
-  <p><b>Personal access tokens</b> you create are stored only as a one-way hash, with their name, access, expiry and when they were last used. You can revoke them on your account page.</p>
-  <p><b>Activity log:</b> for security and accountability we record sign-ins and sign-outs, token changes, submissions, reviews and administrative changes, with the time, your account, the IP address and the browser's user agent. You can see your own activity on your account page; administrators can see the full log.</p>
-    </section>
-    <section class="doc-sec" id="limits">
-      <h2>Rate limits and abuse protection</h2>
-  <p>To share the service fairly and protect it from abuse, we count requests per minute: <b>per account</b> when you are signed in (your session and all your tokens together), and <b>per IP address</b> when you are not. Every request also counts toward a ceiling per IP address.</p>
-  <ul>
-    <li>Counts are stored per minute and kept for 7 days, so all our servers enforce the same limits and abuse can be investigated. You can see your own usage on your account page.</li>
-    <li>IP addresses are <b>not stored as such</b>: we keep a one-way, keyed hash of them, enough to count and block but not to recover the address.</li>
-    <li>Sending far more than the limit blocks the account or address automatically for a short time; administrators can also block and unblock. Blocks are recorded in the activity log.</li>
-  </ul>
+  <p>In every mode, facts such as scores, grades and counts come from the catalog's data, never from the AI model.</p>
+  <h3>Local AI</h3>
+  <p>If you choose <i>Local AI</i>, your browser downloads the open model you pick (roughly 0.5–2 GB) from Hugging Face, the code that runs it on your GPU from GitHub, and the WebLLM library from the jsDelivr CDN. The download starts only after you confirm it. Like any download, those hosts see your IP address and the files requested, under their own privacy policies; they never see your questions. The model is cached by your browser; you can delete it from the assistant's settings or by clearing the site's data.</p>
+  <h3>Using your own token</h3>
+  <p>If you choose <i>Your own token</i>, you connect a provider (OpenAI, Anthropic, Mistral, OpenRouter or any OpenAI-compatible server) with your own API key. Your question, a short summary of the recent conversation, and the catalog's names, categories and contributors are then sent <b>directly from your browser to that provider</b>, under its terms and privacy policy. The provider may charge you for this. Nothing passes through ${esc(brand)}. Your key is kept only for the current tab: it is never saved permanently, put in a web address, sent to us or logged. Closing the tab or choosing <i>Forget token</i> removes it.</p>
+  <h3>Chat history</h3>
+  <p>Your conversations are kept in your browser's local storage so you can return to them. They never leave your device. Delete them in the chat's sidebar or by clearing the site's data.</p>
     </section>
     <section class="doc-sec" id="submissions">
       <h2>Submissions</h2>
-  <p>When you submit or correct a resource, the entry is recorded with your account so you are credited, and you finish it as a GitHub issue and pull request, which are public and subject to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. Reviewers' decisions and notes are shown to you on your account page.</p>
+  <p>You submit or correct a resource as a GitHub issue or pull request, which are public and subject to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. You are credited on the resource's page and on <a href="/contributors/">Contributors</a> with your GitHub login, and with your name and ORCID iD if you give them.</p>
     </section>
     <section class="doc-sec" id="analytics">
       <h2>Analytics and cookies</h2>
-  ${GTM ? `<p>With your consent we use <b>Google Analytics</b>, loaded through <b>Google Tag Manager</b> (container <code>${GTM}</code>), to count visits and see which pages are useful. Until you click <i>Accept</i>, no Google script is loaded and no analytics cookies are set. Advertising storage and personalisation remain disabled even if you accept (Google Consent Mode v2).</p>
+  ${GTM ? `<p>With your consent we use <b>Google Analytics</b>, loaded through <b>Google Tag Manager</b> (container <code>${GTM}</code>), to count visits and see which pages are useful. Until you click <i>Accept</i>, no Google script is loaded and no analytics cookies are set. Advertising storage and personalization remain disabled even if you accept (Google Consent Mode v2).</p>
   <p>Your choice is stored in your browser's local storage (<code>cookie-consent</code>). You can change it at any time with <a href="#" data-consent-open>Cookie settings</a>; withdrawing consent removes the Google Analytics cookies.</p>
   <p>Visitors with JavaScript disabled cannot be asked for consent; for them Google Tag Manager's no-script fallback may load.</p>` : "<p>This site does not use analytics or tracking cookies.</p>"}
     </section>
     <section class="doc-sec" id="browser">
       <h2>Stored in your browser</h2>
   <ul>
-    <li><b>Server:</b> per-minute request counts per account or hashed IP address (7 days), see <a href="#limits">Rate limits</a>.</li>
-    <li><b>Local storage:</b> your theme (light or dark), cookie choice, and a few display preferences of the developer docs.</li>
-    <li><b>Session storage</b> (cleared when you close the browser): signed-out chats and the chat session id, a token you paste on the API docs page, and a newly created token so the setup instructions can show it.</li>
-    <li><b>Cookies:</b> the sign-in session cookie, and a short-lived cookie during GitHub sign-in to protect against forged requests.</li>
+    <li><b>Local storage:</b> your theme (light or dark), cookie choice, your chat history, your assistant mode and chosen models (never your key).</li>
+    <li><b>Session storage</b> (cleared when you close the tab): your AI provider key, if you use your own token.</li>
+    <li><b>Browser cache:</b> the Local AI model files, if you chose Local AI.</li>
+    <li><b>Cookies:</b> none of our own; analytics cookies only if you accept them (see above).</li>
   </ul>
     </section>
     <section class="doc-sec" id="hosting">
       <h2>Hosting</h2>
-  <p>The site runs on our own server. Its web server and hosting provider may log technical request data (such as IP addresses) for security and operations; these logs are kept briefly and not used for anything else.</p>
+  <p>The site is served by <a href="https://pages.github.com/" rel="noopener">GitHub Pages</a>. GitHub may log technical request data, such as IP addresses, for security and operations, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. ${esc(brand)} has no access to those logs.</p>
     </section>
     <section class="doc-sec" id="contact">
       <h2>Questions and requests</h2>
-  <p>To ask what we hold about your account, to have it deleted, or about anything on this page, <a href="/contact/">contact us</a>. Deleting your account removes your profile, tokens and saved chats; the anonymous chat log and public GitHub contributions are not linked to your account and stay as they are.</p>
+  <p>For anything on this page, <a href="/contact/">contact us</a>. Public GitHub contributions (issues, pull requests and the credits they create) can be corrected or removed on request.</p>
   
     </section>
   </article>
 </div>`;
-  return page({ title: "Privacy", pathname: "/privacy/", body, description: `How ${brand} handles accounts, chats, analytics, cookies and your data.`, graph: [webPage("WebPage", "/privacy/", "Privacy", "Privacy and cookies"), breadcrumbs(trail)] });
+  return page({ title: "Privacy", pathname: "/privacy/", body, description: `How ${brand} handles chats, submissions, analytics, cookies and your data.`, graph: [webPage("WebPage", "/privacy/", "Privacy", "Privacy and cookies"), breadcrumbs(trail)] });
 }
 
 function notFound() {
@@ -1584,125 +1735,6 @@ ${paths.map((p) => `  <url><loc>${esc(abs(p))}</loc><lastmod>${lastmod}</lastmod
 }
 
 
-// ---------- accounts: sign-in, account, API docs ----------
-// These pages are filled in by /assets/account.js and /assets/apidocs.js from the API (same origin).
-
-function accountPage() {
-  const trail = [["Home", "/"], ["Account", "/account/"]];
-  const brand = config.brand || config.name || "Catalog";
-  const brandSlug = brand.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-  const I = {
-    key: ic('<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l3 3M14 9l2 2"/>'),
-    box: ic('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>'),
-    gauge: ic('<path d="M4 15a8 8 0 1 1 16 0"/><path d="m12 15 4-5"/>'),
-    code: ic('<path d="m8 6-6 6 6 6m8-12 6 6-6 6"/>'),
-    mcp: ic('<path d="M8 3h8v6H8zM2 15h8v6H2zm12 0h8v6h-8zM12 9v3M6 15v-3h12v3"/>'),
-    shield: ic('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>'),
-  };
-  const body = `
-<section class="wrap acc" data-account-page>
-  ${crumbsHtml(trail)}
-  <div class="acc-title"><div><h1>Your account</h1><p class="lede" data-account-intro>Manage your access, connect your tools and follow your contributions.</p></div></div>
-  <div data-account-body hidden>
-  <div class="acc-profile" data-profile></div>
-
-  <div class="acc-tabs" role="tablist" aria-label="Account sections">
-    <button role="tab" id="tab-overview" aria-controls="overview" data-tab="overview">Overview</button>
-    <button role="tab" id="tab-tokens" aria-controls="tokens" data-tab="tokens">Access tokens <span class="acc-count" data-token-count>0</span></button>
-    <button role="tab" id="tab-connections" aria-controls="connections" data-tab="connections">Connections</button>
-    <button role="tab" id="tab-activity" aria-controls="activity" data-tab="activity">Activity</button>
-    <button role="tab" id="tab-settings" aria-controls="settings" data-tab="settings">Settings</button>
-  </div>
-
-  <section class="acc-panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
-    <div class="acc-stats">
-      <div class="acc-stat"><span class="acc-eyebrow">Active tokens</span><span class="acc-stat-icon">${I.key}</span><strong data-stat-tokens>—</strong><p>For the API and MCP</p></div>
-      <div class="acc-stat"><span class="acc-eyebrow">Your submissions</span><span class="acc-stat-icon">${I.box}</span><strong data-stat-subs>—</strong><p data-stat-subs-note>Your contributions to the catalog</p></div>
-      <div class="acc-stat"><span class="acc-eyebrow">Rate limit</span><span class="acc-stat-icon">${I.gauge}</span><strong><span data-my-limit>—</span> <small>req / min</small></strong><p>Shared by your session and tokens. Signed out: <span data-anon-limit>—</span>.</p></div>
-    </div>
-    <div class="acc-grid">
-      <article class="acc-card" id="submissions"><div class="acc-card-head"><h2>Your submissions</h2><a class="acc-link" href="/submit/">Submit a resource →</a></div><div data-submissions></div></article>
-      <article class="acc-card"><div class="acc-card-head"><h2>Connect your workflow</h2></div><div class="acc-setup"><p>Bring ${esc(brand)} into the tools you already use.</p>
-        <button type="button" class="acc-setup-item" data-open-connection="api"><span class="acc-symbol">${I.code}</span><span><b>Build with the API</b><small>Query the catalog from your code</small></span><span class="acc-arrow">→</span></button>
-        <button type="button" class="acc-setup-item" data-open-connection="mcp"><span class="acc-symbol">${I.mcp}</span><span><b>Connect an AI client</b><small>Explore resources through MCP</small></span><span class="acc-arrow">→</span></button>
-        <a class="acc-setup-item" href="/llms-full.txt" target="_blank" rel="noopener"><span class="acc-symbol">${ic('<path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h5"/>')}</span><span><b>Docs for your AI assistant</b><small>Copy the API reference as Markdown</small></span><span class="acc-arrow">→</span></a>
-      </div></article>
-    </div>
-    <article class="acc-card acc-recent"><div class="acc-card-head"><h2>Recent activity</h2><button type="button" class="acc-link" data-go-tab="activity">View all activity →</button></div><div data-recent></div></article>
-    <p class="acc-foot">${I.shield} Your access tokens act on your behalf. Keep them private and revoke any you no longer use.</p>
-  </section>
-
-  <section class="acc-panel" id="tokens" role="tabpanel" aria-labelledby="tab-tokens" hidden>
-    <div class="acc-intro"><div><h2>Personal access tokens</h2><p>For your scripts, applications and AI clients. Send one as <code>Authorization: Bearer …</code>.</p></div><button type="button" class="btn" data-create-token>＋ Create token</button></div>
-    <div class="acc-card acc-tablewrap"><table class="acc-table"><thead><tr><th>Name</th><th>Token</th><th>Access</th><th>Last used</th><th>Expires</th><th></th></tr></thead><tbody data-tokens></tbody></table></div>
-    <p class="acc-note">A token is shown only once, when you create it. Use a separate token for each application, so you can revoke one without affecting the others.</p>
-  </section>
-
-  <section class="acc-panel" id="connections" role="tabpanel" aria-labelledby="tab-connections" hidden>
-    <div class="acc-intro"><div><h2>One catalog. Two ways to connect.</h2><p>Call the REST API from your code, or connect ${esc(brand)} to an AI client.</p></div><button type="button" class="btn-ghost" data-go-tab="tokens">Manage tokens →</button></div>
-    <div class="acc-switch" role="group" aria-label="Connection type"><button type="button" data-conn="api">REST API</button><button type="button" data-conn="mcp">MCP</button></div>
-    <article class="acc-card acc-connection">
-      <span class="acc-eyebrow" data-conn-eyebrow></span>
-      <h2 data-conn-title></h2>
-      <p data-conn-desc></p>
-      <label class="acc-client" data-client-wrap hidden>Client <select data-client>
-        <option value="claude-code">Claude Code</option><option value="claude-desktop">Claude Desktop</option><option value="cursor">Cursor</option><option value="vscode">VS Code</option><option value="codex">Codex</option><option value="json">Other clients (JSON)</option>
-      </select></label>
-      <div class="acc-code"><div class="acc-code-head"><span data-code-label></span><button type="button" data-copy-code>Copy</button></div><pre data-conn-code></pre></div>
-      <p class="acc-note" data-conn-note></p>
-    </article>
-  </section>
-
-  <section class="acc-panel" id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
-    <div class="acc-intro"><div><h2>Settings</h2><p>How your data is used. Changes are saved straight away.</p></div></div>
-    <article class="acc-card acc-pad">
-      <h3>Privacy &amp; data</h3>
-      <label class="acc-setting"><input type="checkbox" data-improve><span><b>Help improve recommendations</b><small>Log my chat questions and answers and my searches, <b>without my identity</b>, so search and recommendations can be improved. When off, nothing is logged and your chats are only saved to your account. <a href="/privacy/#chat">How this works</a></small></span></label>
-      <p class="small muted" data-improve-status></p>
-    </article>
-  </section>
-
-  <section class="acc-panel" id="activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
-    <div class="acc-intro"><div><h2>Account activity</h2><p>Sign-ins, token changes and contributions, newest first.</p></div></div>
-    <div class="acc-filters"><input type="search" data-activity-search aria-label="Search activity" placeholder="Search activity…"><select data-activity-filter aria-label="Filter by event type"><option value="">All events</option><option value="auth.">Sign-ins &amp; sign-outs</option><option value="token.">Token changes</option><option value="submission.">Submissions</option></select></div>
-    <article class="acc-card" data-activity></article>
-    <p><button type="button" class="btn-ghost btn-sm" data-activity-more hidden>Older activity</button></p>
-  </section>
-
-  </div>
-</section>
-
-<dialog class="acc-dialog" data-create-dialog aria-labelledby="create-title">
-  <form method="dialog" data-token-form>
-    <h2 id="create-title">Create an access token</h2>
-    <p>Give it a name you'll recognise and choose what it can access.</p>
-    <label class="acc-field">Token name<input name="name" required maxlength="80" placeholder="e.g. Claude Code on my laptop" autocomplete="off"></label>
-    <fieldset class="acc-field"><legend>Access</legend><div class="acc-checks">
-      <label><input type="checkbox" name="scope" value="api" checked> REST API</label>
-      <label><input type="checkbox" name="scope" value="mcp" checked> MCP</label></div></fieldset>
-    <label class="acc-field">Expires<select name="expires"><option value="30">in 30 days</option><option value="90" selected>in 90 days</option><option value="365">in 1 year</option><option value="">never</option></select></label>
-    <p class="acc-error" data-token-error hidden></p>
-    <div class="acc-actions"><button type="button" class="btn-ghost" data-close>Cancel</button><button type="submit" class="btn" value="create">Create token</button></div>
-  </form>
-</dialog>
-<dialog class="acc-dialog" data-secret-dialog aria-labelledby="secret-title">
-  <h2 id="secret-title">Copy your new token</h2>
-  <p>This is the only time it is shown. Store it somewhere safe, such as an environment variable or your client's settings.</p>
-  <div class="acc-code"><div class="acc-code-head"><span>Token</span><button type="button" data-copy-secret>Copy</button></div><pre data-token-value></pre></div>
-  <p class="small muted" data-secret-next></p>
-  <div class="acc-actions"><button type="button" class="btn-ghost" data-open-connection="mcp">Set up a client</button><button type="button" class="btn" data-close>Done</button></div>
-</dialog>
-<dialog class="acc-dialog" data-revoke-dialog aria-labelledby="revoke-title">
-  <h2 id="revoke-title">Revoke this token?</h2>
-  <p data-revoke-text>Anything using it stops working immediately.</p>
-  <div class="acc-actions"><button type="button" class="btn-ghost" data-close>Cancel</button><button type="button" class="btn acc-danger" data-confirm-revoke>Revoke token</button></div>
-</dialog>
-<div class="acc-toast" role="status" aria-live="polite" data-toast></div>
-<template data-brand-slug>${esc(brandSlug)}</template>`;
-  return page({ title: "Account", pathname: "/account/", body, noindex: true, description: "Your account: tokens, connections, submissions and activity.", scripts: ["/assets/account.js"] });
-}
-
 // Recommend: a landing page that sends people to the guided questions or the chat (two pages, one engine).
 function recommendData() {
   const live = catalog.filter((e) => e.status !== "legacy");
@@ -1713,7 +1745,7 @@ function recommendData() {
   const areas = categories.map((c) => [c.id, c.name]);
   return { kinds, formats: count((e) => e.formats || []).slice(0, 14), areas, topic, examples: [
     `An actively maintained ontology for ${topic}`,
-    "A schema to describe research datasets, with an open licence",
+    "A schema to describe research datasets, with an open license",
     `Which ontology is most widely used in ${areas[0]?.[1] || "my field"}?`,
   ] };
 }
@@ -1742,7 +1774,7 @@ function recommendPage() {
     <span class="rec-path-icon">${REC_ICON.guide}</span>
     <span class="rec-path-tag">Guided · no typing needed</span>
     <h2>Answer a few questions</h2>
-    <p>Pick the area you work in, the type of resource, the format you need and your must-haves, such as an open licence or active maintenance. Results update as you choose.</p>
+    <p>Pick the area you work in, the type of resource, the format you need and your must-haves, such as an open license or active maintenance. Results update as you choose.</p>
     <ul><li>Best when you know your requirements</li><li>Every filter is visible and easy to change</li><li>Instant results</li></ul>
     <span class="rec-path-cta">Start with questions →</span>
   </a>
@@ -1783,16 +1815,17 @@ function recommendGuidedPage() {
   <aside class="rec-guide" aria-label="Questions">
     <form data-guide>
       <label class="rec-field"><span class="rec-q"><span class="rec-step">1</span> What's it about? <span class="muted">(optional)</span></span><input type="search" name="q" placeholder="e.g. ${attr([...new Set([topic, "cell types", "datasets", "units"])].slice(0, 3).join(", "))}" autocomplete="off"></label>
-      <label class="rec-field"><span class="rec-q"><span class="rec-step">2</span> Your area</span><select name="category"><option value="">Any area</option>${areas.map(([id, name]) => `<option value="${attr(id)}">${esc(name)}</option>`).join("")}</select></label>
-      <fieldset class="rec-field"><legend><span class="rec-step">3</span> Type of resource</legend><div class="rec-chips">${chip("kind", "", "Any", null, true)}${kinds.map(([k, n]) => chip("kind", k, KIND_LABEL[k] || k, n)).join("")}</div></fieldset>
-      <label class="rec-field"><span class="rec-q"><span class="rec-step">4</span> Format you need</span><select name="format"><option value="">Any format</option>${formats.map(([f, n]) => `<option value="${attr(f)}">${esc(f)} (${n})</option>`).join("")}</select></label>
-      <fieldset class="rec-field"><legend><span class="rec-step">5</span> Must have</legend>
+      ${eco ? `<label class="rec-field"><span class="rec-q"><span class="rec-step">2</span> Works with <span class="muted">(optional)</span></span><input type="search" name="connects" list="rec-connects" placeholder="e.g. BIDS, NWB, Uberon" autocomplete="off"><small class="muted">Only resources linked to it in the <a href="/ecosystem/">ecosystem graph</a></small><datalist id="rec-connects">${[...eco.nodes].sort((a, b) => a.label.localeCompare(b.label)).map((n) => `<option value="${attr(n.label)}">${esc(n.name)}</option>`).join("")}</datalist></label>` : ""}
+      <label class="rec-field"><span class="rec-q"><span class="rec-step">3</span> Your area</span><select name="category"><option value="">Any area</option>${areas.map(([id, name]) => `<option value="${attr(id)}">${esc(name)}</option>`).join("")}</select></label>
+      <fieldset class="rec-field"><legend><span class="rec-step">4</span> Type of resource</legend><div class="rec-chips">${chip("kind", "", "Any", null, true)}${kinds.map(([k, n]) => chip("kind", k, KIND_LABEL[k] || k, n)).join("")}</div></fieldset>
+      <label class="rec-field"><span class="rec-q"><span class="rec-step">5</span> Format you need</span><select name="format"><option value="">Any format</option>${formats.map(([f, n]) => `<option value="${attr(f)}">${esc(f)} (${n})</option>`).join("")}</select></label>
+      <fieldset class="rec-field"><legend><span class="rec-step">6</span> Must have</legend>
         <label class="rec-check"><input type="checkbox" name="maintained"><span><b>Actively maintained</b><small>Updated in the last two years</small></span></label>
-        <label class="rec-check"><input type="checkbox" name="open_license"><span><b>Open licence</b><small>CC0, CC BY, MIT, Apache, BSD…</small></span></label>
+        <label class="rec-check"><input type="checkbox" name="open_license"><span><b>Open license</b><small>CC0, CC BY, MIT, Apache, BSD…</small></span></label>
         <label class="rec-check"><input type="checkbox" name="used"><span><b>Used by other projects</b><small>At least one known adopter</small></span></label>
       </fieldset>
-      <fieldset class="rec-field"><legend><span class="rec-step">6</span> Minimum grade</legend><div class="rec-chips">${chip("min_grade", "", "Any", null, true)}${["A", "B", "C"].map((g) => chip("min_grade", g, `${g}${g === "A" ? "" : " or better"}`)).join("")}</div></fieldset>
-      <label class="rec-field"><span class="rec-q"><span class="rec-step">7</span> Order by</span><select name="sort"><option value="">Most relevant first</option><option value="score">Highest grade (among relevant)</option></select></label>
+      <fieldset class="rec-field"><legend><span class="rec-step">7</span> Minimum grade</legend><div class="rec-chips">${chip("min_grade", "", "Any", null, true)}${["A", "B", "C"].map((g) => chip("min_grade", g, `${g}${g === "A" ? "" : " or better"}`)).join("")}</div></fieldset>
+      <label class="rec-field"><span class="rec-q"><span class="rec-step">8</span> Order by</span><select name="sort"><option value="">Most relevant first</option><option value="score">Highest grade (among relevant)</option></select></label>
       <button type="reset" class="btn-ghost btn-sm">Start over</button>
     </form>
   </aside>
@@ -1806,7 +1839,7 @@ function recommendAskPage() {
   const { examples, topic } = recommendData();
   const cards = [
     [examples[0], "Maintained resources for a topic"],
-    [examples[1], "Schemas with an open licence"],
+    [examples[1], "Schemas with an open license"],
     [examples[2], "What most projects use"],
     [`Compare the best options for ${topic}`, "Trade-offs between candidates"],
   ];
@@ -1829,7 +1862,7 @@ function recommendAskPage() {
       <div class="cg-empty" data-chat-empty>
         <div class="cg-mark" aria-hidden="true">✦</div>
         <h2>What are you working on?</h2>
-        <p>Describe your data or project and what matters (format, licence, maintenance). I'll suggest resources from ${esc(brand)} and explain why.</p>
+        <p>Describe your data or project and what matters (format, license, maintenance). I'll suggest resources from ${esc(brand)} and explain why.</p>
         <div class="cg-cards">${cards.map(([q, d]) => `<button type="button" class="cg-card" data-suggest="${attr(q)}"><b>${esc(q)}</b><small>${esc(d)}</small></button>`).join("")}</div>
       </div>
       <div class="cg-thread" data-chat-log aria-live="polite"></div>
@@ -1840,162 +1873,211 @@ function recommendAskPage() {
         <textarea id="cg-input" name="q" rows="1" maxlength="600" placeholder="Ask about ontologies, schemas or standards…" required></textarea>
         <button type="submit" class="cg-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       </div>
-      <p class="cg-fine">Answers are written by a small AI model from ${esc(brand)}'s own data; check resource pages before relying on them. <span data-save-note></span></p>
+      <p class="cg-fine">Answers come from ${esc(brand)}'s own data. Choose a mode: Standard (rules, the default), Local AI (a model on your device) or your own token (your question goes from your browser to that provider). Check resource pages before relying on answers. <span data-save-note></span></p>
     </form>
   </section>
 </div>`;
-  return page({ title: "Ask: find a resource", pathname: "/recommend/ask/", body, noindex: false, description: `Describe what you need and get ${brand} recommendations for ontologies, schemas and standards, explained by an AI assistant.`, scripts: ["/assets/chat.js"] });
+  return page({ title: "Ask: find a resource", pathname: "/recommend/ask/", body, noindex: false, description: `Describe what you need and get ${brand} recommendations for ontologies, schemas and standards, with optional on-device AI explanations.`, scripts: ["/assets/chat.js"] });
 }
 
-function adminPage() {
+// ---------- developer docs: the static data files ----------
+// The site is static (GitHub Pages), so "the API" is a set of JSON files rebuilt on every deploy. GitHub Pages
+// serves them with open CORS, so they can be fetched from any origin.
+function dataDocsPage() {
+  const trail = [["Home", "/"], ["Data & API", "/api-docs/"]];
   const brand = config.brand || config.name || "Catalog";
-  const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-  const NAV = [
-    ["overview", "Overview", ic('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>')],
-    ["submissions", "Submissions", ic('<path d="M4 4h16v16H4zM4 14h5l2 3h2l2-3h5M8 8h8"/>')],
-    ["catalog", "Catalog", ic('<path d="M4 4h16v16H4zM8 4v16M11 8h6M11 12h6M11 16h4"/>')],
-    ["evaluations", "Evaluations", ic('<path d="m4 12 5 5L20 6M4 5h7M14 20h6"/>')],
-    ["users", "Users &amp; access", ic('<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"/>')],
-    ["logs", "Logs &amp; feedback", ic('<path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/>')],
-    ["activity", "Activity log", ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>')],
+  const top = [...catalog].sort(byScore)[0] || { id: "example" };
+  const lastRun = runs.length ? runs[runs.length - 1].run.id : null;
+  const site = (config.url || "").replace(/\/$/, "");
+  const dataFiles = [
+    ["/catalog.json", "Every resource with its full record: metadata, latest evaluation, score history, changes and provenance, plus the categories."],
+    ["/catalog.jsonld", "The catalog as DCAT JSON-LD, for data catalogs and linked-data tools."],
+    [`/o/${top.id}/entry.json`, "One resource's full record. Every resource page has one at <code>/o/&lt;id&gt;/entry.json</code>."],
+    ["/search-index.json", "A compact list for search and filtering: name, acronym, category, type, tags, formats, grade and score."],
+    ["/contributors.json", "Everyone credited for adding or updating resources, with GitHub login, name, ORCID iD and what they contributed."],
+    ["/ecosystem.json", "The ecosystem graph: resources by layer and community, and the links between them with their sources."],
+    ["/runs/index.json", "Every archived evaluation run, newest first."],
+    ...(lastRun ? [[`/runs/${lastRun}.json`, "One run's full snapshot (replace the run id)."]] : []),
+    ["/catalog.schema.json", "JSON Schema for a catalog entry (what a submission must look like)."],
   ];
   const body = `
-<div class="adm" data-admin-page>
-  <aside class="adm-side" data-adm-side>
-    <div class="acc-eyebrow">Administration</div>
-    <nav class="adm-nav" aria-label="Administration">${NAV.map(([id, label, icon]) => `<a href="#${id}" data-view-link="${id}">${icon}<span>${label}</span>${id === "submissions" ? '<b class="adm-count" data-queue-badge hidden></b>' : ""}</a>`).join("")}</nav>
-    <div class="adm-side-foot"><a href="/catalog/">↗ Open the public catalog</a><a href="/account/">Your account</a><div class="adm-me" data-admin-me></div><button type="button" class="btn-ghost btn-sm adm-signout" data-adm-signout>Sign out</button></div>
-  </aside>
-  <div class="adm-main">
-    <div class="adm-bar"><button type="button" class="btn-ghost btn-sm adm-menu" data-adm-menu aria-expanded="false">☰ Menu</button><div class="adm-crumb">Administration <span>/</span> <b data-adm-crumb>Overview</b></div><span class="adm-date" data-adm-date></span><button type="button" class="adm-bar-signout" data-adm-signout>Sign out</button></div>
-    <p class="adm-denied" data-adm-denied hidden>This page is for ${esc(brand)} superadmins. <a href="/account/">Back to your account</a></p>
-    <div data-adm-views hidden>
-
-    <section class="adm-view" id="overview">
-      <div class="adm-title"><div><div class="acc-eyebrow adm-accent">Catalog operations</div><h1>Admin dashboard</h1><p>Review contributions, follow evaluations and keep the catalog reliable.</p></div>
-        <div class="adm-actions"><a class="btn-ghost" href="/api/admin/catalog.csv" download>↓ Export catalog</a><a class="btn" href="#evaluations">Evaluation runs</a></div></div>
-      <div class="adm-stats" data-stats></div>
-      <div class="adm-alert" data-alert hidden></div>
-      <div class="adm-grid">
-        <article class="acc-card"><div class="acc-card-head"><div><h2>Submission queue <span class="acc-badge" data-queue-count></span></h2><p class="adm-sub">New resources and corrections waiting for review.</p></div><a class="acc-link" href="#submissions">View all →</a></div><div class="acc-tablewrap"><table class="acc-table"><thead><tr><th>Resource</th><th>Type</th><th>Received</th><th></th></tr></thead><tbody data-queue></tbody></table></div></article>
-        <article class="acc-card"><div class="acc-card-head"><div><h2>Service health</h2><p class="adm-sub">Checked when this page loaded.</p></div><span class="adm-pill" data-health-pill>…</span></div><div class="adm-health" data-health></div></article>
-      </div>
-      <div class="adm-grid adm-below">
-        <article class="acc-card"><div class="acc-card-head"><div><h2>Score changes in the latest run</h2><p class="adm-sub" data-changes-sub></p></div><a class="acc-link" href="#evaluations">All runs →</a></div><div class="acc-tablewrap"><table class="acc-table"><thead><tr><th>Resource</th><th>Grade</th><th>Score</th><th>Change</th></tr></thead><tbody data-changes></tbody></table></div></article>
-        <article class="acc-card"><div class="acc-card-head"><h2>Catalog composition</h2><span class="adm-sub" data-comp-total></span></div><div class="adm-bars" data-composition></div></article>
-      </div>
-    </section>
-
-    <section class="adm-view" id="submissions" hidden>
-      <div class="adm-vtitle"><h2>Submission review</h2><p>Read each proposed resource or correction and record a decision. The contributor sees your decision and notes on their account page; the entry itself is merged through its pull request on GitHub.</p></div>
-      <div class="acc-filters"><input type="search" data-sub-search placeholder="Search by name, id or contributor…" aria-label="Search submissions"><select data-sub-status aria-label="Status"><option value="pending">Pending</option><option value="changes_requested">Changes requested</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All</option></select></div>
-      <div class="acc-card acc-tablewrap"><table class="acc-table"><thead><tr><th>Resource</th><th>Type</th><th>Contributor</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody data-subs></tbody></table><div class="adm-listfoot" data-subs-foot></div></div>
-    </section>
-
-    <section class="adm-view" id="catalog" hidden>
-      <div class="acc-intro"><div class="adm-vtitle"><h2>Resource catalog</h2><p>Search every published resource, check its evaluation and open its page.</p></div><a class="btn-ghost" href="/api/admin/catalog.csv" download>↓ Export CSV</a></div>
-      <div class="acc-filters"><input type="search" data-cat-search placeholder="Search name, acronym, tag or domain…" aria-label="Search catalog"><select data-cat-kind aria-label="Type"><option value="">All types</option><option value="ontology">Ontology</option><option value="schema">Schema</option><option value="vocabulary">Vocabulary</option><option value="atlas">Atlas</option><option value="data-standard">Data standard</option><option value="knowledge-base">Knowledge base</option></select><select data-cat-grade aria-label="Grade"><option value="">All grades</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option value="none">Not evaluated</option></select></div>
-      <div class="acc-card acc-tablewrap"><table class="acc-table"><thead><tr><th>Resource</th><th>Type</th><th>Domain</th><th>Grade</th><th>Score</th><th></th></tr></thead><tbody data-cat></tbody></table><div class="adm-listfoot"><span data-cat-foot></span> <button type="button" class="btn-ghost btn-sm" data-cat-more hidden>Load more</button></div></div>
-    </section>
-
-    <section class="adm-view" id="evaluations" hidden>
-      <div class="adm-vtitle"><h2>Evaluation runs</h2><p>Each run re-checks every resource against its sources and scores it with the rubric. Runs are produced by the evaluator (<code>npm run evaluate</code>, locally or in the scheduled workflow) and loaded into the API with <code>npm run ingest</code>.</p></div>
-      <div class="acc-card acc-tablewrap"><table class="acc-table"><thead><tr><th>Run</th><th>Finished</th><th>Scope</th><th class="num">Resources</th><th>Rubric</th><th>Trigger</th><th></th></tr></thead><tbody data-runs></tbody></table></div>
-      <p class="acc-note">To start a new run, use the evaluator from the repository. Starting runs from this page is on the <a href="/roadmap/">roadmap</a>.</p>
-    </section>
-
-    <section class="adm-view" id="users" hidden>
-      <div class="adm-vtitle"><h2>Users &amp; access</h2><p>Rate limits for everyone, and per-user limits for people or projects that need more. Superadmins are set by email in the server's <code>SUPERADMIN_EMAILS</code> setting.</p></div>
-      <article class="acc-card acc-pad"><h3>Default rate limits</h3>
-        <form class="limits-form" data-limits-form>
-          <label>Anonymous, per IP<input type="number" name="anonymousPerMinute" min="1" required></label>
-          <label>Signed in or token, per user<input type="number" name="authenticatedPerMinute" min="1" required></label>
-          <span class="small muted">requests per minute</span>
-          <button class="btn" type="submit">Save</button>
-        </form>
-        <p class="small muted" data-limit-defaults></p>
-      </article>
-      <article class="acc-card acc-pad">
-        <h3>Usage &amp; blocks</h3>
-        <p class="small muted">Who used the API most in the last hour (signed-out visitors appear as a hash of their IP address). Anyone far over their limit is blocked automatically for a short time; block or unblock here.</p>
-        <form class="limits-form" data-block-form>
-          <label>Block<input name="target" required placeholder="@login, an IP address, or a key"></label>
-          <label>For (minutes)<input type="number" name="minutes" min="1" value="60" required></label>
-          <label>Reason<input name="reason" placeholder="optional"></label>
-          <button class="btn" type="submit">Block</button>
-        </form>
-        <div class="acc-tablewrap"><table class="acc-table"><thead><tr><th>Blocked</th><th>Until</th><th>Reason</th><th></th></tr></thead><tbody data-blocks></tbody></table></div>
-        <div class="acc-tablewrap"><table class="acc-table"><thead><tr><th>Caller (last hour)</th><th class="num">Requests</th><th class="num">Peak / minute</th><th></th></tr></thead><tbody data-usage></tbody></table></div>
-      </article>
-      <div class="acc-filters"><input type="search" data-user-search placeholder="Search users by login, name or email…" aria-label="Search users"></div>
-      <div class="acc-card acc-tablewrap"><table class="acc-table"><thead><tr><th>User</th><th>Email</th><th>Last sign-in</th><th class="num">Tokens</th><th>Rate limit (per minute)</th></tr></thead><tbody data-users></tbody></table></div>
-    </section>
-
-    <section class="adm-view" id="logs" hidden>
-      <div class="adm-vtitle"><h2>Logs &amp; feedback</h2><p>What people ask the assistant and search for, without their identity, and how they rate the answers. Use it to find questions with poor or no results, and export it to evaluate and improve ranking, prompts and models.</p></div>
-      <div class="adm-stats" data-log-stats></div>
-      <div class="adm-grid adm-even">
-        <article class="acc-card"><div class="acc-card-head"><h2>Most common queries</h2></div><ol class="adm-qlist" data-top-queries></ol></article>
-        <article class="acc-card"><div class="acc-card-head"><h2>Queries that found nothing</h2></div><ol class="adm-qlist" data-empty-queries></ol></article>
-      </div>
-      <div class="acc-intro adm-below"><div><h3 class="adm-h3">Chat answers</h3></div><div class="adm-actions"><a class="btn-ghost btn-sm" href="/api/admin/logs/export/chats.csv" download>↓ CSV</a><a class="btn-ghost btn-sm" href="/api/admin/logs/export/chats.jsonl" download>↓ JSONL</a></div></div>
-      <div class="acc-filters"><input type="search" data-chatlog-q placeholder="Search questions…" aria-label="Search questions"><select data-chatlog-rating aria-label="Feedback"><option value="">All answers</option><option value="rated">With any feedback</option><option value="bad">👎 Bad</option><option value="good">👍 Good</option><option value="comment">With a comment</option></select></div>
-      <div class="acc-card acc-tablewrap"><table class="acc-table adm-logtable"><thead><tr><th>When</th><th>Question</th><th>Answer</th><th>Shown</th><th>Feedback</th></tr></thead><tbody data-chatlog></tbody></table></div>
-      <p><button type="button" class="btn-ghost btn-sm" data-chatlog-more hidden>Older</button></p>
-      <div class="acc-intro adm-below"><div><h3 class="adm-h3">Searches</h3></div><div class="adm-actions"><a class="btn-ghost btn-sm" href="/api/admin/logs/export/searches.csv" download>↓ CSV</a><a class="btn-ghost btn-sm" href="/api/admin/logs/export/searches.jsonl" download>↓ JSONL</a></div></div>
-      <div class="acc-filters"><input type="search" data-searchlog-q placeholder="Search queries…" aria-label="Search queries"><select data-searchlog-source aria-label="Source"><option value="">All sources</option><option value="guided">Guided</option><option value="search">Search bar</option><option value="catalog">Catalog filters</option><option value="mcp">MCP (AI agents)</option></select><label class="adm-check"><input type="checkbox" data-searchlog-empty> No results only</label></div>
-      <div class="acc-card acc-tablewrap"><table class="acc-table adm-logtable"><thead><tr><th>When</th><th>Source</th><th>Query</th><th>Filters</th><th class="num">Results</th><th>Opened</th></tr></thead><tbody data-searchlog></tbody></table></div>
-      <p><button type="button" class="btn-ghost btn-sm" data-searchlog-more hidden>Older</button></p>
-    </section>
-
-    <section class="adm-view" id="activity" hidden>
-      <div class="adm-vtitle"><h2>Activity log</h2><p>Who signed in or out, created or revoked tokens, submitted or reviewed entries, changed settings, and every data load.</p></div>
-      <div class="acc-filters"><input type="search" data-audit-search placeholder="Search loaded activity…" aria-label="Search activity"><select data-audit-action aria-label="Action"><option value="">All actions</option><option value="auth.*">Sign-in &amp; sign-out</option><option value="token.*">Tokens</option><option value="submission.*">Submissions &amp; reviews</option><option value="admin.*">Admin changes</option><option value="catalog.*">Data loads</option></select></div>
-      <article class="acc-card" data-audit></article>
-      <p><button type="button" class="btn-ghost btn-sm" data-audit-more hidden>Older entries</button></p>
-    </section>
-    </div>
+<section class="page-head wrap">
+  ${crumbsHtml(trail)}
+  <h1>Data &amp; API</h1>
+  <p class="lede">Everything on ${esc(brand)} is available as open JSON files. There are no keys, accounts or rate limits: fetch them directly from scripts, notebooks or AI tools. They are rebuilt whenever the catalog or an evaluation run changes.</p>
+</section>
+<section class="wrap section">
+  <div class="panel">
+    <h2>Files</h2>
+    <table class="data-table"><thead><tr><th>File</th><th>What it holds</th></tr></thead><tbody>
+      ${dataFiles.map(([p, d]) => `<tr><td><a href="${attr(p)}"><code>${esc(p)}</code></a></td><td class="small">${d}</td></tr>`).join("")}
+    </tbody></table>
   </div>
-</div>
-
-<dialog class="acc-dialog adm-dialog" data-review-dialog aria-labelledby="review-title">
-  <form data-review-form>
-    <div class="acc-eyebrow">Submission review</div>
-    <h2 id="review-title" data-review-title></h2>
-    <div class="adm-details" data-review-details></div>
-    <label class="acc-field">Decision<select name="decision"><option value="approved">Approve</option><option value="changes_requested">Request changes</option><option value="rejected">Reject</option><option value="pending">Move back to pending</option></select></label>
-    <label class="acc-field">Notes for the contributor<textarea name="notes" rows="4" maxlength="4000" placeholder="Explain your decision or what should change…"></textarea></label>
-    <p class="acc-error" data-review-error hidden></p>
-    <div class="acc-actions"><button type="button" class="btn-ghost" data-close>Cancel</button><button type="submit" class="btn">Save decision</button></div>
-  </form>
-</dialog>
-<div class="acc-toast" role="status" aria-live="polite" data-toast></div>`;
-  return page({ title: "Administration", pathname: "/admin/", body, noindex: true, description: `${brand} administration: submissions, catalog, evaluations, users and activity.`, scripts: ["/assets/admin.js"] });
+  <div class="panel note">
+    <h3>Examples</h3>
+    <pre class="json-preview"><code>curl -s ${esc(site)}/catalog.json | jq '.entries[] | {id, name, grade: .evaluation.grade}'</code></pre>
+    <pre class="json-preview"><code>import requests
+catalog = requests.get("${esc(site)}/catalog.json").json()
+best = sorted(catalog["entries"], key=lambda e: (e["evaluation"] or {}).get("score") or 0, reverse=True)[:5]</code></pre>
+    <pre class="json-preview"><code>const { entries } = await (await fetch("${esc(site)}/catalog.json")).json();</code></pre>
+    <h3>Fair use</h3>
+    <p class="small">Cache what you download: the files change only when the catalog or an evaluation changes. A resource added since the latest evaluation run is listed with <code>"evaluation": null</code> until the next run.</p>
+    <h3>Using it with AI assistants</h3>
+    <p class="small">Point an assistant at <a href="/catalog.json"><code>catalog.json</code></a>, or one resource's <code>entry.json</code>, and ask about the resources. Or ask on <a href="/recommend/ask/">Find a resource</a>, where the assistant runs in your browser.</p>
+  </div>
+</section>`;
+  return page({ title: "Data & API", pathname: "/api-docs/", body, description: `Open JSON files for ${brand}: the full catalog, each resource, evaluations, runs, contributors and the ecosystem graph. No keys or accounts.`, graph: [webPage("WebPage", "/api-docs/", "Data & API", "Open data files"), breadcrumbs(trail)] });
 }
 
-function apiDocsPage(section = "api") {
-  const mcp = section === "mcp";
-  const brand = config.brand || config.name || "Catalog";
-  // Examples use this catalog's own best-scored entry and first category, so every request works as written.
-  const top = [...catalog].sort(byScore)[0] || { id: "example", name: "Example" };
-  const lastRun = runs.length ? runs[runs.length - 1].run.id : "";
+// ---------- ecosystem graph ----------
+// Data the page's script needs: nodes and pair-merged edges (positions are in the SVG itself).
+// A catalog entry's evaluation, compact: grade, score, FAIR, each criterion (null when it doesn't apply), penalty.
+const ecoEval = (id) => {
+  const r = ev(id);
+  if (!r) return null;
+  return {
+    score: r.score, grade: r.grade, fair: r.fair ?? null, partial: !!r.qualityPartial,
+    crit: Object.fromEntries(RUBRIC.map((rb) => [rb.key, r.breakdown?.[rb.key]?.applicable === false ? null : r.breakdown?.[rb.key]?.score ?? null])),
+    penalty: r.penalty?.score || 0, penaltyReason: r.penalty?.score ? r.penalty.reason || null : null,
+    version: versionLabel(r), lastActivity: r.lastActivity || null, evaluatedAt: r.evaluatedAt || evaluation.generatedAt || null,
+  };
+};
+const ecoClientData = () => ({
+  nodes: eco.nodes.map((n) => ({ id: n.id, label: n.label, name: n.name, layer: n.layer, communities: n.communities, entry: n.entry, bbqs: n.bbqs, grade: n.grade, score: n.score, homepage: n.homepage, eval: n.entry ? ecoEval(n.entry) : null })),
+  rubric: RUBRIC.map((rb) => ({ key: rb.key, symbol: rb.symbol, label: rb.label, max: rb.max, fair: !!rb.fair })),
+  fairMax: FAIR_MAX,
+  edges: eco.edges.map((e) => ({ s: e.s, t: e.t, scope: e.scope, bbqs: e.bbqs, ns: e.ns, rels: e.rels.map((r) => ({ from: r.from, to: r.to, origin: r.origin, relation: r.relation, sources: r.sources, evidence: r.evidence, confidence: r.confidence, verified: r.verified })) })),
+  layers: Object.fromEntries(eco.layers.map((l) => [l.id, l.label])),
+  communities: Object.fromEntries(eco.communities.map((c) => [c.id, { label: c.label, color: c.color, crossCutting: !!c.crossCutting, inPaper: c.inPaper !== false }])),
+  relations: eco.relations,
+});
+
+// The "Connections" panel on entry pages: this resource's links in the ecosystem graph, grouped by scope.
+const ecoNodes = eco ? new Map(eco.nodes.map((n) => [n.id, n])) : new Map();
+const ecoLinks = new Map();
+for (const ed of eco?.edges || []) for (const id of [ed.s, ed.t]) ecoLinks.set(id, [...(ecoLinks.get(id) || []), ed]);
+const ecoComm = Object.fromEntries((eco?.communities || []).map((c) => [c.id, c]));
+const ecoLayer = Object.fromEntries((eco?.layers || []).map((l) => [l.id, l.label]));
+const CONN_SOURCE = { curated: "curated", rrid: "RRID", fairsharing: "FAIRsharing" };
+
+function connectionsPanel(e) {
+  const me = ecoNodes.get(e.id);
+  if (!me) return "";
+  const links = ecoLinks.get(e.id) || [];
+  const name = e.acronym || e.name;
+  const nodeRef = (n) =>
+    n.entry
+      ? `<a href="/o/${attr(n.entry)}/">${esc(n.label)}</a>`
+      : `${n.homepage ? `<a href="${attr(n.homepage)}" rel="noopener">${esc(n.label)}${ext}</a>` : esc(n.label)} <span class="conn-out" title="In the BBQS standards paper, not in the NeuroSchema catalog">not in catalog</span>`;
+  const relLine = (r) => {
+    const verb = esc(eco.relations[r.relation] || r.relation.replace(/_/g, " "));
+    const other = ecoNodes.get(r.from === e.id ? r.to : r.from);
+    return r.from === e.id ? `<b>${esc(name)}</b> ${verb} ${nodeRef(other)}` : `${nodeRef(other)} ${verb} <b>${esc(name)}</b>`;
+  };
+  const srcLine = (r) => {
+    if (r.origin === "neuroschema") return "NeuroSchema evaluation";
+    const s = (r.sources || []).map((x) => CONN_SOURCE[x] || x).join(", ");
+    const v = (r.sources || []).includes("curated") ? (r.verified ? " · verified" : " · not yet verified") : "";
+    return `BBQS paper (${s})${r.confidence ? ` · ${r.confidence} confidence` : ""}${v}`;
+  };
+  const groups = [
+    ["bridge", "Bridges to other communities", "Links between resources whose home communities differ."],
+    ["within", `Within ${ecoComm[me.home]?.label || me.home}`, "Links to resources from the same home community."],
+    ["shared", "Shared infrastructure", "Links to cross-cutting biology and general resources, such as Uberon, NCBI Taxonomy or HDF5."],
+  ]
+    .map(([scope, title, hint]) => {
+      const items = links
+        .filter((x) => x.scope === scope)
+        .flatMap((x) => x.rels)
+        .map((r) => `<li>${relLine(r)}<small>${esc(srcLine(r))}${r.evidence && r.origin === "bbqs" ? ` — ${esc(r.evidence)}` : ""}</small></li>`);
+      if (!items.length) return "";
+      return `<details class="conn-group conn-${scope}"${scope === "bridge" || items.length <= 8 ? " open" : ""}><summary><b>${esc(title)}</b> <span class="count">${items.length}</span><span class="muted small">${esc(hint)}</span></summary><ul>${items.join("")}</ul></details>`;
+    })
+    .join("");
+  const communities = me.communities.map((c, i) => `<span class="ep-tag" style="border-color:${attr(ecoComm[c]?.color || "")}">${esc(ecoComm[c]?.label || c)}${i === 0 && me.communities.length > 1 ? " (home)" : ""}</span>`).join("");
+  return `<div class="panel" id="connections">
+      <h2>Connections <span class="count">${links.length}</span></h2>
+      <div class="conn-where"><span class="ep-tag">${esc(ecoLayer[me.layer] || me.layer)}</span>${communities}${me.bbqs ? `<span class="ep-tag bbqs">In the BBQS standards paper</span>` : ""}</div>
+      ${groups || `<p class="muted">No links to other resources recorded yet.</p>`}
+      <p class="small muted">From the BBQS standards paper's knowledge graph and the import/reuse links NeuroSchema's evaluation finds. <a href="/ecosystem/?focus=${encodeURIComponent(e.id)}">See ${esc(name)} in the ecosystem graph →</a></p>
+    </div>`;
+}
+
+// Home page: the whole ecosystem graph as a picture that opens the interactive page.
+function homeEcosystem() {
+  const bridges = eco.edges.filter((x) => x.scope === "bridge").length;
+  return `
+<section class="wrap section">
+  <div class="section-head"><h2>How standards connect</h2><a href="/ecosystem/">Explore the ecosystem graph →</a></div>
+  <p class="muted">All ${eco.nodes.length} resources in NeuroSchema and the BBQS standards paper, by layer and research community, with ${eco.edges.length} links, ${bridges} of them bridges between communities.</p>
+  <a class="eco-preview" href="/ecosystem/" aria-label="Open the interactive ecosystem graph">
+    ${ecosystemSvg(eco, layoutEcosystem(eco), { preview: true })}
+    <span class="eco-preview-cta">Open the interactive graph →</span>
+  </a>
+</section>`;
+}
+
+function ecosystemPage() {
+  const trail = [["Home", "/"], ["Ecosystem graph", "/ecosystem/"]];
+  const L = layoutEcosystem(eco);
+  const n = eco.nodes, E = eco.edges;
+  const src = eco.source;
+  const commChips = L.comms.map((c) => `<button type="button" class="eco-chip" data-comm="${attr(c.id)}" aria-pressed="true" title="${attr(c.description)}"><i style="background:${attr(c.color)}"></i>${esc(c.label)}</button>`).join("");
+  const layerChips = eco.layers.filter((l) => n.some((x) => x.layer === l.id)).map((l) => `<button type="button" class="eco-chip" data-layer="${attr(l.id)}" aria-pressed="true">${esc(l.label)}</button>`).join("");
   const body = `
-<div class="devhub" data-devhub data-brand="${attr(brand)}" data-slug="${attr(brand.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}"
-  data-entry="${attr(top.id)}" data-entry-name="${attr(top.acronym || top.name)}" data-topic="${attr((top.tags || [])[0] || "ontology")}"
-  data-category="${attr(categories[0]?.id || "")}" data-run="${attr(lastRun)}" data-repo="${attr(config.repository || "")}" data-section="${section}">
-  <button class="dh-menu" type="button" data-dh-menu aria-expanded="false">☰ ${mcp ? "MCP docs" : "API docs"}</button>
-  <aside class="dh-side" data-dh-side>
-    <input class="dh-search" type="search" placeholder="Search documentation…" aria-label="Search documentation" data-dh-search>
-    <nav data-dh-nav aria-label="Developer documentation"></nav>
-  </aside>
-  <div class="dh-main" data-dh-content>
-    <noscript><p>The developer documentation needs JavaScript. The API reference is also at <a href="/docs">/docs</a> and <a href="/openapi.json">/openapi.json</a>.</p></noscript>
+<section class="page-head wrap">
+  ${crumbsHtml(trail)}
+  <h1>Ecosystem graph</h1>
+  <p class="lede">How neuroscience data standards connect: every resource in NeuroSchema, placed by layer (from archives down to schema languages) and by the research community it comes from, together with the archives, formats and standards they work with. Red links are bridges between communities.</p></section>
+
+<section class="eco-wrap" data-eco>
+  <div class="eco-toolbar wrap-wide">
+    <label class="eco-search"><span class="sr">Find a resource in the graph</span><input type="search" placeholder="Find in graph…" list="eco-names" data-eco-search autocomplete="off"><datalist id="eco-names">${n.map((x) => `<option value="${attr(x.label)}">${esc(x.name)}</option>`).join("")}</datalist></label>
+    <div class="eco-checks" role="group" aria-label="Links">
+      <label><input type="checkbox" data-scope="bridge" checked><span class="eco-key k-bridge"></span>Cross-community bridge</label>
+      <label><input type="checkbox" data-scope="within" checked><span class="eco-key k-within"></span>Within community</label>
+      <label><input type="checkbox" data-scope="shared" checked><span class="eco-key k-shared"></span>Shared infrastructure</label>
+      <label title="Import and reuse links NeuroSchema's evaluation found between ontologies"><input type="checkbox" data-origin="neuroschema" checked>NeuroSchema import/reuse links</label>
+    </div>
+    <div class="eco-chips" role="group" aria-label="Show columns (communities)"><span class="eco-chips-label">Columns</span>${commChips}</div>
+    <div class="eco-chips" role="group" aria-label="Show rows (layers)"><span class="eco-chips-label">Rows</span>${layerChips}<button type="button" class="eco-chip eco-chip-reset" data-show-all hidden>Show all</button></div>
   </div>
-  <aside class="dh-rail" data-dh-rail aria-label="On this page"></aside>
-</div>`;
-  return mcp
-    ? page({ title: "MCP server", pathname: "/mcp-docs/", body, description: `Connect AI assistants to ${brand} with the Model Context Protocol: what MCP is, step-by-step setup for Claude, Cursor, VS Code and Codex, the available tools and troubleshooting.`, scripts: ["/assets/apidocs.js"] })
-    : page({ title: "REST API", pathname: "/api-docs/", body, description: `Build on ${brand} with the REST API: quickstart, authentication, rate limits and fair use, every endpoint with a live "Try it", and code in cURL, Python and JavaScript.`, scripts: ["/assets/apidocs.js"] });
+  <div class="eco-figurebar wrap-wide" role="group" aria-label="Figure text size and export">
+    <div class="eco-export eco-font" role="group" aria-label="Text size in the figure" title="Text size in the graph and in exported figures (the + and − beside the graph only zoom)">
+      <span data-font="head" role="group" aria-label="Row and column header size"><span>Headers</span><button type="button" data-step="-1" aria-label="Smaller headers">A−</button><output>100%</output><button type="button" data-step="1" aria-label="Larger headers">A+</button></span>
+      <span data-font="label" role="group" aria-label="Resource label size"><span>Labels</span><button type="button" data-step="-1" aria-label="Smaller labels">A−</button><output>100%</output><button type="button" data-step="1" aria-label="Larger labels">A+</button></span>
+    </div>
+    <div class="eco-export" role="group" aria-label="Export figure" title="Exports the graph as currently filtered, at full size, on white, with a legend"><span>Export figure</span><button type="button" data-export="svg">SVG</button><button type="button" data-export="pdf">PDF</button><button type="button" data-export="png">PNG</button></div>
+  </div>
+  <div class="eco-stage">
+    <div class="eco-canvas" data-eco-canvas tabindex="-1">${ecosystemSvg(eco, L)}</div>
+    <div class="eco-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit" aria-label="Fit to screen">Fit</button></div>
+    <aside class="eco-panel" data-eco-panel hidden aria-live="polite"></aside>
+    <p class="eco-status" data-eco-status></p>
+  </div>
+  <div class="eco-legend wrap-wide">
+    <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg>In the NeuroSchema catalog</span>
+    <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Not in the catalog yet</span>
+    <span><span class="eco-key k-bridge"></span>Bridge between communities</span>
+    <span><span class="eco-key k-within"></span>Within a community</span>
+    <span><span class="eco-key k-shared"></span>Link to shared infrastructure (biology, general)</span>
+    <span class="muted">Click a column or row above to hide it and its links. Hover a resource to see its links; click it for details. Drag to pan, ⌘/Ctrl + scroll to zoom.</span>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>About the data</h2>
+  <div class="panel note">
+    <p class="small">The graph's layout follows the ecosystem figure in the <a href="${attr(src.repository)}" rel="noopener">BBQS data standards paper</a>, whose knowledge graph supplies many of its resources and links.</p>
+    <p class="small"><b>Resources</b> are every entry in the NeuroSchema catalog, plus the paper's resources it doesn't catalog (shown as rings). A catalog entry that is also in the paper keeps the paper's layer and community; the others are placed by NeuroSchema (<a href="${attr(config.repository ? `${config.repository}/blob/main/data/ecosystem/alignment.json` : "/ecosystem.json")}"><code>alignment.json</code></a>), so new catalog entries appear automatically.</p>
+    <p class="small"><b>BBQS links</b> are the paper's expert-curated links (from the BBQS poster, notes, guideline and the standards' documentation) and links harvested from the RRID and FAIRsharing registries, built with the paper's <code>ecokg</code> tool. <b>NeuroSchema links</b> are the imports and reuse NeuroSchema's evaluation finds between ontologies (OLS, Bioregistry, the OBO Dashboard and each artifact). Every link shows its source and evidence when you click a resource.</p>
+    <p class="small"><b>Communities</b>: a resource's first community is its home. A link between two home communities is a bridge; a link to a biology or general resource (Uberon, NCBI Taxonomy, HDF5, JSON…) is shared infrastructure, following the paper's strict rule.</p>
+    <p class="small">Download: <a href="/ecosystem.json">ecosystem.json</a> (resources and links). Source graph: <a href="${attr(src.repository)}" rel="noopener">brain-bbqs/standards_paper</a>${src.commit ? `, commit <code>${esc(src.commit)}</code>` : ""}, synced ${esc(src.syncedAt || "")}.</p>
+  </div>
+</section>
+<script type="application/json" id="eco-data">${JSON.stringify({ ...ecoClientData(), site: { name: config.brand || config.name || "", host: config.url ? new URL(config.url).host : "" } }).replace(/</g, "\\u003c")}</script>`;
+  const description = `Interactive graph of the neuroscience data standards ecosystem: ${n.length} ontologies, schemas, standards, archives and formats by layer and research community, with ${E.length} links.`;
+  return page({ title: "Ecosystem graph", pathname: "/ecosystem/", body, description, scripts: ["/assets/ecosystem.js"], graph: [webPage("WebPage", "/ecosystem/", "Ecosystem graph", description), breadcrumbs(trail)] });
 }
 
 // ---------- output files ----------
@@ -2013,6 +2095,13 @@ for (const e of catalog) {
 put("evaluation/index.html", () => evaluationPage());
 put("evaluation/rows.html", () => scoreRows().slice(FIRST_SCORE_ROWS).map(scoreRow).join(""));
 put("catalog/index.html", () => catalogPage());
+if (eco) {
+  put("ecosystem/index.html", () => ecosystemPage());
+  // Snapshots for chat answers: the whole graph, and each resource with what it links to.
+  put("ecosystem/snap/all.svg", () => ecosystemSnapshot(eco));
+  for (const n of eco.nodes) if (eco.edges.some((e) => e.s === n.id || e.t === n.id)) put(`ecosystem/snap/${n.id}.svg`, () => ecosystemSnapshot(eco, n.id));
+  put("ecosystem.json", () => JSON.stringify({ name: "NeuroSchema ecosystem graph", url: abs("/ecosystem/"), generatedAt: evaluation.generatedAt || null, bbqsSource: eco.source, ...ecoClientData(), layers: eco.layers, communities: eco.communities }, null, 1));
+}
 put("search/index.html", () => searchPage());
 put(
   "search-index.json", () =>
@@ -2028,18 +2117,19 @@ put(
   )
 );
 put("submit/index.html", () => submitPage());
-put("account/index.html", () => accountPage());
-put("admin/index.html", () => adminPage());
 put("recommend/index.html", () => recommendPage());
 put("recommend/guided/index.html", () => recommendGuidedPage());
 put("recommend/ask/index.html", () => recommendAskPage());
-put("api-docs/index.html", () => apiDocsPage("api"));
-put("mcp-docs/index.html", () => apiDocsPage("mcp"));
+put("api-docs/index.html", () => dataDocsPage());
+// The MCP server needed the old backend; old links land on the data page.
+put("mcp-docs/index.html", () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Data &amp; API</title><meta name="robots" content="noindex"><link rel="canonical" href="${abs("/api-docs/")}"><meta http-equiv="refresh" content="0; url=/api-docs/"></head><body><p>Moved to <a href="/api-docs/">Data &amp; API</a>.</p></body></html>`);
+// Neuroimaging & Events and Neurophysiology Data were merged into one category (issue #8, D-037).
+for (const [from, to] of [["imaging", "neurodata"], ["physiology", "neurodata"]])
+  if (catById[to] && !catById[from]) put(`category/${from}/index.html`, () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(catById[to].name)}</title><meta name="robots" content="noindex"><link rel="canonical" href="${abs(`/category/${to}/`)}"><meta http-equiv="refresh" content="0; url=/category/${to}/"></head><body><p>Moved to <a href="/category/${to}/">${esc(catById[to].name)}</a>.</p></body></html>`);
 put("about/index.html", () => aboutPage());
 put("contact/index.html", () => contactPage());
-// NeuroSchema shares SchemaScope's development plan, so /roadmap/ redirects there.
-const ROADMAP_URL = "https://schemascope.org/roadmap/";
-put("roadmap/index.html", () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Roadmap · NeuroSchema</title><meta name="robots" content="noindex"><link rel="canonical" href="${ROADMAP_URL}"><meta http-equiv="refresh" content="0; url=${ROADMAP_URL}"></head><body><p>NeuroSchema's roadmap is shared with SchemaScope: <a href="${ROADMAP_URL}">schemascope.org/roadmap</a>.</p></body></html>`);
+put("contributors/index.html", () => contributorsPage());
+put("contributors.json", () => JSON.stringify({ name: "NeuroSchema contributors", url: abs("/contributors/"), contributors: peopleJson() }, null, 2));
 put("404.html", () => notFound());
 put("privacy/index.html", () => privacyPage());
 put("catalog.json", () => JSON.stringify({ name: "NeuroSchema", url: config.url, generatedAt: evaluation.generatedAt || null, run: evaluation.run || null, rubricVersion: RUBRIC_VERSION, categories, entries: catalog.map(record) }, null, 2));
@@ -2048,7 +2138,7 @@ put("catalog.schema.json", () => data.catalogSchema);
 for (const x of runs) put(`runs/${x.run.id}.json`, () => JSON.stringify(x));
 put("runs/index.json", () => JSON.stringify({ runs: [...runs].reverse().map((x) => ({ ...x.run, snapshot: abs(`/runs/${x.run.id}.json`) })) }, null, 2));
 put("site.webmanifest", () => JSON.stringify({ name: "NeuroSchema", short_name: "NeuroSchema", start_url: "/", display: "standalone", background_color: "#faf8f3", theme_color: "#0b1530", icons: [{ src: "/assets/brand/logo-mark.png", sizes: "512x512", type: "image/png" }, { src: "/assets/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] }, null, 2));
-const htmlPaths = [...files.keys()].filter((p) => p.endsWith("index.html") && !/^(login|account|admin)\//.test(p)).map((p) => "/" + p.replace(/index\.html$/, ""));
+const htmlPaths = [...files.keys()].filter((p) => p.endsWith("index.html") && !/^(mcp-docs|roadmap)\//.test(p)).map((p) => "/" + p.replace(/index\.html$/, ""));
 put("sitemap.xml", () => sitemap(htmlPaths));
 put("robots.txt", () => `User-agent: *\nAllow: /\nDisallow: /404\n\nSitemap: ${abs("/sitemap.xml")}\n`);
 

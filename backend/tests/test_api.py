@@ -43,9 +43,12 @@ def run(coro):
 
 CATALOG = [
     {"id": "go", "acronym": "GO", "name": "Gene Ontology", "category": "life", "kind": "ontology", "description": "Gene function.",
-     "formats": ["OWL", "OBO"], "tags": ["genes"], "obo": "go", "domains": ["earth"], "usedBy": [{"name": "UniProt", "url": "https://uniprot.org"}]},
+     "formats": ["OWL", "OBO"], "tags": ["genes"], "obo": "go", "domains": ["earth"], "usedBy": [{"name": "UniProt", "url": "https://uniprot.org"}],
+     "maintainer": "GO Consortium",
+     "contributors": [{"github": "lovelace", "name": "Ada Lovelace", "orcid": "0000-0002-1825-0097", "role": "added", "date": "2026-01-02"},
+                      {"github": "hopper", "name": "Grace Hopper", "role": "updated", "date": "2026-02-03", "pr": 5}]},
     {"id": "envo", "acronym": "ENVO", "name": "Environment Ontology", "category": "earth", "kind": "ontology", "description": "Environments.",
-     "formats": ["OWL"], "status": "legacy"},
+     "formats": ["OWL"], "status": "legacy", "contributors": [{"github": "hopper", "name": "Grace Hopper", "role": "added", "date": "2026-01-05", "issue": 7}]},
     {"id": "top", "name": "Top Ontology", "category": "earth", "kind": "ontology", "description": "Named like a route."},
     {"id": "sch", "name": "Some Schema", "category": "life", "kind": "schema", "description": "A JSON schema.", "formats": ["JSON Schema"]},
 ]
@@ -267,6 +270,16 @@ def test_submission_records_contributor(client):
     assert c.get("/api/submissions").json()[0]["entryId"] == "newont"
     bad = c.post("/api/submissions", json={"entry": {**entry, "usedBy": [{"name": "X", "url": "not-a-url"}]}})
     assert bad.status_code == 422 and "Used by" in bad.json()["detail"]
+    # Credit: the signed-in submitter always comes first; co-contributors and a valid ORCID iD are kept.
+    r = c.post("/api/submissions", json={"entry": {**entry, "contributors": [
+        {"name": "Grace Hopper", "orcid": "0000-0002-1825-0097"}, {"github": "ADA", "orcid": "0000-0001-5109-3700"}]}})
+    assert r.status_code == 201, r.text
+    credited = json.loads(r.json()["issueBody"].split("```json")[1].split("```")[0])["contributors"]
+    assert credited[0]["github"] == "ada" and credited[0]["orcid"] == "0000-0001-5109-3700"
+    assert credited[1] == {"name": "Grace Hopper", "orcid": "0000-0002-1825-0097"} and len(credited) == 2
+    bad = c.post("/api/submissions", json={"entry": {**entry, "contributors": [{"name": "X", "orcid": "0000-0002-1825-0098"}]}})
+    assert bad.status_code == 422 and "ORCID" in bad.json()["detail"]
+    assert c.post("/api/submissions", json={"entry": {**entry, "contributors": [{"orcid": "0000-0002-1825-0097"}]}}).status_code == 422
 
 
 def test_audit_log(client):
@@ -360,6 +373,52 @@ def test_recommend_chat_without_model(client):
     _chat_window.counts.clear()
     codes = [client.post("/api/recommend/chat", json={"messages": [{"role": "user", "content": "gene"}]}).status_code for _ in range(settings.CHAT_RATE_ANON + 1)]
     assert codes[-1] == 429 and set(codes[:-1]) == {200}
+    _chat_window.counts.clear()
+
+
+def test_contributors_api_and_chat(client):
+    from catalog_api import mcp_server
+    from catalog_api.app import _chat_window
+
+    s = client.get("/api/contributors").json()
+    assert (s["contributors"], s["resourcesCredited"], s["resources"], s["additions"], s["updates"]) == (2, 2, 4, 2, 1)
+    assert [p["github"] for p in s["people"]] == ["hopper", "lovelace"]  # most contributions first (2 vs 1)
+    hop = client.get("/api/contributors/Grace Hopper").json()
+    assert hop["added"] == ["envo"] and hop["updated"] == ["go"] and hop["resources"]["added"][0]["label"] == "ENVO"
+    assert client.get("/api/contributors/0000-0002-1825-0097").json()["github"] == "lovelace"
+    assert client.get("/api/contributors/nobody").status_code == 404
+    r = client.get("/api/entries/GO/contributors").json()
+    assert r["maintainer"] == "GO Consortium" and [c["github"] for c in r["credits"]] == ["lovelace", "hopper"]
+    assert run(mcp_server.get_contributors(resource="go"))["resource"]["url"] == "https://example.org/o/go/"
+    assert run(mcp_server.get_contributors())["people"][0]["profile"] == "https://example.org/contributors/#hopper"
+    assert run(mcp_server.get_contributors())["people"][0]["profile"] == "https://example.org/contributors/#hopper"  # cache not mutated
+
+    def ask(*qs):
+        msgs = []
+        for q in qs:
+            _chat_window.counts.clear()  # more questions than the per-minute chat limit
+            msgs.append({"role": "user", "content": q})
+            ev = [json.loads(x) for x in client.post("/api/recommend/chat", json={"messages": msgs}).text.splitlines()]
+            msgs.append({"role": "assistant", "content": "".join(e.get("text", "") for e in ev if e["type"] == "token")})
+        cr = next((e["credits"] for e in ev if e["type"] == "contributors"), None)
+        return cr, msgs[-1]["content"], next(e["items"] for e in ev if e["type"] == "results")
+
+    _chat_window.counts.clear()
+    cr, text, items = ask("Who added GO to the catalog?")
+    assert cr["mode"] == "resource" and "added to the catalog by Ada Lovelace (@lovelace) on 2 Jan 2026" in text
+    assert "updated by Grace Hopper" in text and "maintained by GO Consortium" in text and items[0]["id"] == "go"
+    cr, text, items = ask("What has Grace contributed?")
+    assert cr["mode"] == "person" and "added 1 resource (ENVO)" in text and "updated 1 (GO)" in text
+    cr, text, _ = ask("who are the contributors?")
+    assert cr["mode"] == "everyone" and text.startswith("2 people are credited on 2 of the 4 resources")
+    # Follow-ups: "it" is the resource asked about before, "they" its first contributor.
+    cr, text, _ = ask("Tell me about the Environment Ontology", "who added it?")
+    assert cr["mode"] == "resource" and "ENVO was added to the catalog by Grace Hopper" in text and "issue #7" in text
+    cr, text, _ = ask("Who added GO?", "what else did they add?")
+    assert cr["mode"] == "person" and cr["people"][0]["github"] == "lovelace"
+    # Ordinary questions still go to the recommender.
+    cr, _, items = ask("Which ontology for gene function?")
+    assert cr is None and items[0]["id"] == "go"
     _chat_window.counts.clear()
 
 
@@ -525,3 +584,137 @@ def test_abuse_protection_shared_counts_and_blocks(client):
     assert u["perMinute"] >= 1 and u["lastHour"] >= 0
     run(rate.unblock(rate.ip_key("198.51.100.8")))
     rate.reset()
+
+
+# ---------- ecosystem connections ("what connects to X?") ----------
+# A small graph in the shape scripts/ecosystem.mjs produces (the fixture repository has no scripts/, so ingest stores
+# none): the schema uses GO's terms (BBQS paper), GO imports ENVO (NeuroSchema evaluation), and a paper-only archive
+# accepts the schema.
+def _rel(a, b, relation, origin="bbqs"):
+    return {"from": a, "to": b, "relation": relation, "origin": origin, "sources": ["curated"] if origin == "bbqs" else [],
+            "confidence": "high" if origin == "bbqs" else None, "verified": False, "evidence": "Docs say so." if origin == "bbqs" else None}
+
+
+ECO = {
+    "nodes": [
+        {"id": "go", "label": "GO", "name": "Gene Ontology", "entry": "go", "layer": "ontology_terminology", "communities": ["biology"], "bbqs": True},
+        {"id": "envo", "label": "ENVO", "name": "Environment Ontology", "entry": "envo", "layer": "ontology_terminology", "communities": ["biology"]},
+        {"id": "sch", "label": "SCH", "name": "Some Schema", "entry": "sch", "layer": "data_standard", "communities": ["neuroimaging"], "bbqs": True},
+        {"id": "arch", "label": "Archive X", "name": "Archive X", "entry": None, "layer": "data_archive", "communities": ["neuroimaging"],
+         "bbqs": True, "homepage": "https://archive.example.org"},
+    ],
+    "edges": [
+        {"s": "sch", "t": "go", "scope": "shared", "rels": [_rel("sch", "go", "uses_terminology")]},
+        {"s": "arch", "t": "sch", "scope": "within", "rels": [_rel("arch", "sch", "accepts")]},
+        {"s": "go", "t": "envo", "scope": "within", "rels": [_rel("go", "envo", "imports", "neuroschema")]},
+    ],
+    "relations": {"uses_terminology": "uses terms from", "accepts": "accepts data in", "imports": "imports or reuses terms from"},
+    "source": {"repository": "https://github.com/example/paper"},
+}
+
+
+@pytest.fixture
+def eco(client, monkeypatch):
+    from catalog_api import ecosystem
+
+    async def graph():
+        return ECO
+
+    monkeypatch.setattr(ecosystem, "graph", graph)
+    return ecosystem
+
+
+def test_ecosystem_resolve_and_intent(eco):
+    assert eco.resolve(ECO, "some schema")["id"] == "sch" and eco.resolve(ECO, "SCH")["id"] == "sch"
+    assert eco.mentioned(ECO, "What connects to Some Schema?")["id"] == "sch"
+    # Short everyday words only count in capitals: "go" here is a verb.
+    assert eco.mentioned(ECO, "what does ENVO go with") ["id"] == "envo"
+    assert eco.mentioned(ECO, "which ontologies does GO import")["id"] == "go"
+    assert eco.is_connection_question("Which ontologies does SCH use?") and eco.is_connection_question("what works with GO")
+    assert not eco.is_connection_question("best ontology for gene function")
+
+
+def test_ecosystem_connections_api(client, eco):
+    r = client.get("/api/ecosystem/sch/connections").json()
+    assert r["resource"]["id"] == "sch" and r["count"] == 2 and r["byScope"] == {"bridge": 0, "within": 1, "shared": 1}
+    # Within a community before shared infrastructure; relations in words, with their source.
+    assert [x["id"] for x in r["connections"]] == ["arch", "go"]
+    assert r["connections"][1]["relations"][0]["text"] == "SCH uses terms from GO"
+    assert r["connections"][1]["relations"][0]["source"].startswith("BBQS paper (curated)")
+    only = client.get("/api/ecosystem/Some Schema/connections", params={"kind": "ontology"}).json()
+    assert [x["id"] for x in only["connections"]] == ["go"]
+    go = client.get("/api/ecosystem/go/connections").json()
+    assert {x["id"]: x["relations"][0]["source"] for x in go["connections"]}["envo"] == "NeuroSchema evaluation"
+    assert client.get("/api/ecosystem/nothing/connections").status_code == 404
+
+
+def test_recommend_connects(client, eco):
+    r = client.get("/api/recommend", params={"connects": "SCH"}).json()
+    # Only catalog resources linked to SCH; the link is the first reason.
+    assert [x["id"] for x in r["items"]] == ["go"]
+    assert r["items"][0]["why"][0].startswith("SCH uses terms from GO") and r["items"][0]["link"]["scope"] == "shared"
+    c = r["connects"]
+    assert c["found"] and c["resource"]["id"] == "sch" and c["count"] == 2 and c["inCatalog"] == 1
+    assert [o["label"] for o in c["others"]] == ["Archive X"] and c["others"][0]["relations"] == ["Archive X accepts data in SCH"]
+    # A type among the links follows the graph's layer; with none of that type, every link is shown and "type" relaxed.
+    typed = client.get("/api/recommend", params={"connects": "sch", "kind": "ontology"}).json()
+    assert [x["id"] for x in typed["items"]] == ["go"] and typed["filters"]["kind"] == "ontology" and not typed["relaxed"]
+    rel = client.get("/api/recommend", params={"connects": "sch", "kind": "data-standard"}).json()
+    assert [x["id"] for x in rel["items"]] == ["go"] and rel["relaxed"] == ["type"]
+    assert client.get("/api/recommend", params={"connects": "nothing"}).json()["connects"] == {"query": "nothing", "found": False}
+
+
+def test_chat_connection_question(client, eco):
+    from catalog_api import chat
+
+    f = run(chat.parse("Which ontologies connect to Some Schema?"))
+    assert f["connects"] == "sch" and f["kind"] == "ontology"
+    assert run(chat.parse("Which ontologies describe cell types?")).get("kind") == "ontology"  # plural "ontologies"
+    assert "connects" not in run(chat.parse("best ontology for gene function"))
+
+    async def events():
+        return [json.loads(line) async for b in chat.stream([{"role": "user", "content": "What connects to Some Schema?"}], log=False)
+                for line in b.decode().splitlines()]
+
+    evs = run(events())
+    conn = next(e for e in evs if e["type"] == "connections")["connects"]
+    assert conn["resource"]["id"] == "sch" and conn["others"][0]["label"] == "Archive X"
+    text = "".join(e["text"] for e in evs if e["type"] == "token")
+    # No model in tests: the plain answer gives the links exactly as recorded.
+    assert "SCH has 2 recorded links" in text and "GO (SCH uses terms from GO)" in text and "Archive X" in text
+
+
+def test_chat_overview_and_follow_ups(client, eco):
+    from catalog_api import chat
+
+    # No resource named: an overview of the whole graph, without filters from an earlier, unrelated question.
+    f = run(chat.parse("what standards are there and how do they connect", ["an actively maintained ontology for genes"]))
+    assert f == {"overview": True}
+    # "it" is the resource from an earlier message.
+    assert run(chat.parse("and what connects to it?", ["tell me about Some Schema"]))["connects"] == "sch"
+    ov = eco.overview(ECO)
+    assert ov["nodes"] == 4 and ov["edges"] == 3 and ov["inCatalog"] == 3 and ov["paperOnly"] == 1
+    assert ov["hubs"][0]["label"] in ("GO", "SCH") and ov["hubs"][0]["links"] == 2
+
+    async def events():
+        return [json.loads(line) async for b in chat.stream([{"role": "user", "content": "how do the standards fit together?"}], log=False)
+                for line in b.decode().splitlines()]
+
+    evs = run(events())
+    conn = next(e for e in evs if e["type"] == "connections")["connects"]
+    assert conn["overview"] and conn["nodes"] == 4
+    items = next(e for e in evs if e["type"] == "results")["items"]
+    assert items and items[0]["why"][0].endswith("bridging communities")
+    text = "".join(e["text"] for e in evs if e["type"] == "token")
+    assert "The ecosystem graph has 4 resources" in text and "Most connected:" in text
+
+
+def test_mcp_get_connections(client, eco):
+    from catalog_api import mcp_server
+
+    r = run(mcp_server.get_connections("Some Schema", kind="ontology"))
+    assert r["graphUrl"] == "https://example.org/ecosystem/?focus=sch"
+    assert r["connections"][0]["url"] == "https://example.org/o/go/"
+    assert "error" in run(mcp_server.get_connections("nothing"))
+    rec = run(mcp_server.recommend_resources("", connects="SCH"))
+    assert [x["id"] for x in rec["items"]] == ["go"] and rec["connects"]["inCatalog"] == 1

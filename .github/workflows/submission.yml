@@ -39,11 +39,18 @@ jobs:
         with:
           node-version: 22
 
+      # The issue author is credited on the entry (contributors), with their GitHub display name when they have one.
       - name: Apply the submission to the catalog
         id: apply
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_BODY: ${{ github.event.issue.body }}
-        run: node scripts/issue-to-entry.mjs
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_CREATED: ${{ github.event.issue.created_at }}
+        run: |
+          export ISSUE_AUTHOR_NAME="$(gh api "users/$ISSUE_AUTHOR" --jq '.name // ""' 2>/dev/null || true)"
+          node scripts/issue-to-entry.mjs
 
       - name: Create or update the pull request
         if: success()
@@ -56,6 +63,7 @@ jobs:
           title: "${{ steps.apply.outputs.summary }}"
           body: |
             Submitted by @${{ github.event.issue.user.login }} in #${{ github.event.issue.number }}.
+            Credited on the entry: ${{ steps.apply.outputs.credited }}.
 
             Closes #${{ github.event.issue.number }}
 

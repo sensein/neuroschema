@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Ontology pitfall tooling for NeuroSchema (Python side of the quality checks).
 
-  python3 scripts/pitfalls.py parse-oops tstOut.model.ttl   # summarise an OOPS! report (Turtle)
+  python3 scripts/pitfalls.py parse-oops tstOut.model.ttl   # summarize an OOPS! report (Turtle)
   python3 scripts/pitfalls.py scan ontology.owl             # rdflib scan for a subset of OOPS! pitfalls
 
 Both print JSON: {"engine", "critical", "important", "minor", "pitfalls": [...]}, where the
-counts are numbers of pitfall *types* at each importance level, as in the OOPS! catalogue
+counts are numbers of pitfall *types* at each importance level, as in the OOPS! catalog
 (https://oops.linkeddata.es/catalogue.jsp). The scan is a fallback for when OOPS! itself
 cannot run; it implements only checks that are purely structural.
 """
@@ -102,7 +102,7 @@ def scan(path):
         if n not in state:
             visit(n, [])
     add("P06", "Including cycles in a class hierarchy", "critical", len(in_cycle))
-    # P19 multiple domains or ranges (interpreted as intersection; usually a modelling error)
+    # P19 multiple domains or ranges (interpreted as intersection; usually a modeling error)
     multi = [p for p in own_props if len(set(g.objects(p, RDFS.domain))) > 1 or len(set(g.objects(p, RDFS.range))) > 1]
     add("P19", "Defining multiple domains or ranges in properties", "critical", len(multi))
     # P39 ambiguous namespace: no ontology IRI to resolve terms against
