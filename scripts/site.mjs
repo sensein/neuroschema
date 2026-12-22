@@ -1613,7 +1613,7 @@ function privacyPage() {
   <h3>Local AI</h3>
   <p>If you choose <i>Local AI</i>, your browser downloads the open model you pick (roughly 0.5–2 GB) from Hugging Face, the code that runs it on your GPU from GitHub, and the WebLLM library from the jsDelivr CDN. The download starts only after you confirm it. Like any download, those hosts see your IP address and the files requested, under their own privacy policies; they never see your questions. The model is cached by your browser; you can delete it from the assistant's settings or by clearing the site's data.</p>
   <h3>Using your own token</h3>
-  <p>If you choose <i>Your own token</i>, you connect a provider (OpenAI, Anthropic, Mistral, OpenRouter or any OpenAI-compatible server) with your own API key. Your question, a short summary of the conversation, and the catalog's list of resource names and categories are then sent <b>directly from your browser to that provider</b>, under its terms and privacy policy. The provider may charge you for this. Nothing passes through ${esc(brand)}. Your key is kept only for the current tab: it is never saved permanently, put in a web address, sent to us or logged. Closing the tab or choosing <i>Forget token</i> removes it.</p>
+  <p>If you choose <i>Your own token</i>, you connect a provider (OpenAI, Anthropic, Mistral, OpenRouter or any OpenAI-compatible server) with your own API key. Your question, a short summary of the recent conversation, and the catalog's names, categories and contributors are then sent <b>directly from your browser to that provider</b>, under its terms and privacy policy. The provider may charge you for this. Nothing passes through ${esc(brand)}. Your key is kept only for the current tab: it is never saved permanently, put in a web address, sent to us or logged. Closing the tab or choosing <i>Forget token</i> removes it.</p>
   <h3>Chat history</h3>
   <p>Your conversations are kept in your browser's local storage so you can return to them. They never leave your device. Delete them in the chat's sidebar or by clearing the site's data.</p>
     </section>
@@ -2123,6 +2123,9 @@ put("recommend/ask/index.html", () => recommendAskPage());
 put("api-docs/index.html", () => dataDocsPage());
 // The MCP server needed the old backend; old links land on the data page.
 put("mcp-docs/index.html", () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Data &amp; API</title><meta name="robots" content="noindex"><link rel="canonical" href="${abs("/api-docs/")}"><meta http-equiv="refresh" content="0; url=/api-docs/"></head><body><p>Moved to <a href="/api-docs/">Data &amp; API</a>.</p></body></html>`);
+// Neuroimaging & Events and Neurophysiology Data were merged into one category (issue #8, D-037).
+for (const [from, to] of [["imaging", "neurodata"], ["physiology", "neurodata"]])
+  if (catById[to] && !catById[from]) put(`category/${from}/index.html`, () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(catById[to].name)}</title><meta name="robots" content="noindex"><link rel="canonical" href="${abs(`/category/${to}/`)}"><meta http-equiv="refresh" content="0; url=/category/${to}/"></head><body><p>Moved to <a href="/category/${to}/">${esc(catById[to].name)}</a>.</p></body></html>`);
 put("about/index.html", () => aboutPage());
 put("contact/index.html", () => contactPage());
 put("contributors/index.html", () => contributorsPage());
