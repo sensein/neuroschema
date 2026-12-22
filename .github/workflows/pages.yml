@@ -4,7 +4,8 @@ name: Deploy to GitHub Pages
 # merged submissions and credit PRs, and the evaluation results the maintainer pushes after a local run
 # (scripts/refresh.sh). Nothing is evaluated here.
 #
-# One-time setup: Settings → Pages → Source: "GitHub Actions"; custom domain neuroschema.org (public/CNAME).
+# One-time setup: Settings → Pages → Source: "GitHub Actions". Until the custom domain neuroschema.org is set there,
+# the site is served from a subfolder and the build prefixes its links (BASE_PATH).
 
 on:
   push:
@@ -32,12 +33,16 @@ jobs:
           node-version: 22
       - name: Validate catalog
         run: node scripts/validate.mjs
+      - id: pages
+        uses: actions/configure-pages@v5
       # GITHUB_TOKEN lifts GitHub's anonymous rate limit for the contributor list on the contact page.
+      # BASE_PATH is "/neuroschema" while Pages serves the site from a subfolder, and empty once the custom
+      # domain is set, so the build follows the Pages settings with no change here.
       - name: Build site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: node scripts/build.mjs
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
