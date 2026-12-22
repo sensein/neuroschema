@@ -1,7 +1,8 @@
 // Recommendation chat (/recommend/ask/), in the style of a chat assistant: chats in a sidebar, a centered
-// conversation, and a composer at the bottom. Everything runs in this browser: engine.js finds and ranks the
-// resources from /assist.json, and an optional on-device model (llm.js, WebGPU) writes the answer. Without it the
-// answer lists the best matches. Chats are kept in this browser's local storage only; nothing is sent to a server.
+// conversation, and a composer at the bottom. Each turn goes through the mode controller (assistant/controller.js):
+// Standard (built-in rules), Local AI (WebGPU, llm.js) or the person's own provider token (providers.js), one planner
+// per turn with a one-time rules fallback; answers are rendered from /assist.json facts, and discovery questions use
+// engine.js. ?assistant=legacy serves the previous engine.js path. Chats are kept in this browser's local storage only.
 (() => {
   const app = document.querySelector("[data-chatapp]");
   if (!app) return;
@@ -192,16 +193,25 @@
   const debugHtml = (it) => (DEBUG && it ? `<span class="cg-ai-chip" title="Intent, confidence, source">${esc(it.intent)}${it.confidence != null ? ` · ${esc(it.confidence)}` : ""} · ${esc(it.source)}${it.entities?.length ? ` · ${esc(it.entities.join(", "))}` : ""}</span>` : "");
   let brand = "NeuroSchema";
   enginePromise.then((e) => { brand = e.data.brand || brand; }).catch(() => {});
+  const answerCards = (items) => (items || []).length ? `<div class="cg-recs"><div class="cg-recs-head"><span>Resources</span></div>${items.slice(0, 3).map(card).join("")}${items.length > 3 ? `<details class="cg-more"><summary>Show ${items.length - 3} more</summary>${items.slice(3).map((x, i) => card(x, i + 3)).join("")}</details>` : ""}</div>` : "";
+  const footerHtml = (f) => (f ? `<span class="cg-ai-src">Mode: ${esc(f.mode)}${f.domain ? ` · Domain: ${esc(f.domain)}` : ""} · Read by ${esc(f.planner)} · Written by ${esc(f.writer)} · Facts from the catalog${f.fallback ? `<span class="cg-ai-fallback"> · ${esc(f.fallback)}</span>` : ""}</span>` : "");
+  const fallbackHtml = (t) => (t ? `<div class="cg-notice cg-ai-fallback-notice" role="status">${esc(t)} <button type="button" class="cg-ai-example" data-open-mode>Change mode or key</button></div>` : "");
   const finishBot = (el, text, data, model) => {
-    el.querySelector(".cg-text").innerHTML = noticeHtml(data.notice, data.reasons) + linkify(text, data.items);
-    el.querySelector(".cg-extra").innerHTML = recsHtml(data);
+    if (data.html != null) {
+      // A structured answer from the mode controller: rendered locally from catalog facts (render.js).
+      el.querySelector(".cg-text").innerHTML = fallbackHtml(data.fallbackNotice) + noticeHtml(data.notice, data.reasons) + data.html;
+      el.querySelector(".cg-extra").innerHTML = answerCards(data.items);
+    } else {
+      el.querySelector(".cg-text").innerHTML = fallbackHtml(data.fallbackNotice) + noticeHtml(data.notice, data.reasons) + linkify(text, data.items);
+      el.querySelector(".cg-extra").innerHTML = recsHtml(data);
+    }
     loadSnaps(el);
     const intent = data.intent?.intent || data.filters?.intent;
     const by = model ? `Written by ${esc(model)} · checked against the catalog`
       : ["recommend", "connections", undefined].includes(intent) ? ((data.items || []).length || data.connects ? "Best matches, from the catalog" : "")
       : ["help", "list", "stats", "lookup", "compare", "changes", "credits"].includes(intent) ? "Answered from the catalog" : "";
     el.querySelector(".cg-actions").innerHTML = `<button type="button" data-copy-text title="Copy the answer">Copy</button>
-      <span>${by}</span>${debugHtml(data.intent)}`;
+      ${data.footer ? footerHtml(data.footer) : `<span>${by}</span>`}${debugHtml(data.intent)}`;
     if (DEBUG && data.plan) el.querySelector(".cg-actions").insertAdjacentHTML("afterend", `<details class="cg-ai-plan"><summary>How I read this (${esc(data.plan.source)})</summary>${data.plan.reason ? `<p>${esc(data.plan.reason)}</p>` : ""}<pre>${esc(JSON.stringify(data.plan.plan, null, 2))}</pre></details>`);
     el.querySelector("[data-copy-text]").addEventListener("click", async (e) => {
       try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied ✓"; setTimeout(() => (e.target.textContent = "Copy"), 1500); } catch {}
@@ -209,80 +219,221 @@
   };
 
   // ---------- sending ----------
+  // Every turn goes through the mode controller (assistant/controller.js): exactly one planner per turn (rules, the
+  // local model or the person's own provider), a one-time rules fallback, and answers rendered from catalog facts.
+  // ?assistant=legacy keeps the previous engine.js path reachable for comparison.
+  const LEGACY = new URLSearchParams(location.search).get("assistant") === "legacy";
+  const MODE_LABEL = { rules: "Standard", webgpu: "Local AI", byot: "Your token" };
+  const DOMAIN_LABEL = { contributors: "Contributors", evaluation: "Evaluation", resources: "Resources", about: "About the catalog" };
+  const PLANNER_LABEL = { rules: "built-in rules", webgpu: "local model", byot: "your provider" };
+  // Model output is collected into one string for the controller, which validates it before use.
+  const collect = async (generate, messages, { signal, schema } = {}, maxTokens) => {
+    let out = "";
+    for await (const piece of generate(messages, { maxTokens, temperature: 0, json: schema || null, signal })) { out += piece || ""; if (out.length > 12000) break; }
+    return out;
+  };
+  let controllerPromise = null;
+  const getAssistant = () => (controllerPromise ||= Promise.all([enginePromise, mod("assistant/controller.js"), llmPromise.catch(() => null), providersPromise.catch(() => null)]).then(([engine, ctl, llm, prov]) => {
+    const settings = () => (prov ? prov.loadSettings() : { mode: "rules" });
+    const adapters = {
+      webgpu: llm && {
+        id: "webgpu", label: () => llm.label(), get small() { return llm.isSmall(); },
+        available: async () => !!llm.generator(),
+        reason: () => (llm.generator() ? null : "not_loaded"),
+        plan: (m, o) => collect(llm.generator(), m, o, 900),
+        write: (m, o) => collect(llm.generator(), m, o, 500),
+      },
+      byot: prov && {
+        id: "byot", label: () => prov.labelOf(settings()),
+        // No key in this tab (keys are per tab): don't call the provider at all.
+        available: async () => { const st = settings(); return st.mode === "byot" && (!prov.PROVIDERS[st.provider]?.keyRequired || !!prov.getKey(st.provider)); },
+        reason: () => { const st = settings(); return prov.PROVIDERS[st.provider]?.keyRequired && !prov.getKey(st.provider) ? "no_key" : null; },
+        who: () => prov.PROVIDERS[settings().provider]?.label.replace(/ \(.*\)$/, "") || "The provider",
+        gen: () => { const st = settings(); return prov.generator(st, prov.getKey(st.provider), { siteUrl: location.origin, siteName: engine.data.brand }); },
+        plan(m, o) { return collect(this.gen(), m, o, 1200); },
+        write(m, o) { return collect(this.gen(), m, o, 700); },
+      },
+    };
+    const a = ctl.createAssistant({
+      data: engine.data, engine, adapters, mode: settings().mode,
+      loadChecks: () => fetch(`/assist-checks.json${V ? `?${V}` : ""}`).then((r) => (r.ok ? r.json() : null)),
+    });
+    return { a, ctl, prov, llm, settings, engine };
+  }));
+
+  // Engine events (discovery answers) → the text and data the existing cards render.
+  function fromEvents(events) {
+    let text = "", data = {}, notice = "", reasons = null, model = null;
+    for (const ev of events) {
+      if (ev.type === "filters") data = { ...data, filters: ev.filters, relaxed: ev.relaxed, words: ev.words };
+      else if (ev.type === "results") data.items = ev.items;
+      else if (ev.type === "connections") data.connects = ev.connects;
+      else if (ev.type === "contributors") data.credits = ev.credits;
+      else if (ev.type === "notice") { notice = ev.text; reasons = ev.reasons || null; }
+      else if (ev.type === "intent") data.intent = { intent: ev.intent, confidence: ev.confidence, entities: ev.entities, source: ev.source };
+      else if (ev.type === "examples") data.examples = ev.items;
+      else if (ev.type === "links") data.links = ev.links;
+      else if (ev.type === "list") data.list = { total: ev.total, start: ev.start, limit: ev.limit, groups: ev.groups, catalog: ev.catalog, others: ev.others };
+      else if (ev.type === "compare") data.compare = ev.cols ? { cols: ev.cols, rows: ev.rows, link: ev.link } : { a: ev.a, b: ev.b, rows: ev.rows, link: ev.link };
+      else if (ev.type === "verify") data.verified = ev.ok;
+      else if (ev.type === "reset") text = "";
+      else if (ev.type === "token") text += ev.text;
+      else if (ev.type === "done") model = ev.model;
+    }
+    if (notice) { data.notice = notice; data.reasons = reasons; }
+    return { text, data, model };
+  }
+
+  // What answered, shown under each answer: mode, planner, writer and any fallback, separately.
+  function footerOf(turn, ctl) {
+    const fb = turn.fallback;
+    return {
+      mode: MODE_LABEL[turn.mode] || turn.mode,
+      domain: DOMAIN_LABEL[turn.domain] || null,
+      planner: PLANNER_LABEL[turn.planner] || turn.planner || "none",
+      writer: turn.writer === turn.mode ? PLANNER_LABEL[turn.writer] : turn.writer === "rejected" ? "templates (model's arrangement rejected)" : turn.writer === "failed" ? "templates (model didn't answer)" : "templates",
+      fallback: fb ? `${fb.stage === "planner" ? "Read by built-in rules" : "Arranged by templates"} because ${ctl.CATEGORY_TEXT[fb.category] || "the model was unavailable"}` : null,
+    };
+  }
+  // ?debug=1: the domain, the plan used and, for model modes, the model's raw plan (plans carry no secrets).
+  const debugPlan = (turn) => {
+    const info = { domain: turn.domain, planner: turn.planner, repaired: !!turn.repaired, fallback: turn.fallback || null };
+    if (turn.rawPlan) { info.raw = turn.rawPlan; try { console.debug("[assistant] raw plan", turn.mode, turn.rawPlan); } catch {} }
+    return { plan: turn.plan, source: `${turn.planner}${turn.repaired ? ", repaired" : ""}${turn.domain ? ` · domain ${turn.domain}` : ""}`, reason: JSON.stringify(info) };
+  };
+  const itemOf = (snap, id) => { const e = snap.byId.get(id); return e ? { id: e.id, acronym: e.acronym, name: e.name, grade: e.grade, score: e.score, why: [snap.kindLabels?.[e.kind] || e.kind, e.status === "legacy" ? "Legacy" : null].filter(Boolean) } : null; };
+
+  let stopTurn = null;
+  async function assistantTurn(el, q) {
+    const { a, ctl, settings } = await getAssistant();
+    const st = settings();
+    a.setMode(st.mode); // choosing the mode is the consent; the dialog says what is sent where
+    const ac = new AbortController();
+    stopTurn = () => ac.abort();
+    const turn = await a.ask(q, {
+      history: history.slice(0, -1).slice(-8), signal: ac.signal,
+      onStatus: (s) => { if (s === "writing" || s === "planning") el.querySelector(".cg-text").innerHTML = `<p class="cg-typing" aria-hidden="true"><span></span><span></span><span></span></p><p class="cg-ai-writing" role="status">${s === "planning" ? "Reading your question…" : "Arranging the answer…"}</p>`; },
+    });
+    stopTurn = null;
+    if (turn.status === "canceled" || turn.status === "stale") return { canceled: true };
+    if (turn.status === "error") throw new Error(ctl.CATEGORY_TEXT[turn.result?.category] || "the assistant is unavailable");
+    const footer = footerOf(turn, ctl);
+    // A planner that failed is said plainly at the top of the answer, with a way to fix it.
+    let fallbackNotice = null;
+    if (turn.fallback?.stage === "planner") {
+      const ad = turn.mode === "byot" ? a.adapters?.byot : null;
+      const who = turn.mode === "webgpu" ? "the local model" : ad?.who?.() || "The provider";
+      const f = ctl.FALLBACK_NOTICE[turn.fallback.category] || ctl.FALLBACK_NOTICE.unavailable;
+      const t = f(who);
+      fallbackNotice = t.charAt(0).toUpperCase() + t.slice(1);
+    }
+    if (turn.events) {
+      const r = fromEvents(turn.events);
+      r.data.footer = footer; r.data.answerIntent = turn.intent; r.data.fallbackNotice = fallbackNotice;
+      if (DEBUG) r.data.plan = debugPlan(turn);
+      return { ...r, intent: turn.intent, ids: (r.data.items || []).map((x) => x.id) };
+    }
+    const ids = turn.result?.displayIds || [];
+    const items = ids.map((id) => itemOf(a.snap, id)).filter(Boolean);
+    const data = { html: turn.rendered?.html || "", items, footer, fallbackNotice, answerIntent: turn.intent, plan: DEBUG ? debugPlan(turn) : null };
+    return { text: turn.rendered?.text || "", data, model: null, intent: turn.intent, ids };
+  }
+
+  async function legacyTurn(el, q) {
+    let text = "", data = {}, model = null, notice = "", reasons = null;
+    const engine = await enginePromise;
+    const w = await currentWriter(engine);
+    if (w.notice) notice = w.notice;
+    // With an AI writer on, a first model call reads the question (planner.js); engine.js checks the plan and runs the search.
+    let planner = null;
+    if (w.generate && !plannerOff && !knownQuestions.has(q) && (w.kind !== "device" || !w.tiny || understanding())) {
+      const pl = await plannerPromise.catch(() => null);
+      if (pl) {
+        const raw = pl.makePlanner(w.generate, { small: !!w.small, brand });
+        const key = `${q}|${(history.at(-2)?.content || "").slice(0, 120)}`;
+        planner = (...args) => { if (!planCache.has(key)) planCache.set(key, raw(...args).catch((e) => { planCache.delete(key); throw e; })); return planCache.get(key); };
+      }
+    }
+    for await (const ev of engine.chat(history.slice(-8), { generate: w.generate || null, model: w.generate ? w.label : null, planner })) {
+      if (ev.type === "filters") data = { ...data, filters: ev.filters, relaxed: ev.relaxed, words: ev.words };
+      else if (ev.type === "results") data.items = ev.items;
+      else if (ev.type === "connections") data.connects = ev.connects;
+      else if (ev.type === "contributors") data.credits = ev.credits;
+      else if (ev.type === "notice") { notice = ev.text; reasons = ev.reasons || null; }
+      else if (ev.type === "intent") data.intent = { intent: ev.intent, confidence: ev.confidence, entities: ev.entities, source: ev.source };
+      else if (ev.type === "examples") data.examples = ev.items;
+      else if (ev.type === "links") data.links = ev.links;
+      else if (ev.type === "list") data.list = { total: ev.total, start: ev.start, limit: ev.limit, groups: ev.groups, catalog: ev.catalog, others: ev.others };
+      else if (ev.type === "compare") data.compare = ev.cols ? { cols: ev.cols, rows: ev.rows, link: ev.link } : { a: ev.a, b: ev.b, rows: ev.rows, link: ev.link };
+      else if (ev.type === "verify") data.verified = ev.ok;
+      else if (ev.type === "plan") {
+        data.plan = { plan: ev.plan, source: ev.source, reason: ev.reason || null };
+        if (planner) planFailures = ev.source === "rules-fallback" ? planFailures + 1 : 0;
+        if (planFailures >= 3 && !plannerOff) { plannerOff = true; notice = "The AI couldn't read questions reliably, so questions are now read by built-in rules for this session."; }
+      }
+      else if (ev.type === "writing") el.querySelector(".cg-text").innerHTML = `<p class="cg-typing" aria-hidden="true"><span></span><span></span><span></span></p><p class="cg-ai-writing" role="status">Writing answer…</p>`;
+      else if (ev.type === "reset") text = "";
+      else if (ev.type === "token") {
+        text += ev.text;
+        el.querySelector(".cg-text").innerHTML = noticeHtml(notice, reasons) + linkify(text, data.items);
+        toBottom();
+      } else if (ev.type === "done") model = ev.model;
+    }
+    if (notice) { data.notice = notice; data.reasons = reasons; }
+    return { text, data, model, intent: data.intent?.intent || null, ids: (data.items || []).map((x) => x.id) };
+  }
+
+  const SEND_ICON = sendBtn.innerHTML;
+  const setBusy = (on) => {
+    busy = on;
+    sendBtn.disabled = LEGACY ? on : false;
+    if (LEGACY) return;
+    sendBtn.setAttribute("aria-label", on ? "Stop" : "Send");
+    sendBtn.innerHTML = on ? `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>` : SEND_ICON;
+  };
   async function send(q) {
     q = q.trim();
     if (!q || busy) return;
-    busy = true;
-    sendBtn.disabled = true;
+    setBusy(true);
     setEmpty(false);
     userMsg(q);
     history.push({ role: "user", content: q });
     const el = botMsg();
     toBottom(true);
-    let text = "", data = {}, model = null, notice = "", reasons = null;
     try {
-      const engine = await enginePromise;
-      const w = await currentWriter(engine);
-      if (w.notice) notice = w.notice;
-      // With an AI writer on, a first model call reads the question (planner.js); engine.js checks the plan and runs the search.
-      let planner = null;
-      if (w.generate && !plannerOff && !knownQuestions.has(q) && (w.kind !== "device" || !w.tiny || understanding())) {
-        const pl = await plannerPromise.catch(() => null);
-        if (pl) {
-          const raw = pl.makePlanner(w.generate, { small: !!w.small, brand });
-          const key = `${q}|${(history.at(-2)?.content || "").slice(0, 120)}`;
-          planner = (...args) => { if (!planCache.has(key)) planCache.set(key, raw(...args).catch((e) => { planCache.delete(key); throw e; })); return planCache.get(key); };
-        }
+      const r = LEGACY ? await legacyTurn(el, q) : await assistantTurn(el, q);
+      if (r.canceled) {
+        el.querySelector(".cg-text").innerHTML = `<p class="muted">Stopped.</p>`;
+        history.pop();
+      } else {
+        const { text, data, model } = r;
+        finishBot(el, text, data, model);
+        history.push({ role: "assistant", content: text, ids: r.ids || [], intent: r.intent || null, plan: data.plan?.plan || null });
+        for (const x of data.examples || []) knownQuestions.add(x);
+        for (const x of data.list?.others || []) knownQuestions.add(x.ask);
+        // Keep this chat in this browser.
+        const all = localChats();
+        let c = all.find((x) => x.id === chatId);
+        if (!c) { c = { id: `l-${Date.now().toString(36)}`, title: q.length > 70 ? q.slice(0, 67) + "…" : q, messages: [] }; all.unshift(c); chatId = c.id; setTitle(c.title); }
+        c.messages.push({ role: "user", content: q }, { role: "assistant", content: text, data: { ...data, model, ids: r.ids || [], intent: r.intent || null } });
+        saveLocal([c, ...all.filter((x) => x.id !== c.id)]);
+        chats = localChats().map(({ id, title }) => ({ id, title }));
+        renderList();
       }
-      for await (const ev of engine.chat(history.slice(-8), { generate: w.generate || null, model: w.generate ? w.label : null, planner })) {
-        if (ev.type === "filters") data = { ...data, filters: ev.filters, relaxed: ev.relaxed, words: ev.words };
-        else if (ev.type === "results") data.items = ev.items;
-        else if (ev.type === "connections") data.connects = ev.connects;
-        else if (ev.type === "contributors") data.credits = ev.credits;
-        else if (ev.type === "notice") { notice = ev.text; reasons = ev.reasons || null; }
-        else if (ev.type === "intent") data.intent = { intent: ev.intent, confidence: ev.confidence, entities: ev.entities, source: ev.source };
-        else if (ev.type === "examples") data.examples = ev.items;
-        else if (ev.type === "links") data.links = ev.links;
-        else if (ev.type === "list") data.list = { total: ev.total, start: ev.start, limit: ev.limit, groups: ev.groups, catalog: ev.catalog, others: ev.others };
-        else if (ev.type === "compare") data.compare = ev.cols ? { cols: ev.cols, rows: ev.rows, link: ev.link } : { a: ev.a, b: ev.b, rows: ev.rows, link: ev.link };
-        else if (ev.type === "verify") data.verified = ev.ok;
-        else if (ev.type === "plan") {
-          data.plan = { plan: ev.plan, source: ev.source, reason: ev.reason || null };
-          if (planner) planFailures = ev.source === "rules-fallback" ? planFailures + 1 : 0;
-          if (planFailures >= 3 && !plannerOff) { plannerOff = true; notice = "The AI couldn't read questions reliably, so questions are now read by built-in rules for this session."; }
-        }
-        else if (ev.type === "writing") el.querySelector(".cg-text").innerHTML = `<p class="cg-typing" aria-hidden="true"><span></span><span></span><span></span></p><p class="cg-ai-writing" role="status">Writing answer…</p>`;
-        else if (ev.type === "reset") text = "";
-        else if (ev.type === "token") {
-          text += ev.text;
-          el.querySelector(".cg-text").innerHTML = noticeHtml(notice, reasons) + linkify(text, data.items);
-          toBottom();
-        } else if (ev.type === "done") model = ev.model;
-      }
-      if (notice) { data.notice = notice; data.reasons = reasons; }
-      finishBot(el, text, data, model);
-      history.push({ role: "assistant", content: text, ids: (data.items || []).map((x) => x.id), plan: data.plan?.plan || null });
-      for (const x of data.examples || []) knownQuestions.add(x);
-      for (const x of data.list?.others || []) knownQuestions.add(x.ask);
-      // Keep this chat in this browser.
-      const all = localChats();
-      let c = all.find((x) => x.id === chatId);
-      if (!c) { c = { id: `l-${Date.now().toString(36)}`, title: q.length > 70 ? q.slice(0, 67) + "…" : q, messages: [] }; all.unshift(c); chatId = c.id; setTitle(c.title); }
-      c.messages.push({ role: "user", content: q }, { role: "assistant", content: text, data: { ...data, model } });
-      saveLocal([c, ...all.filter((x) => x.id !== c.id)]);
-      chats = localChats().map(({ id, title }) => ({ id, title }));
-      renderList();
     } catch (err) {
       el.querySelector(".cg-text").innerHTML = `<p class="cg-error">${esc(err?.message ? `Couldn't answer: ${err.message}` : "Something went wrong.")}</p>`;
       history.pop();
     }
-    busy = false;
-    sendBtn.disabled = false;
+    stopTurn = null;
+    setBusy(false);
     toBottom();
     input.focus();
   }
-  form.addEventListener("submit", (e) => { e.preventDefault(); const q = input.value; input.value = ""; grow(); send(q); });
+  // While a turn runs, the send button stops it.
+  sendBtn.addEventListener("click", (e) => { if (busy && !LEGACY) { e.preventDefault(); stopTurn?.(); } });
+  form.addEventListener("submit", (e) => { e.preventDefault(); if (busy) return; const q = input.value; input.value = ""; grow(); send(q); });
   app.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-mode]")) { document.querySelector(".cg-ai-trigger")?.click(); return; }
     const s = e.target.closest("[data-suggest]");
     if (s) return send(s.dataset.suggest);
     const f = e.target.closest("[data-fill]");
@@ -411,7 +562,9 @@
   window.addEventListener("blur", closeMenu);
   window.addEventListener("resize", closeMenu);
   list.addEventListener("scroll", closeMenu);
+  const resetAssistant = () => { stopTurn?.(); if (controllerPromise) controllerPromise.then(({ a }) => a.reset()).catch(() => {}); };
   function newChat() {
+    resetAssistant();
     chatId = null; history = []; log.innerHTML = ""; setEmpty(true); setTitle();
     renderList();
     input.focus();
@@ -420,11 +573,12 @@
   function openChat(id) {
     const c = localChats().find((x) => x.id === id);
     if (!c) return newChat();
+    resetAssistant();
     chatId = c.id; history = []; log.innerHTML = ""; setEmpty(!c.messages.length); setTitle(c.title);
     for (const m of c.messages) {
       if (m.role === "user") userMsg(m.content);
       else finishBot(botMsg(), m.content, m.data || {}, m.data?.model);
-      history.push(m.role === "user" ? { role: "user", content: m.content } : { role: "assistant", content: m.content, ids: (m.data?.items || []).map((x) => x.id), plan: m.data?.plan?.plan || null });
+      history.push(m.role === "user" ? { role: "user", content: m.content } : { role: "assistant", content: m.content, ids: m.data?.ids || (m.data?.items || []).map((x) => x.id), intent: m.data?.intent || null, plan: m.data?.plan?.plan || null });
     }
     renderList();
     toBottom(true);
@@ -592,7 +746,7 @@
       f.key.placeholder = rep ? "Paste the new key" : p.keyRequired ? "Paste your API key" : "API key (optional for local servers)";
       dq("[data-ai-keylink]").innerHTML = p.keys ? `<a href="${esc(p.keys)}" rel="noopener" target="_blank">Get your ${esc(p.label)} API key</a>` : "";
       const who = id === "custom" ? "the server at the base URL you enter" : p.label;
-      dq("[data-ai-privacy]").innerHTML = `When you ask a question, your question and the resources ${esc(brand)} matched are sent directly from this browser to ${esc(who)}, under ${id === "custom" ? "that server's" : "their"} terms${p.terms ? ` (<a href="${esc(p.terms)}" rel="noopener" target="_blank">terms</a>)` : ""}. Your key is kept only for this tab (never saved on this device) and is only sent to ${esc(id === "custom" ? "that server" : p.label)}. ${id === "custom" ? "" : `${esc(p.label)} may charge your account for each question.`}`;
+      dq("[data-ai-privacy]").innerHTML = `When you ask a question, your question, a short summary of the recent conversation, and the catalog's names, categories and contributors are sent directly from this browser to ${esc(who)}, under ${id === "custom" ? "that server's" : "their"} terms${p.terms ? ` (<a href="${esc(p.terms)}" rel="noopener" target="_blank">terms</a>)` : ""}. Your key is kept only for this tab (never saved on this device) and is only sent to ${esc(id === "custom" ? "that server" : p.label)}. ${id === "custom" ? "" : `${esc(p.label)} may charge your account for each question.`}`;
     }
     // ---- the model dropdown: curated picks, then whatever the provider's /models lists ----
     const OTHER = "__other";
@@ -772,6 +926,7 @@
       if (s.mode === "webgpu" && !gpu) return showError("This browser can't run Local AI (it needs WebGPU). Choose another option.");
       prov.saveSettings(s);
       settings = s;
+      if (controllerPromise) controllerPromise.then(({ a }) => a.setMode(s.mode)).catch(() => {});
       f.key.value = "";
       dialog.close();
       try { localStorage.setItem("ai-understanding", dform.elements.understand.checked ? "on" : "off"); } catch {}

@@ -28,7 +28,7 @@ export const QUESTIONS = [
   { id: 3, q: "How many resources are available in the catalog?", expect: { intent: ["stats"], must: [/\b(62|59)\b/] } },
   { id: 4, q: "How many ontologies are listed?", expect: { intent: ["stats"], must: [/\b3[24]\b/] } }, // 32 active, 34 with legacy
   { id: 5, q: "What types of resources do you support?", expect: { intent: ["stats", "about"], must: [/ontolog/i, /schema/i, /vocabular/i, /atlas/i, /standard/i, /knowledge base/i] } },
-  { id: 6, q: "How many categories are there?", expect: { intent: ["stats"], must: [/\b11\b/] } },
+  { id: 6, q: "How many categories are there?", expect: { intent: ["stats"], must: [/\b10\b/] } },
   { id: 7, q: "Which category contains the most resources?", expect: { intent: ["stats", "rank"], must: [/anatomy/i, /\b13\b/] } },
   { id: 8, q: "What is the difference between an ontology and a schema?", expect: { intent: ["methodology", "about", "help"], mustNot: [/I couldn't find/i] } },
   { id: 9, q: "When was the catalog last updated?", expect: { intent: ["stats", "about", "changes"], must: [/27 Oct(ober)? 2026|2026-10-27/] } },
@@ -170,4 +170,22 @@ export const QUESTIONS = [
   { id: "T19", q: "Is this open source?", expect: { intent: ["about"], must: [/open|GitHub|license/i] } },
   { id: "T20", q: "Can I trust these scores?", expect: { intent: ["methodology"], must: [/automat|limit|not .*scientific|evidence/i] } },
   { id: "T21", convo: ["list me the top contributors and their contribution", "show moer"], expect: { intent: ["expand", "follow_up", "credits"], must: [/\/o\/|added/i], mustNot: [/what kind of data/i] } },
+
+  // Model-plan regressions (2026-12-21, BYOT with gpt-5.5): relationship words read as names, follow-ups losing the
+  // previous domain. mock-realistic mode feeds plausible-but-imperfect model plans for these (assistant-realistic-plans.mjs).
+  { id: "M1", q: "list all contributors", expect: { intent: ["credits"], must: [/Tek Raj Chhetri/, /Yaroslav Halchenko|yarikoptic/], mustNot: [/not recorded/i, /A contributors/] } },
+  { id: "M2", convo: ["list all contributors", "any other"], expect: { intent: ["credits", "follow_up"], must: [/No one else is credited/i, /\b2\b|these 2/], mustNot: [/Which resources/i] } },
+  { id: "M3", q: "Who are the people who contributed to the catalog?", expect: { intent: ["credits"], must: [/Yaroslav Halchenko|yarikoptic/], mustNot: [/not recorded/i] } },
+  { id: "M4", q: "Who maintains BIDS?", expect: { intent: ["maintainer"], must: [/BIDS community/i] } },
+  { id: "M5", q: "Who uses CL?", expect: { intent: ["adopters"], must: [/\b9\b/] } },
+  { id: "M6", convo: ["What is NeuroSchema?", "tell me more"], expect: { mustNot: [/Which resources should I use/i] } },
+  // People under other names (authors, creators, curators, editors, team), typos included: always the contributors domain.
+  { id: "P1", q: "list all authors", expect: { intent: ["credits"], must: [/tekrajchhetri/, /yarikoptic/], mustNot: [/is not recorded anywhere/i] } },
+  { id: "P2", convo: ["list all authors", "any other"], expect: { intent: ["credits", "follow_up"], must: [/No one else is credited/i], mustNot: [/Which resources/i, /is not recorded anywhere/i] } },
+  { id: "P3", q: "who are the authors", expect: { intent: ["credits"], must: [/tekrajchhetri|Tek Raj Chhetri/], mustNot: [/is not recorded anywhere/i] } },
+  { id: "P4", q: "autors list", expect: { intent: ["credits"], must: [/tekrajchhetri|Tek Raj Chhetri/], mustNot: [/is not recorded anywhere/i] } },
+  { id: "P5", q: "authors of the Cell Ontology", expect: { intent: ["credits"], must: [/Cell Ontology community/, /added to the catalog by/i], mustNot: [/is not recorded anywhere/i] } },
+  // Relevance within a filtered list: the species term applies, and resources naming it come first.
+  { id: "S1", q: "which ontologies cover mouse brain anatomy", expect: { must: [/MBA/], mustNot: [/FBbt|Drosophila/], cards: { exclude: ["FBbt"] } }, firstThree: ["MBA", "DMBA"] },
+  { id: "P6", q: "who maintains UBERON", expect: { intent: ["maintainer"], must: [/Uberon community/i], mustNot: [/is not recorded anywhere/i] } },
 ];

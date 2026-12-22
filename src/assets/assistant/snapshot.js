@@ -25,12 +25,36 @@ export function createSnapshot(data) {
     categories: data.categories || [],
     entries, byId,
   };
+  snap.people = peopleOf(data);
   snap.aliases = aliasIndex(snap);
   snap.formats = [...new Set(entries.flatMap((e) => e.formats || []))];
   snap.entryUrl = (id) => (snap.sources.entry ? snap.sources.entry.replace("{id}", encodeURIComponent(id)) : `/o/${encodeURIComponent(id)}/#evaluation`);
   snap.label = (id) => { const e = byId.get(id); return e ? e.acronym || e.name : id; };
   return snap;
 }
+
+// ---------- contributors ----------
+// People credited for adding or updating entries (entries[].contributors), bots and excluded accounts left out,
+// most contributions first. Public catalog credits only: login, display name and counts; never contact details.
+export function peopleOf(data) {
+  const exclude = new Set((data.contributorsExclude || []).map((x) => String(x).toLowerCase()));
+  const map = new Map();
+  for (const e of data.entries || []) {
+    for (const c of e.contributors || []) {
+      const gh = String(c.github || "").toLowerCase();
+      if ((gh && (gh.endsWith("[bot]") || exclude.has(gh))) || (!gh && exclude.has(String(c.name || "").toLowerCase()))) continue;
+      const key = gh || String(c.name || "").toLowerCase();
+      if (!key) continue;
+      const p = map.get(key) || { login: c.github || null, name: c.name || c.github, added: [], updated: [], first: null, last: null };
+      (c.role === "updated" ? p.updated : p.added).push(e.id);
+      if (c.date) { if (!p.first || c.date < p.first) p.first = c.date; if (!p.last || c.date > p.last) p.last = c.date; }
+      map.set(key, p);
+    }
+  }
+  return [...map.values()].map((p) => ({ ...p, added: [...new Set(p.added)], updated: [...new Set(p.updated)] }))
+    .sort((a, b) => (b.added.length + b.updated.length) - (a.added.length + a.updated.length) || String(a.login || a.name).localeCompare(String(b.login || b.name)));
+}
+export const personKey = (p) => String(p?.login || p?.github || p?.name || "").toLowerCase();
 
 // ---------- aliases ----------
 // Lowercased surface forms → ids. Built from ids, acronyms and names; "HPO" and "hp" both resolve to hp.

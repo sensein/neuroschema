@@ -78,7 +78,7 @@ function matches(e, f) {
   else if (f.field === "category") v = e.category;
   else if (f.field === "format") { const fm = (e.formats || []).map((x) => x.toLowerCase()); const want = (Array.isArray(f.value) ? f.value : [f.value]).map((x) => String(x).toLowerCase()); const hit = want.some((w) => fm.includes(w)); return f.op === "ne" || f.op === "nin" ? !hit : hit; }
   else if (f.field === "license") { const hit = norm(e.license || "").includes(norm(f.value)); return f.op === "ne" ? !hit : hit; }
-  else if (f.field === "species") { const hit = (e.species || []).some((s) => norm(s).includes(norm(f.value))); return f.op === "ne" ? !hit : hit; }
+  else if (f.field === "species") { const hit = speciesFit(e, f.value) > 0; return f.op === "ne" ? speciesFit(e, f.value) !== 2 : hit; }
   else if (f.field === "status") v = e.legacy ? "legacy" : "active";
   else if (f.field === "evaluated") v = !!e.evaluated;
   else v = valueOf(e, f.field);
@@ -100,6 +100,16 @@ function matches(e, f) {
   return false;
 }
 
+// How well an entry covers a species: 2 = named, 1 = covered by a broad scope (multi-species, mammals, primates),
+// 0 = not covered. "Mouse" brain anatomy fits MBA (2) and UBERON (1), never the fruit-fly FBbt.
+const MAMMALS = new Set(["mouse", "rat", "human", "macaque", "marmoset", "primate"]);
+const PRIMATES = new Set(["human", "macaque", "marmoset"]);
+export function speciesFit(e, value) {
+  const v = norm(value), list = (e.species || []).map(norm);
+  if (list.some((s) => s === v || s.includes(v))) return 2;
+  if (list.includes("multi species") || (list.includes("mammals") && MAMMALS.has(v)) || (list.includes("primate") && PRIMATES.has(v))) return 1;
+  return 0;
+}
 function sortRows(rows, order) {
   const cmpId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   if (!order) return rows.slice().sort(cmpId);
@@ -249,6 +259,9 @@ export function execute(plan, ctx) {
   // 6–7. order and limit
   const rankish = act.includes("rank") || !!plan.order;
   let ordered = sortRows(rows, plan.order || (rankish ? { field: metric || "overall", direction: "desc" } : null));
+  // Without an explicit order, a species filter ranks by relevance: resources naming the species before broad ones.
+  const sp = plan.filters.find((f) => f.field === "species" && f.op === "eq");
+  if (sp && !plan.order) ordered = ordered.map((e, i) => [e, i]).sort((a, b) => speciesFit(b[0], sp.value) - speciesFit(a[0], sp.value) || a[1] - b[1]).map(([e]) => e);
   let kept = ordered, tiedBeyond = 0;
   if (plan.limit && ordered.length > plan.limit) {
     const of = plan.order?.field || (rankish ? metric || "overall" : null);

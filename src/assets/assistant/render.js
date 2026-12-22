@@ -1,6 +1,18 @@
 // Renders answer blocks locally from facts. Wording is deterministic: a model may choose and order blocks, never
 // write them. Every block renders to plain text (tests, copy) and to safe HTML (escaped text, catalog links built
 // from validated ids, sources beside claims).
+// "X is not recorded": only names and specific roles are inserted; plurals and common nouns never are.
+const COMMON_WORD = /^(contributors?|maintainers?|people|persons?|resources?|developers?|authors?|users?|adopters?|creators?|owners?|team|members?|evaluators?|entries|entry|ontolog(y|ies)|schemas?|standards?|vocabular(y|ies)|atlas(es)?|things?|anyone|someone|everyone)$/i;
+function notRecorded(mention) {
+  const m = String(mention || "principal investigator").trim();
+  if (m === "funding") return "Funding is not recorded anywhere on the site.";
+  if (COMMON_WORD.test(m) || /s$/i.test(m) && !/^[A-Z]/.test(m)) return "That is not recorded anywhere on the site.";
+  if (/^[A-Z]/.test(m)) return `“${m}” is not recorded anywhere on the site.`;
+  return `${/^[aeiou]/i.test(m) ? "An" : "A"} ${m} is not recorded anywhere on the site.`;
+}
+// Lower-cases a label for use mid-sentence, keeping acronyms such as FAIR.
+const lowerLabel = (s) => String(s).split(" ").map((w) => (/^[A-Z]{2,}$/.test(w) ? w : w.toLowerCase())).join(" ");
+const andList = (xs) => (xs.length <= 1 ? xs.join("") : xs.length === 2 ? `${xs[0]} and ${xs[1]}` : `${xs.slice(0, -1).join(", ")}, and ${xs.at(-1)}`);
 const V = new URL(import.meta.url).search;
 const { showValue, PREDICATE_LABEL } = await import(`./snapshot.js${V}`);
 
@@ -31,6 +43,7 @@ const CLARIFY = {
   unresolved_clause: (m) => `I understood part of the question but not “${m}”. Could you rephrase that part?`,
   empty_selection: () => "There is nothing selected to refer to yet. Ask for a list first, or name the resources.",
   ordinal_out_of_range: (m) => `Only fewer than ${m} rows were shown. Which ones do you mean?`,
+  follow_up: (m) => `Do you want more about ${m && m !== "that" ? m : "the previous answer"}? You can say “show details”, or ask a new question.`,
 };
 const UNSUPPORTED = {
   capability: "I can't do that here. I can look up, filter, count, rank, compare and explain catalog scores, and recommend resources.",
@@ -43,7 +56,7 @@ const UNSUPPORTED = {
   not_recorded: "The catalog does not record that.",
 };
 const CAVEAT = {
-  partial_quality: (b, snap) => `* Quality was only partly assessed for ${b.ids.map((id) => snap.label(id)).join(", ")}, so the score's denominator is smaller.`,
+  partial_quality: (b, snap) => `* Quality was only partly assessed for ${andList(b.ids.map((id) => snap.label(id)))}, so the score's denominator is smaller.`,
   unscored: (b, snap) => `${b.ids.map((id) => snap.label(id)).join(", ")} ${b.ids.length === 1 ? "has" : "have"} not been scored yet (unscored is not zero).`,
   gap_cause: () => "Neither difference alone establishes why the overall scores differ; see each resource's breakdown.",
   quality_na: (b, snap) => `Quality does not apply to ${b.ids.map((id) => snap.label(id)).join(", ")} (not an ontology), so its score is scaled from the other components.`,
@@ -63,19 +76,22 @@ export function renderBlock(b, facts, snap) {
     case "value": {
       const f = fx(b.evidence[0]);
       const what = labelOf(snap, f.predicate);
-      const text = `${snap.label(f.subject)} ${what.toLowerCase()}: ${showValue(f)}.`;
-      return T(text, `<p class="cg-ai-value">${link(f.subject)} ${esc(what.toLowerCase())}: <b>${esc(showValue(f))}</b>.${src(f)}</p>`);
+      const text = `${snap.label(f.subject)} ${lowerLabel(what)}: ${showValue(f)}.`;
+      return T(text, `<p class="cg-ai-value">${link(f.subject)} ${esc(lowerLabel(what))}: <b>${esc(showValue(f))}</b>.${src(f)}</p>`);
     }
     case "table": {
       const cols = b.columns, rows = b.rows;
       const cell = (id, c) => showValue(fx(`${id}.${c}`));
-      const text = rows.map((id) => `${snap.label(id)}: ${cols.map((c) => `${labelOf(snap, c)} ${cell(id, c)}`).join(", ")}`).join("\n");
-      const html = `<div class="cg-ai-table-wrap"><table class="cg-ai-table"><thead><tr><th scope="col">Resource</th>${cols.map((c) => `<th scope="col">${esc(labelOf(snap, c))}</th>`).join("")}</tr></thead><tbody>${rows.map((id) => `<tr><th scope="row">${link(id)}</th>${cols.map((c) => `<td>${esc(cell(id, c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      // A single resource is introduced by its full name ("CL (Cell Ontology), an ontology: …").
+      const intro = (id) => { const e = snap.byId.get(id); if (rows.length !== 1 || !e) return snap.label(id); const kind = snap.kindLabels?.[e.kind] || e.kind; return `${snap.label(id)}${e.name && e.name !== snap.label(id) ? ` (${e.name})` : ""}${kind ? `, ${/^[aeiou]/i.test(kind) ? "an" : "a"} ${String(kind).toLowerCase()}` : ""}`; };
+      const text = rows.map((id) => `${intro(id)}: ${cols.map((c) => `${labelOf(snap, c)} ${cell(id, c)}`).join(", ")}`).join("\n");
+      const lead = rows.length === 1 && snap.byId.get(rows[0]) ? `<p>${link(rows[0])}${esc(intro(rows[0]).slice(snap.label(rows[0]).length))}</p>` : "";
+      const html = `${lead}<div class="cg-ai-table-wrap"><table class="cg-ai-table"><thead><tr><th scope="col">Resource</th>${cols.map((c) => `<th scope="col">${esc(labelOf(snap, c))}</th>`).join("")}</tr></thead><tbody>${rows.map((id) => `<tr><th scope="row">${link(id)}</th>${cols.map((c) => `<td>${esc(cell(id, c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
       return T(text, html);
     }
     case "diff": {
       const d = fx(b.evidence[0]), a = fx(b.evidence[1]), c = fx(b.evidence[2]);
-      const what = labelOf(snap, a.predicate).toLowerCase();
+      const what = lowerLabel(labelOf(snap, a.predicate));
       const text = d.higher ? `${snap.label(d.higher)} is ${d.value} point${d.value === 1 ? "" : "s"} higher on ${what} (${snap.label(a.subject)} ${showValue(a)}, ${snap.label(c.subject)} ${showValue(c)}).` : `Both have the same ${what} (${showValue(a)}).`;
       return T(text);
     }
@@ -190,6 +206,48 @@ export function renderBlock(b, facts, snap) {
       if (!ids.length) return T(`I couldn't find resources close to ${snap.label(b.subject)} in the catalog.`);
       return T(`Resources similar to ${snap.label(b.subject)} (same type, area or tags): ${ids.map((id) => snap.label(id)).join(", ")}.`, `<p>Resources similar to ${link(b.subject)} (same type, area or tags): ${ids.map(link).join(", ")}.</p>`);
     }
+    case "resource_people": {
+      // Three separate records for one resource, each named for what it is.
+      const L = snap.label(b.subject), repo = snap.site?.repository || "";
+      const date = (d) => (d ? new Date(d + "T00:00:00Z").toUTCString().slice(5, 16) : "");
+      const who = (c) => `${c.name || c.login}${c.login ? ` (@${c.login})` : ""}`;
+      const ref = (c) => (c.pr ? ` in pull request #${c.pr}` : c.issue ? ` through issue #${c.issue}` : "");
+      const added = b.credits.filter((c) => c.role === "added"), updated = b.credits.filter((c) => c.role === "updated");
+      const credLine = (list, verb) => list.map((c) => `${who(c)}${c.date ? ` on ${date(c.date)}` : ""}${ref(c)}`).join("; ") && `${verb} ${list.map((c) => `${who(c)}${c.date ? ` on ${date(c.date)}` : ""}${ref(c)}`).join("; ")}`;
+      const parts = [];
+      parts.push(b.maintainer ? `Maintainer (the resource's own developers): ${b.maintainer}.` : `The catalog does not record a maintainer for ${L}.`);
+      const cred = [credLine(added, "added to the catalog by"), credLine(updated, "updated by")].filter(Boolean);
+      parts.push(cred.length ? `Catalog contributors: ${L} was ${cred.join("; and ")}.` : `No one is credited yet for adding ${L} to the catalog.`);
+      const pubs = b.publications || [];
+      const withAuthors = pubs.filter((p) => Array.isArray(p.authors) && p.authors.length);
+      if (withAuthors.length) parts.push(`Publication authors: ${withAuthors.map((p) => `${p.authors.slice(0, 6).join(", ")}${p.authors.length > 6 ? " et al." : ""} (${p.title || p.doi}${p.year ? `, ${p.year}` : ""})`).join("; ")}.`);
+      else if (pubs.length) parts.push(`Publications: the catalog lists ${pubs.length} for ${L} (${pubs.slice(0, 3).map((p) => `${p.title || p.doi}${p.year ? `, ${p.year}` : ""}`).join("; ")}), without their author names.`);
+      else parts.push(`The catalog lists no publications for ${L}.`);
+      const text = `For ${L}, these are different records. ${parts.join(" ")}`;
+      const personHtml = (c) => (c.login ? '<a href="/contributors/#' + esc(encodeURIComponent(c.login.toLowerCase())) + '">' + esc(who(c)) + "</a>" : esc(who(c)));
+      const prHtml = (c) => (c.pr && repo ? ' in <a href="' + esc(repo) + "/pull/" + esc(c.pr) + '" rel="noopener">pull request #' + esc(c.pr) + "</a>" : esc(ref(c)));
+      const oneHtml = (c) => personHtml(c) + (c.date ? " on " + esc(date(c.date)) : "") + prHtml(c);
+      const credHtml = (list, verb) => (list.length ? verb + " " + list.map(oneHtml).join("; ") : "");
+      const credH = [credHtml(added, "added to the catalog by"), credHtml(updated, "updated by")].filter(Boolean);
+      const html = `<p>For ${link(b.subject)}, these are different records:</p><ul class="cg-ai-groups cg-ai-list">
+        <li><b>Maintainer</b> (the resource's own developers): ${b.maintainer ? esc(b.maintainer) : "not recorded for this resource"}</li>
+        <li><b>Catalog contributors</b>: ${credH.length ? `${esc(L)} was ${credH.join("; and ")}` : "no one credited yet"}</li>
+        <li><b>Publications</b>: ${withAuthors.length ? esc(parts.at(-1).replace(/^Publication authors: /, "")) : pubs.length ? `${pubs.length} listed, without author names` : "none listed"}</li></ul>`;
+      return T(text, html);
+    }
+    case "people_others": {
+      // "Any other?" after a contributors answer: credited people not yet shown.
+      const ps = b.people || [], shown = b.shownCount || 0;
+      const who = (p) => `${p.name || p.login}${p.login ? ` (@${p.login})` : ""}`;
+      const line = (p) => `${who(p)}, ${p.added.length} added${p.updated.length ? `, ${p.updated.length} updated` : ""}`;
+      const href = (p) => `/contributors/#${encodeURIComponent(String(p.login || p.name || "").toLowerCase())}`;
+      if (!ps.length) {
+        const text = `No one else is credited; the catalog's contributors are ${shown === 1 ? "this one person" : `these ${shown}`}.`;
+        return T(text, `<p>${esc(text)} <a href="/contributors/">All contributors →</a></p>`);
+      }
+      const text = `Also credited in the catalog: ${ps.map(line).join("; ")}.`;
+      return T(text, `<p>Also credited in the catalog:</p><ul class="cg-ai-groups">${ps.map((p) => `<li><a href="${href(p)}">${esc(who(p))}</a>: ${p.added.length} added${p.updated.length ? `, ${p.updated.length} updated` : ""}</li>`).join("")}</ul>`);
+    }
     case "help": return T(`I answer from ${snap.brand}'s catalog: look up a score (“CL score?”), filter and count (“How many grade A ontologies?”), rank (“Top 3 by FAIR”), compare (“CL vs UBERON”), explain (“Why did BIDS get C?”), or find a resource for a task (“an ontology for cell types”).`);
     case "off_topic": return T(`I only answer questions about the resources in ${snap.brand}'s catalog. Try asking about a type of data, a standard or a task.`);
     case "unsupported": return T(UNSUPPORTED[b.reason] || UNSUPPORTED.capability);
@@ -246,7 +304,7 @@ function siteBlock(b, snap, T) {
       break;
     case "people":
       text = b.mention === "roles" ? `No, these are separate relationships. Catalog contributors added or updated entries in ${snap.brand}; each resource is developed by its own maintainers (for example the BIDS community or the Cell Ontology community), as recorded in its maintainer field.`
-        : `A ${b.mention || "principal investigator"} is not recorded anywhere on the site.${creator ? ` The site lists ${creator}.` : ""}${parent}`;
+        : `${notRecorded(b.mention)}${creator ? ` The site lists ${creator}.` : ""}${parent}`;
       break;
     case "false_premise": text = `No: there is no record of ${b.mention} being involved; the site does not name ${b.mention} anywhere.${creator ? ` It lists ${creator} as its creator and maintainer.` : ""}${parent}`; break;
     case "open_source": text = `Yes: ${snap.brand}'s code and data are open source on GitHub${s.repository ? ` (${s.repository})` : ""}. Each catalogued resource keeps its own license.`; break;

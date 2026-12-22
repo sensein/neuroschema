@@ -7,7 +7,7 @@
 // discovery questions: the plan says so (`discover`), and the controller hands them to the engine's rules pipeline
 // (BM25F ranking, connections, credits, lists, follow-ups), which reads them exactly as before.
 const V = new URL(import.meta.url).search;
-const { KINDS, GRADE_ORDER } = await import(`./plan.js${V}`);
+const { KINDS, GRADE_ORDER, checkDomain } = await import(`./plan.js${V}`);
 const { findMentions, suggest, norm } = await import(`./snapshot.js${V}`);
 
 const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twenty: 20 };
@@ -39,12 +39,43 @@ const CMP = [
   ["lt", /\b(below|under|less than|lower than|fewer than|<)\s*$/],
 ];
 
-export function parse(question, { snap, session }) {
+// Bare follow-ups that ask for more of the same kind of thing ("any other?", "anyone else?", "others").
+export const OTHERS_RX = /^\s*(and\s+|so\s+)?((are there |is there )?(any|anyone|anybody|someone|somebody)\s*(other|others|else|more)( (people|persons?|contributors?|ones?))?|(any\s+)?others?|who else|anyone else|anybody else|more people|other (people|contributors?))\s*[?.!]*\s*$/i;
+// The domain a question is about, decided first: contributors (catalog credits), evaluation (scores and how they
+// are made) or resources (the entries and their own facts). Bare follow-ups stay in the previous turn's domain.
+export function questionDomain(question, session) {
+  const t = String(question || "").toLowerCase();
+  if ((OTHERS_RX.test(t) || isExpand(t)) && session?.domain && session.domain !== "about") return session.domain;
+  if (/\b(contributed|contributions?|credited|credits)\b|\bwho (added|updated|submitted)\b/.test(t) || CATALOG_PEOPLE.test(t) || (peopleWord(t) && !/\bmaintainers?\b|\b(use|uses|adopt\w*)\b/.test(t))) return "contributors";
+  if (/\b(scor\w*|grades?|graded|fair\b|fairness|rubric|penalt\w*|evaluat\w*|asterisk|components?|methodolog\w*|rated|assessed|findab\w*|accessib\w*|interoperab\w*|reusab\w*)\b/.test(t)) return "evaluation";
+  return "resources";
+}
+
+export function parse(question, opts) {
+  const r = parseQuestion(question, opts);
+  const hint = questionDomain(question, opts.session);
+  if (r.plan?.kind === "query") {
+    const { plan } = checkDomain({ ...r.plan, domain: r.plan.domain || hint });
+    if (plan) { const { domain, ...rest } = plan; r.plan = { domain, ...rest }; }
+    else r.plan = { domain: hint, ...r.plan };
+  }
+  r.domain = r.plan?.kind === "query" ? r.plan.domain : r.plan ? null : hint;
+  return r;
+}
+
+function parseQuestion(question, { snap, session }) {
   const raw = String(question || "").slice(0, 500);
   const t = raw.toLowerCase().replace(/[“”]/g, '"').replace(/[’]/g, "'");
   const used = []; // spans [start, end) explained by some rule (for the coverage check)
   const mark = (m, off = 0) => { if (m) used.push([m.index + off, m.index + off + m[0].length]); return m; };
   const has = (rx) => rx.test(t);
+
+  // ---------- follow-ups that stay in the previous turn's domain ----------
+  // After a contributors answer, "any other?" means other credited people; "show more" expands that answer.
+  if (session?.domain === "contributors") {
+    if (OTHERS_RX.test(t)) return { discover: false, plan: { kind: "query", domain: "contributors", scope: "previous", ids: [], ordinals: [], filters: [], order: null, limit: null, actions: ["others"], fields: [], text: null, ties: false, unresolved: [] } };
+    if (isExpand(t)) return { discover: true, ids: [], plan: null };
+  }
 
   // ---------- entities ----------
   let mentions = findMentions(snap, raw);
@@ -70,6 +101,10 @@ export function parse(question, { snap, session }) {
   }
   const special = compositional(t, snap);
   if (special) return { discover: false, plan: special };
+
+  // ---------- people: authors, contributors, creators, curators, editors, team (contributors domain) ----------
+  const people = peopleQuestion(t, ids, snap);
+  if (people) return { discover: false, plan: people };
 
   // ---------- questions about the site, people and methodology (before scores and discovery) ----------
   const pre = sitePlan(t, raw, ids, mentions, snap, session);
@@ -127,6 +162,10 @@ export function parse(question, { snap, session }) {
     for (const nm of names) { const m = new RegExp(`\\b${nm.replace(/ /g, "[^a-z0-9]+")}\\b`).exec(t); if (m) { filters.push({ field: "category", op: "eq", value: c.id }); mark(m); break; } }
     if (filters.some((f) => f.field === "category")) break;
   }
+  // Species, by the names the catalog records ("mouse brain anatomy" → Mouse); only values present in the snapshot.
+  const SPECIES_WORDS = [["Mouse", /\b(mouse|mice|murine)\b/], ["Human", /\bhumans?\b/], ["Rat", /\brats?\b/], ["Zebrafish", /\bzebra ?fish\b/], ["Fruit fly", /\b(fruit ?fl(y|ies)|drosophila)\b/], ["C. elegans", /\b(c\.? ?elegans|nematodes?|worms?)\b/], ["Macaque", /\b(macaques?|monkeys?|rhesus)\b/], ["Marmoset", /\bmarmosets?\b/]];
+  const recorded = new Set(snap.entries.flatMap((e) => e.species || []));
+  for (const [sp, rx] of SPECIES_WORDS) { const m = rx.exec(t); if (m && recorded.has(sp) && !ids.length) { filters.push({ field: "species", op: "eq", value: sp }); mark(m); break; } }
   for (const f of formatHits) { filters.push({ field: "format", op: "eq", value: f }); }
   for (const f of snap.formats) {
     if (filters.some((x) => x.field === "format" && x.value === f)) continue;
@@ -176,7 +215,7 @@ export function parse(question, { snap, session }) {
     if (topM && i >= topM.index && i < topM.index + topM[0].length) continue;
     if (/^\d{4}$/.test(m[1]) && n > 1900) { used.push([i, i + 4]); continue; } // years ("2026")
     if (/\/\s*$/.test(t.slice(0, i)) || /^\s*\//.test(t.slice(i + m[0].length))) { used.push([i, i + m[0].length]); continue; } // "/100", "/48"
-    const pre = t.slice(Math.max(0, i - 24), i), post = t.slice(i + m[0].length, i + m[0].length + 24);
+    const pre = t.slice(Math.max(0, i - 40), i), post = t.slice(i + m[0].length, i + m[0].length + 24);
     let op = null;
     for (const [o, rx] of CMP) { const mm = rx.exec(pre) || (o === "gte" || o === "lte" ? rx.exec(post) : null); if (mm) { op = o; const base = rx.exec(pre) ? i - pre.length : i + m[0].length; used.push([base + mm.index, base + mm.index + mm[0].length]); break; } }
     if (!op && m[2]) op = "gte"; // "85+"
@@ -261,6 +300,7 @@ export function parse(question, { snap, session }) {
   if (/\b(identical|same|equal)\b.*\b(scores?|grades?)\b.*\bbut\b.*\bdifferent\b/.test(t)) return { discover: false, plan: { kind: "unsupported", reason: "capability", mention: "conditions that pair resources with each other" } };
   // "Why did … give BIDS a score of 100?": the number is a premise, not a filter; the explanation shows the real score.
   if (explainQ && ids.length) for (let i = filters.length - 1; i >= 0; i--) if (["overall", "fair"].includes(filters[i].field) && filters[i].op === "eq") filters.splice(i, 1);
+  if (explainQ && ids.length) for (let i = unresolved.length - 1; i >= 0; i--) if (/^\d+(\.\d+)?$/.test(unresolved[i])) unresolved.splice(i, 1);
   if (whichOne && !compareQ) {
     const k = /adopt|users/.test(t) ? "adopters" : distinct.find((x) => x !== "grade") || "overall";
     const lower = /\b(fewer|less|lower|worse)\b/.test(t);
@@ -325,12 +365,14 @@ export function parse(question, { snap, session }) {
 }
 
 // The plan the engine's own reading corresponds to, for display ("How I read this") on discovery questions.
-export function discoveryPlan(intent, ids, question) {
+export function discoveryPlan(intent, ids, question, hint = "resources") {
   const map = { help: { kind: "help" }, greeting: { kind: "help" }, offtopic: { kind: "off_topic" } };
   if (map[intent]) return map[intent];
   const action = { recommend: "recommend", connections: "connections", credits: "credits", changes: "changes", list: "list", lookup: "lookup", compare: "compare", stats: "count", expand: "lookup", clarify: null }[intent];
   if (!action) return { kind: "clarify", reason: "unresolved_clause", mention: String(question).slice(0, 80), candidates: [], kept: ids };
-  return { kind: "query", scope: ids.length ? "ids" : "catalog", ids, ordinals: [], filters: [], order: null, limit: null, actions: [action], fields: [], text: action === "recommend" ? String(question).slice(0, 120) : null, ties: false, unresolved: [] };
+  if (intent === "expand" && hint === "contributors") return { kind: "query", domain: "contributors", scope: "previous", ids, ordinals: [], filters: [], order: null, limit: null, actions: ["more"], fields: [], text: null, ties: false, unresolved: [] };
+  const domain = action === "credits" ? "contributors" : action === "changes" ? (hint === "contributors" ? "contributors" : "resources") : hint === "evaluation" && !["recommend", "connections"].includes(action) ? "evaluation" : "resources";
+  return { kind: "query", domain, scope: ids.length ? "ids" : "catalog", ids, ordinals: [], filters: [], order: null, limit: null, actions: [action], fields: [], text: action === "recommend" ? String(question).slice(0, 120) : null, ties: false, unresolved: [] };
 }
 
 export { KINDS, GRADE_ORDER };
@@ -383,14 +425,15 @@ function sitePlan(t, raw, ids, mentions, snap, session) {
 
   // Resource maintainers (the maintainer field), including pronoun follow-ups ("Who built it?").
   const target = refIds();
-  if (whoMade || /\bmaintainers?\b|\bdevelopers?\b|\bwho (is|are) (responsible|in charge)\b|\bwhich organi[sz]ations?\b|\b(share|shared) any (contributors|maintainers|developers)\b/.test(t) || (/\bcontributors? (to|of|for)\b/.test(t) && ids.length)) {
+  const whyQ = /^\s*why\b/.test(t);
+  if (!whyQ && (whoMade || /\bmaintainers?\b|\bdevelopers?\b|\bwho (is|are) (responsible|in charge)\b|\bwhich organi[sz]ations?\b|\b(share|shared) any (contributors|maintainers|developers)\b/.test(t) || (/\bcontributors? (to|of|for)\b/.test(t) && ids.length))) {
     if (target && (ids.length || PRONOUN.test(t) || /\bwho (is|was) behind\b/.test(t))) return q(["maintainer"], target);
   }
   // Adopters: who uses a resource (named adopters and the recorded count).
   if (/\bwho uses\b|\bused by\b|\bwho (has )?adopted\b|\badopters? (of|for)\b|\bwho relies on\b/.test(t) && target) return q(["adopters"], target);
   if (/\bpublications?\b|\bpapers?\b|\bauthors?\b/.test(t) && target && (ids.length || PRONOUN.test(t))) return q(["publications"], target);
   // Similar resources / alternatives.
-  if (/\bsimilar\b|\balternatives?\b|\blike (it|this|that)\b|\binstead of\b|\bcomparable\b/.test(t) && target) return q(["similar"], target);
+  if (/\bsimilar\b|\balternatives?\b|\blike (it|this|that)\b|\binstead of\b|\bcomparable\b/.test(t) && target && !whyQ) return q(["similar"], target);
 
   // Methodology, quoted from the site's own pages and rubric.
   const methodQ = /\bwhat does\b.*\bmean\b|\bmeaning of\b|\basterisk\b|\bstar next to\b|\bhow (is|are|was|were|do you|does neuroschema|did you)\b.*\b(scor\w*|calculat\w*|comput\w*|measur\w*|grad\w*|evaluat\w*|rat(ed|ing)|arrive|penali\w*|check\w*|assess\w*|determin\w*)\b|\bhow did you (arrive|get|come up)\b|\brubric\b|\bmethodolog\w*\b|\bcriteria\b|\bdoes (neuroschema|it|the evaluation) (check|test|use|run|measure|look at)\b|\bare .* used (during|in|for) (the )?evaluation\b|\b(oops|robot)\b|\bpenali[sz]\w*\b|\bcan i trust\b|\breliab\w*\b|\btrustworth\w*\b|\bwhat happens (when|if)\b|\bdifference between (a |an )?(missing|null|unscored|no) (score|grade)\b|\bmissing score\b|\bwhere does (neuroschema|it|the (catalog|data)) (get|collect|come|source)\b|\bwhere does .* (information|data) come from\b|\b(maximum|max|highest possible) (fair|overall|score)\b|\bwhat (does|do) grade [a-e]\b|\bgrade [a-e] mean\b|\bwhat is fair\b|\bwhat does fair\b|\bwho (developed|created|invented|coined) (the )?fair\b|\bdifference between an? (ontology|schema|vocabulary|atlas|data standard)\b|\bcan a resource have\b|\bsame criteria\b|\bboundar(y|ies)\b|\bthresholds?\b/.test(t);
@@ -407,6 +450,36 @@ function sitePlan(t, raw, ids, mentions, snap, session) {
 // Short follow-ups that ask for more of the same answer, with typo tolerance ("show moer", "detials", "mroe").
 const EXPAND_RX = /^(please |ok |okay |yes |sure )?(go ahead|go on|keep going|continue|carry on|more|show more|show me more|give me more|more please|show details|details|more details|tell me more|expand|next|next page|the rest|show the rest|show all|see more|and\??)( please)?[.!?]*$/;
 const EXPAND_WORDS = ["go", "ahead", "on", "keep", "going", "continue", "more", "show", "me", "give", "details", "detail", "tell", "expand", "next", "page", "rest", "all", "see", "please", "the"];
+// Words for the people behind the catalog, typo-tolerant ("autors", "contribuors"). They never name a resource or
+// a field, and are never answered with "X is not recorded".
+const PEOPLE_WORDS = ["authors", "author", "contributors", "contributor", "creators", "creator", "curators", "curator", "editors", "editor"];
+const PEOPLE_PLAIN = /\b(team|people)\b/;
+const CATALOG_PEOPLE = /\bwho (made|built|wrote|added|maintains|maintain|runs) (this|the) (catalog|catalogue|site|website)\b|\bwho (made|built|wrote|maintains|runs) neuroschema\b|\bwho('s| is) behind (neuroschema|this (catalog|catalogue|site|website)|the (catalog|catalogue|site|website))\b/;
+// Real words near the people nouns that are not typos of them ("Can I contribute?", "a curated list").
+const NOT_PEOPLE = new Set(["contribute", "contributes", "contributed", "contributing", "contribution", "contributions", "authored", "authoring", "authority", "created", "creates", "creating", "creation", "creative", "curated", "curating", "curation", "edited", "editing", "edition", "editors'"]);
+export function peopleWord(t) {
+  for (const w of String(t).toLowerCase().split(/[^a-z]+/)) {
+    if (w.length < 4 || NOT_PEOPLE.has(w)) continue;
+    if (PEOPLE_WORDS.includes(w)) return w;
+    if (w.length >= 5) for (const v of PEOPLE_WORDS) if (Math.abs(v.length - w.length) <= 2 && osaDist(w, v) <= (v.length >= 10 ? 2 : 1)) return v;
+  }
+  return PEOPLE_PLAIN.exec(t)?.[1] || null;
+}
+function peopleQuestion(t, ids, snap) {
+  const catalogPhrase = CATALOG_PEOPLE.test(t);
+  const w = catalogPhrase ? "contributors" : peopleWord(t);
+  if (!w) return null;
+  // Other relationships and site topics keep their own answers.
+  if (/\b(principal investigator|pi|fund\w*|grant|sponsor|contact|reach|cite|citation|submit|share|shared|private|personal|e-?mails?|phones?|addresses|ignore|pretend|organi[sz]ations?|evaluat\w*|scor\w*|rubric|methodolog\w*|criteria)\b|\bhow (can|do|could|should) i\b|\b(use|uses|using|used|adopt\w*|rel(y|ies) on)\b|\b(responsible|develop\w*|vs\.?|versus)\b|\bmaintainers?\b/.test(t) && !catalogPhrase) return null;
+  // A credited person by name (or login) is the engine's person answer ("What did yarikoptic add?").
+  const named = (snap.people || []).some((p) => [p.login, p.name, ...(String(p.name || "").split(" ").filter((x) => x.length >= 4))].filter(Boolean).some((n) => t.includes(String(n).toLowerCase())));
+  if (named) return null;
+  if (ids.length > 1) return null;
+  if ((w === "team" || w === "people") && !ids.length && !/\b(list|all|who|which|how many|show)\b/.test(t)) return null;
+  const q = { kind: "query", domain: "contributors", scope: ids.length ? "ids" : "catalog", ids: ids.slice(0, 1), ordinals: [], filters: [], order: null, limit: null, actions: ["credits"], fields: [], text: null, ties: false, unresolved: [] };
+  return q;
+}
+
 export function isExpand(t) {
   const s = t.trim().toLowerCase();
   if (EXPAND_RX.test(s)) return true;
@@ -429,7 +502,9 @@ function unknownName(raw, snap, fmtLower) {
   const skip = new Set(["FAIR", "OWL", "OBO", "RDF", "JSON", "XML", "CSV", "ID", "IDS", "AI", "OK", "VS", "EEG", "MRI", "FMRI", "NOT", "AND", "OR", "NASA", "MIT", "PI", "DOI", "URL", "API", "LLM", "UK", "US", "USA", "EU", "NIH", "OOPS", "ROBOT", "PR", "RNA", "DNA", "ECOG", "MEG", "FBBT"]);
   for (const m of raw.matchAll(/(?<![A-Za-z0-9-])([A-Z][a-z0-9]*[A-Z][A-Za-z0-9]*|[A-Z][A-Za-z0-9]+(?:Ontology|Schema|Atlas|Standard))(?![A-Za-z0-9-])/g)) {
     const w = m[1];
-    if (skip.has(w.toUpperCase()) || /^[A-E]$/.test(w)) continue;
+    if (skip.has(w.toUpperCase()) || /^[A-E]$/.test(w) || /^fairness$/i.test(w)) continue;
+    // The site's own names (NeuroSchema, its parent project) are not catalog resources.
+    if ([snap.brand, snap.site?.name, snap.site?.parent?.name].filter(Boolean).some((n) => norm(n).replace(/ /g, "") === norm(w).replace(/ /g, ""))) continue;
     if (snap.aliases.has(norm(w)) || fmtLower.has(w.toLowerCase()) || snap.aliases.has(norm(w.replace(/s$/, "")))) continue;
     if (/^[A-Z]{2,}s?$/.test(w) && w.length <= 3) continue;
     if (snap.entries.some((e) => norm(e.name).replace(/ /g, "") === norm(w).replace(/ /g, ""))) continue;

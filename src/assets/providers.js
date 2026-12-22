@@ -66,15 +66,17 @@ export const ERROR_TEXT = {
   unavailable: "the service could not be reached or is unavailable",
   config: "this model rejected a setting",
 };
-export function providerError(category, message) {
+// detail narrows a category for the person: "no_key", "model" (unknown model or URL), "network" (unreachable).
+export function providerError(category, message, detail = null) {
   const e = new Error(message || ERROR_TEXT[category] || "error");
   e.category = category;
+  if (detail) e.detail = detail;
   return e;
 }
 function reasonFor(status, body, label) {
   if (status === 401 || status === 403) return providerError("auth", `${label}: key not accepted or no access to this model`);
   if (status === 429) return providerError("rate_limit", `${label}'s rate limit or quota was reached`);
-  if (status === 404) return providerError("unavailable", `${label} doesn't know this model or URL`);
+  if (status === 404) return providerError("unavailable", `${label} doesn't know this model or URL`, "model");
   void body;
   return providerError("unavailable", `${label} returned an error (HTTP ${status})`);
 }
@@ -178,7 +180,7 @@ export async function listModels(s, key, { fetchImpl = globalThis.fetch?.bind(gl
   const label = PROVIDERS[s.provider].label.replace(/ \(.*\)$/, "");
   const { url, init } = modelsRequest(s, key);
   let res;
-  try { res = await fetchImpl(url, init); } catch { throw providerError("unavailable", `couldn't reach ${label}`); }
+  try { res = await fetchImpl(url, init); } catch { throw providerError("unavailable", `couldn't reach ${label}`, "network"); }
   if (!res.ok) throw reasonFor(res.status, await res.json().catch(() => null), label);
   const body = await res.json().catch(() => null);
   const list = Array.isArray(body?.data) ? body.data : Array.isArray(body?.models) ? body.models : Array.isArray(body) ? body : [];
@@ -220,7 +222,7 @@ export function generator(s, key, { fetchImpl = globalThis.fetch?.bind(globalThi
   const p = PROVIDERS[s.provider];
   const label = p.label.replace(/ \(.*\)$/, "");
   return async function* generate(messages, call = {}) {
-    if (p.keyRequired && !key) throw providerError("auth", `no ${label} API key is set`);
+    if (p.keyRequired && !key) throw providerError("auth", `no ${label} API key is set`, "no_key");
     let res;
     for (let attempt = 0; ; attempt++) {
       const { url, init } = buildRequest(s, key, messages, { siteUrl, siteName, maxTokens: call.maxTokens || maxTokens, temperature: call.temperature ?? 0.2, json: call.json || null });
@@ -229,7 +231,7 @@ export function generator(s, key, { fetchImpl = globalThis.fetch?.bind(globalThi
         res = await fetchImpl(url, init);
       } catch (err) {
         if (call.signal?.aborted) throw err; // canceled or timed out by the caller: not a provider failure
-        throw providerError("unavailable", `couldn't reach ${label} (offline, or the server doesn't allow requests from this site)`);
+        throw providerError("unavailable", `couldn't reach ${label} (offline, or the server doesn't allow requests from this site)`, "network");
       }
       if (res.ok) break;
       const body = await res.json().catch(() => null);

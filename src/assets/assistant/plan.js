@@ -29,11 +29,54 @@ export const FIELDS = {
 };
 export const ORDER_FIELDS = ["overall", "fair", "adopters", "penalty", "grade", "name", "lastActivity", ...COMPONENTS];
 export const SHOW_FIELDS = ["overall", "fair", "grade", "adopters", "penalty", "type", "category", "license", "formats", "lastActivity", "version", ...COMPONENTS];
-export const ACTIONS = ["lookup", "list", "rank", "count", "aggregate", "group", "compare", "explain", "methodology", "connections", "credits", "changes", "recommend", "search", "adopters", "maintainer", "publications", "evaluator", "similar", "more", "improve"];
+export const ACTIONS = ["lookup", "list", "rank", "count", "aggregate", "group", "compare", "explain", "methodology", "connections", "credits", "others", "changes", "recommend", "search", "adopters", "maintainer", "publications", "evaluator", "similar", "more", "improve"];
+// People can ask about exactly three things. Every query plan names its domain first; the operation is scoped by it.
+//   contributors  who added or updated entries in the catalog (names, GitHub, ORCID, dates, pull requests)
+//   evaluation    scores, grades, FAIR subtotal, components, penalties, partial (*), runs, rubric, methodology,
+//                 and who or what scored a resource (the automated run)
+//   resources     the entries themselves: lookup, search, list, compare, rank, counts, and their own facts
+//                 (maintainer, adopters, publications, license, formats, species, links, ecosystem connections)
+export const DOMAINS = ["contributors", "evaluation", "resources"];
+const SHARED = ["lookup", "list", "rank", "count", "aggregate", "group", "compare", "more", "changes"];
+export const DOMAIN_ACTIONS = {
+  contributors: ["credits", "others", "more", "changes", "count", "list"],
+  evaluation: [...SHARED, "explain", "improve", "methodology", "evaluator"],
+  resources: [...SHARED, "connections", "recommend", "search", "adopters", "maintainer", "publications", "similar"],
+};
+export const DOMAIN_TEXT = {
+  contributors: "who added or updated entries in NeuroSchema: names, GitHub, ORCID, dates and pull requests",
+  evaluation: "scores, grades, FAIR subtotal, components, penalties, partial assessment (*), runs, rubric and methodology, and who or what scored a resource (the automated run)",
+  resources: "the catalog entries themselves (lookup, search, list, compare, rank, counts) and their own facts: maintainer, adopters, publications, license, formats, species, links, ecosystem connections",
+};
+// Actions that belong to one domain only decide it; shared actions take the domain the plan names.
+const ONLY = Object.fromEntries(ACTIONS.map((a) => [a, DOMAINS.filter((d) => DOMAIN_ACTIONS[d].includes(a))]));
+export const EVALUATION_FIELDS = new Set(["overall", "fair", "grade", "penalty", "evaluated", ...COMPONENTS]);
+// The domain a query plan's actions and fields imply, or null when they disagree (an invalid plan).
+export function domainOf(plan) {
+  if (!plan || plan.kind !== "query") return null;
+  const forced = new Set();
+  for (const a of plan.actions) if (ONLY[a].length === 1) forced.add(ONLY[a][0]);
+  if (forced.size > 1) return null;
+  if (forced.size === 1) return [...forced][0];
+  if (plan.domain === "contributors" && plan.actions.every((a) => DOMAIN_ACTIONS.contributors.includes(a))) return "contributors";
+  if (DOMAINS.includes(plan.domain) && plan.domain !== "contributors") return plan.domain;
+  const evalUse = plan.filters.some((f) => EVALUATION_FIELDS.has(f.field)) || EVALUATION_FIELDS.has(plan.order?.field) || plan.fields.some((f) => EVALUATION_FIELDS.has(f));
+  return evalUse ? "evaluation" : "resources";
+}
+// Checks each action against the plan's domain. Returns the plan with its domain settled, or { error }.
+export function checkDomain(plan) {
+  if (plan.kind !== "query") return { plan };
+  const d = domainOf(plan);
+  if (!d) return { error: `actions from different domains: ${plan.actions.join(", ")}` };
+  const bad = plan.actions.filter((a) => !DOMAIN_ACTIONS[d].includes(a));
+  if (bad.length) return { error: `${bad.join(", ")} not allowed in ${d}` };
+  if (d === "contributors" && (plan.filters.some((f) => f.field !== "id") || plan.order || plan.fields.length)) return { error: "contributors plans take no resource filters" };
+  return { plan: plan.domain === d ? plan : { ...plan, domain: d } };
+}
 // Questions about the site itself, answered from its published pages.
 export const SITE_TOPICS = ["about", "identity", "contribute", "submit", "contact", "cite", "open_source", "false_premise", "people"];
 export const SCOPES = ["catalog", "visible", "previous", "displayed", "ids"];
-export const CLARIFY_REASONS = ["ambiguous_entity", "missing_target", "unclear_metric", "unknown_id", "unsupported_filter", "conflict", "impossible_range", "unresolved_clause", "empty_selection", "ordinal_out_of_range"];
+export const CLARIFY_REASONS = ["ambiguous_entity", "missing_target", "unclear_metric", "unknown_id", "unsupported_filter", "conflict", "impossible_range", "unresolved_clause", "empty_selection", "ordinal_out_of_range", "follow_up"];
 export const UNSUPPORTED_REASONS = ["capability", "missing_data", "hypothetical", "external", "write", "private_data", "instructions", "not_recorded"];
 export const LIMITS = { question: 500, ids: 10, filters: 8, actions: 4, fields: 8, limit: 50, mention: 80, candidates: 5, ordinals: 10 };
 
@@ -42,6 +85,7 @@ export const LIMITS = { question: 500, ids: 10, filters: 8, actions: 4, fields: 
 const str = (max) => ({ t: "string", max });
 export const PLAN = {
   query: {
+    domain: { t: "enum", values: DOMAINS },
     scope: { t: "enum", values: SCOPES },
     ids: { t: "array", items: str(60), max: LIMITS.ids, unique: true },
     ordinals: { t: "array", items: { t: "integer", min: 1, max: 50 }, max: LIMITS.ordinals, unique: true, optional: true },

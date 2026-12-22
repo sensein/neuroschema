@@ -83,8 +83,8 @@ const CONCEPTS = [
   { when: ["dataset", "datasets", "metadata", "curation", "dcat", "datacite"], terms: ["dataset", "metadata", "datacite", "curation", "organization", "structure", "archive"], cats: ["metadata"], kinds: ["schema", "data-standard"] },
   { when: ["cell", "cells", "celltype", "transcriptomic"], terms: ["cell"], cats: ["cells"] },
   { when: ["region", "regions", "anatomy", "anatomical", "atlas", "atlases", "parcellation", "brain-region"], terms: ["anatomy", "region", "parcellation"], cats: ["anatomy", "atlases"] },
-  { when: ["eeg", "meg", "ieeg", "ecog", "ephys", "electrophysiology", "spike", "spikes", "lfp", "neurophysiology", "recording", "recordings"], terms: ["electrophysiology", "neurophysiology", "eeg", "meg", "ieeg", "ephys"], cats: ["physiology"] },
-  { when: ["mri", "fmri", "neuroimaging", "imaging", "pet", "dmri", "volumetric"], terms: ["mri", "fmri", "neuroimaging", "imaging"], cats: ["imaging"] },
+  { when: ["eeg", "meg", "ieeg", "ecog", "ephys", "electrophysiology", "spike", "spikes", "lfp", "neurophysiology", "recording", "recordings"], terms: ["electrophysiology", "neurophysiology", "eeg", "meg", "ieeg", "ephys"], cats: ["neurodata"] },
+  { when: ["mri", "fmri", "neuroimaging", "imaging", "pet", "dmri", "volumetric"], terms: ["mri", "fmri", "neuroimaging", "imaging"], cats: ["neurodata"] },
   { when: ["disease", "diseases", "disorder", "disorders", "phenotype", "clinical", "neurodegenerative", "neurodegeneration", "psychiatric", "psychiatry"], terms: ["disease", "disorder", "neurodegeneration", "psychiatry", "phenotype"], cats: ["disease"] },
   { when: ["behavior", "behaviour", "behavioral", "cognition", "cognitive", "task", "tasks", "paradigm"], terms: ["behavior", "cognition", "task", "paradigm"], cats: ["behavior"] },
   { when: ["gene", "genes", "protein", "synapse", "synaptic", "molecular", "neurotransmitter", "neurotransmitters"], terms: ["gene", "synapse", "molecular"], cats: ["molecular"] },
@@ -929,6 +929,7 @@ export function createEngine(data, { now = () => new Date() } = {}) {
     const resource = findResource(ix, t);
     const kind = Object.entries(KIND_WORDS).find(([, rx]) => new RegExp(`\\b${rx}\\b`, "i").test(t))?.[0] || null;
     if (resource && WHO_DID.test(t) && !person) return { mode: "resource", resource };
+    if (person && /\b(besides|other than|apart from|except|excluding|aside from)\b/i.test(t) && /\b(who|else|other|contribut\w*)\b/i.test(t)) return { mode: "everyone", exclude: person };
     if (person && PERSON_DID.test(t)) return { mode: "person", person, kind };
     if (!resource && !person) {
       if (PRONOUN_THING.test(t) && WHO_DID.test(t)) for (const h of hist) { const r = findResource(ix, h); if (r) return { mode: "resource", resource: r }; }
@@ -1002,7 +1003,16 @@ export function createEngine(data, { now = () => new Date() } = {}) {
       const why = Object.fromEntries(ids.map((i) => [i, [p.added.includes(i) ? "Added" : "Updated"]]));
       return { text, ids: ids.slice(0, 12), people: [p], why };
     }
-    const s = csummary(), top = s.people.slice(0, 5);
+    const s = csummary();
+    if (q.exclude) {
+      const rest = s.people.filter((p) => p !== q.exclude && !same(p, q.exclude));
+      const text = rest.length
+        ? `Besides ${display(q.exclude)}, ${rest.length} ${rest.length === 1 ? "person is" : "people are"} credited in the catalog: ` +
+          rest.slice(0, 8).map((p) => `${display(p)}, ${p.added.length} added${p.updated.length ? `, ${p.updated.length} updated` : ""}`).join("; ") + (rest.length > 8 ? `; and ${rest.length - 8} more` : "") + "."
+        : `No one besides ${display(q.exclude)} is credited in the catalog yet.`;
+      return { text, ids: [], people: rest.slice(0, 8) };
+    }
+    const top = s.people.slice(0, 5);
     let text = `${s.contributors} ${s.contributors === 1 ? "person is" : "people are"} credited on ${s.resourcesCredited} of the ` +
       `${s.resources} resources in the catalog: ${s.additions} additions and ${s.updates} updates. ` +
       "Most contributions: " + top.map((p) => `${display(p)}, ${p.added.length} added${p.updated.length ? `, ${p.updated.length} updated` : ""}`).join("; ") + ".";
@@ -1381,7 +1391,8 @@ export function createEngine(data, { now = () => new Date() } = {}) {
     const [A, B] = [nameOf(a), nameOf(b)];
     const rank = (e) => [e.score ?? -1, e.adopters || 0, e.lastActivity || ""];
     const [win, lose] = cmp(rank(b), rank(a)) > 0 ? [b, a] : [a, b];
-    const why = win.score != null && (lose.score == null || win.score > lose.score) ? `a higher grade, ${win.grade} against ${lose.grade || "not evaluated"}`
+    const why = win.score != null && (lose.score == null || win.score > lose.score)
+      ? (lose.grade && lose.grade === win.grade ? `a higher score within grade ${win.grade}, ${win.score} against ${lose.score}/100` : `a higher grade, ${win.grade} against ${lose.grade || "not evaluated"}`)
       : (win.adopters || 0) > (lose.adopters || 0) ? `more use, ${win.adopters} projects against ${lose.adopters || 0}` : "more recent updates";
     const extra = (lose.species || []).filter((s) => !(win.species || []).includes(s));
     const otherwise = extra.length ? `you work with ${joinList(extra)}` : (lose.adopters || 0) > (win.adopters || 0) ? "you need what more projects already use"
@@ -1646,6 +1657,15 @@ export function createEngine(data, { now = () => new Date() } = {}) {
     }
     yield { type: "intent", intent: it.intent, confidence: it.confidence, entities: it.entities, source: it.source };
     yield planEv;
+    yield* answer(it, { question, earlier, generate, model, sort });
+  }
+
+  // Answers a decided intent. chat() decides it with classify() (rules) or the legacy planner; the assistant's model
+  // modes decide it from their validated plan and call this directly, so nothing here re-reads the question for
+  // intent. `it` may carry explicit targets that bypass text parsing: creditQ ({mode, person|resource}),
+  // creditPeople (logins shown, for "show more"), exclude (ids already shown), plan {filters, topic}.
+  async function* answer(it, { question = "", earlier = [], generate = null, model = null, sort = null } = {}) {
+    it = { entities: [], ...it };
     const fixed = function* (text, { items = [], examples: ex = null, links = null, extra = [] } = {}) {
       yield { type: "filters", filters: { intent: it.intent }, relaxed: [], words: [] };
       yield { type: "results", items };
@@ -1669,9 +1689,12 @@ export function createEngine(data, { now = () => new Date() } = {}) {
     if (it.intent === "changes") { const c = changesAnswer(); yield* fixed(c.text, { items: withCards(c.ids) }); return; }
     if (it.intent === "credits") {
       // "Show more" after a credits answer: each credited person's own contributions, in the order shown before.
-      if (it.creditsDetail != null) {
-        const prevQ = creditQuestion(it.creditsDetail, earlier.slice(0, -1)) || { mode: "everyone" };
-        const people = prevQ.mode === "person" ? [prevQ.person] : prevQ.mode === "resource" ? creditAnswer(prevQ).people : csummary().people;
+      if (it.creditsDetail != null || it.creditPeople) {
+        const ixp = cindex().people;
+        const byLogin = (l) => ixp.find((p) => String(p.github || p.name || "").toLowerCase() === String(l).toLowerCase());
+        const prevQ = it.creditPeople ? null : creditQuestion(it.creditsDetail, earlier.slice(0, -1)) || { mode: "everyone" };
+        const people = it.creditPeople ? (it.creditPeople.length ? it.creditPeople.map(byLogin).filter(Boolean) : csummary().people)
+          : prevQ.mode === "person" ? [prevQ.person] : prevQ.mode === "resource" ? creditAnswer(prevQ).people : csummary().people;
         const parts = people.map((p) => creditAnswer({ mode: "person", person: p }));
         const ids = [...new Set(parts.flatMap((x) => x.ids))];
         const why = Object.assign({}, ...parts.map((x) => x.why || {}));
@@ -1684,7 +1707,7 @@ export function createEngine(data, { now = () => new Date() } = {}) {
         yield { type: "done", model: null };
         return;
       }
-      const cq = creditQuestion(question, earlier) || { mode: "everyone" };
+      const cq = it.creditQ || creditQuestion(question, earlier) || { mode: "everyone" };
       const a = creditAnswer(cq);
       const items = summaries(a.ids);
       for (const x of items) x.why = [...((a.why || {})[x.id] || []), x.grade ? `Grade ${x.grade} (${x.score}/100)` : "Not evaluated yet"];
@@ -1814,8 +1837,9 @@ export function createEngine(data, { now = () => new Date() } = {}) {
   }
 
   return {
-    data, options, recommend, parse, summaries, chat,
+    data, options, recommend, parse, summaries, chat, answer,
     creditQuestion, creditAnswer, contributorSummary: csummary,
+    creditPerson: (key) => { const k = String(key || "").toLowerCase(); return cindex().people.find((p) => String(p.github || "").toLowerCase() === k || String(p.name || "").toLowerCase() === k) || null; },
     resolve, mentioned, connections: (id, kind) => connections(id, kind), overview, nodeSummary,
     prompts: { prompt, connectionPrompt, overviewPrompt }, verify, mentionsIn,
   };

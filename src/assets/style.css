@@ -1929,3 +1929,26 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .cg-ai-links a:hover { border-bottom-color: currentColor; }
 .cg-ai-links .cg-ai-example { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .cg-ai-example, .cg-ai-chip { transition: none; } .cg-ai-example:hover, .cg-ai-chip:hover { transform: none; } }
+
+/* Assistant answers rendered from catalog facts (assistant/render.js) and the per-answer footer (chat.js). */
+.cg-ai-table-wrap { overflow-x: auto; margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; }
+.cg-ai-table { width: 100%; border-collapse: collapse; font-size: .92em; }
+.cg-ai-table th, .cg-ai-table td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cg-ai-table thead th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+.cg-ai-table tr:last-child td { border-bottom: 0; }
+.cg-ai-table td:not(:first-child) { font-variant-numeric: tabular-nums; }
+.cg-ai-value { font-size: 1.02em; }
+.cg-ai-groups { margin: 6px 0 10px; padding-left: 1.2em; columns: 2 14em; column-gap: 24px; }
+.cg-ai-groups li { break-inside: avoid; margin: 2px 0; }
+.cg-ai-quote { margin: 10px 0; padding: 8px 14px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; color: var(--text); }
+.cg-ai-quote p { margin: 0 0 6px; }
+.cg-ai-quote p:last-child { margin-bottom: 0; }
+.cg-ai-caveat { color: var(--muted); font-size: .9em; }
+.cg-ai-src { color: var(--muted); }
+a.cg-ai-src { font-size: .88em; }
+.cg-ai-fallback { font-style: italic; }
+.cg-ai-writing { color: var(--muted); font-size: .9em; margin: 4px 0 0; }
+.cg-ai-disclose p { margin: 0 0 8px; }
+.cg-ai-disclose p:last-child { margin-bottom: 0; }
+.cg-ai-fallback-notice { margin-bottom: 10px; }
+.cg-ai-fallback-notice [data-open-mode] { margin-left: 6px; vertical-align: baseline; }
