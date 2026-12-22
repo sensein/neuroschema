@@ -249,6 +249,12 @@ export function ecosystemHeroSvg(g) {
 // A picture of part of the graph, for answers in the chat: one resource and everything linked to it (focus), or the
 // whole graph (no focus). Same grid and styling as /ecosystem/; only the layers and communities in use are drawn.
 export function ecosystemSnapshot(g, focus = null) {
+  const sub = subgraph(g, focus);
+  return sub && ecosystemSvg(sub, layoutEcosystem(sub), { preview: true, focus });
+}
+
+// The whole graph (no focus), or one resource with the resources linked to it and those links.
+function subgraph(g, focus) {
   let nodes = g.nodes, edges = g.edges;
   if (focus) {
     edges = g.edges.filter((e) => e.s === focus || e.t === focus);
@@ -259,8 +265,65 @@ export function ecosystemSnapshot(g, focus = null) {
   // Copies: the layout writes positions onto the nodes.
   nodes = nodes.map((n) => ({ ...n }));
   const used = new Set(nodes.map((n) => n.layer));
-  const sub = { ...g, nodes, edges, layers: g.layers.filter((l) => used.has(l.id)) };
-  return ecosystemSvg(sub, layoutEcosystem(sub), { preview: true, focus });
+  return { ...g, nodes, edges, layers: g.layers.filter((l) => used.has(l.id)) };
+}
+
+// A self-contained picture for other sites (/ecosystem/figure/<id>.svg, used as <img> or in Markdown): the whole
+// graph, or one resource and what it links to. Unlike the snapshots above it needs no stylesheet: every style is
+// an attribute, on white, with a legend and a credit line. Same colors as the figure exported from /ecosystem/.
+const FIG_FONT = "Helvetica, Arial, sans-serif";
+const FIG_INK = "#13213f";
+const FIG_MUTED = "#5d6680";
+const FIG_EDGE = {
+  bridge: 'stroke="#c0392b" stroke-width="2.2"',
+  within: 'stroke="#9da1aa" stroke-width="1.4"',
+  shared: 'stroke="#c3c8ce" stroke-width="1" stroke-dasharray="5 4"',
+};
+export function ecosystemFigure(g, focus = null, { credit = "" } = {}) {
+  const sub = subgraph(g, focus);
+  if (!sub) return null;
+  const L = layoutEcosystem(sub);
+  const byId = new Map(sub.nodes.map((n) => [n.id, n]));
+  const color = Object.fromEntries(g.communities.map((c) => [c.id, c.color]));
+  const out = [];
+  for (const c of L.comms) if (c.crossCutting) out.push(`<rect x="${L.colX[c.id].x}" y="${TOP - 40}" width="${L.colX[c.id].w}" height="${L.height - TOP + 34}" fill="#faf5ea"/>`);
+  sub.layers.forEach((l, i) => {
+    const r = L.rowY[l.id];
+    if (i % 2 === 0) out.push(`<rect x="${LEFT - 6}" y="${r.y}" width="${L.width - LEFT}" height="${r.h}" fill="#f4f2ec"/>`);
+    out.push(`<text x="${LEFT - 18}" y="${r.y + r.h / 2 + 5}" font-size="15" font-weight="bold" text-anchor="end" fill="${FIG_INK}">${esc(l.label)}</text>`);
+  });
+  for (const c of L.comms) out.push(`<text x="${L.colX[c.id].x + L.colX[c.id].w / 2}" y="${TOP - 18}" font-size="15" font-weight="bold" text-anchor="middle" fill="${esc(c.color)}">${esc(c.label)}</text>`);
+  // Links under resources; bridges last so they stay visible.
+  const order = { shared: 0, within: 1, bridge: 2 };
+  for (const e of [...sub.edges].sort((a, b) => order[a.scope] - order[b.scope])) out.push(`<path d="${edgePath(byId.get(e.s), byId.get(e.t), e.i)}" fill="none" ${FIG_EDGE[e.scope]}/>`);
+  for (const n of sub.nodes) {
+    const c = color[n.home] || "#888888";
+    const ring = n.id === focus ? `<circle r="12.5" fill="none" stroke="${FIG_INK}" stroke-width="1.6"/>` : "";
+    const shape = n.entry ? `<circle r="7.5" fill="${c}"/>` : `<circle r="6.5" fill="#ffffff" stroke="${c}" stroke-width="2.5"/>`;
+    out.push(`<g transform="translate(${n.x} ${n.y})">${ring}${shape}<text y="${n.id === focus ? 26 : 20}" font-size="11"${n.id === focus ? ' font-weight="bold"' : ""} text-anchor="middle" fill="${FIG_INK}" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${esc(short(n.label))}</text></g>`);
+  }
+  // Legend under the figure: only what appears in it. Text can't be measured here, so widths are estimated
+  // (about 6.4px per character at 12px) and the legend wraps onto more lines in a narrow figure.
+  const width = Math.max(L.width, 600);
+  const key = [];
+  if (sub.nodes.some((n) => n.entry)) key.push([`<circle cx="6" cy="0" r="6" fill="${FIG_MUTED}"/>`, 18, "In the NeuroSchema catalog"]);
+  if (sub.nodes.some((n) => !n.entry)) key.push([`<circle cx="6" cy="0" r="5" fill="#ffffff" stroke="${FIG_MUTED}" stroke-width="2.2"/>`, 18, "Not in the NeuroSchema catalog"]);
+  for (const [scope, label] of [["bridge", "Cross-community bridge"], ["within", "Within community"], ["shared", "Link to shared infrastructure"]])
+    if (sub.edges.some((e) => e.scope === scope)) key.push([`<path d="M0 0H26" fill="none" ${FIG_EDGE[scope]}/>`, 34, label]);
+  let lx = 16, ly = L.height + 22;
+  for (const [mark, gap, label] of key) {
+    const w = gap + Math.ceil(label.length * 6.4) + 24;
+    if (lx > 16 && lx + w > width - 8) { lx = 16; ly += 22; }
+    out.push(`<g transform="translate(${lx} ${ly})">${mark}<text x="${gap}" y="4" font-size="12" fill="${FIG_INK}">${esc(label)}</text></g>`);
+    lx += w;
+  }
+  ly += 24;
+  const what = focus ? `${byId.get(focus).label} and the ${sub.nodes.length - 1} resource${sub.nodes.length === 2 ? "" : "s"} linked to it` : `${sub.nodes.length} resources, ${sub.edges.length} links`;
+  out.push(`<text x="16" y="${ly}" font-size="11" fill="${FIG_MUTED}">${esc(what)}</text>`);
+  if (credit) out.push(`<text x="${width - 16}" y="${ly}" font-size="11" font-weight="bold" text-anchor="end" fill="${FIG_INK}">${esc(credit)}</text>`);
+  const height = ly + 14;
+  const title = focus ? `${byId.get(focus).name} in the neuroscience data standards ecosystem: the ${sub.nodes.length - 1} resources linked to it, by layer and community` : `Neuroscience data standards ecosystem: ${sub.nodes.length} resources and ${sub.edges.length} links, by layer and community`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" font-family="${FIG_FONT}" role="img"><title>${esc(title)}</title><rect width="100%" height="100%" fill="#ffffff"/>${out.join("")}</svg>\n`;
 }
 
 export function ecosystemSvg(g, L, { preview = false, focus = null } = {}) {

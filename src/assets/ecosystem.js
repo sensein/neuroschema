@@ -1,5 +1,7 @@
 // Ecosystem graph (/ecosystem/): filters, hover and selection, details panel, search, zoom and pan.
 // The SVG is rendered on the server (scripts/ecosystem.mjs); this script only adds interaction.
+// The same script runs /ecosystem/embed/ (data-embed), the graph alone for an <iframe> on another site: it fills
+// the frame, hides the toolbar unless ?controls=1, and links back to the same view on /ecosystem/.
 (() => {
   const root = document.querySelector("[data-eco]");
   const dataEl = document.getElementById("eco-data");
@@ -9,6 +11,9 @@
   const canvas = root.querySelector("[data-eco-canvas]");
   const panel = root.querySelector("[data-eco-panel]");
   const status = root.querySelector("[data-eco-status]");
+  const EMBED = root.hasAttribute("data-embed");
+  // The folder of /ecosystem/, as an absolute URL, wherever the site is hosted (also under a subfolder).
+  const ECO_URL = new URL(EMBED ? "../" : "./", location.href.split(/[?#]/)[0]).href;
   // Browsers show an SVG's <title> as a tooltip anywhere over the graph, where it covers the figure. Keep the
   // description for screen readers as aria-label instead.
   const svgTitle = svg.querySelector(":scope > title");
@@ -42,11 +47,22 @@
     scopes: new Set(["bridge", "within", "shared"]),
     ns: true,
     selected: null,
+    // ?only=<id>: show just this resource, the resources linked to it and those links.
+    only: null,
   };
-  const nodeOn = (n) => !state.commOff.has(n.communities[0]) && !state.layerOff.has(n.layer);
+  const neighbors = (id) => new Set([id, ...adj.get(id).map((i) => (D.edges[i].s === id ? D.edges[i].t : D.edges[i].s))]);
+  let onlySet = null;
+  const setOnly = (id) => {
+    state.only = id && byId.has(id) ? id : null;
+    onlySet = state.only ? neighbors(state.only) : null;
+  };
+  setOnly(params.get("only"));
+  if (EMBED && params.get("controls") === "1") document.body.dataset.controls = "";
+  const nodeOn = (n) => !state.commOff.has(n.communities[0]) && !state.layerOff.has(n.layer) && (!onlySet || onlySet.has(n.id));
   const edgeOn = (e) =>
     state.scopes.has(e.scope) &&
     (e.bbqs || (e.ns && state.ns)) &&
+    (!state.only || e.s === state.only || e.t === state.only) &&
     nodeOn(byId.get(e.s)) &&
     nodeOn(byId.get(e.t));
 
@@ -65,14 +81,14 @@
     status.textContent = `Showing ${nn} resource${nn === 1 ? "" : "s"} and ${ne} link${ne === 1 ? "" : "s"}`;
     root.querySelectorAll("button[data-comm]").forEach((b) => b.setAttribute("aria-pressed", String(!state.commOff.has(b.dataset.comm))));
     root.querySelectorAll("button[data-layer]").forEach((b) => b.setAttribute("aria-pressed", String(!state.layerOff.has(b.dataset.layer))));
-    showAll.hidden = !state.commOff.size && !state.layerOff.size;
+    showAll.hidden = !state.commOff.size && !state.layerOff.size && !state.only;
     root.querySelectorAll("[data-font]").forEach((g) => {
       const v = state.font[g.dataset.font];
       g.querySelector("output").textContent = `${Math.round(v * 100)}%`;
       g.querySelector('[data-step="-1"]').disabled = v === FONT_STEPS[0];
       g.querySelector('[data-step="1"]').disabled = v === FONT_STEPS.at(-1);
     });
-    const key = `${[...state.commOff].sort()}|${[...state.layerOff].sort()}|${state.font.head}|${state.font.label}`;
+    const key = `${[...state.commOff].sort()}|${[...state.layerOff].sort()}|${state.font.head}|${state.font.label}|${state.only || ""}`;
     if (key !== layoutKey) {
       layoutKey = key;
       relayout();
@@ -82,13 +98,26 @@
       focusOn(state.selected);
       renderPanel(state.selected);
     }
-    const q = new URLSearchParams(location.search);
-    q.delete("view"); // retired BBQS-only view: old links open the full graph
+    syncUrl();
+  }
+
+  // The current view as query parameters, written onto q (other parameters in q are kept).
+  function viewParams(q = new URLSearchParams()) {
+    state.only ? q.set("only", state.only) : q.delete("only");
     state.commOff.size ? q.set("hideCols", [...state.commOff].join(",")) : q.delete("hideCols");
     state.layerOff.size ? q.set("hideRows", [...state.layerOff].join(",")) : q.delete("hideRows");
     for (const k of ["head", "label"]) state.font[k] !== 1 ? q.set(`${k}Text`, state.font[k]) : q.delete(`${k}Text`);
     state.selected ? q.set("focus", state.selected) : q.delete("focus");
-    history.replaceState(null, "", `${location.pathname}${q.size ? `?${q}` : ""}${location.hash}`);
+    return q;
+  }
+  const withQuery = (url, q) => `${url}${q.size ? `?${q}` : ""}`;
+  // Keeps the address bar on the current view, so it can be shared; in an embed, also the link back to the site.
+  const openLink = document.querySelector("[data-eco-open]");
+  function syncUrl() {
+    const q = viewParams(new URLSearchParams(location.search));
+    q.delete("view"); // retired BBQS-only view: old links open the full graph
+    history.replaceState(null, "", `${withQuery(location.pathname, q)}${location.hash}`);
+    if (openLink) openLink.href = withQuery(ECO_URL, viewParams());
   }
 
   const toggle = (set, v) => (set.has(v) ? set.delete(v) : set.add(v));
@@ -107,6 +136,7 @@
   showAll.addEventListener("click", () => {
     state.commOff.clear();
     state.layerOff.clear();
+    setOnly(null);
     apply();
   });
   root.querySelectorAll("[data-scope]").forEach((cb) =>
@@ -195,6 +225,7 @@
       ${evalCard(n)}
       <p>${n.entry ? `<a href="/o/${encodeURIComponent(n.entry)}/"><b>NeuroSchema entry</b></a>` : `<span class="muted">Not in the NeuroSchema catalog yet, so not evaluated. <a href="/submit/">Submit it</a></span>`}${n.homepage ? ` · <a href="${esc(n.homepage)}" rel="noopener">Homepage ↗</a>` : ""}</p>
       <h4>${links.length} link${links.length === 1 ? "" : "s"}${hidden ? ` <span class="muted">(${hidden} hidden by filters)</span>` : ""}</h4>
+      ${adj.get(id).length ? `<button type="button" class="ep-only" data-only="${esc(id)}" aria-pressed="${state.only === id}">${state.only === id ? "Show the whole graph" : "Show only these"}</button>` : ""}
       ${items ? `<ul>${items}</ul>` : `<p class="muted">No links ${hidden ? "with the current filters" : "recorded yet"}.</p>`}`;
     panel.hidden = false;
   }
@@ -211,13 +242,16 @@
       renderPanel(id);
       if (center) centerOn(byId.get(id));
     }
-    const q = new URLSearchParams(location.search);
-    id ? q.set("focus", id) : q.delete("focus");
-    history.replaceState(null, "", `${location.pathname}${q.size ? `?${q}` : ""}${location.hash}`);
+    syncUrl();
   }
 
   panel.addEventListener("click", (ev) => {
     if (ev.target.closest(".ep-close")) return select(null);
+    const only = ev.target.closest("[data-only]");
+    if (only) {
+      setOnly(state.only === only.dataset.only ? null : only.dataset.only);
+      return apply();
+    }
     const go = ev.target.closest("[data-go]");
     if (go) select(go.dataset.go, true);
   });
@@ -235,7 +269,7 @@
       }
     });
   }
-  document.addEventListener("keydown", (ev) => ev.key === "Escape" && state.selected && select(null));
+  document.addEventListener("keydown", (ev) => ev.key === "Escape" && state.selected && !document.querySelector("dialog[open]") && select(null));
 
   // ---------- search ----------
   const search = root.querySelector("[data-eco-search]");
@@ -251,6 +285,7 @@
       // Show what was asked for: bring its column and row back.
       state.commOff.delete(n.communities[0]);
       state.layerOff.delete(n.layer);
+      if (onlySet && !onlySet.has(n.id)) setOnly(null);
       apply();
     }
     select(n.id, true);
@@ -270,6 +305,7 @@
   const PAD = { l: 58, r: 12, t: 10, b: 30 };
   let fitted = true;
   function sizeStage() {
+    if (EMBED) return; // an embed fills its frame (CSS)
     const h = Math.round(((stage.clientWidth - PAD.l - PAD.r) * H) / W) + PAD.t + PAD.b;
     stage.style.height = `${Math.max(360, Math.min(h, Math.round(window.innerHeight * 0.82)))}px`;
   }
@@ -651,6 +687,43 @@
       }
     })
   );
+  // ---------- embed (snippets for showing this view on another site) ----------
+  const dialog = root.parentNode.querySelector("[data-embed-dialog]");
+  const embedOpen = root.querySelector("[data-embed-open]");
+  if (dialog && embedOpen && dialog.showModal) {
+    const code = (k) => dialog.querySelector(`[data-embed-code="${k}"]`);
+    const htmlAttr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    embedOpen.addEventListener("click", () => {
+      const brand = D.site?.name || "NeuroSchema";
+      // The picture shows one resource with its links (the "only" one, else the selected one), or the whole graph.
+      const one = [state.only, state.selected].find((id) => id && adj.get(id).length) || null;
+      const label = one ? byId.get(one).label : null;
+      const q = viewParams();
+      code("iframe").value = `<iframe src="${htmlAttr(withQuery(`${ECO_URL}embed/`, q))}" title="${htmlAttr(label ? `${label} in the ${brand} ecosystem graph` : `${brand} ecosystem graph`)}" width="100%" height="520" style="border:1px solid #d9d6cc;border-radius:8px" loading="lazy"></iframe>`;
+      const alt = label ? `${label} and the standards, archives and vocabularies it connects to (${brand})` : `The neuroscience data standards ecosystem (${brand})`;
+      code("image").value = `<a href="${htmlAttr(withQuery(ECO_URL, q))}"><img src="${htmlAttr(`${ECO_URL}figure/${one ? encodeURIComponent(one) : "all"}.svg`)}" alt="${htmlAttr(alt)}"></a>`;
+      dialog.querySelector("[data-embed-note]").textContent = one
+        ? `The picture shows ${label} and what it links to. It doesn't follow hidden columns, rows or link filters.`
+        : "The picture shows the whole graph. Select a resource first for a picture of it and what it links to. It doesn't follow hidden columns, rows or link filters.";
+      dialog.showModal();
+    });
+    dialog.querySelectorAll("[data-copy]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        const ta = document.getElementById(b.dataset.copy);
+        ta.select();
+        try {
+          await navigator.clipboard.writeText(ta.value);
+          b.textContent = "Copied";
+        } catch {
+          b.textContent = "Press ⌘/Ctrl + C";
+        }
+        setTimeout(() => (b.textContent = "Copy"), 1800);
+      })
+    );
+    // A click on the backdrop closes it.
+    dialog.addEventListener("click", (ev) => ev.target === dialog && dialog.close());
+  } else if (embedOpen) embedOpen.closest(".eco-export").hidden = true;
+
   // For scripted checks: window.__ecoExport("svg" | "pdf" | "png") returns the file as text (PNG as a data URL).
   window.__ecoExport = async (fmt) => {
     const sc = buildScene();

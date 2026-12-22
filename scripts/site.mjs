@@ -7,7 +7,7 @@ import path from "node:path";
 import { RUBRIC, PENALTY, GRADES, RUBRIC_VERSION, FAIR_MAX, T, UPPER_ONTOLOGIES, adopters, imports as importsOf, reusedBy } from "./rubric.mjs";
 import { validateCatalog, KINDS } from "./validate-lib.mjs";
 import { trackedData, localData } from "./paths.mjs";
-import { loadEcosystemData, buildEcosystem, layoutEcosystem, ecosystemSvg, ecosystemSnapshot, ecosystemHeroSvg } from "./ecosystem.mjs";
+import { loadEcosystemData, buildEcosystem, layoutEcosystem, ecosystemSvg, ecosystemSnapshot, ecosystemHeroSvg, ecosystemFigure } from "./ecosystem.mjs";
 import { contributorIndex, isBot } from "./contributors-lib.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -1889,6 +1889,31 @@ function dataDocsPage() {
   const top = [...catalog].sort(byScore)[0] || { id: "example" };
   const lastRun = runs.length ? runs[runs.length - 1].run.id : null;
   const site = (config.url || "").replace(/\/$/, "");
+  // The example resource in the embed snippets: BIDS when it is in the graph, else the best-connected resource.
+  const linked = (id) => (eco ? eco.edges.filter((e) => e.s === id || e.t === id).length : 0);
+  const embedNode = eco ? (linked("bids") && eco.nodes.find((n) => n.id === "bids")) || [...eco.nodes].sort((a, b) => linked(b.id) - linked(a.id))[0] : null;
+  const embedId = embedNode?.id;
+  const embedSection = embedNode ? `
+  <div class="panel" id="embed">
+    <h2>Embed the ecosystem graph</h2>
+    <p class="small">Show the <a href="/ecosystem/">ecosystem graph</a>, or one resource and its relations, on your own site. Both forms below are rebuilt with the site, so they stay current. The quickest way to get a snippet is the <b>Embed</b> button on the graph page, which follows the view you have set up there.</p>
+    <h3>Interactive graph (iframe)</h3>
+    <pre class="json-preview"><code>${esc(`<iframe src="${site}/ecosystem/embed/?only=${embedId}" title="${embedNode.label} in the ${brand} ecosystem graph"\n        width="100%" height="520" style="border:1px solid #d9d6cc;border-radius:8px" loading="lazy"></iframe>`)}</code></pre>
+    <p class="small">Visitors can pan, zoom, hover, and click a resource for its links, their sources and its evaluation. The page has no header, footer, analytics or cookies, and its links open ${esc(brand)} in a new tab. It fills the iframe, so set the size on the iframe.</p>
+    <table class="data-table"><thead><tr><th>Parameter</th><th>What it does</th></tr></thead><tbody>
+      <tr><td><code>only=&lt;id&gt;</code></td><td class="small">Show only this resource and the resources linked to it.</td></tr>
+      <tr><td><code>focus=&lt;id&gt;</code></td><td class="small">Open with this resource selected and its details panel showing.</td></tr>
+      <tr><td><code>hideCols=</code>, <code>hideRows=</code></td><td class="small">Comma-separated community and layer ids to leave out (the ids are in <a href="/ecosystem.json"><code>ecosystem.json</code></a>).</td></tr>
+      <tr><td><code>controls=1</code></td><td class="small">Show the search box and the filters above the graph.</td></tr>
+      <tr><td><code>theme=light</code> or <code>dark</code></td><td class="small">Fix the color theme. By default it follows the visitor's system setting.</td></tr>
+      <tr><td><code>headText=</code>, <code>labelText=</code></td><td class="small">Text size of the headers and of the resource labels (1, 1.25, 1.5, 1.75, 2, …).</td></tr>
+    </tbody></table>
+    <h3>Picture (SVG)</h3>
+    <p class="small">For pages that can't use an iframe (Markdown, READMEs, slides). <code>/ecosystem/figure/&lt;id&gt;.svg</code> shows one resource and what it links to, and <code>/ecosystem/figure/all.svg</code> the whole graph. The files need no stylesheet or script. Resource ids are the ones in the catalog and in <code>ecosystem.json</code>.</p>
+    <pre class="json-preview"><code>${esc(`<a href="${site}/ecosystem/?focus=${embedId}"><img src="${site}/ecosystem/figure/${embedId}.svg" alt="${embedNode.label} and the standards, archives and vocabularies it connects to"></a>`)}</code></pre>
+    <pre class="json-preview"><code>${esc(`[![${embedNode.label} and the standards it connects to](${site}/ecosystem/figure/${embedId}.svg)](${site}/ecosystem/?focus=${embedId})`)}</code></pre>
+    <p class="small">Please keep the link back to ${esc(brand)}, so readers can reach the sources behind each link.</p>
+  </div>` : "";
   const dataFiles = [
     ["/catalog.json", "Every resource with its full record: metadata, latest evaluation, score history, changes and provenance, plus the categories."],
     ["/catalog.jsonld", "The catalog as DCAT JSON-LD, for data catalogs and linked-data tools."],
@@ -1896,6 +1921,7 @@ function dataDocsPage() {
     ["/search-index.json", "A compact list for search and filtering: name, acronym, category, type, tags, formats, grade and score."],
     ["/contributors.json", "Everyone credited for adding or updating resources, with GitHub login, name, ORCID iD and what they contributed."],
     ["/ecosystem.json", "The ecosystem graph: resources by layer and community, and the links between them with their sources."],
+    ...(embedId ? [[`/ecosystem/figure/${embedId}.svg`, `A picture of one resource and what it links to in the ecosystem graph, at <code>/ecosystem/figure/&lt;id&gt;.svg</code> (the whole graph: <code>/ecosystem/figure/all.svg</code>). See <a href="#embed">Embed the ecosystem graph</a>.`]] : []),
     ["/runs/index.json", "Every archived evaluation run, newest first."],
     ...(lastRun ? [[`/runs/${lastRun}.json`, "One run's full snapshot (replace the run id)."]] : []),
     ["/catalog.schema.json", "JSON Schema for a catalog entry (what a submission must look like)."],
@@ -1912,7 +1938,7 @@ function dataDocsPage() {
     <table class="data-table"><thead><tr><th>File</th><th>What it holds</th></tr></thead><tbody>
       ${dataFiles.map(([p, d]) => `<tr><td><a href="${attr(p)}"><code>${esc(p)}</code></a></td><td class="small">${d}</td></tr>`).join("")}
     </tbody></table>
-  </div>
+  </div>${embedSection}
   <div class="panel note">
     <h3>Examples</h3>
     <pre class="json-preview"><code>curl -s ${esc(site)}/catalog.json | jq '.entries[] | {id, name, grade: .evaluation.grade}'</code></pre>
@@ -2017,20 +2043,14 @@ function homeEcosystem() {
 </section>`;
 }
 
-function ecosystemPage() {
-  const trail = [["Home", "/"], ["Ecosystem graph", "/ecosystem/"]];
-  const L = layoutEcosystem(eco);
-  const n = eco.nodes, E = eco.edges;
-  const src = eco.source;
+// The interactive figure: toolbar, graph, details panel and legend, with the data its script needs.
+// Shared by /ecosystem/ and the embeddable /ecosystem/embed/ (which shows the graph alone; see ecosystemEmbedPage).
+function ecosystemFigureHtml(L, { embed = false } = {}) {
+  const n = eco.nodes;
   const commChips = L.comms.map((c) => `<button type="button" class="eco-chip" data-comm="${attr(c.id)}" aria-pressed="true" title="${attr(c.description)}"><i style="background:${attr(c.color)}"></i>${esc(c.label)}</button>`).join("");
   const layerChips = eco.layers.filter((l) => n.some((x) => x.layer === l.id)).map((l) => `<button type="button" class="eco-chip" data-layer="${attr(l.id)}" aria-pressed="true">${esc(l.label)}</button>`).join("");
-  const body = `
-<section class="page-head wrap">
-  ${crumbsHtml(trail)}
-  <h1>Ecosystem graph</h1>
-  <p class="lede">How neuroscience data standards connect: every resource in NeuroSchema, placed by layer (from archives down to schema languages) and by the research community it comes from, together with the archives, formats and standards they work with. Red links are bridges between communities.</p></section>
-
-<section class="eco-wrap" data-eco>
+  return `
+<section class="eco-wrap" data-eco${embed ? " data-embed" : ""}>
   <div class="eco-toolbar wrap-wide">
     <label class="eco-search"><span class="sr">Find a resource in the graph</span><input type="search" placeholder="Find in graph…" list="eco-names" data-eco-search autocomplete="off"><datalist id="eco-names">${n.map((x) => `<option value="${attr(x.label)}">${esc(x.name)}</option>`).join("")}</datalist></label>
     <div class="eco-checks" role="group" aria-label="Links">
@@ -2048,6 +2068,7 @@ function ecosystemPage() {
       <span data-font="label" role="group" aria-label="Resource label size"><span>Labels</span><button type="button" data-step="-1" aria-label="Smaller labels">A−</button><output>100%</output><button type="button" data-step="1" aria-label="Larger labels">A+</button></span>
     </div>
     <div class="eco-export" role="group" aria-label="Export figure" title="Exports the graph as currently filtered, at full size, on white, with a legend"><span>Export figure</span><button type="button" data-export="svg">SVG</button><button type="button" data-export="pdf">PDF</button><button type="button" data-export="png">PNG</button></div>
+    <div class="eco-export" title="Show this view on another website"><button type="button" data-embed-open>Embed</button></div>
   </div>
   <div class="eco-stage">
     <div class="eco-canvas" data-eco-canvas tabindex="-1">${ecosystemSvg(eco, L)}</div>
@@ -2063,7 +2084,60 @@ function ecosystemPage() {
     <span><span class="eco-key k-shared"></span>Link to shared infrastructure (biology, general)</span>
     <span class="muted">Click a column or row above to hide it and its links. Hover a resource to see its links; click it for details. Drag to pan, ⌘/Ctrl + scroll to zoom.</span>
   </div>
-</section>
+</section>${embed ? "" : `
+<dialog class="eco-embed-dialog" data-embed-dialog aria-labelledby="eco-embed-h">
+  <form method="dialog"><button class="ep-close" aria-label="Close">×</button></form>
+  <h3 id="eco-embed-h">Embed this view</h3>
+  <p class="small muted">Both snippets follow the current view. To show one resource with what it links to, click it and choose <b>Show only these</b> first. More options: <a href="/api-docs/#embed">Data &amp; API</a>.</p>
+  <label for="eco-embed-iframe">Interactive graph (iframe)</label>
+  <textarea id="eco-embed-iframe" readonly rows="4" spellcheck="false" data-embed-code="iframe"></textarea>
+  <button type="button" class="btn-ghost" data-copy="eco-embed-iframe">Copy</button>
+  <label for="eco-embed-image">Picture (SVG), for pages that can't use an iframe</label>
+  <textarea id="eco-embed-image" readonly rows="4" spellcheck="false" data-embed-code="image"></textarea>
+  <button type="button" class="btn-ghost" data-copy="eco-embed-image">Copy</button>
+  <p class="small muted" data-embed-note></p>
+</dialog>`}
+<script type="application/json" id="eco-data">${JSON.stringify({ ...ecoClientData(), site: { name: config.brand || config.name || "", host: config.url ? new URL(config.url).host : "" } }).replace(/</g, "\\u003c")}</script>`;
+}
+
+// /ecosystem/embed/: the graph alone, for an <iframe> on another site. No header, footer, analytics or cookies.
+// Links open in a new tab on this site. Options are query parameters, read by ecosystem.js (see /api-docs/#embed).
+function ecosystemEmbedPage() {
+  const brand = config.brand || config.name || "NeuroSchema";
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosystem graph · ${esc(brand)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${attr(abs("/ecosystem/"))}">
+<base target="_blank">
+<link rel="stylesheet" href="/assets/style.css?v=${BUILD_ID}">
+<script>try{var t=new URLSearchParams(location.search).get("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="eco-embed-page">
+${ecosystemFigureHtml(layoutEcosystem(eco), { embed: true })}
+<footer class="eco-embed-foot">
+  <span class="eco-embed-key"><span><span class="eco-key k-bridge"></span>Bridge between communities</span><span><span class="eco-key k-within"></span>Within a community</span><span><span class="eco-key k-shared"></span>Shared infrastructure</span></span>
+  <a href="/ecosystem/" rel="noopener" data-eco-open>Explore on ${esc(brand)} ↗</a>
+</footer>
+<script src="/assets/ecosystem.js?v=${BUILD_ID}" defer></script>
+</body>
+</html>`;
+}
+
+function ecosystemPage() {
+  const trail = [["Home", "/"], ["Ecosystem graph", "/ecosystem/"]];
+  const L = layoutEcosystem(eco);
+  const n = eco.nodes, E = eco.edges;
+  const src = eco.source;
+  const body = `
+<section class="page-head wrap">
+  ${crumbsHtml(trail)}
+  <h1>Ecosystem graph</h1>
+  <p class="lede">How neuroscience data standards connect: every resource in NeuroSchema, placed by layer (from archives down to schema languages) and by the research community it comes from, together with the archives, formats and standards they work with. Red links are bridges between communities.</p></section>
+${ecosystemFigureHtml(L)}
 
 <section class="wrap section">
   <h2>About the data</h2>
@@ -2072,10 +2146,9 @@ function ecosystemPage() {
     <p class="small"><b>Resources</b> are every entry in the NeuroSchema catalog, plus the paper's resources it doesn't catalog (shown as rings). A catalog entry that is also in the paper keeps the paper's layer and community; the others are placed by NeuroSchema (<a href="${attr(config.repository ? `${config.repository}/blob/main/data/ecosystem/alignment.json` : "/ecosystem.json")}"><code>alignment.json</code></a>), so new catalog entries appear automatically.</p>
     <p class="small"><b>BBQS links</b> are the paper's expert-curated links (from the BBQS poster, notes, guideline and the standards' documentation) and links harvested from the RRID and FAIRsharing registries, built with the paper's <code>ecokg</code> tool. <b>NeuroSchema links</b> are the imports and reuse NeuroSchema's evaluation finds between ontologies (OLS, Bioregistry, the OBO Dashboard and each artifact). Every link shows its source and evidence when you click a resource.</p>
     <p class="small"><b>Communities</b>: a resource's first community is its home. A link between two home communities is a bridge; a link to a biology or general resource (Uberon, NCBI Taxonomy, HDF5, JSON…) is shared infrastructure, following the paper's strict rule.</p>
-    <p class="small">Download: <a href="/ecosystem.json">ecosystem.json</a> (resources and links). Source graph: <a href="${attr(src.repository)}" rel="noopener">brain-bbqs/standards_paper</a>${src.commit ? `, commit <code>${esc(src.commit)}</code>` : ""}, synced ${esc(src.syncedAt || "")}.</p>
+    <p class="small">Download: <a href="/ecosystem.json">ecosystem.json</a> (resources and links). Source graph: <a href="${attr(src.repository)}" rel="noopener">brain-bbqs/standards_paper</a>${src.commit ? `, commit <code>${esc(src.commit)}</code>` : ""}, synced ${esc(src.syncedAt || "")}. To show the graph on another site, see <a href="/api-docs/#embed">Embed the ecosystem graph</a>.</p>
   </div>
-</section>
-<script type="application/json" id="eco-data">${JSON.stringify({ ...ecoClientData(), site: { name: config.brand || config.name || "", host: config.url ? new URL(config.url).host : "" } }).replace(/</g, "\\u003c")}</script>`;
+</section>`;
   const description = `Interactive graph of the neuroscience data standards ecosystem: ${n.length} ontologies, schemas, standards, archives and formats by layer and research community, with ${E.length} links.`;
   return page({ title: "Ecosystem graph", pathname: "/ecosystem/", body, description, scripts: ["/assets/ecosystem.js"], graph: [webPage("WebPage", "/ecosystem/", "Ecosystem graph", description), breadcrumbs(trail)] });
 }
@@ -2100,6 +2173,12 @@ if (eco) {
   // Snapshots for chat answers: the whole graph, and each resource with what it links to.
   put("ecosystem/snap/all.svg", () => ecosystemSnapshot(eco));
   for (const n of eco.nodes) if (eco.edges.some((e) => e.s === n.id || e.t === n.id)) put(`ecosystem/snap/${n.id}.svg`, () => ecosystemSnapshot(eco, n.id));
+  // For other sites: the graph alone for an <iframe>, and self-contained pictures (the whole graph, and each
+  // resource with what it links to) for <img> and Markdown.
+  put("ecosystem/embed/index.html", () => ecosystemEmbedPage());
+  const figCredit = `${config.url ? new URL(config.url).host : "neuroschema.org"}/ecosystem${evaluation.generatedAt ? ` · ${String(evaluation.generatedAt).slice(0, 10)}` : ""}`;
+  put("ecosystem/figure/all.svg", () => ecosystemFigure(eco, null, { credit: figCredit }));
+  for (const n of eco.nodes) if (eco.edges.some((e) => e.s === n.id || e.t === n.id)) put(`ecosystem/figure/${n.id}.svg`, () => ecosystemFigure(eco, n.id, { credit: figCredit }));
   put("ecosystem.json", () => JSON.stringify({ name: "NeuroSchema ecosystem graph", url: abs("/ecosystem/"), generatedAt: evaluation.generatedAt || null, bbqsSource: eco.source, ...ecoClientData(), layers: eco.layers, communities: eco.communities }, null, 1));
 }
 put("search/index.html", () => searchPage());
@@ -2138,7 +2217,7 @@ put("catalog.schema.json", () => data.catalogSchema);
 for (const x of runs) put(`runs/${x.run.id}.json`, () => JSON.stringify(x));
 put("runs/index.json", () => JSON.stringify({ runs: [...runs].reverse().map((x) => ({ ...x.run, snapshot: abs(`/runs/${x.run.id}.json`) })) }, null, 2));
 put("site.webmanifest", () => JSON.stringify({ name: "NeuroSchema", short_name: "NeuroSchema", start_url: "/", display: "standalone", background_color: "#faf8f3", theme_color: "#0b1530", icons: [{ src: "/assets/brand/logo-mark.png", sizes: "512x512", type: "image/png" }, { src: "/assets/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] }, null, 2));
-const htmlPaths = [...files.keys()].filter((p) => p.endsWith("index.html") && !/^(mcp-docs|roadmap)\//.test(p)).map((p) => "/" + p.replace(/index\.html$/, ""));
+const htmlPaths = [...files.keys()].filter((p) => p.endsWith("index.html") && !/^(mcp-docs|roadmap|ecosystem\/embed)\//.test(p)).map((p) => "/" + p.replace(/index\.html$/, ""));
 put("sitemap.xml", () => sitemap(htmlPaths));
 put("robots.txt", () => `User-agent: *\nAllow: /\nDisallow: /404\n\nSitemap: ${abs("/sitemap.xml")}\n`);
 

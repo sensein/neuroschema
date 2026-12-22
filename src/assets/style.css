@@ -1833,6 +1833,27 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .eco-figurebar .eco-export { margin-left: 0; }
 .eco-figurebar .eco-export + .eco-export { margin-left: auto; }
 .eco-font { gap: 14px; }
+.eco-panel .ep-only { font: inherit; font-size: .8rem; font-weight: 600; padding: 4px 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.eco-panel .ep-only:hover, .eco-panel .ep-only[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); }
+/* "Embed" dialog on /ecosystem/: snippets for showing the current view on another site. */
+.eco-embed-dialog { width: min(640px, calc(100vw - 32px)); padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow-lift); }
+.eco-embed-dialog::backdrop { background: rgb(10 18 38 / .45); }
+.eco-embed-dialog h3 { margin: 0 30px 6px 0; font-size: 1.15rem; }
+.eco-embed-dialog .ep-close { position: absolute; right: 12px; top: 10px; border: 0; background: none; font-size: 1.4rem; color: var(--muted); cursor: pointer; }
+.eco-embed-dialog label { display: block; margin: 14px 0 4px; font-size: .85rem; font-weight: 600; }
+.eco-embed-dialog textarea { display: block; width: 100%; box-sizing: border-box; margin-bottom: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--text); font: .78rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+.eco-embed-dialog [data-copy] { font-size: .8rem; padding: 4px 12px; }
+/* /ecosystem/embed/: the graph alone, filling an <iframe> on another site. */
+.eco-embed-page { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
+.eco-embed-page .eco-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0; }
+.eco-embed-page .eco-stage { flex: 1; height: auto; min-height: 0; border-top: 0; }
+.eco-embed-page .eco-toolbar, .eco-embed-page .eco-figurebar, .eco-embed-page .eco-legend { display: none; }
+.eco-embed-page[data-controls] .eco-toolbar { display: flex; max-width: none; margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.eco-embed-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 6px 12px; font-size: .78rem; color: var(--muted); }
+.eco-embed-key { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.eco-embed-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.eco-embed-foot a { margin-left: auto; font-weight: 600; color: var(--accent-ink); text-decoration: none; white-space: nowrap; }
+.eco-embed-foot a:hover { text-decoration: underline; }
 .eco-font > span { display: inline-flex; align-items: center; gap: 6px; }
 .eco-font output { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; color: var(--text); }
 /* Evaluation card in the ecosystem graph's details panel */

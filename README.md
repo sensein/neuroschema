@@ -78,6 +78,7 @@ data/*.json ──(local) evaluate / rescore / quality──▶ data/evaluation.
 ```
 
 - **Data & API** (`/api-docs/`): the JSON files above are the API: no keys, no rate limits, open CORS.
+- **Embedding the ecosystem graph** (`/api-docs/#embed`): other sites can show the graph in an iframe (`/ecosystem/embed/?only=bids`: no header, analytics or cookies) or as a self-contained picture (`/ecosystem/figure/<id>.svg`, `/ecosystem/figure/all.svg`). The **Embed** button on `/ecosystem/` writes the snippet for the current view.
 - **Find a resource** (`/recommend/`): the guided recommender and the chat assistant run in the browser over `assist.json`, a versioned snapshot built by `scripts/assist-data.mjs` from the same build as the catalog. The assistant has three modes, one per turn (D-036):
   - **Standard** (the default): a deterministic rules parser and templates. No model.
   - **Local AI**: a WebLLM model chosen by the user runs in a Web Worker on their GPU. It loads only after the user opts in, and nothing leaves the browser.
