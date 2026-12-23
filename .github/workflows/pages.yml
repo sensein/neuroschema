@@ -4,7 +4,13 @@ name: Deploy to GitHub Pages
 # merged submissions and credit PRs, and the evaluation results the maintainer pushes after a local run
 # (scripts/refresh.sh). Nothing is evaluated here.
 #
-# One-time setup: Settings → Pages → Source: "GitHub Actions". Until the custom domain neuroschema.org is set there,
+# The site is the gh-pages branch, which also holds the pull request previews under pr-preview/
+# (.github/workflows/preview.yml). A deploy replaces everything on that branch but the previews of open pull
+# requests, so a preview goes away at the first deploy after its pull request is closed, whoever ran it.
+#
+# One-time setup: Settings → Pages → Source: "Deploy from a branch", branch gh-pages, folder / (root), once this
+# workflow has created the branch. While the Source is still "GitHub Actions", this workflow also publishes the
+# site that way, as before, and previews are not served. Until the custom domain neuroschema.org is set there,
 # the site is served from a subfolder and the build prefixes its links (BASE_PATH).
 
 on:
@@ -14,8 +20,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # One deploy at a time; a newer push replaces a queued one, but a running deploy finishes.
 concurrency:
@@ -26,6 +30,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write # push to gh-pages
+      pages: read
+      pull-requests: read
+    outputs:
+      build-type: ${{ steps.pages.outputs.build-type }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,23 +43,62 @@ jobs:
           node-version: 22
       - name: Validate catalog
         run: node scripts/validate.mjs
-      - id: pages
-        uses: actions/configure-pages@v5
+      # html_url is https://neuroschema.org/ with the custom domain and https://<owner>.github.io/<repo>/ without,
+      # so BASE_PATH is "" or "/<repo>" and the build follows the Pages settings with no change here. build_type
+      # is "legacy" when Pages serves a branch and "workflow" when it serves GitHub Actions deployments.
+      - name: Read the Pages settings
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read -r URL TYPE < <(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url + " " + .build_type')
+          BASE=$(echo "$URL" | sed -E 's|^https?://[^/]+||; s|/+$||')
+          echo "Pages: $URL ($TYPE)"
+          echo "base-path=$BASE" >> "$GITHUB_OUTPUT"
+          echo "build-type=$TYPE" >> "$GITHUB_OUTPUT"
       # GITHUB_TOKEN lifts GitHub's anonymous rate limit for the contributor list on the contact page.
-      # BASE_PATH is "/neuroschema" while Pages serves the site from a subfolder, and empty once the custom
-      # domain is set, so the build follows the Pages settings with no change here.
       - name: Build site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          BASE_PATH: ${{ steps.pages.outputs.base-path }}
         run: node scripts/build.mjs
+      # Keep the previews of open pull requests. If the list can't be read, keep them all.
+      - name: List the previews to keep
+        id: keep
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if PRS=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --jq '.[].number'); then
+            KEEP=""
+            for n in $PRS; do KEEP+="pr-preview/pr-$n"$'\n'; done
+          else
+            echo "::warning::Could not list open pull requests; keeping every preview."
+            KEEP=pr-preview
+          fi
+          echo "Keeping: ${KEEP:-no previews}"
+          { echo "paths<<EOF"; echo "$KEEP"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+      - name: Publish to gh-pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist
+          branch: gh-pages
+          clean-exclude: ${{ steps.keep.outputs.paths }}
+          # previews are pushed to the same branch: never force-push over them
+          force: false
+          commit-message: Deploy ${{ github.sha }}
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.build-type == 'workflow'
         with:
           path: dist
 
+  # Only while Settings → Pages → Source is "GitHub Actions".
   deploy:
     needs: build
+    if: needs.build.outputs.build-type == 'workflow'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

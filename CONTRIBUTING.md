@@ -100,6 +100,9 @@ output. CI then:
    comment (fork PRs get it in the job summary instead);
 4. shows how you'll be credited on the entries you added or changed.
 
+A preview of the site with your change, at `https://neuroschema.org/pr-preview/pr-<N>/`, is linked in a comment
+on the pull request. Pull requests from forks get it once a maintainer has started it.
+
 ### Credit
 
 Every entry lists who added or updated it (`contributors` in `data/catalog.json`), and the site

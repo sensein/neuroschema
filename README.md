@@ -73,8 +73,8 @@ data/*.json ──(local) evaluate / rescore / quality──▶ data/evaluation.
    dist/: HTML pages + open JSON (catalog.json, catalog.jsonld, /o/<id>/entry.json, contributors.json,
           ecosystem.json, runs/, search-index.json) + assist.json for the in-browser engine
                           │
-                          ▼  .github/workflows/pages.yml on every push to main
-                    GitHub Pages (neuroschema.org)
+                          ▼  .github/workflows/pages.yml on every push to main → gh-pages branch
+                    GitHub Pages (neuroschema.org; pull request previews under /pr-preview/pr-<N>/)
 ```
 
 - **Data & API** (`/api-docs/`): the JSON files above are the API: no keys, no rate limits, open CORS.
@@ -109,6 +109,7 @@ To change the catalog, rubric or code and preview the effect on scores locally, 
 1. A contributor fills in **neuroschema.org/submit**, which opens a pre-filled GitHub issue. They can also open the issue form directly, or send a pull request editing `data/catalog.json`.
 2. **Submission to pull request** (`.github/workflows/submission.yml`) converts the issue into a pull request. It fills paper titles from Crossref and comments on the issue with the PR link, or with what needs fixing.
 3. **Checks** (`.github/workflows/ci.yml`) runs on every PR. It validates the catalog and, as advisory checks that never block a PR, checks links, DOIs and OLS IDs for the changed entries. It posts a summary as a PR comment and in the job summary. No evaluation runs in CI.
+   **Preview** (`.github/workflows/preview.yml`) builds the site as the PR would make it and links it in a PR comment (`neuroschema.org/pr-preview/pr-<N>/`); see [Deploy](#deploy).
 4. A maintainer reviews and merges. **Deploy to GitHub Pages** (`.github/workflows/pages.yml`) publishes the site; the new resource is listed right away, marked *not evaluated yet*.
 5. The maintainer's next local evaluation run (`scripts/refresh.sh --push`) scores it, and the push redeploys the site.
 
@@ -117,7 +118,7 @@ Contributors are credited on each entry (`contributors`: GitHub login, name, ORC
 ### Repository setup
 
 - **Secrets:** add `BOT_TOKEN`, a fine-grained personal access token for this repo with *Contents*, *Pull requests* and *Issues* set to read & write. PRs opened by the bot then trigger the Checks workflow; with only the built-in token, GitHub doesn't run workflows on bot-created PRs. Keep the token's account (`neuroschema-bot`) in `site.config.json` → `contributorsExclude` so it is never listed as a contributor.
-- **Pages:** Settings → Pages → Source: *GitHub Actions*, custom domain `neuroschema.org` (`public/CNAME`), *Enforce HTTPS*. Point the domain's DNS at GitHub Pages (apex `A` records 185.199.108.153, .109.153, .110.153, .111.153, or a `CNAME` for `www`).
+- **Pages:** Settings → Pages → Source: *Deploy from a branch*, branch `gh-pages`, folder `/ (root)`, custom domain `neuroschema.org` (`public/CNAME`), *Enforce HTTPS*. `pages.yml` creates the branch at its first run; until the Source is switched it also deploys through *GitHub Actions*, as before, and previews are not served. Point the domain's DNS at GitHub Pages (apex `A` records 185.199.108.153, .109.153, .110.153, .111.153, or a `CNAME` for `www`).
 - **Labels:** create a `submission` label (the issue form applies it).
 - **Branch protection on `main`:** require pull requests, and require the "Checks / validate-and-build" status to pass before merging.
 - **Actions → General:** allow GitHub Actions to create pull requests.
@@ -125,7 +126,9 @@ Contributors are credited on each entry (`contributors`: GitHub login, name, ORC
 
 ## Deploy
 
-GitHub Pages, from `.github/workflows/pages.yml`: every push to `main` validates the catalog, runs `node scripts/build.mjs` and publishes `dist/`. That covers merged submissions, credit PRs and the evaluation results you push after `scripts/refresh.sh`. There is no server to run, back up or pay for. Preview locally with `npm run dev`.
+GitHub Pages, from `.github/workflows/pages.yml`: every push to `main` validates the catalog, runs `node scripts/build.mjs` and publishes `dist/` to the `gh-pages` branch, which Pages serves. That covers merged submissions, credit PRs and the evaluation results you push after `scripts/refresh.sh`. There is no server to run, back up or pay for. Preview locally with `npm run dev`.
+
+**Pull request previews.** `.github/workflows/preview.yml` builds a pull request merged into `main` and publishes it under `pr-preview/pr-<N>/` on the same branch, so it is served at `neuroschema.org/pr-preview/pr-<N>/`, and links it in a comment on the pull request ([rossjrw/pr-preview-action](https://github.com/rossjrw/pr-preview-action)). It updates the preview on every push and removes it when the pull request is closed. Each page of a preview has a banner naming the pull request and commit, is marked `noindex` and loads no analytics (`SITE_PREVIEW`, `SITE_PREVIEW_URL` at build time). Pull requests from branches of this repository, the bot's submissions among them, are previewed by themselves. A fork's pull request gets a read-only token, so a maintainer previews it after reading the change: *Actions → Preview → Run workflow* with its number, or with *remove* to take a preview down. The deploy from `main` keeps only the previews of open pull requests, so those of closed ones go at the next deploy.
 
 ## SEO
 

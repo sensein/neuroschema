@@ -1,0 +1,211 @@
+name: Preview
+
+# Publishes the site as a pull request would make it, under pr-preview/pr-<N>/ on the gh-pages branch, which GitHub
+# Pages serves next to the site (https://neuroschema.org/pr-preview/pr-<N>/), and links it in a comment on the pull
+# request. Every page of a preview says so, asks search engines not to index it and loads no analytics.
+#
+# Runs by itself for pull requests from branches of this repository (opened, pushed to, reopened: deploy; closed:
+# remove), submissions opened by the bot included. Pull requests from forks get a read-only token, so a maintainer
+# runs it for them after reading the change: Actions → Preview → Run workflow, with the pull request number. Run it
+# with "remove" to delete a preview; .github/workflows/pages.yml also drops the previews of closed pull requests
+# at its next deploy.
+#
+# The pull request is built with a read-only token; only the built files reach the job that can write.
+# Previews are served once Settings → Pages → Source is "Deploy from a branch", gh-pages, / (root) (see pages.yml);
+# until then this workflow only notes that in its summary.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+        type: number
+      action:
+        description: Deploy or remove the preview
+        required: true
+        type: choice
+        options:
+          - deploy
+          - remove
+        default: deploy
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: false
+
+jobs:
+  params:
+    # Pull requests from forks get a read-only token and cannot deploy (run the workflow manually for those).
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      pr: ${{ steps.p.outputs.pr }}
+      action: ${{ steps.p.outputs.action }}
+      base-path: ${{ steps.p.outputs.base-path }}
+      base-url: ${{ steps.p.outputs.base-url }}
+    steps:
+      - name: Work out pull request, action and where Pages serves the site
+        id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          EVENT_PR: ${{ github.event.pull_request.number }}
+          INPUT_PR: ${{ inputs.pr }}
+          INPUT_ACTION: ${{ inputs.action }}
+        run: |
+          if [[ "$EVENT" == pull_request ]]; then
+            PR=$EVENT_PR
+            if [[ "$EVENT_ACTION" == closed ]]; then ACTION=remove; else ACTION=deploy; fi
+          else
+            PR=$INPUT_PR
+            ACTION=$INPUT_ACTION
+          fi
+          # html_url is https://neuroschema.org/ with the custom domain, https://<owner>.github.io/<repo>/ without;
+          # previews are served when Pages serves the root of the gh-pages branch ("gh-pages:/")
+          if ! PAGES=$(gh api "repos/$GITHUB_REPOSITORY/pages" \
+            --jq '.html_url + " " + (if .build_type == "legacy" then .source.branch + ":" + .source.path else "GitHub Actions deployments" end)'); then
+            PAGES="https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}/ nothing (Pages is off)"
+          fi
+          read -r URL SOURCE <<< "$PAGES"
+          if [[ "$ACTION" == deploy && "$SOURCE" != "gh-pages:/" ]]; then
+            MSG="GitHub Pages serves $SOURCE, not the gh-pages branch, so a preview would not be served. Set Settings → Pages → Source to \"Deploy from a branch\", gh-pages, / (root) (see .github/workflows/pages.yml)."
+            echo "::warning::$MSG"
+            echo "$MSG" >> "$GITHUB_STEP_SUMMARY"
+            ACTION=none
+          fi
+          URL=${URL#*://}
+          URL=${URL%/}
+          BASE=/${URL#*/}
+          [[ "$URL" == */* ]] || BASE=""
+          {
+            echo "pr=$PR"
+            echo "action=$ACTION"
+            echo "base-url=$URL"
+            echo "base-path=$BASE"
+          } >> "$GITHUB_OUTPUT"
+
+  build-preview:
+    needs: params
+    if: needs.params.outputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      head-sha: ${{ steps.pr.outputs.head-sha }}
+    steps:
+      - name: Look up pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ needs.params.outputs.pr }}
+        run: |
+          read -r STATE HEAD_SHA < <(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.state + " " + .head.sha')
+          if [[ "$STATE" != open ]]; then
+            echo "::error::Pull request #$PR_NUMBER is $STATE."
+            exit 1
+          fi
+          echo "head-sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          echo "head-short=${HEAD_SHA:0:7}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          # the pull request merged into its base: the site as it would be after merging
+          ref: refs/pull/${{ needs.params.outputs.pr }}/merge
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build site
+        env:
+          BASE_PATH: ${{ needs.params.outputs.base-path }}/pr-preview/pr-${{ needs.params.outputs.pr }}
+          SITE_PREVIEW: pull request #${{ needs.params.outputs.pr }} at ${{ steps.pr.outputs.head-short }}
+          SITE_PREVIEW_URL: ${{ github.server_url }}/${{ github.repository }}/pull/${{ needs.params.outputs.pr }}
+        run: node scripts/build.mjs
+
+      - name: Upload site
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-site
+          path: dist/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy-preview:
+    needs: [params, build-preview]
+    # also run for `remove`, where the build is skipped
+    if: ${{ !cancelled() && (needs.params.outputs.action == 'remove' || (needs.params.outputs.action == 'deploy' && needs.build-preview.result == 'success')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download site
+        if: needs.params.outputs.action == 'deploy'
+        uses: actions/download-artifact@v4
+        with:
+          name: preview-site
+          path: preview-site
+
+      - name: Deploy preview
+        id: preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: preview-site
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          pages-base-url: ${{ needs.params.outputs.base-url }}
+          action: ${{ needs.params.outputs.action }}
+          pr-number: ${{ needs.params.outputs.pr }}
+          deploy-commit-message: Deploy preview for PR ${{ needs.params.outputs.pr }}
+          remove-commit-message: Remove preview for PR ${{ needs.params.outputs.pr }}
+          # The action's own comment looks for the pull request in the triggering event, which
+          # `workflow_dispatch` does not carry.
+          comment: false
+
+      - name: Compose preview comment
+        if: needs.params.outputs.action == 'deploy'
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview-url }}
+          HEAD_SHA: ${{ needs.build-preview.outputs.head-sha }}
+          DEPLOYMENTS_URL: ${{ github.server_url }}/${{ github.repository }}/deployments
+          WORKFLOW_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/preview.yml
+        run: |
+          {
+            echo "**Preview** of $HEAD_SHA: $PREVIEW_URL"
+            echo
+            echo "It is live once the [GitHub Pages deployment]($DEPLOYMENTS_URL) finishes, and is updated on every push to this pull request and removed when it is closed."
+            echo "Pull requests from forks are previewed when a maintainer runs the [Preview workflow]($WORKFLOW_URL)."
+          } > "$RUNNER_TEMP/comment.md"
+
+      - name: Comment preview link
+        if: needs.params.outputs.action == 'deploy'
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: pr-preview
+          number: ${{ needs.params.outputs.pr }}
+          path: ${{ runner.temp }}/comment.md
+
+      - name: Comment preview removal
+        if: needs.params.outputs.action == 'remove'
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: pr-preview
+          number: ${{ needs.params.outputs.pr }}
+          message: |
+            Preview removed.
