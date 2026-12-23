@@ -30,6 +30,11 @@
     "logoWidth": 2080,
     "logoHeight": 558
   },
+  "community": {
+    "name": "W3C Community Group",
+    "url": "https://www.w3.org/community/neuroschema/",
+    "archive": "https://lists.w3.org/Archives/Public/public-neuroschema/"
+  },
   "contributorsExclude": [
     "claude",
     "neuroschema-bot"
