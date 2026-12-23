@@ -12,6 +12,15 @@ import { contributorIndex, isBot } from "./contributors-lib.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
+// Tool lists vendored from other sites (data/tools/*.json, e.g. the BIDS website's converters, written by
+// scripts/sync-bids-tools.py). Each names the catalog entry it belongs to and where it was copied from.
+export async function loadToolLists() {
+  const dir = path.join(root, "data/tools");
+  if (!existsSync(dir)) return [];
+  const files = (await readdir(dir)).filter((f) => f.endsWith(".json")).sort();
+  return Promise.all(files.map(async (f) => ({ file: `data/tools/${f}`, ...JSON.parse(await readFile(path.join(dir, f), "utf8")) })));
+}
+
 // Reads the catalog, evaluation, runs and content files from data/ (the static build's data source).
 export async function loadLocalData() {
   const read = async (p) => JSON.parse(await readFile(path.join(root, p), "utf8"));
@@ -34,6 +43,7 @@ export async function loadLocalData() {
     roadmap: existsSync(roadmapFile) ? JSON.parse(await readFile(roadmapFile, "utf8")) : null,
     validation: existsSync(validationFile) ? JSON.parse(await readFile(validationFile, "utf8")) : null,
     catalogSchema: await readFile(path.join(root, "data/catalog.schema.json"), "utf8"),
+    toolLists: await loadToolLists(),
   };
 }
 
@@ -92,6 +102,22 @@ if (eco?.problems.length) {
   console.error(eco.problems.map((p) => `✗ ${p}`).join("\n"));
   if (data.strict !== false) process.exit(1);
 }
+
+// ---------- tool lists vendored from other sites (data/tools/) ----------
+const toolLists = data.toolLists ?? (await loadToolLists());
+{
+  const ids = new Set(catalog.map((e) => e.id));
+  const bad = toolLists.flatMap((l) => [
+    ...(ids.has(l.entry) ? [] : [`${l.file}: entry "${l.entry}" is not in the catalog`]),
+    ...(l.source?.repository && l.source?.commit ? [] : [`${l.file}: source.repository and source.commit are required`]),
+    ...(l.tools || []).filter((t) => !t.name || !/^https?:\/\//.test(t.url || "")).map((t) => `${l.file}: tool "${t.name || "?"}" needs a name and an http(s) url`),
+  ]);
+  if (bad.length) {
+    console.error(bad.map((p) => `✗ ${p}`).join("\n"));
+    if (data.strict !== false) process.exit(1);
+  }
+}
+const toolListsOf = (id) => toolLists.filter((l) => l.entry === id && l.tools?.length);
 
 // ---------- helpers ----------
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -969,6 +995,8 @@ function entryPage(e) {
 
     ${e.tools?.length ? `<div class="panel"><h2>Tooling</h2><ul class="modules">${e.tools.map((t) => `<li><a href="${attr(t.url)}" rel="noopener">${esc(t.name)}${ext}</a><span class="muted">${esc(t.note || "")}</span></li>`).join("")}</ul></div>` : ""}
 
+    ${toolListsOf(e.id).map(toolListPanel).join("")}
+
     <div class="panel" id="history">
       <h2>History &amp; changes <span class="count">${h.length} run${h.length === 1 ? "" : "s"}</span></h2>
       ${h.length >= 2 ? `<div class="spark-wrap">${sparkline(h)}<span class="muted small">Score over time</span></div>` : ""}
@@ -1687,6 +1715,7 @@ const record = (e) => {
     ...e,
     url: abs(`/o/${e.id}/`),
     evaluation: r ? { ...r, adopters: adopters(e, r) } : null,
+    ...(toolListsOf(e.id).length ? { toolLists: toolListsOf(e.id).map(({ file, entry, ...l }) => l) } : {}),
     history: (history[e.id] || []).map((p) => ({ ...p, snapshot: abs(`/runs/${p.runId}.json`) })),
     changes: changes(e.id),
     provenance: provJsonLd(e, r),
@@ -1985,6 +2014,30 @@ for (const ed of eco?.edges || []) for (const id of [ed.s, ed.t]) ecoLinks.set(i
 const ecoComm = Object.fromEntries((eco?.communities || []).map((c) => [c.id, c]));
 const ecoLayer = Object.fromEntries((eco?.layers || []).map((l) => [l.id, l.label]));
 const CONN_SOURCE = { curated: "curated", rrid: "RRID", fairsharing: "FAIRsharing" };
+
+// A tool list copied from another site (data/tools/): a table, with where it came from and where to correct it.
+function toolListPanel(l) {
+  const s = l.source || {};
+  const blob = s.repository && s.commit && s.path ? `${s.repository}/blob/${s.commit}/${s.path}` : null;
+  const list = (xs) => esc((xs || []).join(", "));
+  const archived = (t) => t.status === "archived";
+  // Counts by data type (archived tools left out), for the summary line.
+  const byType = new Map();
+  for (const t of l.tools.filter((t) => !archived(t))) for (const d of t.dataTypes || []) byType.set(d, (byType.get(d) || 0) + 1);
+  const types = [...byType].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([d, n]) => `${esc(d)} ${n}`).join(" · ");
+  const nArchived = l.tools.filter(archived).length;
+  const rows = [...l.tools.filter((t) => !archived(t)), ...l.tools.filter(archived)]
+    .map((t) => `<tr${archived(t) ? ' class="muted"' : ""}><td><a href="${attr(t.url)}" rel="noopener">${esc(t.name)}${ext}</a>${archived(t) ? ' <span class="pill-legacy">Archived</span>' : ""}${t.documentation ? ` · <a href="${attr(t.documentation)}" rel="noopener" class="small">docs</a>` : ""}${t.note ? `<br><span class="small muted" title="${attr(t.note)}">${esc(t.note.length > 140 ? t.note.slice(0, 137) + "…" : t.note)}</span>` : ""}</td><td>${list(t.dataTypes)}</td><td>${list(t.input)}</td><td>${list(t.language)}</td></tr>`)
+    .join("");
+  return `<div class="panel" id="${attr(l.id)}">
+      <h2>${esc(l.title)} <span class="count">${l.tools.length}</span></h2>
+      <p class="small muted">${esc(l.description || "")} Copied from ${s.page ? `<a href="${attr(s.page)}" rel="noopener">${esc(s.name || s.page)}</a>` : esc(s.name || "")}${blob ? ` (<a href="${attr(blob)}" rel="noopener"><code>${esc(s.path)}</code></a> at <code>${esc(String(s.commit).slice(0, 7))}</code>${s.syncedAt ? `, ${esc(fmtDate(s.syncedAt))}` : ""})` : ""}; to add or correct one, change it there.</p>
+      ${types ? `<p class="small">By data type: ${types}${nArchived ? ` <span class="muted">(${nArchived} archived not counted)</span>` : ""}</p>` : ""}
+      <details class="conn-group"><summary><b>All ${l.tools.length} ${esc(l.title.toLowerCase())}</b><span class="muted small">Name, data types, input and language of each; archived ones last.</span></summary>
+      <div class="table-wrap"><table><thead><tr><th>Tool</th><th>Data types</th><th>Input</th><th>Language</th></tr></thead><tbody>${rows}</tbody></table></div>
+      </details>
+    </div>`;
+}
 
 function connectionsPanel(e) {
   const me = ecoNodes.get(e.id);
