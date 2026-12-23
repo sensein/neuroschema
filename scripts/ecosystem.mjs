@@ -271,6 +271,9 @@ function subgraph(g, focus) {
 // A self-contained picture for other sites (/ecosystem/figure/<id>.svg, used as <img> or in Markdown): the whole
 // graph, or one resource and what it links to. Unlike the snapshots above it needs no stylesheet: every style is
 // an attribute, on white, with a legend and a credit line. Same colors as the figure exported from /ecosystem/.
+// With `site` (the site's address, no trailing slash) every resource links to its view on /ecosystem/ and the
+// credit line to /ecosystem/. An <img> ignores the links; they work where the file is opened by itself, put
+// inline, or converted to PDF (a figure in a paper).
 const FIG_FONT = "Helvetica, Arial, sans-serif";
 const FIG_INK = "#13213f";
 const FIG_MUTED = "#5d6680";
@@ -279,9 +282,10 @@ const FIG_EDGE = {
   within: 'stroke="#9da1aa" stroke-width="1.4"',
   shared: 'stroke="#c3c8ce" stroke-width="1" stroke-dasharray="5 4"',
 };
-export function ecosystemFigure(g, focus = null, { credit = "" } = {}) {
+export function ecosystemFigure(g, focus = null, { credit = "", site = "" } = {}) {
   const sub = subgraph(g, focus);
   if (!sub) return null;
+  const link = (path, inner) => (site ? `<a href="${esc(site + path)}" target="_blank">${inner}</a>` : inner);
   const L = layoutEcosystem(sub);
   const byId = new Map(sub.nodes.map((n) => [n.id, n]));
   const color = Object.fromEntries(g.communities.map((c) => [c.id, c.color]));
@@ -300,7 +304,7 @@ export function ecosystemFigure(g, focus = null, { credit = "" } = {}) {
     const c = color[n.home] || "#888888";
     const ring = n.id === focus ? `<circle r="12.5" fill="none" stroke="${FIG_INK}" stroke-width="1.6"/>` : "";
     const shape = n.entry ? `<circle r="7.5" fill="${c}"/>` : `<circle r="6.5" fill="#ffffff" stroke="${c}" stroke-width="2.5"/>`;
-    out.push(`<g transform="translate(${n.x} ${n.y})">${ring}${shape}<text y="${n.id === focus ? 26 : 20}" font-size="11"${n.id === focus ? ' font-weight="bold"' : ""} text-anchor="middle" fill="${FIG_INK}" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${esc(short(n.label))}</text></g>`);
+    out.push(link(`/ecosystem/?focus=${encodeURIComponent(n.id)}`, `<g transform="translate(${n.x} ${n.y})">${ring}${shape}<text y="${n.id === focus ? 26 : 20}" font-size="11"${n.id === focus ? ' font-weight="bold"' : ""} text-anchor="middle" fill="${FIG_INK}" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${esc(short(n.label))}</text></g>`));
   }
   // Legend under the figure: only what appears in it. Text can't be measured here, so widths are estimated
   // (about 6.4px per character at 12px) and the legend wraps onto more lines in a narrow figure.
@@ -320,7 +324,7 @@ export function ecosystemFigure(g, focus = null, { credit = "" } = {}) {
   ly += 24;
   const what = focus ? `${byId.get(focus).label} and the ${sub.nodes.length - 1} resource${sub.nodes.length === 2 ? "" : "s"} linked to it` : `${sub.nodes.length} resources, ${sub.edges.length} links`;
   out.push(`<text x="16" y="${ly}" font-size="11" fill="${FIG_MUTED}">${esc(what)}</text>`);
-  if (credit) out.push(`<text x="${width - 16}" y="${ly}" font-size="11" font-weight="bold" text-anchor="end" fill="${FIG_INK}">${esc(credit)}</text>`);
+  if (credit) out.push(link("/ecosystem/", `<text x="${width - 16}" y="${ly}" font-size="11" font-weight="bold" text-anchor="end" fill="${FIG_INK}">${esc(credit)}</text>`));
   const height = ly + 14;
   const title = focus ? `${byId.get(focus).name} in the neuroscience data standards ecosystem: the ${sub.nodes.length - 1} resources linked to it, by layer and community` : `Neuroscience data standards ecosystem: ${sub.nodes.length} resources and ${sub.edges.length} links, by layer and community`;
   return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" font-family="${FIG_FONT}" role="img"><title>${esc(title)}</title><rect width="100%" height="100%" fill="#ffffff"/>${out.join("")}</svg>\n`;
