@@ -446,6 +446,7 @@ ${body}
         <a href="/submit/">Submit a resource</a>
         <a href="/contributors/">Contributors</a>
         ${config.repository ? `<a href="${attr(config.repository)}">GitHub</a>` : ""}
+        ${config.community ? `<a class="footer-highlight" href="${attr(config.community.url)}" rel="noopener">${esc(config.community.name)} ↗</a>` : ""}
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a></div>
       </nav>
@@ -603,6 +604,13 @@ ${eco ? homeEcosystem() : ""}
 </section>
 
 <section class="wrap section browse-all"><a class="btn" href="/catalog/">Browse the full catalog</a> <a class="btn-ghost" href="/evaluation/">How we score</a></section>
+${config.community ? `
+<section class="wrap section cta" id="community">
+  <div class="cta-inner cta-community">
+    <div><p class="eyebrow">${esc(config.community.name)}</p><h2>NeuroSchema has a dedicated community group</h2><p class="muted">The <a href="${attr(config.community.url)}" rel="noopener">NeuroSchema Community Group</a> at W3C is where people working on neuroscience ontologies, schemas and standards meet, and where you can help shape this catalog. Anyone can join with a W3C account.</p></div>
+    <div class="cta-actions"><a class="btn" href="${attr(config.community.url)}" rel="noopener">Visit the group ↗</a> <a class="btn-ghost" href="/about/#community">Learn more</a></div>
+  </div>
+</section>` : ""}
 
 <section class="wrap section cta">
   <div class="cta-inner">
@@ -1549,6 +1557,15 @@ ${config.parent ? `
   <h2 id="brainkb">Part of ${esc(config.parent.name)}</h2>
   <a class="about-parent" href="${attr(config.parent.url)}" rel="noopener"><img src="${attr(config.parent.logo)}" alt="${attr(config.parent.name)}: Connecting knowledge. Enabling discovery." width="${config.parent.logoWidth || 320}" height="${config.parent.logoHeight || 80}" loading="lazy"></a>
   <p>NeuroSchema is part of <a href="${attr(config.parent.url)}" rel="noopener">${esc(config.parent.name)}</a>, a platform that connects neuroscience knowledge in knowledge graphs, so that data, publications and the people behind them can be found and linked together. NeuroSchema is the catalog of the vocabularies and standards that make that linking possible: the shared terms and formats that let datasets and facts from different sources be described the same way.</p>
+` : ""}${config.community ? `
+  <h2 id="community">${esc(config.community.name)}</h2>
+  <p>The <a href="${attr(config.community.url)}" rel="noopener">NeuroSchema Community Group</a> is a W3C Community Group, launched in July 2026. Neuroscience communities build vocabularies, schemas and data models in parallel, which duplicates effort and limits interoperability. The group brings these communities together to develop shared, community-driven technologies that make neuroscience data easier to combine and reuse.</p>
+  <ul>
+    <li><strong>Goal:</strong> a shared source of truth for the classes, properties and validation rules used to describe neuroscience data and metadata, kept in an open registry, the Neuroscience Schema Registry (NSR).</li>
+    <li><strong>Joining:</strong> anyone can <a href="${attr(config.community.url)}join" rel="noopener">join the group</a> with a W3C account. W3C Membership is not required. Participants sign the W3C Community Contributor License Agreement.</li>
+    ${config.community.archive ? `<li><strong>Mailing list:</strong> public-neuroschema, with a <a href="${attr(config.community.archive)}" rel="noopener">public archive</a>.</li>` : ""}
+  </ul>
+  <p class="small">Community Groups are proposed and run by the community. W3C hosts the group; this does not imply W3C endorsement of its work.</p>
 ` : ""}
   <h2 id="contribute">Contributing</h2>
   <p>Everything is tracked in Git. Use the <a href="/submit/">submission form</a>, which opens a pre-filled GitHub issue that a bot converts into a pull request, or edit <code>data/catalog.json</code> and open a pull request yourself on ${config.repository ? `<a href="${attr(config.repository)}" rel="noopener">GitHub</a>` : "GitHub"}. Every pull request is validated, link-checked and de-duplicated in CI before a maintainer reviews and merges it. New resources are listed right away and scored at the next evaluation run.</p>
