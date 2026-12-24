@@ -12,6 +12,15 @@ import { contributorIndex, isBot } from "./contributors-lib.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
+// Tool lists vendored from other sites (data/tools/*.json, e.g. the BIDS website's converters, written by
+// scripts/sync-bids-tools.py). Each names the catalog entry it belongs to and where it was copied from.
+export async function loadToolLists() {
+  const dir = path.join(root, "data/tools");
+  if (!existsSync(dir)) return [];
+  const files = (await readdir(dir)).filter((f) => f.endsWith(".json")).sort();
+  return Promise.all(files.map(async (f) => ({ file: `data/tools/${f}`, ...JSON.parse(await readFile(path.join(dir, f), "utf8")) })));
+}
+
 // Reads the catalog, evaluation, runs and content files from data/ (the static build's data source).
 export async function loadLocalData() {
   const read = async (p) => JSON.parse(await readFile(path.join(root, p), "utf8"));
@@ -34,6 +43,7 @@ export async function loadLocalData() {
     roadmap: existsSync(roadmapFile) ? JSON.parse(await readFile(roadmapFile, "utf8")) : null,
     validation: existsSync(validationFile) ? JSON.parse(await readFile(validationFile, "utf8")) : null,
     catalogSchema: await readFile(path.join(root, "data/catalog.schema.json"), "utf8"),
+    toolLists: await loadToolLists(),
   };
 }
 
@@ -92,6 +102,22 @@ if (eco?.problems.length) {
   console.error(eco.problems.map((p) => `✗ ${p}`).join("\n"));
   if (data.strict !== false) process.exit(1);
 }
+
+// ---------- tool lists vendored from other sites (data/tools/) ----------
+const toolLists = data.toolLists ?? (await loadToolLists());
+{
+  const ids = new Set(catalog.map((e) => e.id));
+  const bad = toolLists.flatMap((l) => [
+    ...(ids.has(l.entry) ? [] : [`${l.file}: entry "${l.entry}" is not in the catalog`]),
+    ...(l.source?.repository && l.source?.commit ? [] : [`${l.file}: source.repository and source.commit are required`]),
+    ...(l.tools || []).filter((t) => !t.name || !/^https?:\/\//.test(t.url || "")).map((t) => `${l.file}: tool "${t.name || "?"}" needs a name and an http(s) url`),
+  ]);
+  if (bad.length) {
+    console.error(bad.map((p) => `✗ ${p}`).join("\n"));
+    if (data.strict !== false) process.exit(1);
+  }
+}
+const toolListsOf = (id) => toolLists.filter((l) => l.entry === id && l.tools?.length);
 
 // ---------- helpers ----------
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -456,6 +482,10 @@ ${body}
         <a href="/submit/">Submit a resource</a>
         <a href="/contributors/">Contributors</a>
         ${config.repository ? `<a href="${attr(config.repository)}">GitHub</a>` : ""}
+        ${config.ontoreview ? `<a href="${attr(config.ontoreview.url)}" rel="noopener">${esc(config.ontoreview.name)} ↗</a>${config.ontoreview.pypi ? `
+        <a href="${attr(config.ontoreview.pypi)}" rel="noopener">${esc(config.ontoreview.name)} on PyPI ↗</a>` : ""}${config.ontoreview.demo ? `
+        <a href="${attr(config.ontoreview.demo)}" rel="noopener">${esc(config.ontoreview.name)} demo ↗</a>` : ""}` : ""}
+        ${config.community ? `<a class="footer-highlight" href="${attr(config.community.url)}" rel="noopener">${esc(config.community.name)} ↗</a>` : ""}
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a></div>
       </nav>
@@ -613,6 +643,21 @@ ${eco ? homeEcosystem() : ""}
 </section>
 
 <section class="wrap section browse-all"><a class="btn" href="/catalog/">Browse the full catalog</a> <a class="btn-ghost" href="/evaluation/">How we score</a></section>
+${config.ontoreview ? `
+<section class="wrap section cta" id="ontoreview">
+  <div class="cta-inner cta-community cta-stack">
+    <div><p class="eyebrow">${esc(config.ontoreview.name)}</p><h2>Better ontologies. More connected knowledge.</h2><p class="muted">One open-source workbench to evaluate, improve, visualize, and document your ontologies. Discover how they evolve and connect across domains, with AI-assisted recommendations and human oversight built in.</p></div>
+    <div class="cta-actions"><a class="btn" href="${attr(config.ontoreview.url)}" rel="noopener">Use online ↗</a>${config.ontoreview.pypi ? ` <a class="btn" href="${attr(config.ontoreview.pypi)}" rel="noopener">Install locally ↗</a>` : ""}${config.ontoreview.demo ? ` <a class="btn-ghost" href="${attr(config.ontoreview.demo)}" rel="noopener">Watch Demo ↗</a>` : ""}${config.ontoreview.demoDetailed ? ` <a class="btn-ghost" href="${attr(config.ontoreview.demoDetailed)}" rel="noopener">Detailed Demo ↗</a>` : ""}${config.ontoreview.github ? ` <a class="btn-ghost" href="${attr(config.ontoreview.github)}" rel="noopener">View on GitHub ↗</a>` : ""}</div>
+    <p class="small cta-note"><strong class="cta-tagline">Open source. AI-assisted. Always human in the loop.</strong></p>
+  </div>
+</section>` : ""}
+${config.community ? `
+<section class="wrap section cta" id="community">
+  <div class="cta-inner cta-community cta-stack">
+    <div><p class="eyebrow">${esc(config.community.name)}</p><h2>NeuroSchema has a dedicated community group</h2><p class="muted">The <a href="${attr(config.community.url)}" rel="noopener">NeuroSchema Community Group</a> at W3C is where people working on neuroscience ontologies, schemas and standards meet, and where you can help shape this catalog. Anyone can join with a W3C account.</p></div>
+    <div class="cta-actions"><a class="btn" href="${attr(config.community.url)}" rel="noopener">Visit the group ↗</a> <a class="btn-ghost" href="/about/#community">Learn more</a></div>
+  </div>
+</section>` : ""}
 
 <section class="wrap section cta">
   <div class="cta-inner">
@@ -978,6 +1023,8 @@ function entryPage(e) {
     ${connectionsPanel(e)}
 
     ${e.tools?.length ? `<div class="panel"><h2>Tooling</h2><ul class="modules">${e.tools.map((t) => `<li><a href="${attr(t.url)}" rel="noopener">${esc(t.name)}${ext}</a><span class="muted">${esc(t.note || "")}</span></li>`).join("")}</ul></div>` : ""}
+
+    ${toolListsOf(e.id).map(toolListPanel).join("")}
 
     <div class="panel" id="history">
       <h2>History &amp; changes <span class="count">${h.length} run${h.length === 1 ? "" : "s"}</span></h2>
@@ -1559,6 +1606,24 @@ ${config.parent ? `
   <h2 id="brainkb">Part of ${esc(config.parent.name)}</h2>
   <a class="about-parent" href="${attr(config.parent.url)}" rel="noopener"><img src="${attr(config.parent.logo)}" alt="${attr(config.parent.name)}: Connecting knowledge. Enabling discovery." width="${config.parent.logoWidth || 320}" height="${config.parent.logoHeight || 80}" loading="lazy"></a>
   <p>NeuroSchema is part of <a href="${attr(config.parent.url)}" rel="noopener">${esc(config.parent.name)}</a>, a platform that connects neuroscience knowledge in knowledge graphs, so that data, publications and the people behind them can be found and linked together. NeuroSchema is the catalog of the vocabularies and standards that make that linking possible: the shared terms and formats that let datasets and facts from different sources be described the same way.</p>
+` : ""}${config.ontoreview ? `
+  <h2 id="ontoreview">${esc(config.ontoreview.name)}</h2>
+  <p><a href="${attr(config.ontoreview.url)}" rel="noopener">${esc(config.ontoreview.name)}</a> is one open-source workbench to evaluate, improve, visualize, and document your ontologies. Discover how they evolve and connect across domains, with AI-assisted recommendations and human oversight built in. Use it online, or install the Python package and run the same interface locally.</p>
+  <ul>
+    ${config.ontoreview.demo ? `<li><a href="${attr(config.ontoreview.demo)}" rel="noopener">Short demo</a></li>` : ""}
+    ${config.ontoreview.demoDetailed ? `<li><a href="${attr(config.ontoreview.demoDetailed)}" rel="noopener">Detailed demo</a></li>` : ""}
+    ${config.ontoreview.github ? `<li><a href="${attr(config.ontoreview.github)}" rel="noopener">Source on GitHub</a></li>` : ""}
+    ${config.ontoreview.pypi ? `<li><a href="${attr(config.ontoreview.pypi)}" rel="noopener">Python package on PyPI</a></li>` : ""}
+  </ul>
+` : ""}${config.community ? `
+  <h2 id="community">${esc(config.community.name)}</h2>
+  <p>The <a href="${attr(config.community.url)}" rel="noopener">NeuroSchema Community Group</a> is a W3C Community Group, launched in July 2026. Neuroscience communities build vocabularies, schemas and data models in parallel, which duplicates effort and limits interoperability. The group brings these communities together to develop shared, community-driven technologies that make neuroscience data easier to combine and reuse.</p>
+  <ul>
+    <li><strong>Goal:</strong> a shared source of truth for the classes, properties and validation rules used to describe neuroscience data and metadata, kept in an open registry, the Neuroscience Schema Registry (NSR).</li>
+    <li><strong>Joining:</strong> anyone can <a href="${attr(config.community.url)}join" rel="noopener">join the group</a> with a W3C account. W3C Membership is not required. Participants sign the W3C Community Contributor License Agreement.</li>
+    ${config.community.archive ? `<li><strong>Mailing list:</strong> public-neuroschema, with a <a href="${attr(config.community.archive)}" rel="noopener">public archive</a>.</li>` : ""}
+  </ul>
+  <p class="small">Community Groups are proposed and run by the community. W3C hosts the group; this does not imply W3C endorsement of its work.</p>
 ` : ""}
   <h2 id="contribute">Contributing</h2>
   <p>Everything is tracked in Git. Use the <a href="/submit/">submission form</a>, which opens a pre-filled GitHub issue that a bot converts into a pull request, or edit <code>data/catalog.json</code> and open a pull request yourself on ${config.repository ? `<a href="${attr(config.repository)}" rel="noopener">GitHub</a>` : "GitHub"}. Every pull request is validated, link-checked and de-duplicated in CI before a maintainer reviews and merges it. New resources are listed right away and scored at the next evaluation run.</p>
@@ -1697,6 +1762,7 @@ const record = (e) => {
     ...e,
     url: abs(`/o/${e.id}/`),
     evaluation: r ? { ...r, adopters: adopters(e, r) } : null,
+    ...(toolListsOf(e.id).length ? { toolLists: toolListsOf(e.id).map(({ file, entry, ...l }) => l) } : {}),
     history: (history[e.id] || []).map((p) => ({ ...p, snapshot: abs(`/runs/${p.runId}.json`) })),
     changes: changes(e.id),
     provenance: provJsonLd(e, r),
@@ -1919,7 +1985,7 @@ function dataDocsPage() {
       <tr><td><code>headText=</code>, <code>labelText=</code></td><td class="small">Text size of the headers and of the resource labels (1, 1.25, 1.5, 1.75, 2, …).</td></tr>
     </tbody></table>
     <h3>Picture (SVG)</h3>
-    <p class="small">For pages that can't use an iframe (Markdown, READMEs, slides). <code>/ecosystem/figure/&lt;id&gt;.svg</code> shows one resource and what it links to, and <code>/ecosystem/figure/all.svg</code> the whole graph. The files need no stylesheet or script. Resource ids are the ones in the catalog and in <code>ecosystem.json</code>.</p>
+    <p class="small">For pages that can't use an iframe (Markdown, READMEs, slides). <code>/ecosystem/figure/&lt;id&gt;.svg</code> shows one resource and what it links to, and <code>/ecosystem/figure/all.svg</code> the whole graph. The files need no stylesheet or script. Each resource in a picture links to its view on <code>/ecosystem/</code>; an <code>&lt;img&gt;</code> ignores these links, and they work where the file is opened by itself, put inline, or converted to PDF. Resource ids are the ones in the catalog and in <code>ecosystem.json</code>.</p>
     <pre class="json-preview"><code>${esc(`<a href="${site}/ecosystem/?focus=${embedId}"><img src="${site}/ecosystem/figure/${embedId}.svg" alt="${embedNode.label} and the standards, archives and vocabularies it connects to"></a>`)}</code></pre>
     <pre class="json-preview"><code>${esc(`[![${embedNode.label} and the standards it connects to](${site}/ecosystem/figure/${embedId}.svg)](${site}/ecosystem/?focus=${embedId})`)}</code></pre>
     <p class="small">Please keep the link back to ${esc(brand)}, so readers can reach the sources behind each link.</p>
@@ -1995,6 +2061,30 @@ for (const ed of eco?.edges || []) for (const id of [ed.s, ed.t]) ecoLinks.set(i
 const ecoComm = Object.fromEntries((eco?.communities || []).map((c) => [c.id, c]));
 const ecoLayer = Object.fromEntries((eco?.layers || []).map((l) => [l.id, l.label]));
 const CONN_SOURCE = { curated: "curated", rrid: "RRID", fairsharing: "FAIRsharing" };
+
+// A tool list copied from another site (data/tools/): a table, with where it came from and where to correct it.
+function toolListPanel(l) {
+  const s = l.source || {};
+  const blob = s.repository && s.commit && s.path ? `${s.repository}/blob/${s.commit}/${s.path}` : null;
+  const list = (xs) => esc((xs || []).join(", "));
+  const archived = (t) => t.status === "archived";
+  // Counts by data type (archived tools left out), for the summary line.
+  const byType = new Map();
+  for (const t of l.tools.filter((t) => !archived(t))) for (const d of t.dataTypes || []) byType.set(d, (byType.get(d) || 0) + 1);
+  const types = [...byType].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([d, n]) => `${esc(d)} ${n}`).join(" · ");
+  const nArchived = l.tools.filter(archived).length;
+  const rows = [...l.tools.filter((t) => !archived(t)), ...l.tools.filter(archived)]
+    .map((t) => `<tr${archived(t) ? ' class="muted"' : ""}><td><a href="${attr(t.url)}" rel="noopener">${esc(t.name)}${ext}</a>${archived(t) ? ' <span class="pill-legacy">Archived</span>' : ""}${t.documentation ? ` · <a href="${attr(t.documentation)}" rel="noopener" class="small">docs</a>` : ""}${t.note ? `<br><span class="small muted" title="${attr(t.note)}">${esc(t.note.length > 140 ? t.note.slice(0, 137) + "…" : t.note)}</span>` : ""}</td><td>${list(t.dataTypes)}</td><td>${list(t.input)}</td><td>${list(t.language)}</td></tr>`)
+    .join("");
+  return `<div class="panel" id="${attr(l.id)}">
+      <h2>${esc(l.title)} <span class="count">${l.tools.length}</span></h2>
+      <p class="small muted">${esc(l.description || "")} Copied from ${s.page ? `<a href="${attr(s.page)}" rel="noopener">${esc(s.name || s.page)}</a>` : esc(s.name || "")}${blob ? ` (<a href="${attr(blob)}" rel="noopener"><code>${esc(s.path)}</code></a> at <code>${esc(String(s.commit).slice(0, 7))}</code>${s.syncedAt ? `, ${esc(fmtDate(s.syncedAt))}` : ""})` : ""}; to add or correct one, change it there.</p>
+      ${types ? `<p class="small">By data type: ${types}${nArchived ? ` <span class="muted">(${nArchived} archived not counted)</span>` : ""}</p>` : ""}
+      <details class="conn-group"><summary><b>All ${l.tools.length} ${esc(l.title.toLowerCase())}</b><span class="muted small">Name, data types, input and language of each; archived ones last.</span></summary>
+      <div class="table-wrap"><table><thead><tr><th>Tool</th><th>Data types</th><th>Input</th><th>Language</th></tr></thead><tbody>${rows}</tbody></table></div>
+      </details>
+    </div>`;
+}
 
 function connectionsPanel(e) {
   const me = ecoNodes.get(e.id);
@@ -2187,8 +2277,9 @@ if (eco) {
   // resource with what it links to) for <img> and Markdown.
   put("ecosystem/embed/index.html", () => ecosystemEmbedPage());
   const figCredit = `${config.url ? new URL(config.url).host : "neuroschema.org"}/ecosystem${evaluation.generatedAt ? ` · ${String(evaluation.generatedAt).slice(0, 10)}` : ""}`;
-  put("ecosystem/figure/all.svg", () => ecosystemFigure(eco, null, { credit: figCredit }));
-  for (const n of eco.nodes) if (eco.edges.some((e) => e.s === n.id || e.t === n.id)) put(`ecosystem/figure/${n.id}.svg`, () => ecosystemFigure(eco, n.id, { credit: figCredit }));
+  const figSite = (config.url || "").replace(/\/$/, "");
+  put("ecosystem/figure/all.svg", () => ecosystemFigure(eco, null, { credit: figCredit, site: figSite }));
+  for (const n of eco.nodes) if (eco.edges.some((e) => e.s === n.id || e.t === n.id)) put(`ecosystem/figure/${n.id}.svg`, () => ecosystemFigure(eco, n.id, { credit: figCredit, site: figSite }));
   put("ecosystem.json", () => JSON.stringify({ name: "NeuroSchema ecosystem graph", url: abs("/ecosystem/"), generatedAt: evaluation.generatedAt || null, bbqsSource: eco.source, ...ecoClientData(), layers: eco.layers, communities: eco.communities }, null, 1));
 }
 put("search/index.html", () => searchPage());

@@ -10,7 +10,7 @@
 #   ONLY=id1,id2 scripts/refresh.sh evaluate just these entries
 #   MAX_MINUTES=60 scripts/refresh.sh  time budget for quality checks (default 120; stalest first, resumes next run)
 #
-# Requirements: Node ≥ 18, Docker (OOPS! and ROBOT images, built automatically), Python 3 with rdflib.
+# Requirements: Node ≥ 18, Docker (OOPS! and ROBOT images, built automatically), Python 3 with rdflib and PyYAML.
 # Optional: GITHUB_TOKEN (or a logged-in `gh` CLI) to avoid GitHub's 60 requests/hour limit; BIOPORTAL_API_KEY.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -55,10 +55,18 @@ fi
 step "Evaluating (FAIR, quality, maintenance, adoption, provenance)"
 node scripts/evaluate.mjs | grep -v -E '^\s+[0-9]+ [A-E] ' || true
 
+step "Syncing tool lists from other sites (BIDS converters from the BIDS website)"
+python3 scripts/sync-bids-tools.py || echo "BIDS converters not synced; keeping data/tools/bids-converters.json as it is."
+
 step "Building static site"
 node scripts/build.mjs
 
 step "Committing results"
+git add data/tools 2>/dev/null || true
+if ! git diff --cached --quiet -- data/tools; then
+  git commit -q -m "Sync tool lists from other sites" -m "Generated locally by scripts/refresh.sh (scripts/sync-bids-tools.py)" -- data/tools
+  echo "Committed updated tool lists (data/tools/)."
+fi
 git add data/evaluation.json data/runs data/quality 2>/dev/null || true
 if git diff --cached --quiet; then
   echo "No changes to commit."

@@ -1,0 +1,769 @@
+{
+ "id": "bids-converters",
+ "entry": "bids",
+ "title": "Converters",
+ "description": "Tools that convert data to BIDS, or BIDS to other formats, as listed on the BIDS website.",
+ "source": {
+  "name": "BIDS website",
+  "page": "https://bids.neuroimaging.io/tools/converters.html",
+  "repository": "https://github.com/bids-standard/bids-website",
+  "path": "data/tools/converters.yml",
+  "commit": "d3c2996a3dd5a22561c36285a5baeb5a399e8be6",
+  "syncedAt": "2026-12-23"
+ },
+ "tools": [
+  {
+   "name": "AFNI BIDS-tools",
+   "url": "https://github.com/nih-fmrif/BIDS-tools",
+   "status": "archived",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "BIDS"
+   ],
+   "language": [
+    "shell",
+    "Python"
+   ],
+   "note": "ARCHIVED - Scripts, tools, and documents on creating, parsing, and working with BIDS-structured data sets."
+  },
+  {
+   "name": "Autobids",
+   "url": "https://github.com/khanlab/autobids",
+   "status": "archived",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "note": "Automated Dicom to BIDS and pipelines using compute canada. From the Center for Functional and Metabolic Mapping (CFMM) at Western’s Robarts Research Institute."
+  },
+  {
+   "name": "BIDS manager",
+   "url": "https://github.com/ANCPLabOldenburg/BIDS-Manager",
+   "documentation": "https://ancplaboldenburg.github.io/bids_manager_documentation/",
+   "status": "active",
+   "dataTypes": [
+    "MRI",
+    "EEG",
+    "MEG",
+    "physiological"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "Python"
+   ],
+   "note": "GUI and CLI tool for raw-to-BIDS conversion, curation, metadata editing, and validation for MRI, EEG, MEG, and physiological recordings."
+  },
+  {
+   "name": "BIDS2ISATab",
+   "url": "https://github.com/bids-standard/BIDS2ISATab",
+   "status": "active",
+   "dataTypes": [
+    "BIDS"
+   ],
+   "input": [
+    "BIDS"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "Apache-2.0",
+   "note": "Extract ISA-Tab compatible metadata from BIDS"
+  },
+  {
+   "name": "BIDS2NDA",
+   "url": "https://github.com/bids-standard/BIDS2NDA",
+   "status": "active",
+   "dataTypes": [
+    "BIDS"
+   ],
+   "input": [
+    "BIDS"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "Apache-2.0",
+   "note": "Extract NIHM Data Archive compatible metadata from BIDS"
+  },
+  {
+   "name": "bids2xar - for XNAT import",
+   "url": "https://github.com/lwallace23/bids2xar",
+   "status": "active",
+   "dataTypes": [
+    "BIDS"
+   ],
+   "input": [
+    "BIDS"
+   ],
+   "language": [
+    "Python"
+   ],
+   "note": "Convert BIDS data set into XNAT XAR bundles"
+  },
+  {
+   "name": "BIDScoin",
+   "url": "https://github.com/Donders-Institute/bidscoin",
+   "documentation": "https://bidscoin.readthedocs.io/en/stable/",
+   "status": "active",
+   "dataTypes": [
+    "MRI",
+    "physiological",
+    "PET"
+   ],
+   "input": [
+    "DICOM (MRI/PET/CT)",
+    "PAR/REC",
+    "Twix, SDAT/SPAR, P-file (MRS)",
+    "NeuroBS Presentation",
+    "PsychoPy",
+    "Nifti"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "GPL-3.0",
+   "note": "BIDScoin is a flexible tool to convert (“coin”) source-level (raw) neuroimaging data sets to BIDS without needing to code anything. It features automatic data discovery based on header as well as filesystem information, and comes with a user-friendly GUI to add missing information and tweak the results. BIDScoin supports multiple source data formats with plugins (e.g. employing dcm2niix, spec2nii or nibabel) and allows customization of the prior knowledge about your data (allowing for fully automatic CLI data conversion if you like)."
+  },
+  {
+   "name": "BIDSconvertR",
+   "url": "https://github.com/bidsconvertr/bidsconvertr",
+   "documentation": "https://bidsconvertr.github.io/",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "R"
+   ],
+   "license": "GPL-3.0",
+   "note": "The BIDSconvertR R package provides a user-friendly workflow with graphical user interfaces. It consists of the following steps: (i) convert DICOM data to NIfTI data using dcm2niix (ii) structure this data according to the BIDS specification (iii) provide the papayaWidget viewer for inspecting the images"
+  },
+  {
+   "name": "bidsify",
+   "url": "https://github.com/NILAB-UvA/bidsify",
+   "status": "archived",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM",
+    "PAR/REC"
+   ],
+   "language": [
+    "Python"
+   ],
+   "note": "Tool to convert source MRI datasets to BIDS-compatible datasets."
+  },
+  {
+   "name": "bidskit",
+   "url": "https://github.com/jmtyszka/bidskit",
+   "documentation": "https://github.com/jmtyszka/bidskit/blob/master/docs/QuickStart.md",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "MIT",
+   "note": "Utility functions for working with DICOM and BIDS neuroimaging data."
+  },
+  {
+   "name": "BIDSme",
+   "url": "https://github.com/CyclotronResearchCentre/bidsme",
+   "documentation": "https://github.com/CyclotronResearchCentre/bidsme_tutorial",
+   "status": "active",
+   "dataTypes": [
+    "MRI",
+    "EEG"
+   ],
+   "input": [
+    "DICOM",
+    "Nifti",
+    "Brain Vision"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "GPL-2.0"
+  },
+  {
+   "name": "bidsphysio",
+   "url": "https://github.com/cbinyu/bidsphysio",
+   "status": "active",
+   "dataTypes": [
+    "physiological"
+   ],
+   "input": [
+    "CMRR",
+    "AcqKnowledge",
+    "Siemens PMU"
+   ],
+   "language": [
+    "Python"
+   ],
+   "note": "Converts physio data to BIDS physiological recording"
+  },
+  {
+   "name": "BIDSto3col",
+   "url": "https://github.com/bids-standard/bidsutils/tree/master/BIDSto3col",
+   "status": "active",
+   "dataTypes": [
+    "BIDS"
+   ],
+   "input": [
+    "BIDS"
+   ],
+   "language": [
+    "shell",
+    "Python"
+   ],
+   "note": "Reads BidsTSV and then creates 3 column event files, one per event type if a \"trial_type\" column is found."
+  },
+  {
+   "name": "Biscuit",
+   "url": "https://github.com/Macquarie-MEG-Research/Biscuit",
+   "documentation": "https://macquarie-meg-research.github.io/Biscuit/",
+   "status": "active",
+   "dataTypes": [
+    "MEG"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "MIT",
+   "note": "GUI for easy MEG to BIDS conversion"
+  },
+  {
+   "name": "BMAT",
+   "url": "https://github.com/ColinVDB/BMAT",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "GPL-3.0"
+  },
+  {
+   "name": "BrkRaw",
+   "url": "https://github.com/BrkRaw/brkraw",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "Bruker MRI scanner data"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "GPL-3.0",
+   "note": "For a preclinical Bruker MRI scanner"
+  },
+  {
+   "name": "Cedalion",
+   "url": "https://github.com/ibs-lab/cedalion",
+   "documentation": "https://doc.ibs.tu-berlin.de/cedalion/doc/dev/index.html",
+   "status": "active",
+   "dataTypes": [
+    "fNIRS"
+   ],
+   "input": [
+    "SNIRF"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "MIT",
+   "note": "Cedalion is a Python toolbox for advanced analysis of fNIRS and diffuse optical tomography (DOT) data, and includes snirf2bids utilities with a tutorial for semi-automatic conversion of SNIRF files into a BIDS-compliant structure. (see the <a href='https://doc.ibs.tu-berlin.de/cedalion/doc/dev/examples/getting_started_io/14_snirf2bids.html'>tutorial</a>)"
+  },
+  {
+   "name": "Clinica",
+   "url": "https://github.com/aramis-lab/clinica",
+   "documentation": "https://aramislab.paris.inria.fr/clinica/docs/public/dev/",
+   "status": "active",
+   "dataTypes": [
+    "MRI",
+    "PET"
+   ],
+   "input": [
+    "ADNI",
+    "AIBL",
+    "GENFI",
+    "HABS",
+    "IXI",
+    "NIFD",
+    "OASIS",
+    "OASIS-3",
+    "UKB"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "MIT"
+  },
+  {
+   "name": "convert-eprime",
+   "url": "https://github.com/tsalo/convert-eprime",
+   "status": "active",
+   "dataTypes": [
+    "MISC",
+    "behavioral"
+   ],
+   "input": [
+    "E-Prime log files"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "MIT",
+   "note": "Python functions to convert E-Prime files to CSVs. Not currently being developed."
+  },
+  {
+   "name": "dac2bids",
+   "url": "https://github.com/dangom/dac2bids",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "Python"
+   ],
+   "note": "Create a BIDS structure for a DICOM folder."
+  },
+  {
+   "name": "Data2Bids",
+   "url": "https://github.com/SIMEXP/Data2Bids",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "not DICOM"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "MIT",
+   "note": "Converts MRI files from extension supported by nibabel into NIfTI and convert them to BIDS"
+  },
+  {
+   "name": "Dcm2Bids",
+   "url": "https://github.com/cbedetti/Dcm2Bids",
+   "documentation": "https://unfmontreal.github.io/Dcm2Bids/",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "GPL-3.0",
+   "note": "converts DICOM files using dcm2niix into BIDS"
+  },
+  {
+   "name": "dcm2niix",
+   "url": "https://github.com/rordenlab/dcm2niix/",
+   "status": "active",
+   "dataTypes": [
+    "MRI",
+    "PET"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "C++"
+   ],
+   "license": "BSD-3-Clause",
+   "note": "converts DICOM files to NIfTI and BIDS sidecar JSON files"
+  },
+  {
+   "name": "EEG2BIDS",
+   "url": "https://github.com/aces/EEG2BIDS",
+   "status": "active",
+   "dataTypes": [
+    "EEG",
+    "sEEG"
+   ],
+   "input": [
+    "EDF",
+    "Set"
+   ],
+   "language": [
+    "Javascript",
+    "Python"
+   ],
+   "note": "A tool for converting raw EEG and iEEG data into the BIDS standard data structure, prepared for LORIS (Longitudinal Online Research and Imaging System)."
+  },
+  {
+   "name": "EEGLAB EEG-BIDS",
+   "url": "https://github.com/sccn/eeglab",
+   "documentation": "https://eeglab.org/tutorials/04_Import/BIDS.html",
+   "status": "active",
+   "dataTypes": [
+    "MEG",
+    "EEG",
+    "iEEG"
+   ],
+   "input": [
+    "EDF",
+    "BDF",
+    "Brain Vision Exchange Format",
+    "EEGLAB .set files",
+    "BIDS"
+   ],
+   "language": [
+    "MATLAB",
+    "Compiled"
+   ],
+   "note": "EEGLAB with <a href='https://eeglab.org/plugins/EEG-BIDS/'>EEG-BIDS plugin</a> for importing and exporting BIDS datasets. Supports export to NWB format for iEEG data. A compiled standalone version is also available."
+  },
+  {
+   "name": "Explore ASL",
+   "url": "https://github.com/ExploreASL/ExploreASL",
+   "documentation": "https://exploreasl.github.io/Documentation/1.8.0/Tutorials-ASL-BIDS/",
+   "status": "active",
+   "dataTypes": [
+    "MRI",
+    "ASL"
+   ],
+   "input": [
+    "DICOM",
+    "Nifti"
+   ],
+   "language": [
+    "MATLAB"
+   ],
+   "note": "Convert DICOM and NIFTI data to the ASL-BIDS format."
+  },
+  {
+   "name": "ezBIDS",
+   "url": "https://github.com/brainlife/ezbids",
+   "documentation": "https://brainlife.io/docs/using_ezBIDS/",
+   "status": "active",
+   "dataTypes": [
+    "MRI",
+    "ASL",
+    "events"
+   ],
+   "input": [
+    "DICOM",
+    "NIfTI/JSON",
+    "events (tsv, csv, txt, out, xlsx)"
+   ],
+   "language": [
+    "Vue",
+    "TypeScript",
+    "Javascript",
+    "Python",
+    "shell"
+   ],
+   "license": "MIT",
+   "note": "A web-based BIDS conversion tool with four unique features: (1) No installation or programming requirements. (2) Handling of both imaging and task events data and metadata. (3) Semi-automated inference and guidance for adherence to BIDS. (4) Multiple data management options, including download BIDS data to local system, or transfer to OpenNeuro.org or to brainlife.io."
+  },
+  {
+   "name": "FieldTrip - data2bids",
+   "url": "https://github.com/fieldtrip/fieldtrip",
+   "documentation": "https://www.fieldtriptoolbox.org/example/bids/",
+   "status": "active",
+   "dataTypes": [
+    "EEG",
+    "MEG",
+    "iEEG",
+    "behavioral",
+    "MRI"
+   ],
+   "input": [
+    "any EEG or MEG file format",
+    "NBS Presentation logfiles",
+    "DICOM",
+    "nifti"
+   ],
+   "language": [
+    "MATLAB"
+   ],
+   "license": "GPL-3.0"
+  },
+  {
+   "name": "HeuDiConv",
+   "url": "https://github.com/nipy/heudiconv",
+   "documentation": "https://heudiconv.readthedocs.io/",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "Apache 2.0",
+   "note": "A flexible DICOM converter for organizing brain imaging data into structured directory layouts"
+  },
+  {
+   "name": "Horos (Osirix) export plugin",
+   "url": "https://github.com/mslw/horos-bids-output",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "language": [
+    "objective C"
+   ],
+   "license": "GPL-3.0",
+   "note": "Horos plugin for BIDS output."
+  },
+  {
+   "name": "mercure-dcm2bids",
+   "url": "https://github.com/mercure-imaging/mercure-dcm2bids",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "GPL-3.0",
+   "note": "A containerized app that can be used to perform BIDS conversion of DICOM studies sent directly to mercure from a scanner or PACS. mercure is an open-source DICOM orchestration platform that can integrate containerized apps into clinical workflows. It has a graphical user interface making it easy to setup and manage BIDS configurations for multiple protocols. The Dcm2Bids tool is used for conversion."
+  },
+  {
+   "name": "MNE-BIDS",
+   "url": "https://github.com/mne-tools/mne-bids",
+   "documentation": "https://mne.tools/mne-bids",
+   "status": "active",
+   "dataTypes": [
+    "MEG",
+    "EEG",
+    "iEEG",
+    "fNIRS"
+   ],
+   "input": [
+    "raw MEG for BIDS conversion",
+    "raw EEG for BIDS conversion",
+    "raw iEEG for BIDS conversion",
+    "raw NIRS for BIDS conversion",
+    "BIDS dataset for reading"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "BSD-3-Clause",
+   "note": "MNE-BIDS is a Python package that allows you to read and write BIDS-compatible datasets with the help of MNE-Python."
+  },
+  {
+   "name": "niix2bids",
+   "url": "https://github.com/benoitberanger/niix2bids",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "Nifti converted from DICOM using dcm2niix"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "GPL-3.0",
+   "note": "Use this package as a command line to organize your Nifti dataset into BIDS."
+  },
+  {
+   "name": "nwb2bids",
+   "url": "https://github.com/con/nwb2bids",
+   "documentation": "https://nwb2bids.readthedocs.io/",
+   "status": "active",
+   "dataTypes": [
+    "microephys"
+   ],
+   "input": [
+    "NWB"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "MIT",
+   "note": "Reorganizes NWB (Neurodata Without Borders) files into a BIDS directory layout, supporting microelectrode electrophysiology data (ecephys/icephys) per BEP032."
+  },
+  {
+   "name": "OpenfMRI2BIDS",
+   "url": "https://github.com/bids-standard/openfmri2bids",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "openfMRI datasets"
+   ],
+   "note": "Convert OpenfMRI dataset to BIDS"
+  },
+  {
+   "name": "PET2BIDS",
+   "url": "https://github.com/openneuropet/PET2BIDS",
+   "status": "active",
+   "dataTypes": [
+    "PET"
+   ],
+   "input": [
+    "DICOM",
+    "ECAT"
+   ],
+   "language": [
+    "MATLAB",
+    "Python"
+   ],
+   "license": "MIT",
+   "note": "Helps you convert your PET data! raw PET scanner files (for example ecat, dicom) and additional side file like excel sheets."
+  },
+  {
+   "name": "phys2bids",
+   "url": "https://github.com/physiopy/phys2bids",
+   "documentation": "https://phys2bids.readthedocs.io/en/latest/",
+   "status": "active",
+   "dataTypes": [
+    "physiological"
+   ],
+   "input": [
+    "Acqknowledge",
+    "Labchart",
+    "GE physiological files"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "Apache-2.0",
+   "note": "Python3 library to format physiological files in BIDS."
+  },
+  {
+   "name": "ReproIn",
+   "url": "https://github.com/ReproNim/reproin",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "MIT",
+   "note": "HeuDiConv-based turnkey solution: a setup for automatic generation of shareable, version-controlled BIDS datasets from MR scanners."
+  },
+  {
+   "name": "SAMRI",
+   "url": "https://github.com/IBT-FMI/SAMRI",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "Bruker ParaVision",
+    "NIfTI"
+   ],
+   "language": [
+    "Python",
+    "shell"
+   ],
+   "note": "Full stack Small Animal MRI data analysis package, including the `bru2bids` repositing pipeline, which can convert Bruker archives to the BIDS format. From the ETH and University of Zurich, with collaboration from MIT and Dartmouth College."
+  },
+  {
+   "name": "sim2bids",
+   "url": "https://github.com/dissagaliyeva/sim2bids",
+   "status": "active",
+   "dataTypes": [
+    "MISC",
+    "computational model"
+   ],
+   "input": [
+    "CSV/TSV/DAT/Numpy",
+    "arrays/HDF5",
+    "zip folders",
+    "code files in MATLAB/Python/R"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "MIT",
+   "note": "GUI to easily convert simulation results to BIDS format, according to <a href=\"https://bids.neuroimaging.io/bep034\" target=\"_blank\"> BEP 34 </a>."
+  },
+  {
+   "name": "sovabids",
+   "url": "https://github.com/yjmantilla/sovabids",
+   "documentation": "https://sovabids.readthedocs.io/en/latest/",
+   "status": "active",
+   "dataTypes": [
+    "EEG"
+   ],
+   "language": [
+    "Python"
+   ],
+   "note": "A Python package for the automatic conversion of EEG datasets to the BIDS standard, with a focus on making the most out of metadata."
+  },
+  {
+   "name": "spec2nii",
+   "url": "https://github.com/wtclarke/spec2nii",
+   "status": "active",
+   "dataTypes": [
+    "MRS"
+   ],
+   "input": [
+    "ASCII (.txt)",
+    "Bruker (2dseq, fid)",
+    "GE P-file",
+    "jMRUI (.mrui, .txt)",
+    "LCModel (.RAW)",
+    "Philips (.data/.list, DICOM, SDAT/SPAR)",
+    "Siemens (DICOM [.ima/.dcm], RDA, TWIX)",
+    "UIH DICOM",
+    "Varian"
+   ],
+   "language": [
+    "Python"
+   ],
+   "license": "BSD-3-Clause",
+   "note": "This Python-based tool converts most proprietary and non-proprietary MRS data formats into the NIfTI-MRS format."
+  },
+  {
+   "name": "XNAT2BIDS",
+   "url": "https://github.com/kamillipi/2bids",
+   "status": "active",
+   "dataTypes": [
+    "MRI"
+   ],
+   "input": [
+    "DICOM"
+   ],
+   "language": [
+    "shell"
+   ],
+   "note": "Simple xnat pipeline to convert DICOM scans to BIDS-compatible output (nii+json)."
+  }
+ ]
+}
