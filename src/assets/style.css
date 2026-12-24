@@ -1768,6 +1768,7 @@ a.rec-path-cta { text-decoration: none; margin-top: 4px; } a.rec-path-cta:hover 
 .conn-within li { border-left-color: #8a8f99; }
 .conn-shared li { border-left-style: dashed; }
 .conn-group li small { display: block; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+.conn-group .table-wrap { margin-top: 10px; }
 .conn-out { font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; margin-left: 2px; }
 .eco-wrap { --eco-bg: var(--surface); margin-top: 8px; }
 .eco-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 12px; }
