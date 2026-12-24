@@ -1,0 +1,2506 @@
+{
+  "@context": {
+    "@vocab": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "prov": "http://www.w3.org/ns/prov#"
+  },
+  "@id": "https://neuroschema.org",
+  "@type": "Catalog",
+  "dct:title": "NeuroSchema",
+  "dct:description": "A curated, automatically evaluated catalog of neuroscience ontologies, schemas, vocabularies and data standards.",
+  "dct:modified": "2026-10-27T21:18:28.130Z",
+  "themeTaxonomy": [
+    {
+      "@id": "https://neuroschema.org/category/anatomy/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "Anatomy & Brain Regions"
+    },
+    {
+      "@id": "https://neuroschema.org/category/atlases/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "Atlases & Reference Spaces"
+    },
+    {
+      "@id": "https://neuroschema.org/category/cells/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "Cell Types"
+    },
+    {
+      "@id": "https://neuroschema.org/category/behavior/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "Behavior & Cognition"
+    },
+    {
+      "@id": "https://neuroschema.org/category/disease/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "Disease & Phenotype"
+    },
+    {
+      "@id": "https://neuroschema.org/category/molecular/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "Molecular & Synaptic"
+    },
+    {
+      "@id": "https://neuroschema.org/category/neurodata/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "Neural & Behavioral Data"
+    },
+    {
+      "@id": "https://neuroschema.org/category/modeling/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "Computational Modeling"
+    },
+    {
+      "@id": "https://neuroschema.org/category/metadata/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "Metadata & Knowledge Graphs"
+    },
+    {
+      "@id": "https://neuroschema.org/category/terminology/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "Umbrella Terminologies"
+    }
+  ],
+  "dataset": [
+    {
+      "@id": "https://neuroschema.org/o/uberon/",
+      "@type": "Dataset",
+      "dct:identifier": "uberon",
+      "dct:title": "Uber-anatomy Ontology",
+      "dct:alternative": "UBERON",
+      "dct:description": "A cross-species anatomy ontology covering animals, with extensive coverage of nervous system structures. It is the common anatomy backbone for many cell, expression and phenotype resources.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Uberon community"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "anatomy",
+        "cross-species",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://obophenotype.github.io/uberon/"
+      },
+      "version": "2026-10-01",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/uberon.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/obophenotype/uberon"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1186/gb-2012-13-1-r5"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/fma/",
+      "@type": "Dataset",
+      "dct:identifier": "fma",
+      "dct:title": "Foundational Model of Anatomy",
+      "dct:alternative": "FMA",
+      "dct:description": "A detailed reference ontology of human anatomy, including fine-grained neuroanatomy. Marked inactive in the OBO Foundry; much of its neuro content is cross-referenced from Uberon.",
+      "dct:license": "CUSTOM",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "University of Washington Structural Informatics Group"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "anatomy",
+        "human"
+      ],
+      "landingPage": {
+        "@id": "http://si.washington.edu/projects/fma"
+      },
+      "version": "5.1.0",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/fma.owl"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1016/j.jbi.2003.11.007"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/mba/",
+      "@type": "Dataset",
+      "dct:identifier": "mba",
+      "dct:title": "Allen Mouse Brain Atlas Ontology",
+      "dct:alternative": "MBA",
+      "dct:description": "The hierarchy of adult mouse brain regions used by the Allen Mouse Brain Atlas and Common Coordinate Framework, packaged as an OWL ontology by the BICAN community.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Allen Institute / BICAN"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "Allen",
+        "BICAN",
+        "brain regions",
+        "mouse"
+      ],
+      "landingPage": {
+        "@id": "https://atlas.brain-map.org/"
+      },
+      "version": "v2025-07-04",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "https://raw.githubusercontent.com/brain-bican/mouse_brain_atlas_ontology/main/mbao.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/mouse_brain_atlas_ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/dmba/",
+      "@type": "Dataset",
+      "dct:identifier": "dmba",
+      "dct:title": "Developing Mouse Brain Atlas Ontology",
+      "dct:alternative": "DMBA",
+      "dct:description": "Brain region hierarchy of the Allen Developing Mouse Brain Atlas, covering embryonic and postnatal stages.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Allen Institute / BICAN"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "Allen",
+        "BICAN",
+        "brain regions",
+        "development",
+        "mouse"
+      ],
+      "landingPage": {
+        "@id": "https://developingmouse.brain-map.org/"
+      },
+      "version": "v2025-02-10",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "https://raw.githubusercontent.com/brain-bican/developing_mouse_brain_atlas_ontology/main/dmbao.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/developing_mouse_brain_atlas_ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/hba/",
+      "@type": "Dataset",
+      "dct:identifier": "hba",
+      "dct:title": "Human Brain Atlas Ontology",
+      "dct:alternative": "HBA",
+      "dct:description": "Adult human brain region hierarchy from the Allen Human Brain Atlas, packaged as an OWL ontology.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Allen Institute / BICAN"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "Allen",
+        "BICAN",
+        "brain regions",
+        "human"
+      ],
+      "landingPage": {
+        "@id": "https://human.brain-map.org/"
+      },
+      "version": "v2025-02-10",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "https://raw.githubusercontent.com/brain-bican/human_brain_atlas_ontology/main/hbao.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/human_brain_atlas_ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/dhba/",
+      "@type": "Dataset",
+      "dct:identifier": "dhba",
+      "dct:title": "Developing Human Brain Atlas Ontology",
+      "dct:alternative": "DHBA",
+      "dct:description": "Brain region hierarchy of the developing human brain, as used by BrainSpan and the Allen developing human atlases.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Allen Institute / BICAN"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "Allen",
+        "BICAN",
+        "brain regions",
+        "development",
+        "human"
+      ],
+      "landingPage": {
+        "@id": "https://www.brainspan.org/"
+      },
+      "version": "v2025-02-10",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "https://raw.githubusercontent.com/brain-bican/developing_human_brain_atlas_ontology/main/dhbao.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/developing_human_brain_atlas_ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/neuronames/",
+      "@type": "Dataset",
+      "dct:identifier": "neuronames",
+      "dct:title": "NeuroNames",
+      "dct:alternative": "NeuroNames",
+      "dct:description": "A long-standing nomenclature of primate brain structures with synonyms across languages and atlases, served through BrainInfo.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "BrainInfo, University of Washington"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "brain regions",
+        "nomenclature",
+        "primate"
+      ],
+      "landingPage": {
+        "@id": "http://braininfo.rprc.washington.edu/"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1007/s12021-011-9128-8"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/zfa/",
+      "@type": "Dataset",
+      "dct:identifier": "zfa",
+      "dct:title": "Zebrafish Anatomy Ontology",
+      "dct:alternative": "ZFA",
+      "dct:description": "Anatomy and development of the zebrafish, including the larval and adult nervous system.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "ZFIN"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "anatomy",
+        "zebrafish",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://zfin.org/"
+      },
+      "version": "2026-07-16",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/zfa.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/ZFIN/zebrafish-anatomical-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/fbbt/",
+      "@type": "Dataset",
+      "dct:identifier": "fbbt",
+      "dct:title": "Drosophila Anatomy Ontology",
+      "dct:alternative": "FBbt",
+      "dct:description": "Anatomy of Drosophila melanogaster, including thousands of named neuron types linked to connectome datasets.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "FlyBase / Virtual Fly Brain"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "anatomy",
+        "neuron types",
+        "drosophila",
+        "connectomics",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://www.virtualflybrain.org/"
+      },
+      "version": "2026-10-01",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/fbbt.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/FlyBase/drosophila-anatomy-developmental-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1186/2041-1480-4-32"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/wbbt/",
+      "@type": "Dataset",
+      "dct:identifier": "wbbt",
+      "dct:title": "C. elegans Gross Anatomy Ontology",
+      "dct:alternative": "WBbt",
+      "dct:description": "Anatomy of Caenorhabditis elegans, including every identified neuron of its 302-neuron nervous system.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "WormBase"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "anatomy",
+        "neurons",
+        "c. elegans",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://wormbase.org/"
+      },
+      "version": "2025-08-19",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/wbbt.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/obophenotype/c-elegans-gross-anatomy-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/ccfv3/",
+      "@type": "Dataset",
+      "dct:identifier": "ccfv3",
+      "dct:title": "Allen Mouse Brain Common Coordinate Framework",
+      "dct:alternative": "CCFv3",
+      "dct:description": "A 3D reference space for the adult mouse brain with annotated regions at 10 µm resolution. The de facto standard for registering mouse brain data.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Allen Institute"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/atlases/"
+      },
+      "keyword": [
+        "reference space",
+        "mouse",
+        "registration"
+      ],
+      "landingPage": {
+        "@id": "https://atlas.brain-map.org/"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1016/j.cell.2020.04.007"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/whs-rat/",
+      "@type": "Dataset",
+      "dct:identifier": "whs-rat",
+      "dct:title": "Waxholm Space Atlas of the Sprague Dawley Rat Brain",
+      "dct:alternative": "WHS",
+      "dct:description": "An open, MRI/DTI-based volumetric atlas and reference space for the rat brain with delineated regions.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "University of Oslo (NeSys)"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/atlases/"
+      },
+      "keyword": [
+        "reference space",
+        "rat",
+        "MRI"
+      ],
+      "landingPage": {
+        "@id": "https://www.nitrc.org/projects/whs-sd-atlas"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1016/j.neuroimage.2014.04.001"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/julich-brain/",
+      "@type": "Dataset",
+      "dct:identifier": "julich-brain",
+      "dct:title": "Julich-Brain Cytoarchitectonic Atlas",
+      "dct:alternative": "Julich-Brain",
+      "dct:description": "Probabilistic cytoarchitectonic maps of the human brain, available through EBRAINS and the siibra toolsuite.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Forschungszentrum Jülich / EBRAINS"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/atlases/"
+      },
+      "keyword": [
+        "parcellation",
+        "human",
+        "cytoarchitecture"
+      ],
+      "landingPage": {
+        "@id": "https://www.ebrains.eu/tools/human-brain-atlas"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1126/science.abb4588"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/cl/",
+      "@type": "Dataset",
+      "dct:identifier": "cl",
+      "dct:title": "Cell Ontology",
+      "dct:alternative": "CL",
+      "dct:description": "The reference ontology of cell types across organisms, with a large and growing branch of neuron and glial types.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Cell Ontology community"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/cells/"
+      },
+      "keyword": [
+        "cell types",
+        "neurons",
+        "glia",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://obophenotype.github.io/cell-ontology/"
+      },
+      "version": "2026-06-08",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/cl.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/obophenotype/cell-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1186/s13326-016-0088-7"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/pcl/",
+      "@type": "Dataset",
+      "dct:identifier": "pcl",
+      "dct:title": "Provisional Cell Ontology",
+      "dct:alternative": "PCL",
+      "dct:description": "Holds data-driven cell types (e.g. from single-cell transcriptomics of the brain) before they are ready for the Cell Ontology, linked to their source taxonomies.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Brain Data Standards / BICAN"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/cells/"
+      },
+      "keyword": [
+        "cell types",
+        "transcriptomics",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/obophenotype/provisional_cell_ontology"
+      },
+      "version": "2025-07-07",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/pcl.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/obophenotype/provisional_cell_ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/npo/",
+      "@type": "Dataset",
+      "dct:identifier": "npo",
+      "dct:title": "Neuron Phenotype Ontology",
+      "dct:alternative": "NPO",
+      "dct:description": "Defines neuron types by combinations of phenotypes (location, morphology, molecular markers, electrophysiology, projections). Part of the NIF Ontology.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "SciCrunch / FDI Lab"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/cells/"
+      },
+      "keyword": [
+        "neuron types",
+        "phenotypes"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/SciCrunch/NIF-Ontology"
+      },
+      "version": "v3.1",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/SciCrunch/NIF-Ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1007/s12021-022-09566-7"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/cas/",
+      "@type": "Dataset",
+      "dct:identifier": "cas",
+      "dct:title": "Cell Annotation Schema",
+      "dct:alternative": "CAS",
+      "dct:description": "A JSON Schema for recording cell type annotations of single-cell datasets, including evidence, marker genes and links to ontology terms.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Cell Annotation Schema community"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/cells/"
+      },
+      "keyword": [
+        "cell types",
+        "annotation",
+        "single-cell"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/cellannotation/cell-annotation-schema"
+      },
+      "version": "v1.1.0",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/cellannotation/cell-annotation-schema"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/ccn/",
+      "@type": "Dataset",
+      "dct:identifier": "ccn",
+      "dct:title": "Common Cell Type Nomenclature",
+      "dct:alternative": "CCN",
+      "dct:description": "A convention for naming and identifying data-driven cell types and taxonomies so that they can be compared and tracked across studies.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Allen Institute"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/cells/"
+      },
+      "keyword": [
+        "cell types",
+        "nomenclature",
+        "taxonomy"
+      ],
+      "landingPage": {
+        "@id": "https://doi.org/10.7554/eLife.59928"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.7554/eLife.59928"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/nbo/",
+      "@type": "Dataset",
+      "dct:identifier": "nbo",
+      "dct:title": "Neuro Behavior Ontology",
+      "dct:alternative": "NBO",
+      "dct:description": "Covers behavioral processes and phenotypes, such as learning, motor and social behavior, for annotating animal and human behavior.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "OBO behavior community"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/behavior/"
+      },
+      "keyword": [
+        "behavior",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/obo-behavior/behavior-ontology"
+      },
+      "version": "2023-07-04",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/nbo.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/obo-behavior/behavior-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/cogat/",
+      "@type": "Dataset",
+      "dct:identifier": "cogat",
+      "dct:title": "Cognitive Atlas",
+      "dct:alternative": "CogAt",
+      "dct:description": "A collaborative knowledge base of cognitive concepts, tasks, and the relations between them, built for annotating cognitive neuroscience experiments.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Poldrack Lab, Stanford"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/behavior/"
+      },
+      "keyword": [
+        "cognition",
+        "tasks",
+        "fMRI"
+      ],
+      "landingPage": {
+        "@id": "https://www.cognitiveatlas.org/"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.3389/fninf.2011.00017"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/cogpo/",
+      "@type": "Dataset",
+      "dct:identifier": "cogpo",
+      "dct:title": "Cognitive Paradigm Ontology",
+      "dct:alternative": "CogPO",
+      "dct:description": "Describes the stimuli, instructions and responses that make up cognitive experimental paradigms in neuroimaging studies.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "BrainMap / CogPO team"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/behavior/"
+      },
+      "keyword": [
+        "paradigms",
+        "tasks",
+        "neuroimaging"
+      ],
+      "landingPage": {
+        "@id": "http://www.cogpo.org/"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1007/s12021-011-9126-x"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/mf/",
+      "@type": "Dataset",
+      "dct:identifier": "mf",
+      "dct:title": "Mental Functioning Ontology",
+      "dct:alternative": "MF",
+      "dct:description": "Represents mental functioning, including mental processes such as cognition and traits such as intelligence.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Janna Hastings et al."
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/behavior/"
+      },
+      "keyword": [
+        "cognition",
+        "mental processes",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/jannahastings/mental-functioning-ontology"
+      },
+      "version": "2025-07-08",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/mf.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/jannahastings/mental-functioning-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/mfoem/",
+      "@type": "Dataset",
+      "dct:identifier": "mfoem",
+      "dct:title": "Emotion Ontology",
+      "dct:alternative": "MFOEM",
+      "dct:description": "Represents affective phenomena such as emotions, moods and appraisals, as an extension of the Mental Functioning Ontology.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Janna Hastings et al."
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/behavior/"
+      },
+      "keyword": [
+        "emotion",
+        "affect",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/jannahastings/emotion-ontology"
+      },
+      "version": "2025-07-31",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/mfoem.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/jannahastings/emotion-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/mfomd/",
+      "@type": "Dataset",
+      "dct:identifier": "mfomd",
+      "dct:title": "Mental Disease Ontology",
+      "dct:alternative": "MFOMD",
+      "dct:description": "Describes and categorizes mental disorders, built on the Mental Functioning Ontology.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Janna Hastings et al."
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/disease/"
+      },
+      "keyword": [
+        "psychiatry",
+        "mental disorders",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/jannahastings/mental-functioning-ontology"
+      },
+      "version": "2020-04-26",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/mfomd.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/jannahastings/mental-functioning-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/mondo/",
+      "@type": "Dataset",
+      "dct:identifier": "mondo",
+      "dct:title": "Mondo Disease Ontology",
+      "dct:alternative": "MONDO",
+      "dct:description": "A unified disease ontology that merges many disease resources, with comprehensive coverage of neurological and neurodevelopmental disorders.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Monarch Initiative"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/disease/"
+      },
+      "keyword": [
+        "disease",
+        "neurology",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://mondo.monarchinitiative.org/"
+      },
+      "version": "2026-10-06",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/mondo.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/monarch-initiative/mondo"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1101/2022.04.13.22273750"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/hp/",
+      "@type": "Dataset",
+      "dct:identifier": "hp",
+      "dct:title": "Human Phenotype Ontology",
+      "dct:alternative": "HPO",
+      "dct:description": "Standard vocabulary of phenotypic abnormalities in human disease, with a large nervous system abnormality branch used in rare-disease diagnostics.",
+      "dct:license": "hpo",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "HPO consortium / Monarch Initiative"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/disease/"
+      },
+      "keyword": [
+        "phenotype",
+        "clinical",
+        "rare disease",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://hpo.jax.org/"
+      },
+      "version": "2026-09-01",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/hp.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/obophenotype/human-phenotype-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1093/nar/gkaa1043"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/ado/",
+      "@type": "Dataset",
+      "dct:identifier": "ado",
+      "dct:title": "Alzheimer's Disease Ontology",
+      "dct:alternative": "ADO",
+      "dct:description": "Covers the clinical, preclinical and molecular knowledge domains of Alzheimer's disease.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Fraunhofer SCAI"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/disease/"
+      },
+      "keyword": [
+        "alzheimer's",
+        "neurodegeneration",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/Fraunhofer-SCAI-Applied-Semantics/ADO"
+      },
+      "version": "2.0.1",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/Fraunhofer-SCAI-Applied-Semantics/ADO"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1016/j.jalz.2013.02.009"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/nd/",
+      "@type": "Dataset",
+      "dct:identifier": "nd",
+      "dct:title": "Neurological Disease Ontology",
+      "dct:alternative": "ND",
+      "dct:description": "A framework for representing neurological diseases together with their diagnosis, treatment and associated clinical findings.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Alexander Diehl et al."
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/disease/"
+      },
+      "keyword": [
+        "neurology",
+        "disease"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/addiehl/neurological-disease-ontology"
+      },
+      "version": "commit 756a205",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/addiehl/neurological-disease-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/epso/",
+      "@type": "Dataset",
+      "dct:identifier": "epso",
+      "dct:title": "Epilepsy and Seizure Ontology",
+      "dct:alternative": "EPSO",
+      "dct:description": "Represents epilepsy syndromes, seizure types, EEG findings and treatments, aligned with ILAE classifications.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Case Western Reserve University"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/disease/"
+      },
+      "keyword": [
+        "epilepsy",
+        "seizure",
+        "EEG"
+      ],
+      "landingPage": {
+        "@id": "https://bioportal.bioontology.org/ontologies/EPSO"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/pdon/",
+      "@type": "Dataset",
+      "dct:identifier": "pdon",
+      "dct:title": "Parkinson's Disease Ontology",
+      "dct:alternative": "PDON",
+      "dct:description": "Models knowledge about Parkinson's disease, including etiology, symptoms, diagnosis and treatment, for literature mining and data integration.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Fraunhofer SCAI"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/disease/"
+      },
+      "keyword": [
+        "parkinson's",
+        "neurodegeneration"
+      ],
+      "landingPage": {
+        "@id": "https://bioportal.bioontology.org/ontologies/PDON"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/go/",
+      "@type": "Dataset",
+      "dct:identifier": "go",
+      "dct:title": "Gene Ontology",
+      "dct:alternative": "GO",
+      "dct:description": "Describes gene product functions, processes and locations, including synaptic transmission, neurotransmitter release and neuron development.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Gene Ontology Consortium"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/molecular/"
+      },
+      "keyword": [
+        "genes",
+        "synapse",
+        "function",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://geneontology.org/"
+      },
+      "version": "2026-07-26",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/go.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/geneontology/go-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1093/genetics/iyad031"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/syngo/",
+      "@type": "Dataset",
+      "dct:identifier": "syngo",
+      "dct:title": "SynGO – Synaptic Gene Ontologies and Annotations",
+      "dct:alternative": "SynGO",
+      "dct:description": "Expert-curated, evidence-based annotations of synaptic gene functions and locations, organized with Gene Ontology terms.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "SynGO consortium"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/molecular/"
+      },
+      "keyword": [
+        "synapse",
+        "genes",
+        "annotation"
+      ],
+      "landingPage": {
+        "@id": "https://syngoportal.org/"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1016/j.neuron.2019.05.002"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/chebi/",
+      "@type": "Dataset",
+      "dct:identifier": "chebi",
+      "dct:title": "Chemical Entities of Biological Interest",
+      "dct:alternative": "ChEBI",
+      "dct:description": "An ontology of small molecules, including neurotransmitters, neuromodulators and neuroactive drugs, with their chemical roles.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "EMBL-EBI"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/molecular/"
+      },
+      "keyword": [
+        "chemistry",
+        "neurotransmitters",
+        "drugs",
+        "OBO Foundry"
+      ],
+      "landingPage": {
+        "@id": "https://www.ebi.ac.uk/chebi/"
+      },
+      "version": "256",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://purl.obolibrary.org/obo/chebi.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/ebi-chebi/ChEBI"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1093/nar/gkv1031"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/bids/",
+      "@type": "Dataset",
+      "dct:identifier": "bids",
+      "dct:title": "Brain Imaging Data Structure",
+      "dct:alternative": "BIDS",
+      "dct:description": "A community standard for organizing and describing neuroimaging and related data: MRI, EEG, MEG, iEEG, PET, microscopy, NIRS, motion, MRS, EMG, eye tracking, and derivatives such as atlases. Its rules are a machine-readable YAML schema, also exported as one JSON file, that renders the specification and drives the BIDS Validator. Metadata fields point to HED, Cognitive Atlas, CogPO, the Cell Ontology, NCBI Taxonomy and RRIDs.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "BIDS community"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/neurodata/"
+      },
+      "keyword": [
+        "MRI",
+        "EEG",
+        "MEG",
+        "iEEG",
+        "PET",
+        "microscopy",
+        "NIRS",
+        "data organization",
+        "YAML schema"
+      ],
+      "landingPage": {
+        "@id": "https://bids.neuroimaging.io/"
+      },
+      "version": "v1.11.2",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "https://bids-specification.readthedocs.io/en/stable/schema.json"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/bids-standard/bids-specification"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1038/sdata.2016.44",
+        "https://doi.org/10.1162/imag_a_00103",
+        "https://doi.org/10.1038/s41597-019-0104-8",
+        "https://doi.org/10.1038/s41597-019-0105-7",
+        "https://doi.org/10.1038/sdata.2018.110",
+        "https://doi.org/10.1038/s41597-022-01164-1",
+        "https://doi.org/10.1093/gigascience/giaa104",
+        "https://doi.org/10.3389/fnins.2022.871228",
+        "https://doi.org/10.1038/s41597-022-01571-4",
+        "https://doi.org/10.1038/s41597-022-01615-9",
+        "https://doi.org/10.1038/s41597-024-04136-9",
+        "https://doi.org/10.1038/s41597-024-03559-8",
+        "https://doi.org/10.1038/s41597-025-05543-2"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-27T21-18-26Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/nidm/",
+      "@type": "Dataset",
+      "dct:identifier": "nidm",
+      "dct:title": "Neuroimaging Data Model",
+      "dct:alternative": "NIDM",
+      "dct:description": "A family of W3C PROV-based specifications for describing neuroimaging experiments, workflows and results (NIDM-Experiment, NIDM-Workflows, NIDM-Results).",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "INCF NIDASH task force"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/neurodata/"
+      },
+      "keyword": [
+        "provenance",
+        "fMRI",
+        "results",
+        "RDF"
+      ],
+      "landingPage": {
+        "@id": "http://nidm.nidash.org/"
+      },
+      "version": "NIDM-Results_1.3.0 + commit b568043",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/incf-nidash/nidm-specs"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1038/sdata.2016.102"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/hed/",
+      "@type": "Dataset",
+      "dct:identifier": "hed",
+      "dct:title": "Hierarchical Event Descriptors",
+      "dct:alternative": "HED",
+      "dct:description": "A structured vocabulary and annotation system for describing experimental events in time-series data such as EEG, MEG, fMRI and behavior.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "HED Working Group"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/neurodata/"
+      },
+      "keyword": [
+        "events",
+        "EEG",
+        "annotation"
+      ],
+      "landingPage": {
+        "@id": "https://www.hedtags.org/"
+      },
+      "version": "mouse_v1.0.0",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/hed-standard/hed-schemas"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1007/s12021-021-09537-4"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/nemo/",
+      "@type": "Dataset",
+      "dct:identifier": "nemo",
+      "dct:title": "Neural ElectroMagnetic Ontologies",
+      "dct:alternative": "NEMO",
+      "dct:description": "Ontologies for event-related potential (ERP) data and analysis in EEG and MEG studies. A legacy resource.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "University of Oregon"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/neurodata/"
+      },
+      "keyword": [
+        "ERP",
+        "EEG",
+        "MEG"
+      ],
+      "landingPage": {
+        "@id": "https://bioportal.bioontology.org/ontologies/NEMO"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/nwb/",
+      "@type": "Dataset",
+      "dct:identifier": "nwb",
+      "dct:title": "Neurodata Without Borders Schema",
+      "dct:alternative": "NWB",
+      "dct:description": "A data standard and schema for neurophysiology: extracellular and intracellular electrophysiology, optical physiology, behavior and stimuli, extensible via neurodata extensions (NDX).",
+      "dct:license": {
+        "@id": "https://opensource.org/licenses/BSD-3-Clause"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "NWB team"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/neurodata/"
+      },
+      "keyword": [
+        "electrophysiology",
+        "ophys",
+        "behavior",
+        "HDF5"
+      ],
+      "landingPage": {
+        "@id": "https://www.nwb.org/"
+      },
+      "version": "2.11.0",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/NeurodataWithoutBorders/nwb-schema"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.7554/eLife.78362"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/odml/",
+      "@type": "Dataset",
+      "dct:identifier": "odml",
+      "dct:title": "odML Terminologies",
+      "dct:alternative": "odML",
+      "dct:description": "Terminologies for the odML metadata format, giving standard keys for describing electrophysiology experiments, subjects and hardware.",
+      "dct:license": {
+        "@id": "https://opensource.org/licenses/BSD-3-Clause"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "G-Node"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/neurodata/"
+      },
+      "keyword": [
+        "metadata",
+        "electrophysiology"
+      ],
+      "landingPage": {
+        "@id": "https://g-node.github.io/python-odml/"
+      },
+      "version": "commit ff4108b",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/G-Node/odml-terminologies"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.3389/fninf.2011.00016"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/neuroml/",
+      "@type": "Dataset",
+      "dct:identifier": "neuroml",
+      "dct:title": "NeuroML",
+      "dct:alternative": "NeuroML",
+      "dct:description": "An XML-based language (with XSD schema) for describing detailed neuron, synapse and network models in a simulator-independent way.",
+      "dct:license": {
+        "@id": "https://www.gnu.org/licenses/lgpl-3.0.html"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "NeuroML Editorial Board"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/modeling/"
+      },
+      "keyword": [
+        "models",
+        "simulation",
+        "networks"
+      ],
+      "landingPage": {
+        "@id": "https://neuroml.org/"
+      },
+      "version": "NMLv2.3.1",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/NeuroML/NeuroML2"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1371/journal.pcbi.1000815"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/cno/",
+      "@type": "Dataset",
+      "dct:identifier": "cno",
+      "dct:title": "Computational Neuroscience Ontology",
+      "dct:alternative": "CNO",
+      "dct:description": "A controlled vocabulary of terms used to describe and annotate computational neuroscience models. A legacy resource.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "INCF"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/modeling/"
+      },
+      "keyword": [
+        "models",
+        "annotation"
+      ],
+      "landingPage": {
+        "@id": "https://bioportal.bioontology.org/ontologies/CNO"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/openminds/",
+      "@type": "Dataset",
+      "dct:identifier": "openminds",
+      "dct:title": "openMINDS",
+      "dct:alternative": "openMINDS",
+      "dct:description": "A set of metadata models and controlled terms for neuroscience graph databases, covering datasets, subjects, methods, software, models and brain atlases (SANDS).",
+      "dct:license": {
+        "@id": "https://opensource.org/licenses/MIT"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Open Metadata Initiative / EBRAINS"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/metadata/"
+      },
+      "keyword": [
+        "metadata",
+        "knowledge graph",
+        "atlases",
+        "JSON-LD"
+      ],
+      "landingPage": {
+        "@id": "https://openminds-documentation.readthedocs.io/"
+      },
+      "version": "commit 19412fa",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/openMetadataInitiative/openMINDS"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/bican-models/",
+      "@type": "Dataset",
+      "dct:identifier": "bican-models",
+      "dct:title": "BICAN Knowledge Graph Models",
+      "dct:alternative": "BICAN models",
+      "dct:description": "LinkML data models for the BRAIN Initiative Cell Atlas Network (BICAN) knowledgebase: taxonomies, assertions and evidence, library generation, anatomical structures, genome annotation, donors and a BICAN subset of Biolink. JSON Schema and Pydantic models are generated from the LinkML sources.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "BICAN"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/metadata/"
+      },
+      "keyword": [
+        "LinkML",
+        "knowledge graph",
+        "cell atlas",
+        "BICAN"
+      ],
+      "landingPage": {
+        "@id": "https://brain-bican.github.io/models/"
+      },
+      "version": "0.2.0",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/models"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/dandi-schema/",
+      "@type": "Dataset",
+      "dct:identifier": "dandi-schema",
+      "dct:title": "DANDI Archive Metadata Schema",
+      "dct:alternative": "DANDI schema",
+      "dct:description": "The metadata models of the DANDI neurophysiology archive. Pydantic models in the dandischema library define Dandiset and asset metadata; versioned JSON Schemas plus a JSON-LD context are generated from them and published in the dandi/schema repository. The library also converts Dandiset metadata to DataCite for DOIs.",
+      "dct:license": {
+        "@id": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "DANDI team"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/metadata/"
+      },
+      "keyword": [
+        "metadata",
+        "archive",
+        "neurophysiology",
+        "NWB",
+        "DataCite"
+      ],
+      "landingPage": {
+        "@id": "https://docs.dandiarchive.org/"
+      },
+      "version": "0.14.0",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "https://github.com/dandi/schema/tree/master/releases"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/dandi/dandi-schema"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/reproschema/",
+      "@type": "Dataset",
+      "dct:identifier": "reproschema",
+      "dct:title": "ReproSchema",
+      "dct:alternative": "ReproSchema",
+      "dct:description": "A JSON-LD schema for standardizing assessments and questionnaires, with versioned items, scoring and provenance, plus a shared library of instruments.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "ReproNim"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/metadata/"
+      },
+      "keyword": [
+        "questionnaires",
+        "assessments",
+        "JSON-LD"
+      ],
+      "landingPage": {
+        "@id": "https://www.repronim.org/reproschema/"
+      },
+      "version": "1.0.0",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/ReproNim/reproschema"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/neuroshapes/",
+      "@type": "Dataset",
+      "dct:identifier": "neuroshapes",
+      "dct:title": "Neuroshapes",
+      "dct:alternative": "Neuroshapes",
+      "dct:description": "Open SHACL schemas for neuroscience data and provenance, originally developed within INCF and used by Blue Brain Nexus.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "INCF / Blue Brain Project"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/metadata/"
+      },
+      "keyword": [
+        "SHACL",
+        "knowledge graph",
+        "provenance"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/INCF/neuroshapes"
+      },
+      "version": "v0.3.15",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/INCF/neuroshapes"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/sparc-sds/",
+      "@type": "Dataset",
+      "dct:identifier": "sparc-sds",
+      "dct:title": "SPARC Dataset Structure",
+      "dct:alternative": "SDS",
+      "dct:description": "File and metadata structure for datasets in the NIH SPARC program on the peripheral nervous system, with curation tooling that maps to InterLex terms.",
+      "dct:license": {
+        "@id": "https://opensource.org/licenses/MIT"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "SPARC Data and Resource Center"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/metadata/"
+      },
+      "keyword": [
+        "peripheral nervous system",
+        "dataset structure"
+      ],
+      "landingPage": {
+        "@id": "https://sparc.science/"
+      },
+      "version": "0.0.1.dev5",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/SciCrunch/sparc-curation"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/nifstd/",
+      "@type": "Dataset",
+      "dct:identifier": "nifstd",
+      "dct:title": "NIF Standard Ontology",
+      "dct:alternative": "NIFSTD",
+      "dct:description": "The Neuroscience Information Framework ontology: a broad, modular set of neuroscience terms spanning anatomy, cells, molecules, techniques and resources.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "SciCrunch / FDI Lab"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/terminology/"
+      },
+      "keyword": [
+        "neuroscience",
+        "umbrella"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/SciCrunch/NIF-Ontology"
+      },
+      "version": "v3.1",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/SciCrunch/NIF-Ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [
+        "https://doi.org/10.1007/s12021-008-9032-z"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/interlex/",
+      "@type": "Dataset",
+      "dct:identifier": "interlex",
+      "dct:title": "InterLex",
+      "dct:alternative": "InterLex",
+      "dct:description": "A dynamic term registry (successor to NeuroLex) where neuroscience terms are minted, linked to existing ontologies and given stable ILX identifiers.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "SciCrunch / FDI Lab"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/terminology/"
+      },
+      "keyword": [
+        "term registry",
+        "identifiers"
+      ],
+      "landingPage": {
+        "@id": "https://scicrunch.org/scicrunch/interlex/dashboard"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/bams/",
+      "@type": "Dataset",
+      "dct:identifier": "bams",
+      "dct:title": "Brain Architecture Management System",
+      "dct:alternative": "BAMS",
+      "dct:description": "A knowledge management system for nervous system structure and connectivity data, with its own brain region nomenclatures. A legacy resource.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "University of Southern California"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/terminology/"
+      },
+      "keyword": [
+        "connectivity",
+        "brain regions"
+      ],
+      "landingPage": {
+        "@id": "https://bams1.org/"
+      },
+      "distribution": [],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/pbao/",
+      "@type": "Dataset",
+      "dct:identifier": "pbao",
+      "dct:title": "Primate Brain Atlas Ontology",
+      "dct:alternative": "PBAO",
+      "dct:description": "An application ontology of the Allen Institute Primate Brain Atlas structure graph, mapped to Uberon. Currently in draft status.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "BICAN"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "brain regions",
+        "primate",
+        "Allen",
+        "BICAN"
+      ],
+      "landingPage": {
+        "@id": "https://brain-bican.github.io/primate_brain_atlas_ontology/"
+      },
+      "version": "commit 3ce25f0",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "https://purl.brain-bican.org/ontology/pbao/pbao.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/primate_brain_atlas_ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/homba/",
+      "@type": "Dataset",
+      "dct:identifier": "homba",
+      "dct:title": "Harmonized Ontology of Mammalian Brain Anatomy",
+      "dct:alternative": "HOMBA",
+      "dct:description": "A BICAN ontology that harmonizes brain anatomy terms across mammalian brain atlases. Built with the Ontology Development Kit; early-stage.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "BICAN / Cellular Semantics"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "brain regions",
+        "cross-species",
+        "harmonization",
+        "BICAN"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/brain-bican/harmonized_ontology_of_mammalian_brain_anatomy_ontology"
+      },
+      "version": "v2026-04-28",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "https://purl.brain-bican.org/ontology/homba.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/harmonized_ontology_of_mammalian_brain_anatomy_ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/scao/",
+      "@type": "Dataset",
+      "dct:identifier": "scao",
+      "dct:title": "Spinal Cord Atlas Ontology",
+      "dct:alternative": "SCAO",
+      "dct:description": "An early-stage BICAN ontology repository for spinal cord atlas structures, set up with the Ontology Development Kit.",
+      "dct:license": {
+        "@id": "https://opensource.org/licenses/MIT"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "BICAN"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/anatomy/"
+      },
+      "keyword": [
+        "spinal cord",
+        "BICAN"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/brain-bican/scao"
+      },
+      "version": "commit a5f68ee",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/scao"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/bicano/",
+      "@type": "Dataset",
+      "dct:identifier": "bicano",
+      "dct:title": "BICAN Application Ontology",
+      "dct:alternative": "BICANO",
+      "dct:description": "An application ontology covering research, research subjects and research results in BICAN, linking experimental knowledge to how data is distributed. It builds on earlier BICCN and Brain Data Standards work.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Allen Institute / University of Maryland"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/metadata/"
+      },
+      "keyword": [
+        "application ontology",
+        "BICAN"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/brain-bican/bican_application_ontology"
+      },
+      "version": "v2023-10-04",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "https://purl.brain-bican.org/ontology/bicano.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/bican_application_ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/bito/",
+      "@type": "Dataset",
+      "dct:identifier": "bito",
+      "dct:title": "BICAN Techniques Ontology",
+      "dct:alternative": "BITO",
+      "dct:description": "An ontology of experimental techniques and methods used across the BRAIN Initiative Cell Atlas Network, to help scientists describe how data were produced.",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "BICAN"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/terminology/"
+      },
+      "keyword": [
+        "techniques",
+        "methods",
+        "BICAN"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/brain-bican/techniques_ontology"
+      },
+      "version": "commit 0d1ec3c",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/techniques_ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/bican-metadata-schemas/",
+      "@type": "Dataset",
+      "dct:identifier": "bican-metadata-schemas",
+      "dct:title": "BICAN Metadata Schemas",
+      "dct:alternative": "BICAN metadata",
+      "dct:description": "Metadata schemas and curation documentation for BICAN data, each reviewed and standardized by the BICAN Metadata and Ontologies Integration Working Group (MOWG).",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "BICAN MOWG"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/metadata/"
+      },
+      "keyword": [
+        "metadata",
+        "curation",
+        "BICAN"
+      ],
+      "landingPage": {
+        "@id": "https://github.com/brain-bican/metadata-schemas"
+      },
+      "version": "v2026.04.01",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/brain-bican/metadata-schemas"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/addicto/",
+      "@type": "Dataset",
+      "dct:identifier": "addicto",
+      "dct:title": "Addiction Ontology",
+      "dct:alternative": "AddictO",
+      "dct:description": "An ontology being developed to cover all aspects of addiction research. It imports from, and is reused by, the Behaviour Change Intervention Ontology (BCIO).",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "AddictO consortium (UCL)"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/behavior/"
+      },
+      "keyword": [
+        "addiction",
+        "behavior",
+        "psychiatry"
+      ],
+      "landingPage": {
+        "@id": "https://addictovocab.org"
+      },
+      "version": "2026-10-08",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "downloadURL": {
+            "@id": "http://addictovocab.org/addicto.owl"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/addicto-org/addiction-ontology"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/nifti/",
+      "@type": "Dataset",
+      "dct:identifier": "nifti",
+      "dct:title": "Neuroimaging Informatics Technology Initiative format",
+      "dct:alternative": "NIfTI",
+      "dct:description": "The standard file format for volumetric neuroimaging data. A fixed binary header (NIfTI-1, or NIfTI-2 for large dimensions) carries voxel-to-world affines (qform/sform), units, intent codes and extensions, followed by the image array. Defined by the NIfTI Data Format Working Group; CIFTI-2 builds on NIfTI-2 for grayordinate data.",
+      "dct:license": "Public domain",
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "NIfTI Data Format Working Group"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/neurodata/"
+      },
+      "keyword": [
+        "MRI",
+        "PET",
+        "file format",
+        "volumetric images"
+      ],
+      "landingPage": {
+        "@id": "https://nifti.nimh.nih.gov/"
+      },
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/NIFTI-Imaging/nifti_clib"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": []
+    },
+    {
+      "@id": "https://neuroschema.org/o/psych-ds/",
+      "@type": "Dataset",
+      "dct:identifier": "psych-ds",
+      "dct:title": "Psych-DS",
+      "dct:alternative": "Psych-DS",
+      "dct:description": "A BIDS-inspired standard for organizing datasets from psychological and behavioral research (experiments, surveys, assessments): CSV data files with keyword-formatted names and dataset metadata in schema.org JSON-LD. What counts as valid is defined by a versioned YAML schema model that the Psych-DS validators read.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Psych-DS community"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/neurodata/"
+      },
+      "keyword": [
+        "behavior",
+        "psychology",
+        "schema.org",
+        "data organization"
+      ],
+      "landingPage": {
+        "@id": "https://psychds-docs.readthedocs.io/"
+      },
+      "version": "commit 553531c",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/psych-ds/psych-DS"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-27T21-18-26Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/nix/",
+      "@type": "Dataset",
+      "dct:identifier": "nix",
+      "dct:title": "Neuroscience Information Exchange format",
+      "dct:alternative": "NIX",
+      "dct:description": "A generic data model and HDF5-based file format, started in the INCF Electrophysiology Task Force, that stores neuroscience data (time series, images, events, regions of interest) together with their metadata in one container. Metadata follow the odML model, and Neo reads and writes NIX files.",
+      "dct:license": {
+        "@id": "https://opensource.org/licenses/BSD-3-Clause"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "German Neuroinformatics Node (G-Node)"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/neurodata/"
+      },
+      "keyword": [
+        "electrophysiology",
+        "HDF5",
+        "metadata",
+        "odML"
+      ],
+      "landingPage": {
+        "@id": "https://nixio.readthedocs.io/"
+      },
+      "version": "1.4.5",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/G-Node/nix"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-27T21-18-26Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/neurobagel/",
+      "@type": "Dataset",
+      "dct:identifier": "neurobagel",
+      "dct:title": "Neurobagel data model and vocabulary",
+      "dct:alternative": "Neurobagel",
+      "dct:description": "An RDF vocabulary (nb:) and a JSON Schema for data dictionaries that harmonize participant-level metadata (age, sex, diagnosis, assessments, imaging modality, processing pipelines) by annotating BIDS participants.tsv columns with SNOMED CT, NCIt and NIDM terms. The resulting graphs power Neurobagel's federated search across datasets.",
+      "dct:license": {
+        "@id": "https://opensource.org/licenses/MIT"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Neurobagel project (Origami Lab, McGill University)"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/metadata/"
+      },
+      "keyword": [
+        "phenotype",
+        "harmonization",
+        "federated search",
+        "BIDS",
+        "SNOMED CT"
+      ],
+      "landingPage": {
+        "@id": "https://neurobagel.org/"
+      },
+      "version": "commit b5953b2",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/neurobagel/documentation"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-27T21-18-26Z"
+      }
+    },
+    {
+      "@id": "https://neuroschema.org/o/neuroblueprint/",
+      "@type": "Dataset",
+      "dct:identifier": "neuroblueprint",
+      "dct:title": "NeuroBlueprint",
+      "dct:alternative": "NeuroBlueprint",
+      "dct:description": "A lightweight, BIDS-inspired specification for organizing systems-neuroscience project folders by subject, session and datatype (ephys, behav, funcimg, anat) from acquisition onward. Developed by the Neuroinformatics Unit at the Sainsbury Wellcome Centre and implemented by datashuttle.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:publisher": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Neuroinformatics Unit, Sainsbury Wellcome Centre"
+      },
+      "theme": {
+        "@id": "https://neuroschema.org/category/neurodata/"
+      },
+      "keyword": [
+        "data organization",
+        "electrophysiology",
+        "behavior",
+        "BIDS-inspired"
+      ],
+      "landingPage": {
+        "@id": "https://neuroblueprint.neuroinformatics.dev/"
+      },
+      "version": "v0.5.0",
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "accessURL": {
+            "@id": "https://github.com/neuroinformatics-unit/NeuroBlueprint"
+          }
+        }
+      ],
+      "dct:bibliographicCitation": [],
+      "prov:wasGeneratedBy": {
+        "@id": "https://neuroschema.org/runs/2026-10-27T21-18-26Z"
+      }
+    }
+  ]
+}

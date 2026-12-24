@@ -1,0 +1,215 @@
+// Progressive enhancement: theme toggle, catalog search/filter/sort, sortable tables.
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Theme
+  const root = document.documentElement;
+  const btn = $(".theme-toggle");
+  btn?.addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  });
+
+  // Menu button (small screens): opens the links as a panel under the header.
+  const navToggle = $(".nav-toggle");
+  const navLinks = $("#nav-links");
+  if (navToggle && navLinks) {
+    const setOpen = (open) => {
+      navToggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("nav-open", open);
+    };
+    navToggle.addEventListener("click", () => setOpen(navToggle.getAttribute("aria-expanded") !== "true"));
+    navLinks.addEventListener("click", (e) => e.target.closest("a") && setOpen(false));
+    document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+    matchMedia("(min-width: 1101px)").addEventListener("change", (m) => m.matches && setOpen(false));
+  }
+
+  // Menu groups (Catalog, About, the account menu): hover or focus opens them on wide screens; a click or tap toggles.
+  const closeGroups = (except) => $$("[data-nav-group].open").forEach((g) => { if (g !== except) { g.classList.remove("open"); g.querySelector(".nav-group-btn")?.setAttribute("aria-expanded", "false"); } });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".nav-group-btn");
+    if (b) {
+      const g = b.closest("[data-nav-group]");
+      const open = !g.classList.contains("open");
+      closeGroups(g);
+      g.classList.toggle("open", open);
+      b.setAttribute("aria-expanded", String(open));
+    } else if (!e.target.closest("[data-nav-group]")) closeGroups();
+  });
+  document.addEventListener("keydown", (e) => e.key === "Escape" && closeGroups());
+
+  // Starting a chat from elsewhere (recommend landing page): the question goes to the chat page in session storage,
+  // not in the URL, and is sent from there with POST.
+  const startChat = (q) => {
+    if (!q?.trim()) return;
+    try { sessionStorage.setItem("ask-question", q.trim()); } catch {}
+    location.href = "/recommend/ask/";
+  };
+  document.addEventListener("submit", (e) => {
+    const f = e.target.closest("[data-ask-start]");
+    if (!f) return;
+    e.preventDefault();
+    startChat(f.elements.q.value);
+  });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-ask-q]");
+    if (!a) return;
+    e.preventDefault();
+    startChat(a.dataset.askQ);
+  });
+
+  // Document pages: highlight the section being read in "On this page".
+  const docToc = $("[data-doc-toc]");
+  if (docToc && "IntersectionObserver" in window) {
+    const links = [...docToc.querySelectorAll("a")];
+    const spy = new IntersectionObserver((entries) => {
+      for (const en of entries) if (en.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${en.target.id}`));
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    links.forEach((a) => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) spy.observe(t); });
+  }
+
+  // The site is static (no accounts, no server): searches are not logged. Kept as a no-op so callers stay simple.
+  window.searchLog = () => {};
+
+  // Catalog explorer (home page)
+  const grid = $("#cards");
+  const q = $("#q");
+  if (grid && q) {
+    const cards = $$(".card", grid);
+    const f = { cat: $("#f-cat"), kind: $("#f-kind"), species: $("#f-species"), grade: $("#f-grade"), sort: $("#f-sort"), active: $("#f-active") };
+    const count = $("#count");
+    const empty = $("#empty");
+    const explore = $("#explore");
+
+    // Read state from the URL so filtered views can be shared.
+    const params = new URLSearchParams(location.search);
+    q.value = params.get("q") || "";
+    for (const k of ["cat", "kind", "species", "grade", "sort"]) if (params.get(k)) f[k].value = params.get(k);
+    f.active.checked = params.get("active") === "1";
+
+    const sorters = {
+      score: (a, b) => b.dataset.score - a.dataset.score || a.dataset.name.localeCompare(b.dataset.name),
+      name: (a, b) => a.dataset.name.localeCompare(b.dataset.name),
+      activity: (a, b) => (b.dataset.activity || "").localeCompare(a.dataset.activity || ""),
+      adopt: (a, b) => b.dataset.adopt - a.dataset.adopt || b.dataset.score - a.dataset.score,
+      fair: (a, b) => b.dataset.fair - a.dataset.fair || b.dataset.score - a.dataset.score,
+    };
+
+    function apply(push = true) {
+      const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const c of cards) {
+        const d = c.dataset;
+        const show =
+          terms.every((t) => d.text.includes(t)) &&
+          (!f.cat.value || d.cat === f.cat.value) &&
+          (!f.kind.value || d.kind === f.kind.value) &&
+          (!f.species.value || d.species.split("|").includes(f.species.value)) &&
+          (!f.grade.value || d.grade === f.grade.value) &&
+          (!f.active.checked || d.status !== "legacy");
+        c.hidden = !show;
+        if (show) n++;
+      }
+      cards.sort(sorters[f.sort.value] || sorters.score).forEach((c) => grid.appendChild(c));
+      count.textContent = `${n} of ${cards.length} resources`;
+      empty.hidden = n > 0;
+      window.searchLog?.("catalog", q.value, { category: f.cat.value, kind: f.kind.value, species: f.species.value, grade: f.grade.value, activeOnly: f.active.checked },
+        cards.filter((c) => !c.hidden).slice(0, 20).map((c) => (c.querySelector('a[href^="/o/"]')?.getAttribute("href") || "").split("/")[2]).filter(Boolean), n, grid);
+      if (push) {
+        const p = new URLSearchParams();
+        if (q.value.trim()) p.set("q", q.value.trim());
+        for (const k of ["cat", "kind", "species", "grade"]) if (f[k].value) p.set(k, f[k].value);
+        if (f.sort.value !== "score") p.set("sort", f.sort.value);
+        if (f.active.checked) p.set("active", "1");
+        const s = p.toString();
+        history.replaceState(null, "", s ? `?${s}` : location.pathname);
+      }
+    }
+
+    let typing;
+    q.addEventListener("input", () => {
+      clearTimeout(typing);
+      typing = setTimeout(apply, 80);
+
+    });
+
+    Object.values(f).forEach((el) => el.addEventListener("change", () => apply()));
+    const reset = () => {
+      q.value = "";
+      for (const k of ["cat", "kind", "species", "grade"]) f[k].value = "";
+      f.sort.value = "score";
+      f.active.checked = false;
+      apply();
+    };
+    $("#f-reset")?.addEventListener("click", reset);
+    $("#f-reset2")?.addEventListener("click", reset);
+    if (params.toString()) apply(false);
+
+  }
+
+  // "/" focuses the page's search or filter box
+  addEventListener("keydown", (e) => {
+    const box = document.getElementById("q") || document.querySelector("[data-search]");
+    if (box && e.key === "/" && !/input|select|textarea/i.test(document.activeElement.tagName)) {
+      e.preventDefault();
+      box.focus();
+    }
+  });
+
+  // Long tables: the first rows come with the page; the rest (data-more) load after first paint and are appended
+  // in small batches while the browser is idle, so the page never freezes. table.more resolves when all are in.
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 16));
+  for (const table of $$("table[data-more]")) {
+    const status = table.closest("section")?.querySelector("[data-more-status]");
+    table.more = fetch(table.dataset.more)
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((html) => new Promise((done) => {
+        const tpl = document.createElement("template");
+        tpl.innerHTML = `<table><tbody>${html}</tbody></table>`;
+        const rows = [...tpl.content.querySelectorAll("tr")];
+        const tbody = table.tBodies[0];
+        const step = () => {
+          const frag = document.createDocumentFragment();
+          rows.splice(0, 250).forEach((tr) => frag.appendChild(tr));
+          tbody.appendChild(frag);
+          if (rows.length) idle(step);
+          else done();
+        };
+        idle(step);
+      }))
+      .then(() => status && (status.hidden = true))
+      .catch(() => status && (status.textContent = "Couldn't load the remaining rows. Reload the page to try again."));
+  }
+
+  // Sortable tables (wait for any rows still loading, so a sort covers the whole table)
+  for (const table of $$("table.sortable")) {
+    const ths = $$("th", table);
+    ths.forEach((th, i) => {
+      th.tabIndex = 0;
+      const sort = async () => {
+        await table.more?.catch(() => {});
+        const dir = th.getAttribute("aria-sort") === "descending" ? "ascending" : "descending";
+        ths.forEach((x) => x.removeAttribute("aria-sort"));
+        th.setAttribute("aria-sort", dir);
+        const num = th.dataset.sort === "num";
+        const val = (tr) => {
+          const td = tr.children[i];
+          const v = td.dataset.v ?? td.textContent.trim();
+          return num ? parseFloat(v) || 0 : v.toLowerCase();
+        };
+        const tbody = table.tBodies[0];
+        [...tbody.rows]
+          .sort((a, b) => {
+            const x = val(a), y = val(b);
+            const r = num ? x - y : String(x).localeCompare(String(y));
+            return dir === "ascending" ? r : -r;
+          })
+          .forEach((tr) => tbody.appendChild(tr));
+      };
+      th.addEventListener("click", sort);
+      th.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), sort()));
+    });
+  }
+})();

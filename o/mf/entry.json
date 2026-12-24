@@ -1,0 +1,910 @@
+{
+  "id": "mf",
+  "acronym": "MF",
+  "name": "Mental Functioning Ontology",
+  "category": "behavior",
+  "kind": "ontology",
+  "description": "Represents mental functioning, including mental processes such as cognition and traits such as intelligence.",
+  "formats": [
+    "OWL"
+  ],
+  "species": [
+    "Human"
+  ],
+  "maintainer": "Janna Hastings et al.",
+  "license": "CC BY 3.0",
+  "homepage": "https://github.com/jannahastings/mental-functioning-ontology",
+  "repository": "https://github.com/jannahastings/mental-functioning-ontology",
+  "download": "http://purl.obolibrary.org/obo/mf.owl",
+  "ols": "mf",
+  "obo": "mf",
+  "publications": [],
+  "usedBy": [],
+  "tags": [
+    "cognition",
+    "mental processes",
+    "OBO Foundry"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/mf/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://github.com/jannahastings/mental-functioning-ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:22.997Z"
+      },
+      "repository": {
+        "url": "https://github.com/jannahastings/mental-functioning-ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:22.997Z"
+      },
+      "download": {
+        "url": "http://purl.obolibrary.org/obo/mf.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://raw.githubusercontent.com/jannahastings/mental-functioning-ontology/master/ontology/MF.owl",
+        "checkedAt": "2026-10-25T19:10:22.906Z"
+      }
+    },
+    "github": {
+      "slug": "jannahastings/mental-functioning-ontology",
+      "stars": 37,
+      "forks": 12,
+      "openIssues": 3,
+      "pushedAt": "2026-02-06T14:32:12Z",
+      "archived": false,
+      "license": null,
+      "source": "https://api.github.com/repos/jannahastings/mental-functioning-ontology",
+      "fetchedAt": "2026-10-25T19:10:23.159Z"
+    },
+    "ols": {
+      "portal": "OLS (EMBL-EBI)",
+      "id": "mf",
+      "api": "v2",
+      "title": "Mental Functioning Ontology",
+      "iri": "http://purl.obolibrary.org/obo/MF.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/MF/2025-07-08/MF.owl",
+      "version": "2025-07-08",
+      "releaseDate": "2025-07-08",
+      "terms": 400,
+      "properties": 90,
+      "individuals": 19,
+      "importsFrom": [
+        "bfo",
+        "dc",
+        "dcterms",
+        "go",
+        "iao",
+        "nbo",
+        "ogms",
+        "oio",
+        "omo",
+        "rdfs"
+      ],
+      "exportsTo": [
+        "addicto",
+        "ado",
+        "apollo_sv",
+        "bcio",
+        "epio",
+        "gecko",
+        "gmho",
+        "gsso",
+        "mfoem",
+        "mfomd",
+        "mondo",
+        "occo",
+        "ohd",
+        "omrse",
+        "oostt"
+      ],
+      "languages": [
+        "en"
+      ],
+      "loaded": "2026-10-25T00:09:42.228466480",
+      "sourceFileTimestamp": "Sun Oct 25 00:09:40 UTC 2026",
+      "obsolete": false,
+      "status": "LOADED",
+      "page": "https://www.ebi.ac.uk/ols4/ontologies/mf",
+      "source": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/mf",
+      "fetchedAt": "2026-10-25T19:10:22.783Z"
+    },
+    "obo": {
+      "id": "mf",
+      "status": "active",
+      "domain": "health",
+      "license": "CC BY 3.0",
+      "usages": [],
+      "source": "https://obofoundry.org/registry/ontologies.jsonld",
+      "fetchedAt": "2026-10-25T19:10:17.692Z"
+    },
+    "bioportal": null,
+    "citations": [],
+    "git": {
+      "commit": "ba59d2c92dfa5c3190c8cba636687c1ef2fa06f2",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": null,
+      "tagCount": 0,
+      "tagDates": [],
+      "url": "https://github.com/jannahastings/mental-functioning-ontology/tree/ba59d2c92dfa5c3190c8cba636687c1ef2fa06f2",
+      "source": "https://github.com/jannahastings/mental-functioning-ontology.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:22.718Z"
+    },
+    "tib": null,
+    "dashboard": {
+      "ns": "mf",
+      "checks": {
+        "FP01 Open": "WARN",
+        "FP02 Common Format": "PASS",
+        "FP03 URIs": "ERROR",
+        "FP04 Versioning": "ERROR",
+        "FP05 Scope": "PASS",
+        "FP06 Textual Definitions": "ERROR",
+        "FP07 Relations": "PASS",
+        "FP08 Documented": "PASS",
+        "FP09 Plurality of Users": "ERROR",
+        "FP11 Locus of Authority": "PASS",
+        "FP12 Naming Conventions": "PASS",
+        "FP16 Maintenance": "PASS",
+        "FP20 Responsiveness": "PASS",
+        "ROBOT Report": "ERROR"
+      },
+      "robot": {
+        "ERROR": 2,
+        "INFO": 4,
+        "WARN": 12
+      },
+      "consistent": true,
+      "unsatisfiable": 0,
+      "classes": 104,
+      "axioms": 471,
+      "owl2dl": false,
+      "reusedPct": 25.78,
+      "usedBy": [
+        "apollo_sv",
+        "mfoem",
+        "mfomd",
+        "mondo",
+        "occo",
+        "ohd",
+        "omrse"
+      ],
+      "oboScore": null,
+      "summary": "ERROR",
+      "checkedVersion": "http://purl.obolibrary.org/obo/MF/2025-07-08/MF.owl",
+      "checkedAt": "2026-02-25T10:14:53.630Z",
+      "page": "https://dashboard.obofoundry.org/dashboard/mf/dashboard.html",
+      "source": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+      "fetchedAt": "2026-10-25T19:10:20.368Z"
+    },
+    "quality": null,
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:08:14.043Z",
+      "source": "data/quality/mf.json"
+    },
+    "releases": {
+      "dates": [
+        "2025-07-08"
+      ],
+      "lastYear": 0,
+      "from": "OLS version IRI"
+    },
+    "bioregistry": {
+      "prefix": "mf",
+      "name": "Mental Functioning Ontology",
+      "mappings": {
+        "aberowl": "MF",
+        "biocontext": "MF",
+        "bioportal": "MF",
+        "fairsharing": "FAIRsharing.4gm9gt",
+        "obofoundry": "mf",
+        "ols": "mf",
+        "ontobee": "MF",
+        "wikidata.entity": "Q55118443"
+      },
+      "dependsOn": [],
+      "appearsIn": [],
+      "license": "CC-BY-3.0",
+      "version": "2025-07-08",
+      "deprecated": false,
+      "page": "https://bioregistry.io/mf",
+      "source": "https://bioregistry.io/api/registry/mf",
+      "fetchedAt": "2026-10-25T19:10:22.628Z"
+    },
+    "artifact": {
+      "source": "https://raw.githubusercontent.com/jannahastings/mental-functioning-ontology/master/ontology/MF.owl",
+      "versionIri": "&obo;MF/2025-07-08/MF.owl",
+      "versionInfo": "2025-07-08",
+      "etag": "\"87611f03f3bf7490bffd7863b0c3fb49de0e7b74680dd5b457ba57959b47ec71\"",
+      "contentType": "text/plain",
+      "fetchedAt": "2026-10-25T19:10:22.833Z"
+    },
+    "score": 68,
+    "gross": 68,
+    "earned": 67,
+    "possible": 99,
+    "qualityApplies": true,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active, consistent)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.7 years → 4 × max(0, 0.7 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "consistent, no unsatisfiable classes"
+        }
+      ]
+    },
+    "grade": "C",
+    "fair": 44,
+    "breakdown": {
+      "findable": {
+        "score": 9,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 4,
+            "max": 4,
+            "detail": "purl.obolibrary.org"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 5,
+            "max": 5,
+            "detail": "5: OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no reference publication listed"
+          }
+        ],
+        "notes": [
+          "Citable reference (F2): no reference publication listed"
+        ]
+      },
+      "accessible": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "interoperable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 4,
+            "max": 4,
+            "detail": "imports or uses 6: bfo, go, iao, nbo, ogms, omo (from OLS)"
+          }
+        ],
+        "notes": []
+      },
+      "reusable": {
+        "score": 11,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC BY 3.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 4,
+            "max": 4,
+            "detail": "2025-07-08 (version IRI in the artefact)"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 2,
+            "max": 3,
+            "detail": "OBO principles: 8/13 checks pass; listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Community standards (R1.3): OBO principles: 8/13 checks pass; listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 13,
+        "max": 19,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 10,
+            "max": 10,
+            "detail": "consistent, 0 unsatisfiable classes (OBO Dashboard)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 0,
+            "max": 2,
+            "detail": "outside OWL 2 DL"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 3,
+            "max": 3,
+            "detail": "imports or uses BFO"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 0,
+            "max": 1,
+            "detail": "does not import or use the Relation Ontology"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 0,
+            "max": 2,
+            "detail": "2 errors"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 0,
+            "max": 1,
+            "detail": "12 warnings / 104 classes = 0.12"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [
+          "OWL 2 DL profile: outside OWL 2 DL",
+          "Standard relations (RO): does not import or use the Relation Ontology",
+          "ROBOT report: no errors: 2 errors",
+          "ROBOT report: warning density: 12 warnings / 104 classes = 0.12"
+        ],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 5,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 5,
+            "max": 10,
+            "detail": "2026-02-06 → 8.7 months (≤ 1 year)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 0,
+            "max": 6,
+            "detail": "0 releases (OLS version IRI)"
+          }
+        ],
+        "notes": [
+          "Recency: 2026-02-06 → 8.7 months (≤ 1 year)",
+          "Release cadence (12 months): 0 releases (OLS version IRI)"
+        ]
+      },
+      "adoption": {
+        "score": 5,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 0,
+            "max": 7,
+            "detail": "0 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 3,
+            "max": 4,
+            "detail": "15: apollo_sv, mfoem, mfomd, mondo, occo, ohd…"
+          },
+          {
+            "label": "Community signal",
+            "pts": 2,
+            "max": 5,
+            "detail": "max(stars 37 → 2, citations 0 → 0)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 0 projects",
+          "Reused by other ontologies: 15: apollo_sv, mfoem, mfomd, mondo, occo, ohd…",
+          "Community signal: max(stars 37 → 2, citations 0 → 0)"
+        ]
+      }
+    },
+    "lastActivity": "2026-02-06T14:32:12.000Z",
+    "adopterCount": 0,
+    "reuseCount": 15,
+    "importCount": 6,
+    "registries": [
+      "OLS",
+      "BioPortal",
+      "OBO Foundry",
+      "Bioregistry",
+      "FAIRsharing"
+    ],
+    "evaluatedVersion": {
+      "label": "2025-07-08",
+      "from": "version IRI in the artefact",
+      "value": "&obo;MF/2025-07-08/MF.owl",
+      "inArtefact": true,
+      "all": [
+        {
+          "label": "2025-07-08",
+          "from": "version IRI in the artefact",
+          "value": "&obo;MF/2025-07-08/MF.owl",
+          "inArtefact": true
+        },
+        {
+          "label": "2025-07-08",
+          "from": "version info in the artefact",
+          "value": "2025-07-08",
+          "inArtefact": true
+        },
+        {
+          "label": "2025-07-08",
+          "from": "OLS",
+          "value": "http://purl.obolibrary.org/obo/MF/2025-07-08/MF.owl"
+        },
+        {
+          "label": "commit ba59d2c",
+          "from": "master at evaluation time",
+          "value": "ba59d2c92dfa5c3190c8cba636687c1ef2fa06f2"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:23.380Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 1,
+    "consistent": true,
+    "dashboardComparison": null,
+    "adopters": []
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 73,
+      "grade": "B",
+      "fair": null,
+      "version": "2025-07-08",
+      "terms": 400,
+      "stars": 37,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-02-06T14:32:12Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 20,
+        "license": 15,
+        "interoperability": 15,
+        "adoption": 3
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 74,
+      "grade": "B",
+      "fair": 55,
+      "version": "2025-07-08",
+      "terms": 400,
+      "stars": 37,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-02-06T14:32:12Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 10,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 16,
+        "adoption": 3
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 74,
+      "grade": "B",
+      "fair": 55,
+      "version": "2025-07-08",
+      "terms": 400,
+      "stars": 37,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-02-06T14:32:12Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 10,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 16,
+        "adoption": 3
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 68,
+      "grade": "C",
+      "fair": 44,
+      "version": "2025-07-08",
+      "terms": 400,
+      "stars": 37,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-02-06T14:32:12Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 14,
+        "maintenance": 5,
+        "adoption": 5
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": false,
+        "robotErrors": 2,
+        "robotWarnings": 12,
+        "criticalPitfalls": null,
+        "imports": 6,
+        "reuse": 15
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 68,
+      "grade": "C",
+      "fair": 44,
+      "version": "2025-07-08",
+      "terms": 400,
+      "stars": 37,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-02-06T14:32:12Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 14,
+        "maintenance": 5,
+        "adoption": 5
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": false,
+        "robotErrors": 2,
+        "robotWarnings": 12,
+        "criticalPitfalls": null,
+        "imports": 6,
+        "reuse": 15
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 65,
+      "grade": "C",
+      "fair": 44,
+      "version": "2025-07-08",
+      "terms": 400,
+      "stars": 37,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-02-06T14:32:12Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 14,
+        "maintenance": 5,
+        "adoption": 5
+      },
+      "penalty": -3,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": false,
+        "robotErrors": 2,
+        "robotWarnings": 12,
+        "criticalPitfalls": 0,
+        "imports": 6,
+        "reuse": 15
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Penalty: 0 → -3"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Score: 68 → 65 · rubric v3.0 → v3.3"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 3 → 5 (+2)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 16 → 5 (-11)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 11 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 10 → 9 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 74 → 68 (grade B → C) · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 20 → 16 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Score: 73 → 74 · rubric v1.0 → v2.0"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/mf/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "http://purl.obolibrary.org/obo/mf.owl",
+      "neuroschema:evaluatedVersion": "&obo;MF/2025-07-08/MF.owl"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://github.com/jannahastings/mental-functioning-ontology",
+          "prov:atTime": "2026-10-25T19:10:22.997Z"
+        },
+        {
+          "@id": "https://github.com/jannahastings/mental-functioning-ontology",
+          "prov:atTime": "2026-10-25T19:10:22.997Z"
+        },
+        {
+          "@id": "http://purl.obolibrary.org/obo/mf.owl",
+          "prov:atTime": "2026-10-25T19:10:22.906Z"
+        },
+        {
+          "@id": "https://raw.githubusercontent.com/jannahastings/mental-functioning-ontology/master/ontology/MF.owl",
+          "prov:atTime": "2026-10-25T19:10:22.833Z"
+        },
+        {
+          "@id": "https://github.com/jannahastings/mental-functioning-ontology.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:22.718Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/jannahastings/mental-functioning-ontology",
+          "prov:atTime": "2026-10-25T19:10:23.159Z"
+        },
+        {
+          "@id": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/mf",
+          "prov:atTime": "2026-10-25T19:10:22.783Z"
+        },
+        {
+          "@id": "https://obofoundry.org/registry/ontologies.jsonld",
+          "prov:atTime": "2026-10-25T19:10:17.692Z"
+        },
+        {
+          "@id": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+          "prov:atTime": "2026-10-25T19:10:20.368Z"
+        },
+        {
+          "@id": "https://bioregistry.io/api/registry/mf",
+          "prov:atTime": "2026-10-25T19:10:22.628Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:23.380Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#mf"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#mf"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#mf"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#mf"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#mf"
+      }
+    ]
+  }
+}

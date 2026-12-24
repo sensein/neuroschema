@@ -1,0 +1,1400 @@
+{
+  "id": "uberon",
+  "acronym": "UBERON",
+  "name": "Uber-anatomy Ontology",
+  "category": "anatomy",
+  "kind": "ontology",
+  "description": "A cross-species anatomy ontology covering animals, with extensive coverage of nervous system structures. It is the common anatomy backbone for many cell, expression and phenotype resources.",
+  "formats": [
+    "OWL",
+    "OBO",
+    "JSON"
+  ],
+  "species": [
+    "Multi-species"
+  ],
+  "maintainer": "Uberon community",
+  "license": "CC BY 3.0",
+  "homepage": "https://obophenotype.github.io/uberon/",
+  "repository": "https://github.com/obophenotype/uberon",
+  "download": "http://purl.obolibrary.org/obo/uberon.owl",
+  "ols": "uberon",
+  "obo": "uberon",
+  "publications": [
+    {
+      "title": "Uberon, an integrative multi-species anatomy ontology",
+      "doi": "10.1186/gb-2012-13-1-r5",
+      "year": 2012
+    }
+  ],
+  "usedBy": [
+    {
+      "name": "CELLxGENE",
+      "url": "https://cellxgene.cziscience.com/",
+      "note": "Tissue annotation of single-cell datasets"
+    },
+    {
+      "name": "HuBMAP",
+      "url": "https://hubmapconsortium.org/",
+      "note": "Anatomical structures in the Human Reference Atlas"
+    },
+    {
+      "name": "BICAN",
+      "url": "https://www.portal.brain-bican.org/",
+      "note": "Brain region annotation"
+    },
+    {
+      "name": "BIDS",
+      "url": "https://bids-specification.readthedocs.io/en/stable/glossary.html#objects.metadata.BodyPartDetailsOntology",
+      "note": "Example ontology for BodyPartDetailsOntology (microscopy)"
+    }
+  ],
+  "tags": [
+    "anatomy",
+    "cross-species",
+    "OBO Foundry"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    },
+    {
+      "github": "yarikoptic",
+      "name": "Yaroslav Halchenko",
+      "role": "updated",
+      "date": "2026-10-27",
+      "pr": 3
+    }
+  ],
+  "url": "https://neuroschema.org/o/uberon/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://obophenotype.github.io/uberon/",
+        "code": 200,
+        "state": "ok",
+        "lastModified": "2026-10-23T13:29:12.000Z",
+        "checkedAt": "2026-10-25T19:10:17.829Z"
+      },
+      "repository": {
+        "url": "https://github.com/obophenotype/uberon",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:18.084Z"
+      },
+      "download": {
+        "url": "http://purl.obolibrary.org/obo/uberon.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/564599/cbd39290-f596-4bec-ba91-8f07e590abf3?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-25T20%3A07%3A14Z&rscd=attachment%3B+filename%3Duberon.owl&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-25T19%3A06%3A59Z&ske=2026-10-25T20%3A07%3A14Z&sks=b&skv=2018-11-09&sig=cthCHUwPFD%2BCEXvovqYACWPTg1umoipScp%2FzUWooFPQ%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5Mjk1NzIxOCwibmJmIjoxNzkyOTU1NDE4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.fT-YKFf3FUHxmjwA5PI3UVMKSZEMtldxpMjOWphpdm4&response-content-disposition=attachment%3B%20filename%3Duberon.owl&response-content-type=application%2Foctet-stream",
+        "lastModified": "2026-10-01T13:01:06.000Z",
+        "checkedAt": "2026-10-25T19:10:18.686Z"
+      }
+    },
+    "github": {
+      "slug": "obophenotype/uberon",
+      "stars": 166,
+      "forks": 42,
+      "openIssues": 310,
+      "pushedAt": "2026-10-24T15:12:22Z",
+      "archived": false,
+      "license": null,
+      "latestRelease": {
+        "tag": "v2026-10-01",
+        "date": "2026-10-01T13:09:46Z",
+        "url": "https://github.com/obophenotype/uberon/releases/tag/v2026-10-01"
+      },
+      "source": "https://api.github.com/repos/obophenotype/uberon",
+      "fetchedAt": "2026-10-25T19:10:18.327Z"
+    },
+    "ols": {
+      "portal": "OLS (EMBL-EBI)",
+      "id": "uberon",
+      "api": "v2",
+      "title": "Uberon multi-species anatomy ontology",
+      "iri": "http://purl.obolibrary.org/obo/uberon.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/uberon/releases/2026-10-01/uberon.owl",
+      "version": "2026-10-01",
+      "releaseDate": "2026-10-01",
+      "terms": 26735,
+      "properties": 556,
+      "individuals": 67,
+      "importsFrom": [
+        "bfo",
+        "bspo",
+        "caro",
+        "chebi",
+        "cl",
+        "cob",
+        "dc",
+        "dcterms",
+        "envo",
+        "go",
+        "iao",
+        "nbo",
+        "ncbitaxon",
+        "oio",
+        "omo",
+        "owl",
+        "pato",
+        "pr",
+        "rdfs",
+        "ro",
+        "so"
+      ],
+      "exportsTo": [
+        "addicto",
+        "ado",
+        "aeo",
+        "agro",
+        "aism",
+        "amphx",
+        "apollo_sv",
+        "aro",
+        "bao",
+        "bcgo",
+        "bcio",
+        "bco",
+        "bmont",
+        "ccf",
+        "ceph",
+        "chmo",
+        "cido",
+        "cl",
+        "clo",
+        "clyh",
+        "cob",
+        "colao",
+        "covoc",
+        "cpont",
+        "cteno",
+        "dideo",
+        "doid",
+        "dron",
+        "ecao",
+        "eco",
+        "ecocore",
+        "ecto",
+        "efo",
+        "emro",
+        "enm",
+        "envo",
+        "epio",
+        "eupath",
+        "exmo",
+        "fao",
+        "fbbi",
+        "fbcv",
+        "flopo",
+        "fobi",
+        "foodon",
+        "fovt",
+        "gallont",
+        "gecko",
+        "genepio",
+        "geno",
+        "go",
+        "gsso",
+        "hcao",
+        "hp",
+        "hra",
+        "hso",
+        "ico",
+        "ido",
+        "idocovid19",
+        "idomal",
+        "lepao",
+        "maxo",
+        "mco",
+        "mfmo",
+        "micro",
+        "mondo",
+        "mp",
+        "nbo",
+        "ncro",
+        "ngbo",
+        "oae",
+        "oba",
+        "obcs",
+        "obi",
+        "obib",
+        "ohd",
+        "ohmi",
+        "ohpi",
+        "omiabis",
+        "omit",
+        "omrse",
+        "one",
+        "ons",
+        "ontoneo",
+        "oostt",
+        "opl",
+        "opmi",
+        "ornaseq",
+        "ovae",
+        "pain",
+        "pato",
+        "pbpko",
+        "pcl",
+        "pdro",
+        "peco",
+        "phipo",
+        "plana",
+        "planp",
+        "po",
+        "poro",
+        "ppo",
+        "prefer",
+        "pride",
+        "psdo",
+        "pso",
+        "rbo",
+        "rehabo",
+        "ro",
+        "slso",
+        "stato",
+        "to",
+        "txpo",
+        "upheno",
+        "valuesets",
+        "vbo",
+        "vo",
+        "wbbt",
+        "wbls",
+        "wbphenotype",
+        "xpo"
+      ],
+      "languages": [
+        "en"
+      ],
+      "loaded": "2026-10-25T00:11:54.156396472",
+      "sourceFileTimestamp": "Sun Oct 25 00:11:47 UTC 2026",
+      "obsolete": false,
+      "status": "LOADED",
+      "page": "https://www.ebi.ac.uk/ols4/ontologies/uberon",
+      "source": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/uberon",
+      "fetchedAt": "2026-10-25T19:10:18.571Z"
+    },
+    "obo": {
+      "id": "uberon",
+      "status": "active",
+      "domain": "anatomy and development",
+      "license": "CC BY 3.0",
+      "usages": [
+        {
+          "user": "http://bgee.org/",
+          "type": "annotation",
+          "description": "Bgee is a database to retrieve and compare gene expression patterns between animal species. Bgee in using Uberon to annotate the site of expression, and Bgee curators one the major contributors to the ontology."
+        },
+        {
+          "user": "https://www.encodeproject.org/",
+          "type": "annotation",
+          "description": "The National Human Genome Research Institute (NHGRI) launched a public research consortium named ENCODE, the Encyclopedia Of DNA Elements, in September 2003, to carry out a project to identify all functional elements in the human genome sequence. The ENCODE DCC users Uberon to annotate samples"
+        },
+        {
+          "user": "http://fantom5-collaboration.gsc.riken.jp/",
+          "type": "annotation",
+          "description": "FANTOM5 is using Uberon and CL to annotate samples allowing for transcriptome analyses with cell-type and tissue-level specificity."
+        },
+        {
+          "user": "https://monarchinitiative.org/",
+          "type": "query",
+          "description": "Querying expression and phenotype data"
+        },
+        {
+          "user": "https://geneontology.org/",
+          "type": "query",
+          "description": "GO Database is used for querying for functional annotations relevant to a tissue"
+        },
+        {
+          "user": "http://phenoscape.org",
+          "type": null,
+          "description": "The Phenoscape project is both a major driver of and contributor to Uberon, contibuting thousands of terms. The teleost (bony fishes) component of Uberon was derived from the Teleost Anatomy Ontology, developed by the Phenoscape group. Most of the high level design of the skeletal system comes from the Vertebrate Skeletal Anatomy Ontology (VSAO), also created by the Phenoscape group. Phenoscape curators continue to extend the ontology, covering a wide variety of tetrapod structures, with an emphasis on the appendicular system."
+        },
+        {
+          "user": "https://neuinfo.org/",
+          "type": "Database",
+          "description": "Searchable collection of neuroscience data and ontology for neuroscience"
+        },
+        {
+          "user": "https://scicrunch.org/",
+          "type": "Database",
+          "description": "cooperative data platform to be used by diverse communities in making data more FAIR."
+        },
+        {
+          "user": "http://single-cell.clst.riken.jp/",
+          "type": "Database",
+          "description": "SCPortalen"
+        },
+        {
+          "user": "https://www.ebi.ac.uk/chembl/",
+          "type": "Database",
+          "description": "ChEMBL uses Uberon to describe organ/tissue information in assays"
+        }
+      ],
+      "source": "https://obofoundry.org/registry/ontologies.jsonld",
+      "fetchedAt": "2026-10-25T19:10:17.692Z"
+    },
+    "bioportal": null,
+    "citations": [
+      {
+        "doi": "10.1186/gb-2012-13-1-r5",
+        "count": 721,
+        "source": "https://api.crossref.org/works/10.1186%2Fgb-2012-13-1-r5",
+        "fetchedAt": "2026-10-25T19:10:18.018Z"
+      }
+    ],
+    "git": {
+      "commit": "1e64ea4b9427b8642e09692b288b892ae9d9e7d4",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": {
+        "name": "v2026-10-01",
+        "commit": "d225e8458efebec3d8df38fe936bf95fb3521d39",
+        "url": "https://github.com/obophenotype/uberon/releases/tag/v2026-10-01"
+      },
+      "tagCount": 45,
+      "tagDates": [
+        "2021-02-12",
+        "2021-07-06",
+        "2021-07-21",
+        "2021-07-24",
+        "2021-07-27",
+        "2021-09-29",
+        "2021-10-01",
+        "2021-11-12",
+        "2021-11-28",
+        "2022-02-21",
+        "2022-04-05",
+        "2022-04-18",
+        "2022-05-17",
+        "2022-05-27",
+        "2022-06-20",
+        "2022-06-30",
+        "2022-08-19",
+        "2022-09-30",
+        "2022-12-13",
+        "2023-01-09",
+        "2023-02-14",
+        "2023-03-15",
+        "2023-04-19",
+        "2023-05-23",
+        "2023-06-28",
+        "2023-07-25",
+        "2023-09-05",
+        "2023-10-27",
+        "2023-12-08",
+        "2024-01-18",
+        "2024-02-20",
+        "2024-03-22",
+        "2024-05-13",
+        "2024-07-02",
+        "2024-08-07",
+        "2024-09-03",
+        "2024-11-25",
+        "2025-01-15",
+        "2025-04-09",
+        "2025-05-28",
+        "2025-08-15",
+        "2025-12-04",
+        "2026-04-01",
+        "2026-06-23",
+        "2026-10-01"
+      ],
+      "url": "https://github.com/obophenotype/uberon/tree/1e64ea4b9427b8642e09692b288b892ae9d9e7d4",
+      "source": "https://github.com/obophenotype/uberon.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:18.149Z"
+    },
+    "tib": {
+      "portal": "TIB Terminology Service",
+      "id": "uberon",
+      "api": "v1",
+      "title": "Uber-anatomy ontology",
+      "iri": "http://purl.obolibrary.org/obo/uberon.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/uberon/releases/2025-08-15/uberon.owl",
+      "version": "2025-08-15",
+      "releaseDate": "2025-08-15",
+      "terms": 26913,
+      "properties": 558,
+      "individuals": 67,
+      "importsFrom": [],
+      "exportsTo": [],
+      "languages": [],
+      "loaded": "2025-08-15T22:13:28.588+0000",
+      "status": "SKIP",
+      "page": "https://service.tib.eu/ts4tib/ontologies/uberon",
+      "source": "https://service.tib.eu/ts4tib/api/ontologies/uberon",
+      "fetchedAt": "2026-10-25T19:10:21.474Z"
+    },
+    "dashboard": {
+      "ns": "uberon",
+      "checks": {
+        "FP01 Open": "PASS",
+        "FP02 Common Format": "PASS",
+        "FP03 URIs": "PASS",
+        "FP04 Versioning": "ERROR",
+        "FP05 Scope": "PASS",
+        "FP06 Textual Definitions": "WARN",
+        "FP07 Relations": "INFO",
+        "FP08 Documented": "PASS",
+        "FP09 Plurality of Users": "PASS",
+        "FP11 Locus of Authority": "PASS",
+        "FP12 Naming Conventions": "PASS",
+        "FP16 Maintenance": "PASS",
+        "FP20 Responsiveness": "PASS",
+        "ROBOT Report": "WARN"
+      },
+      "robot": {
+        "ERROR": 0,
+        "INFO": 14,
+        "WARN": 4677
+      },
+      "consistent": true,
+      "unsatisfiable": 0,
+      "classes": 17071,
+      "axioms": 224897,
+      "owl2dl": true,
+      "reusedPct": 5.95,
+      "usedBy": [
+        "aism",
+        "amphx",
+        "apollo_sv",
+        "cido",
+        "cl",
+        "clo",
+        "clyh",
+        "cob",
+        "cteno",
+        "dideo",
+        "doid",
+        "ecao",
+        "ecocore",
+        "envo",
+        "fao",
+        "foodon",
+        "fovt",
+        "gallont",
+        "gecko",
+        "genepio",
+        "geno",
+        "gsso",
+        "hp",
+        "hso",
+        "ido",
+        "lepao",
+        "maxo",
+        "mco",
+        "mondo",
+        "mp",
+        "nbo",
+        "ncro",
+        "oae",
+        "oba",
+        "obi",
+        "obib",
+        "ohd",
+        "ohmi",
+        "ons",
+        "oostt",
+        "opl",
+        "ornaseq",
+        "pato",
+        "pcl",
+        "plana",
+        "po",
+        "poro",
+        "ppo",
+        "rbo",
+        "ro",
+        "slso",
+        "txpo",
+        "upheno",
+        "wbphenotype"
+      ],
+      "oboScore": 0.583,
+      "summary": "ERROR",
+      "checkedVersion": "http://purl.obolibrary.org/obo/uberon/releases/2026-06-19/uberon-base.owl",
+      "checkedAt": "2026-07-18T13:44:19.483Z",
+      "page": "https://dashboard.obofoundry.org/dashboard/uberon/dashboard.html",
+      "source": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+      "fetchedAt": "2026-10-25T19:10:20.368Z"
+    },
+    "quality": null,
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:05:55.265Z",
+      "source": "data/quality/uberon.json"
+    },
+    "releases": {
+      "dates": [
+        "2023-03-15",
+        "2023-04-19",
+        "2023-05-23",
+        "2023-06-28",
+        "2023-07-25",
+        "2023-09-05",
+        "2023-10-27",
+        "2023-12-11",
+        "2024-01-19",
+        "2024-02-20",
+        "2024-03-22",
+        "2024-05-13",
+        "2024-07-03",
+        "2024-08-07",
+        "2024-09-04",
+        "2024-11-26",
+        "2025-01-15",
+        "2025-04-09",
+        "2025-05-28",
+        "2025-08-15",
+        "2025-12-05",
+        "2026-04-01",
+        "2026-06-23",
+        "2026-10-01"
+      ],
+      "lastYear": 4,
+      "from": "GitHub releases"
+    },
+    "bioregistry": {
+      "prefix": "uberon",
+      "name": "Uber Anatomy Ontology",
+      "mappings": {
+        "aberowl": "UBERON",
+        "biocontext": "UBERON",
+        "biodivportal": "UBERON",
+        "bioportal": "UBERON",
+        "cellosaurus.resource": "UBERON",
+        "fairsharing": "FAIRsharing.4c0b6b",
+        "go.resource": "UBERON",
+        "miriam": "uberon",
+        "n2t": "uberon",
+        "obofoundry": "uberon",
+        "ols": "uberon",
+        "ontobee": "UBERON",
+        "tib.ts": "uberon",
+        "togoid": "Uberon",
+        "wikidata.entity": "Q7876491",
+        "wikidata.property": "P1554"
+      },
+      "dependsOn": [
+        "bfo",
+        "bspo",
+        "chebi",
+        "cl",
+        "envo",
+        "go",
+        "nbo",
+        "ncbitaxon",
+        "omo",
+        "pato",
+        "pr",
+        "ro"
+      ],
+      "appearsIn": [
+        "aism",
+        "amphx",
+        "chiro",
+        "cl",
+        "clo",
+        "clyh",
+        "colao",
+        "cteno",
+        "ecao",
+        "ecocore",
+        "ecto",
+        "envo",
+        "foodon",
+        "fovt",
+        "genepio",
+        "go",
+        "hso",
+        "lepao",
+        "maxo",
+        "mco",
+        "mfmo",
+        "ons",
+        "pcl",
+        "plana",
+        "poro",
+        "zp"
+      ],
+      "license": "CC-BY-3.0",
+      "version": "2026-10-01",
+      "deprecated": false,
+      "page": "https://bioregistry.io/uberon",
+      "source": "https://bioregistry.io/api/registry/uberon",
+      "fetchedAt": "2026-10-25T19:10:16.760Z"
+    },
+    "artifact": {
+      "source": "https://release-assets.githubusercontent.com/github-production-release-asset/564599/cbd39290-f596-4bec-ba91-8f07e590abf3?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-25T20%3A07%3A14Z&rscd=attachment%3B+filename%3Duberon.owl&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-25T19%3A06%3A59Z&ske=2026-10-25T20%3A07%3A14Z&sks=b&skv=2018-11-09&sig=cthCHUwPFD%2BCEXvovqYACWPTg1umoipScp%2FzUWooFPQ%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5Mjk1NzIxOCwibmJmIjoxNzkyOTU1NDE4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.fT-YKFf3FUHxmjwA5PI3UVMKSZEMtldxpMjOWphpdm4&response-content-disposition=attachment%3B%20filename%3Duberon.owl&response-content-type=application%2Foctet-stream",
+      "versionIri": "http://purl.obolibrary.org/obo/uberon/releases/2026-10-01/uberon.owl",
+      "etag": "\"0x8DF1FBC0E1B9BDC\"",
+      "contentType": "application/octet-stream",
+      "fetchedAt": "2026-10-25T19:10:18.703Z"
+    },
+    "score": 96,
+    "gross": 96,
+    "earned": 95,
+    "possible": 99,
+    "qualityApplies": true,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active, consistent)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.0 years → 4 × max(0, 0.0 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "consistent, no unsatisfiable classes"
+        }
+      ]
+    },
+    "grade": "A",
+    "fair": 47,
+    "breakdown": {
+      "findable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 4,
+            "max": 4,
+            "detail": "purl.obolibrary.org"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 5,
+            "max": 5,
+            "detail": "6: OLS, TIB, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "doi:10.1186/gb-2012-13-1-r5"
+          }
+        ],
+        "notes": []
+      },
+      "accessible": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OLS, TIB, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "interoperable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 4,
+            "max": 4,
+            "detail": "imports or uses 16: bfo, bspo, caro, chebi, cl, cob, envo, go… (from OLS, Bioregistry)"
+          }
+        ],
+        "notes": []
+      },
+      "reusable": {
+        "score": 11,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC BY 3.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 4,
+            "max": 4,
+            "detail": "2026-10-01 (version IRI in the artefact)"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 2,
+            "max": 3,
+            "detail": "OBO principles: 10/13 checks pass; listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Community standards (R1.3): OBO principles: 10/13 checks pass; listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 18,
+        "max": 19,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 10,
+            "max": 10,
+            "detail": "consistent, 0 unsatisfiable classes (OBO Dashboard)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 2,
+            "max": 2,
+            "detail": "in OWL 2 DL"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 3,
+            "max": 3,
+            "detail": "imports or uses BFO, COB"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 1,
+            "max": 1,
+            "detail": "imports or uses RO"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 2,
+            "max": 2,
+            "detail": "0 errors"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 0,
+            "max": 1,
+            "detail": "4677 warnings / 17071 classes = 0.27"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [
+          "ROBOT report: warning density: 4677 warnings / 17071 classes = 0.27"
+        ],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 15,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 10,
+            "max": 10,
+            "detail": "2026-10-24 → 0.1 months (≤ 3 months)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 5,
+            "max": 6,
+            "detail": "4 releases (GitHub releases)"
+          }
+        ],
+        "notes": [
+          "Release cadence (12 months): 4 releases (GitHub releases)"
+        ]
+      },
+      "adoption": {
+        "score": 15,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 7,
+            "max": 7,
+            "detail": "14 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 4,
+            "max": 4,
+            "detail": "122: aism, amphx, apollo_sv, cido, cl, clo…"
+          },
+          {
+            "label": "Community signal",
+            "pts": 4,
+            "max": 5,
+            "detail": "max(stars 166 → 4, citations 721 → 4)"
+          }
+        ],
+        "notes": [
+          "Community signal: max(stars 166 → 4, citations 721 → 4)"
+        ]
+      }
+    },
+    "lastActivity": "2026-10-24T15:12:22.000Z",
+    "adopterCount": 14,
+    "reuseCount": 122,
+    "importCount": 16,
+    "registries": [
+      "OLS",
+      "TIB",
+      "BioPortal",
+      "OBO Foundry",
+      "Bioregistry",
+      "FAIRsharing"
+    ],
+    "evaluatedVersion": {
+      "label": "2026-10-01",
+      "from": "version IRI in the artefact",
+      "value": "http://purl.obolibrary.org/obo/uberon/releases/2026-10-01/uberon.owl",
+      "inArtefact": true,
+      "all": [
+        {
+          "label": "2026-10-01",
+          "from": "version IRI in the artefact",
+          "value": "http://purl.obolibrary.org/obo/uberon/releases/2026-10-01/uberon.owl",
+          "inArtefact": true
+        },
+        {
+          "label": "2026-10-01",
+          "from": "OLS",
+          "value": "http://purl.obolibrary.org/obo/uberon/releases/2026-10-01/uberon.owl"
+        },
+        {
+          "label": "v2026-10-01",
+          "from": "latest GitHub release",
+          "value": "https://github.com/obophenotype/uberon/releases/tag/v2026-10-01"
+        },
+        {
+          "label": "v2026-10-01 + commit 1e64ea4",
+          "from": "latest release tag; master evaluated at commit",
+          "value": "1e64ea4b9427b8642e09692b288b892ae9d9e7d4",
+          "release": "v2026-10-01"
+        },
+        {
+          "label": "commit 1e64ea4",
+          "from": "master at evaluation time",
+          "value": "1e64ea4b9427b8642e09692b288b892ae9d9e7d4"
+        },
+        {
+          "label": "file of 2026-10-01",
+          "from": "Last-Modified of the download",
+          "value": "2026-10-01T13:01:06.000Z"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:23.527Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 1,
+    "consistent": true,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "CELLxGENE",
+        "url": "https://cellxgene.cziscience.com/",
+        "note": "Tissue annotation of single-cell datasets",
+        "source": "curated"
+      },
+      {
+        "name": "HuBMAP",
+        "url": "https://hubmapconsortium.org/",
+        "note": "Anatomical structures in the Human Reference Atlas",
+        "source": "curated"
+      },
+      {
+        "name": "BICAN",
+        "url": "https://www.portal.brain-bican.org/",
+        "note": "Brain region annotation",
+        "source": "curated"
+      },
+      {
+        "name": "BIDS",
+        "url": "https://bids-specification.readthedocs.io/en/stable/glossary.html#objects.metadata.BodyPartDetailsOntology",
+        "note": "Example ontology for BodyPartDetailsOntology (microscopy)",
+        "source": "curated"
+      },
+      {
+        "name": "bgee.org",
+        "url": "http://bgee.org/",
+        "note": "Bgee is a database to retrieve and compare gene expression patterns between animal species. Bgee in using Uberon to annotate the site of expression, and Bgee curators one the major contributors to the ontology.",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "encodeproject.org",
+        "url": "https://www.encodeproject.org/",
+        "note": "The National Human Genome Research Institute (NHGRI) launched a public research consortium named ENCODE, the Encyclopedia Of DNA Elements, in September 2003, to carry out a project to identify all functional elements in the human genome sequence. The ENCODE DCC users Uberon to annotate samples",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "fantom5-collaboration.gsc.riken.jp",
+        "url": "http://fantom5-collaboration.gsc.riken.jp/",
+        "note": "FANTOM5 is using Uberon and CL to annotate samples allowing for transcriptome analyses with cell-type and tissue-level specificity.",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "monarchinitiative.org",
+        "url": "https://monarchinitiative.org/",
+        "note": "Querying expression and phenotype data",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "geneontology.org",
+        "url": "https://geneontology.org/",
+        "note": "GO Database is used for querying for functional annotations relevant to a tissue",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "phenoscape.org",
+        "url": "http://phenoscape.org",
+        "note": "The Phenoscape project is both a major driver of and contributor to Uberon, contibuting thousands of terms. The teleost (bony fishes) component of Uberon was derived from the Teleost Anatomy Ontology, developed by the Phenoscape group. Most of the high level design of the skeletal system comes from the Vertebrate Skeletal Anatomy Ontology (VSAO), also created by the Phenoscape group. Phenoscape curators continue to extend the ontology, covering a wide variety of tetrapod structures, with an emphasis on the appendicular system.",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "neuinfo.org",
+        "url": "https://neuinfo.org/",
+        "note": "Searchable collection of neuroscience data and ontology for neuroscience",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "scicrunch.org",
+        "url": "https://scicrunch.org/",
+        "note": "cooperative data platform to be used by diverse communities in making data more FAIR.",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "single-cell.clst.riken.jp",
+        "url": "http://single-cell.clst.riken.jp/",
+        "note": "SCPortalen",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "ebi.ac.uk",
+        "url": "https://www.ebi.ac.uk/chembl/",
+        "note": "ChEMBL uses Uberon to describe organ/tissue information in assays",
+        "source": "OBO Foundry registry"
+      }
+    ]
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 100,
+      "grade": "A",
+      "fair": null,
+      "version": "2026-10-01",
+      "terms": 26735,
+      "stars": 166,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-10-24T15:12:22Z",
+      "adopters": 13,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 25,
+        "license": 15,
+        "interoperability": 15,
+        "adoption": 25
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 100,
+      "grade": "A",
+      "fair": 60,
+      "version": "2026-10-01",
+      "terms": 26735,
+      "stars": 166,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-10-24T15:12:22Z",
+      "adopters": 13,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 15,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 20
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 100,
+      "grade": "A",
+      "fair": 60,
+      "version": "2026-10-01",
+      "terms": 26735,
+      "stars": 166,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-10-24T15:12:22Z",
+      "adopters": 13,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 15,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 20
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 96,
+      "grade": "A",
+      "fair": 47,
+      "version": "2026-10-01",
+      "terms": 26735,
+      "stars": 166,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-10-24T15:12:22Z",
+      "adopters": 13,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 19,
+        "maintenance": 15,
+        "adoption": 15
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 4677,
+        "criticalPitfalls": null,
+        "imports": 16,
+        "reuse": 122
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 96,
+      "grade": "A",
+      "fair": 47,
+      "version": "2026-10-01",
+      "terms": 26735,
+      "stars": 166,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-10-24T15:12:22Z",
+      "adopters": 13,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 19,
+        "maintenance": 15,
+        "adoption": 15
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 4677,
+        "criticalPitfalls": null,
+        "imports": 16,
+        "reuse": 122
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 96,
+      "grade": "A",
+      "fair": 47,
+      "version": "2026-10-01",
+      "terms": 26735,
+      "stars": 166,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-10-24T15:12:22Z",
+      "adopters": 13,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 19,
+        "maintenance": 15,
+        "adoption": 15
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 4677,
+        "criticalPitfalls": null,
+        "imports": 16,
+        "reuse": 122
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 20 → 15 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 20 → 15 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 11 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 100 → 96 · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 25 → 20 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 25 → 20 (-5)"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/uberon/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "http://purl.obolibrary.org/obo/uberon.owl",
+      "neuroschema:evaluatedVersion": "http://purl.obolibrary.org/obo/uberon/releases/2026-10-01/uberon.owl"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://obophenotype.github.io/uberon/",
+          "prov:atTime": "2026-10-25T19:10:17.829Z"
+        },
+        {
+          "@id": "https://github.com/obophenotype/uberon",
+          "prov:atTime": "2026-10-25T19:10:18.084Z"
+        },
+        {
+          "@id": "http://purl.obolibrary.org/obo/uberon.owl",
+          "prov:atTime": "2026-10-25T19:10:18.686Z"
+        },
+        {
+          "@id": "https://release-assets.githubusercontent.com/github-production-release-asset/564599/cbd39290-f596-4bec-ba91-8f07e590abf3?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-25T20%3A07%3A14Z&rscd=attachment%3B+filename%3Duberon.owl&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-25T19%3A06%3A59Z&ske=2026-10-25T20%3A07%3A14Z&sks=b&skv=2018-11-09&sig=cthCHUwPFD%2BCEXvovqYACWPTg1umoipScp%2FzUWooFPQ%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5Mjk1NzIxOCwibmJmIjoxNzkyOTU1NDE4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.fT-YKFf3FUHxmjwA5PI3UVMKSZEMtldxpMjOWphpdm4&response-content-disposition=attachment%3B%20filename%3Duberon.owl&response-content-type=application%2Foctet-stream",
+          "prov:atTime": "2026-10-25T19:10:18.703Z"
+        },
+        {
+          "@id": "https://github.com/obophenotype/uberon.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:18.149Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/obophenotype/uberon",
+          "prov:atTime": "2026-10-25T19:10:18.327Z"
+        },
+        {
+          "@id": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/uberon",
+          "prov:atTime": "2026-10-25T19:10:18.571Z"
+        },
+        {
+          "@id": "https://service.tib.eu/ts4tib/api/ontologies/uberon",
+          "prov:atTime": "2026-10-25T19:10:21.474Z"
+        },
+        {
+          "@id": "https://obofoundry.org/registry/ontologies.jsonld",
+          "prov:atTime": "2026-10-25T19:10:17.692Z"
+        },
+        {
+          "@id": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+          "prov:atTime": "2026-10-25T19:10:20.368Z"
+        },
+        {
+          "@id": "https://bioregistry.io/api/registry/uberon",
+          "prov:atTime": "2026-10-25T19:10:16.760Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1186%2Fgb-2012-13-1-r5",
+          "prov:atTime": "2026-10-25T19:10:18.018Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:23.527Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#uberon"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#uberon"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#uberon"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#uberon"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#uberon"
+      }
+    ]
+  }
+}

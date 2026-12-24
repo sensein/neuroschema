@@ -1,0 +1,725 @@
+{
+  "id": "addicto",
+  "acronym": "AddictO",
+  "name": "Addiction Ontology",
+  "category": "behavior",
+  "kind": "ontology",
+  "description": "An ontology being developed to cover all aspects of addiction research. It imports from, and is reused by, the Behaviour Change Intervention Ontology (BCIO).",
+  "formats": [
+    "OWL"
+  ],
+  "species": [
+    "Human"
+  ],
+  "maintainer": "AddictO consortium (UCL)",
+  "homepage": "https://addictovocab.org",
+  "repository": "https://github.com/addicto-org/addiction-ontology",
+  "download": "http://addictovocab.org/addicto.owl",
+  "ols": "addicto",
+  "publications": [],
+  "usedBy": [],
+  "tags": [
+    "addiction",
+    "behavior",
+    "psychiatry"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/addicto/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://addictovocab.org",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://addictovocab.org/",
+        "lastModified": "2026-10-15T15:02:03.000Z",
+        "checkedAt": "2026-10-25T19:10:29.159Z"
+      },
+      "repository": {
+        "url": "https://github.com/addicto-org/addiction-ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:29.081Z"
+      },
+      "download": {
+        "url": "http://addictovocab.org/addicto.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://raw.githubusercontent.com/addiction-ssa/addiction-ontology/master/addicto.owl",
+        "checkedAt": "2026-10-25T19:10:29.821Z"
+      }
+    },
+    "github": {
+      "slug": "addicto-org/addiction-ontology",
+      "stars": 8,
+      "forks": 6,
+      "openIssues": 8,
+      "pushedAt": "2026-10-08T14:05:35Z",
+      "archived": false,
+      "license": null,
+      "latestRelease": {
+        "tag": "v2026-10-08",
+        "date": "2026-10-08T14:05:36Z",
+        "url": "https://github.com/addicto-org/addiction-ontology/releases/tag/v2026-10-08"
+      },
+      "source": "https://api.github.com/repos/addicto-org/addiction-ontology",
+      "fetchedAt": "2026-10-25T19:10:29.125Z"
+    },
+    "ols": {
+      "portal": "OLS (EMBL-EBI)",
+      "id": "addicto",
+      "api": "v2",
+      "title": "Addiction Ontology",
+      "iri": "http://addictovocab.org/addicto.owl",
+      "versionIri": "http://addictovocab.org/addicto.owl/2026-10-08",
+      "version": "2026-10-08",
+      "releaseDate": "2026-10-08",
+      "terms": 1376,
+      "properties": 113,
+      "individuals": 0,
+      "importsFrom": [
+        "bcio",
+        "bfo",
+        "chebi",
+        "chmo",
+        "cob",
+        "dc",
+        "dcterms",
+        "doid",
+        "envo",
+        "gaz",
+        "gmho",
+        "iao",
+        "mf",
+        "mfoem",
+        "obcs",
+        "obi",
+        "ogms",
+        "oio",
+        "omo",
+        "omrse",
+        "pato",
+        "po",
+        "ro",
+        "schemaorg_https",
+        "sepio",
+        "skos",
+        "uberon"
+      ],
+      "exportsTo": [
+        "bcio",
+        "gmho"
+      ],
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "la"
+      ],
+      "loaded": "2026-10-25T00:14:15.264018963",
+      "sourceFileTimestamp": "Sun Oct 25 00:14:13 UTC 2026",
+      "obsolete": false,
+      "status": "LOADED",
+      "page": "https://www.ebi.ac.uk/ols4/ontologies/addicto",
+      "source": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/addicto",
+      "fetchedAt": "2026-10-25T19:10:28.769Z"
+    },
+    "obo": null,
+    "bioportal": null,
+    "citations": [],
+    "git": {
+      "commit": "c43fc3cb78964c334605e50d8356d0ecebcd7305",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": {
+        "name": "v2026-10-08",
+        "commit": "8f87ea0dbba0081fea6d90bb396c116260db08f9",
+        "url": "https://github.com/addicto-org/addiction-ontology/releases/tag/v2026-10-08"
+      },
+      "tagCount": 8,
+      "tagDates": [
+        "2025-08-07",
+        "2025-09-08",
+        "2025-09-24",
+        "2026-05-05",
+        "2026-06-16",
+        "2026-10-08"
+      ],
+      "url": "https://github.com/addicto-org/addiction-ontology/tree/c43fc3cb78964c334605e50d8356d0ecebcd7305",
+      "source": "https://github.com/addicto-org/addiction-ontology.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:28.847Z"
+    },
+    "tib": null,
+    "dashboard": null,
+    "quality": {
+      "reasoner": "ELK",
+      "robotVersion": "ROBOT version 1.9.7",
+      "consistent": true,
+      "unsatisfiable": 0,
+      "robot": {
+        "ERROR": 488,
+        "WARN": 279,
+        "INFO": 61
+      },
+      "checkedAt": "2026-10-25T19:10:06.179Z",
+      "sha256": "82db8f14c9ddbd265e76756f51d65718a1c58cf2b25da183a98fd9a9732487f7",
+      "source": "data/quality/addicto.json"
+    },
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:10:16.458Z",
+      "source": "data/quality/addicto.json"
+    },
+    "releases": {
+      "dates": [
+        "2025-08-07",
+        "2025-09-08",
+        "2025-09-24",
+        "2026-05-05",
+        "2026-06-16",
+        "2026-10-08"
+      ],
+      "lastYear": 3,
+      "from": "GitHub releases"
+    },
+    "bioregistry": {
+      "prefix": "addicto",
+      "name": "Addiction Ontology",
+      "mappings": {
+        "ols": "addicto"
+      },
+      "dependsOn": [],
+      "appearsIn": [],
+      "license": null,
+      "version": "2026-10-08",
+      "deprecated": false,
+      "page": "https://bioregistry.io/addicto",
+      "source": "https://bioregistry.io/api/registry/addicto",
+      "fetchedAt": "2026-10-25T19:10:28.634Z"
+    },
+    "artifact": {
+      "source": "https://raw.githubusercontent.com/addiction-ssa/addiction-ontology/master/addicto.owl",
+      "versionIri": "http://addictovocab.org/addicto.owl/2026-10-08",
+      "etag": "\"ea05b6e08ee7c8b659634c47a5bbf196afc338dd41487a53e34c08f712eba382\"",
+      "contentType": "text/plain",
+      "fetchedAt": "2026-10-25T19:10:29.985Z"
+    },
+    "score": 64,
+    "gross": 64,
+    "earned": 60,
+    "possible": 94,
+    "qualityApplies": true,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active, consistent)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.1 years → 4 × max(0, 0.1 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "consistent, no unsatisfiable classes"
+        }
+      ]
+    },
+    "grade": "C",
+    "fair": 31,
+    "breakdown": {
+      "findable": {
+        "score": 3,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no PURL / w3id / DOI for the artefact"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 3,
+            "max": 5,
+            "detail": "2: OLS, Bioregistry"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no reference publication listed"
+          }
+        ],
+        "notes": [
+          "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+          "Indexed in services (F4): 2: OLS, Bioregistry",
+          "Citable reference (F2): no reference publication listed"
+        ]
+      },
+      "accessible": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OLS, Bioregistry"
+          }
+        ],
+        "notes": []
+      },
+      "interoperable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 4,
+            "max": 4,
+            "detail": "imports or uses 23: bcio, bfo, chebi, chmo, cob, doid, envo, gaz… (from OLS)"
+          }
+        ],
+        "notes": []
+      },
+      "reusable": {
+        "score": 4,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 0,
+            "max": 5,
+            "detail": "none found"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 4,
+            "max": 4,
+            "detail": "2026-10-08 (version IRI in the artefact)"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Clear license (R1.1): none found",
+          "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 14,
+        "max": 14,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 10,
+            "max": 10,
+            "detail": "consistent, 0 unsatisfiable classes (ROBOT ELK, run by NeuroSchema)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 2,
+            "detail": "not assessed: profile not checked yet"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 3,
+            "max": 3,
+            "detail": "imports or uses BFO, COB"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 1,
+            "max": 1,
+            "detail": "imports or uses RO"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 2,
+            "detail": "not assessed: not an OBO-style ontology (the report checks OBO conventions); 488 errors, for information"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: not an OBO-style ontology"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 13,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 10,
+            "max": 10,
+            "detail": "2026-10-08 → 0.6 months (≤ 3 months)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 3,
+            "max": 6,
+            "detail": "3 releases (GitHub releases)"
+          }
+        ],
+        "notes": [
+          "Release cadence (12 months): 3 releases (GitHub releases)"
+        ]
+      },
+      "adoption": {
+        "score": 2,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 0,
+            "max": 7,
+            "detail": "0 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 1,
+            "max": 4,
+            "detail": "2: bcio, gmho"
+          },
+          {
+            "label": "Community signal",
+            "pts": 1,
+            "max": 5,
+            "detail": "max(stars 8 → 1, citations 0 → 0)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 0 projects",
+          "Reused by other ontologies: 2: bcio, gmho",
+          "Community signal: max(stars 8 → 1, citations 0 → 0)"
+        ]
+      }
+    },
+    "lastActivity": "2026-10-08T14:05:36.000Z",
+    "adopterCount": 0,
+    "reuseCount": 2,
+    "importCount": 23,
+    "registries": [
+      "OLS",
+      "Bioregistry"
+    ],
+    "evaluatedVersion": {
+      "label": "2026-10-08",
+      "from": "version IRI in the artefact",
+      "value": "http://addictovocab.org/addicto.owl/2026-10-08",
+      "inArtefact": true,
+      "all": [
+        {
+          "label": "2026-10-08",
+          "from": "version IRI in the artefact",
+          "value": "http://addictovocab.org/addicto.owl/2026-10-08",
+          "inArtefact": true
+        },
+        {
+          "label": "2026-10-08",
+          "from": "OLS",
+          "value": "http://addictovocab.org/addicto.owl/2026-10-08"
+        },
+        {
+          "label": "v2026-10-08",
+          "from": "latest GitHub release",
+          "value": "https://github.com/addicto-org/addiction-ontology/releases/tag/v2026-10-08"
+        },
+        {
+          "label": "v2026-10-08 + commit c43fc3c",
+          "from": "latest release tag; master evaluated at commit",
+          "value": "c43fc3cb78964c334605e50d8356d0ecebcd7305",
+          "release": "v2026-10-08"
+        },
+        {
+          "label": "commit c43fc3c",
+          "from": "master at evaluation time",
+          "value": "c43fc3cb78964c334605e50d8356d0ecebcd7305"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:30.278Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 6,
+    "consistent": true,
+    "dashboardComparison": null,
+    "adopters": []
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 54,
+      "grade": "D",
+      "fair": 31,
+      "version": "2026-10-08",
+      "terms": 1376,
+      "stars": 8,
+      "license": null,
+      "lastActivity": "2026-10-08T14:05:35Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 3,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 4,
+        "quality": 8,
+        "maintenance": 13,
+        "adoption": 2
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 23,
+        "reuse": 2
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 62,
+      "grade": "C",
+      "fair": 31,
+      "version": "2026-10-08",
+      "terms": 1376,
+      "stars": 8,
+      "license": null,
+      "lastActivity": "2026-10-08T14:05:36Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 3,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 4,
+        "quality": 16,
+        "maintenance": 13,
+        "adoption": 2
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": null,
+        "robotErrors": 488,
+        "robotWarnings": 279,
+        "criticalPitfalls": null,
+        "imports": 23,
+        "reuse": 2
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 51,
+      "grade": "D",
+      "fair": 31,
+      "version": "2026-10-08",
+      "terms": 1376,
+      "stars": 8,
+      "license": null,
+      "lastActivity": "2026-10-08T14:05:35Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 3,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 4,
+        "quality": 5,
+        "maintenance": 13,
+        "adoption": 2
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": 0,
+        "imports": 23,
+        "reuse": 2
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Quality: 16 → 5 (-11)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Score: 62 → 51 (grade C → D) · rubric v3.0 → v3.3"
+    },
+    {
+      "at": "2026-10-25T19:10:30.278Z",
+      "runId": "2026-10-25T19-10-16Z",
+      "what": "Quality: 8 → 16 (+8)"
+    },
+    {
+      "at": "2026-10-25T19:10:30.278Z",
+      "runId": "2026-10-25T19-10-16Z",
+      "what": "Score: 54 → 62 (grade D → C)"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/addicto/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "http://addictovocab.org/addicto.owl",
+      "neuroschema:evaluatedVersion": "http://addictovocab.org/addicto.owl/2026-10-08"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://addictovocab.org",
+          "prov:atTime": "2026-10-25T19:10:29.159Z"
+        },
+        {
+          "@id": "https://github.com/addicto-org/addiction-ontology",
+          "prov:atTime": "2026-10-25T19:10:29.081Z"
+        },
+        {
+          "@id": "http://addictovocab.org/addicto.owl",
+          "prov:atTime": "2026-10-25T19:10:29.821Z"
+        },
+        {
+          "@id": "https://raw.githubusercontent.com/addiction-ssa/addiction-ontology/master/addicto.owl",
+          "prov:atTime": "2026-10-25T19:10:29.985Z"
+        },
+        {
+          "@id": "https://github.com/addicto-org/addiction-ontology.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:28.847Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/addicto-org/addiction-ontology",
+          "prov:atTime": "2026-10-25T19:10:29.125Z"
+        },
+        {
+          "@id": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/addicto",
+          "prov:atTime": "2026-10-25T19:10:28.769Z"
+        },
+        {
+          "@id": "https://bioregistry.io/api/registry/addicto",
+          "prov:atTime": "2026-10-25T19:10:28.634Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:30.278Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#addicto"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#addicto"
+      }
+    ]
+  }
+}

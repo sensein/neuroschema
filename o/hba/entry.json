@@ -1,0 +1,848 @@
+{
+  "id": "hba",
+  "acronym": "HBA",
+  "name": "Human Brain Atlas Ontology",
+  "category": "anatomy",
+  "kind": "ontology",
+  "description": "Adult human brain region hierarchy from the Allen Human Brain Atlas, packaged as an OWL ontology.",
+  "formats": [
+    "OWL",
+    "OBO"
+  ],
+  "species": [
+    "Human"
+  ],
+  "maintainer": "Allen Institute / BICAN",
+  "homepage": "https://human.brain-map.org/",
+  "repository": "https://github.com/brain-bican/human_brain_atlas_ontology",
+  "publications": [],
+  "usedBy": [
+    {
+      "name": "Allen Human Brain Atlas",
+      "url": "https://human.brain-map.org/",
+      "note": "Source region hierarchy"
+    }
+  ],
+  "tags": [
+    "Allen",
+    "BICAN",
+    "brain regions",
+    "human"
+  ],
+  "download": "https://raw.githubusercontent.com/brain-bican/human_brain_atlas_ontology/main/hbao.owl",
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/hba/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://human.brain-map.org/",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:17.202Z"
+      },
+      "repository": {
+        "url": "https://github.com/brain-bican/human_brain_atlas_ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:17.599Z"
+      },
+      "download": {
+        "url": "https://purl.brain-bican.org/ontology/hbao/hbao.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://github.com/brain-bican/purl.brain-bican.org/",
+        "checkedAt": "2026-10-25T19:10:17.674Z"
+      }
+    },
+    "github": {
+      "slug": "brain-bican/human_brain_atlas_ontology",
+      "stars": 1,
+      "forks": 0,
+      "openIssues": 2,
+      "pushedAt": "2025-02-10T23:22:34Z",
+      "archived": false,
+      "license": null,
+      "latestRelease": {
+        "tag": "v2025-02-10",
+        "date": "2025-02-10T12:53:29Z",
+        "url": "https://github.com/brain-bican/human_brain_atlas_ontology/releases/tag/v2025-02-10"
+      },
+      "source": "https://api.github.com/repos/brain-bican/human_brain_atlas_ontology",
+      "fetchedAt": "2026-10-25T19:10:17.718Z"
+    },
+    "ols": null,
+    "obo": null,
+    "bioportal": null,
+    "citations": [],
+    "git": {
+      "commit": "3ff272135c917b0437edc4cab7d23bd25f05244b",
+      "ref": "main",
+      "headTag": null,
+      "latestTag": {
+        "name": "v2025-02-10",
+        "commit": "4cc551b4b04a1c0cce5d6d7b985a37a140af7f39",
+        "url": "https://github.com/brain-bican/human_brain_atlas_ontology/releases/tag/v2025-02-10"
+      },
+      "tagCount": 2,
+      "tagDates": [
+        "2024-07-12",
+        "2025-02-10"
+      ],
+      "url": "https://github.com/brain-bican/human_brain_atlas_ontology/tree/3ff272135c917b0437edc4cab7d23bd25f05244b",
+      "source": "https://github.com/brain-bican/human_brain_atlas_ontology.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:17.287Z"
+    },
+    "tib": null,
+    "dashboard": null,
+    "quality": {
+      "reasoner": "ELK",
+      "robotVersion": "ROBOT version 1.9.7",
+      "consistent": null,
+      "reasonError": "INVALID ONTOLOGY FILE ERROR Could not load a valid ontology from file: hba.owl\nFor details see: http://robot.obolibrary.org/errors#invalid-ontology-file-error\nUse the -vvv option to show the stack trace.\nUse the --help option to see usage information.\n",
+      "checkedAt": "2026-10-25T19:06:37.454Z",
+      "sha256": "d489a26852aff37789f730943976abde92b4bffd89635096275459cefe91019b",
+      "source": "data/quality/hba.json"
+    },
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:06:47.610Z",
+      "source": "data/quality/hba.json"
+    },
+    "releases": {
+      "dates": [
+        "2024-07-12",
+        "2025-02-10"
+      ],
+      "lastYear": 0,
+      "from": "GitHub releases"
+    },
+    "bioregistry": null,
+    "artifact": {
+      "source": "https://github.com/brain-bican/purl.brain-bican.org/",
+      "etag": "W/\"250d95f0926c552452837cb36dca268f\"",
+      "contentType": "text/html",
+      "fetchedAt": "2026-10-25T19:10:17.624Z"
+    },
+    "score": 21,
+    "gross": 24,
+    "earned": 23,
+    "possible": 96,
+    "qualityApplies": true,
+    "penalty": {
+      "score": -3,
+      "reason": "1.7 years → 4 × max(0, 1.7 − 1)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": -3,
+          "detail": "1.7 years → 4 × max(0, 1.7 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "not yet checked by a reasoner"
+        }
+      ]
+    },
+    "grade": "E",
+    "fair": 19,
+    "breakdown": {
+      "findable": {
+        "score": 0,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no PURL / w3id / DOI for the artefact"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 0,
+            "max": 5,
+            "detail": "not indexed anywhere"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no reference publication listed"
+          }
+        ],
+        "notes": [
+          "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+          "Indexed in services (F4): not indexed anywhere",
+          "Citable reference (F2): no reference publication listed"
+        ]
+      },
+      "accessible": {
+        "score": 9,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "not in any registry"
+          }
+        ],
+        "notes": [
+          "Metadata persists in a registry (A2): not in any registry"
+        ]
+      },
+      "interoperable": {
+        "score": 8,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no imported vocabularies found (file not read yet)"
+          }
+        ],
+        "notes": [
+          "References other vocabularies (I3): no imported vocabularies found (file not read yet)"
+        ]
+      },
+      "reusable": {
+        "score": 2,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 0,
+            "max": 5,
+            "detail": "none found"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 2,
+            "max": 4,
+            "detail": "v2025-02-10 (latest GitHub release); not declared inside the artefact"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Clear license (R1.1): none found",
+          "Release provenance (R1.2): v2025-02-10 (latest GitHub release); not declared inside the artefact",
+          "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 0,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 0,
+            "max": 10,
+            "detail": "ROBOT could not load or reason over the file (INVALID ONTOLOGY FILE ERROR Could not load a valid ontology from file: hba.owl\nFor details see: http://robot.obolibrary.)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 0,
+            "max": 2,
+            "detail": "profile not checked: file could not be loaded"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 0,
+            "max": 3,
+            "detail": "no BFO/COB/DOLCE/GFO/gUFO import or terms found"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 0,
+            "max": 1,
+            "detail": "does not import or use the Relation Ontology"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 2,
+            "detail": "not assessed: not an OBO-style ontology (the report checks OBO conventions)"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: not an OBO-style ontology"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [
+          "Logical consistency: ROBOT could not load or reason over the file (INVALID ONTOLOGY FILE ERROR Could not load a valid ontology from file: hba.owl\nFor details see: http://robot.obolibrary.)",
+          "OWL 2 DL profile: profile not checked: file could not be loaded",
+          "Upper-ontology alignment: no BFO/COB/DOLCE/GFO/gUFO import or terms found",
+          "Standard relations (RO): does not import or use the Relation Ontology"
+        ],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 2,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 2,
+            "max": 10,
+            "detail": "2025-02-10 → 20.5 months (≤ 2 years)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 0,
+            "max": 6,
+            "detail": "0 releases (GitHub releases)"
+          }
+        ],
+        "notes": [
+          "Recency: 2025-02-10 → 20.5 months (≤ 2 years)",
+          "Release cadence (12 months): 0 releases (GitHub releases)"
+        ]
+      },
+      "adoption": {
+        "score": 2,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 2,
+            "max": 7,
+            "detail": "1 project"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 0,
+            "max": 4,
+            "detail": "0"
+          },
+          {
+            "label": "Community signal",
+            "pts": 0,
+            "max": 5,
+            "detail": "max(stars 1 → 0, citations 0 → 0)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 1 project",
+          "Reused by other ontologies: 0",
+          "Community signal: max(stars 1 → 0, citations 0 → 0)"
+        ]
+      }
+    },
+    "lastActivity": "2025-02-10T23:22:34.000Z",
+    "adopterCount": 1,
+    "reuseCount": 0,
+    "importCount": 0,
+    "registries": [],
+    "evaluatedVersion": {
+      "label": "v2025-02-10",
+      "from": "latest GitHub release",
+      "value": "https://github.com/brain-bican/human_brain_atlas_ontology/releases/tag/v2025-02-10",
+      "all": [
+        {
+          "label": "v2025-02-10",
+          "from": "latest GitHub release",
+          "value": "https://github.com/brain-bican/human_brain_atlas_ontology/releases/tag/v2025-02-10"
+        },
+        {
+          "label": "v2025-02-10 + commit 3ff2721",
+          "from": "latest release tag; main evaluated at commit",
+          "value": "3ff272135c917b0437edc4cab7d23bd25f05244b",
+          "release": "v2025-02-10"
+        },
+        {
+          "label": "commit 3ff2721",
+          "from": "main at evaluation time",
+          "value": "3ff272135c917b0437edc4cab7d23bd25f05244b"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:18.023Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 4,
+    "consistent": null,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "Allen Human Brain Atlas",
+        "url": "https://human.brain-map.org/",
+        "note": "Source region hierarchy",
+        "source": "curated"
+      }
+    ]
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 48,
+      "grade": "D",
+      "fair": null,
+      "version": null,
+      "terms": null,
+      "stars": 1,
+      "license": null,
+      "lastActivity": "2025-02-10T23:22:34Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 12,
+        "license": 0,
+        "interoperability": 10,
+        "adoption": 6
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 50,
+      "grade": "C",
+      "fair": 35,
+      "version": "commit 3ff2721",
+      "terms": null,
+      "stars": 1,
+      "license": null,
+      "lastActivity": "2025-02-10T23:22:34Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 5,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 0,
+        "maintenance": 10,
+        "adoption": 5
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 52,
+      "grade": "C",
+      "fair": 40,
+      "version": "v2025-02-10",
+      "terms": null,
+      "stars": 1,
+      "license": null,
+      "lastActivity": "2025-02-10T23:22:34Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 5,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 5,
+        "maintenance": 10,
+        "adoption": 5
+      },
+      "penalty": -3,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 24,
+      "grade": "D",
+      "fair": 23,
+      "version": "v2025-02-10 + commit 3ff2721",
+      "terms": null,
+      "stars": 1,
+      "license": null,
+      "lastActivity": "2025-02-10T23:22:34Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 4,
+        "accessible": 9,
+        "interoperable": 8,
+        "reusable": 2,
+        "quality": 0,
+        "maintenance": 2,
+        "adoption": 2
+      },
+      "penalty": -3,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 24,
+      "grade": "E",
+      "fair": 23,
+      "version": "v2025-02-10",
+      "terms": null,
+      "stars": 1,
+      "license": null,
+      "lastActivity": "2025-02-10T23:22:34Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 4,
+        "accessible": 9,
+        "interoperable": 8,
+        "reusable": 2,
+        "quality": 0,
+        "maintenance": 2,
+        "adoption": 2
+      },
+      "penalty": -3,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 17,
+      "grade": "E",
+      "fair": 16,
+      "version": "v2025-02-10 + commit 3ff2721",
+      "terms": null,
+      "stars": 1,
+      "license": null,
+      "lastActivity": "2025-02-10T23:22:34Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 0,
+        "accessible": 6,
+        "interoperable": 8,
+        "reusable": 2,
+        "quality": 0,
+        "maintenance": 2,
+        "adoption": 2
+      },
+      "penalty": -3,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Accessible: 9 → 6 (-3)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Findable: 4 → 0 (-4)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Score: 24 → 17 · rubric v3.0 → v3.3"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Evaluated version: v2025-02-10 → v2025-02-10 + commit 3ff2721"
+    },
+    {
+      "at": "2026-10-25T19:10:30.278Z",
+      "runId": "2026-10-25T19-10-16Z",
+      "what": "Evaluated version: v2025-02-10 + commit 3ff2721 → v2025-02-10"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 5 → 2 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 10 → 2 (-8)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 5 → 2 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 8 (-7)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 9 (-6)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 5 → 4 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 52 → 24 (grade C → D) · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Evaluated version: v2025-02-10 → v2025-02-10 + commit 3ff2721"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Reusable: 0 → 5 (+5)"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Score: 50 → 52 · rubric v2.0 → v2.2"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Evaluated version: commit 3ff2721 → v2025-02-10"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 6 → 5 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 12 → 10 (-2)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Download link: — → ok"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Score: 48 → 50 (grade D → C) · rubric v1.0 → v2.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Evaluated version: — → commit 3ff2721"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/hba/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "https://raw.githubusercontent.com/brain-bican/human_brain_atlas_ontology/main/hbao.owl",
+      "neuroschema:evaluatedVersion": "https://github.com/brain-bican/human_brain_atlas_ontology/releases/tag/v2025-02-10"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://human.brain-map.org/",
+          "prov:atTime": "2026-10-25T19:10:17.202Z"
+        },
+        {
+          "@id": "https://github.com/brain-bican/human_brain_atlas_ontology",
+          "prov:atTime": "2026-10-25T19:10:17.599Z"
+        },
+        {
+          "@id": "https://purl.brain-bican.org/ontology/hbao/hbao.owl",
+          "prov:atTime": "2026-10-25T19:10:17.674Z"
+        },
+        {
+          "@id": "https://github.com/brain-bican/purl.brain-bican.org/",
+          "prov:atTime": "2026-10-25T19:10:17.624Z"
+        },
+        {
+          "@id": "https://github.com/brain-bican/human_brain_atlas_ontology.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:17.287Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/brain-bican/human_brain_atlas_ontology",
+          "prov:atTime": "2026-10-25T19:10:17.718Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:18.023Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#hba"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#hba"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#hba"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#hba"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#hba"
+      }
+    ]
+  }
+}

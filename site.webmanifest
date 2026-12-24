@@ -1,0 +1,20 @@
+{
+  "name": "NeuroSchema",
+  "short_name": "NeuroSchema",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#0b1530",
+  "icons": [
+    {
+      "src": "/assets/brand/logo-mark.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

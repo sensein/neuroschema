@@ -1,0 +1,982 @@
+{
+  "id": "wbbt",
+  "acronym": "WBbt",
+  "name": "C. elegans Gross Anatomy Ontology",
+  "category": "anatomy",
+  "kind": "ontology",
+  "description": "Anatomy of Caenorhabditis elegans, including every identified neuron of its 302-neuron nervous system.",
+  "formats": [
+    "OWL",
+    "OBO"
+  ],
+  "species": [
+    "C. elegans"
+  ],
+  "maintainer": "WormBase",
+  "license": "CC BY 4.0",
+  "homepage": "https://wormbase.org/",
+  "repository": "https://github.com/obophenotype/c-elegans-gross-anatomy-ontology",
+  "download": "http://purl.obolibrary.org/obo/wbbt.owl",
+  "ols": "wbbt",
+  "obo": "wbbt",
+  "publications": [],
+  "usedBy": [
+    {
+      "name": "WormBase",
+      "url": "https://wormbase.org/",
+      "note": "Expression and phenotype annotation"
+    }
+  ],
+  "tags": [
+    "anatomy",
+    "neurons",
+    "c. elegans",
+    "OBO Foundry"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/wbbt/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://wormbase.org/",
+        "code": 403,
+        "state": "blocked",
+        "checkedAt": "2026-10-25T19:10:19.560Z"
+      },
+      "repository": {
+        "url": "https://github.com/obophenotype/c-elegans-gross-anatomy-ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:18.816Z"
+      },
+      "download": {
+        "url": "http://purl.obolibrary.org/obo/wbbt.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://raw.githubusercontent.com/obophenotype/c-elegans-gross-anatomy-ontology/master/wbbt.owl",
+        "checkedAt": "2026-10-25T19:10:20.251Z"
+      }
+    },
+    "github": {
+      "slug": "obophenotype/c-elegans-gross-anatomy-ontology",
+      "stars": 7,
+      "forks": 2,
+      "openIssues": 6,
+      "pushedAt": "2026-03-11T18:21:06Z",
+      "archived": false,
+      "license": "CC-BY-4.0",
+      "latestRelease": {
+        "tag": "v2025-08-18",
+        "date": "2025-08-19T06:48:55Z",
+        "url": "https://github.com/obophenotype/c-elegans-gross-anatomy-ontology/releases/tag/v2025-08-18"
+      },
+      "source": "https://api.github.com/repos/obophenotype/c-elegans-gross-anatomy-ontology",
+      "fetchedAt": "2026-10-25T19:10:18.808Z"
+    },
+    "ols": {
+      "portal": "OLS (EMBL-EBI)",
+      "id": "wbbt",
+      "api": "v2",
+      "title": "C. elegans Gross Anatomy Ontology",
+      "iri": "http://purl.obolibrary.org/obo/wbbt.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/wbbt/releases/2025-08-19/wbbt.owl",
+      "version": "2025-08-19",
+      "releaseDate": "2025-08-19",
+      "terms": 7573,
+      "properties": 188,
+      "individuals": 48,
+      "importsFrom": [
+        "bfo",
+        "dc",
+        "dcterms",
+        "envo",
+        "go",
+        "iao",
+        "oio",
+        "owl",
+        "pato",
+        "rdfs",
+        "ro",
+        "skos",
+        "uberon"
+      ],
+      "exportsTo": [
+        "wbphenotype"
+      ],
+      "languages": [
+        "en"
+      ],
+      "loaded": "2026-10-25T00:12:16.454679612",
+      "sourceFileTimestamp": "Sun Oct 25 00:12:13 UTC 2026",
+      "obsolete": false,
+      "status": "LOADED",
+      "page": "https://www.ebi.ac.uk/ols4/ontologies/wbbt",
+      "source": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/wbbt",
+      "fetchedAt": "2026-10-25T19:10:18.543Z"
+    },
+    "obo": {
+      "id": "wbbt",
+      "status": "active",
+      "domain": "anatomy and development",
+      "license": "CC BY 4.0",
+      "usages": [
+        {
+          "user": "https://www.wormbase.org/",
+          "type": "annotation",
+          "description": "WormBase uses WBbt to curate anatomical expression patterns and anatomy function annotations, and to allow search and indexing on the WormBase site"
+        }
+      ],
+      "source": "https://obofoundry.org/registry/ontologies.jsonld",
+      "fetchedAt": "2026-10-25T19:10:17.692Z"
+    },
+    "bioportal": null,
+    "citations": [],
+    "git": {
+      "commit": "1d905a5312239c40db938171fffc60bf8f3fa041",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": {
+        "name": "v2025-08-18",
+        "commit": "8fe7d700d26d70b534d5de34ad2c7c39b4ce50a1",
+        "url": "https://github.com/obophenotype/c-elegans-gross-anatomy-ontology/releases/tag/v2025-08-18"
+      },
+      "tagCount": 32,
+      "tagDates": [
+        "2019-07-23",
+        "2019-07-25",
+        "2019-09-09",
+        "2019-10-25",
+        "2020-01-24",
+        "2020-03-26",
+        "2020-04-24",
+        "2020-06-25",
+        "2020-09-21",
+        "2020-12-14",
+        "2021-07-06",
+        "2021-09-27",
+        "2021-12-13",
+        "2022-03-22",
+        "2022-06-13",
+        "2023-01-03",
+        "2023-04-07",
+        "2023-07-01",
+        "2023-09-14",
+        "2024-01-04",
+        "2024-04-01",
+        "2024-07-01",
+        "2024-09-24",
+        "2025-01-02",
+        "2025-03-26",
+        "2025-08-18"
+      ],
+      "url": "https://github.com/obophenotype/c-elegans-gross-anatomy-ontology/tree/1d905a5312239c40db938171fffc60bf8f3fa041",
+      "source": "https://github.com/obophenotype/c-elegans-gross-anatomy-ontology.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:18.486Z"
+    },
+    "tib": null,
+    "dashboard": {
+      "ns": "wbbt",
+      "checks": {
+        "FP01 Open": "PASS",
+        "FP02 Common Format": "PASS",
+        "FP03 URIs": "PASS",
+        "FP04 Versioning": "ERROR",
+        "FP05 Scope": "PASS",
+        "FP06 Textual Definitions": "ERROR",
+        "FP07 Relations": "INFO",
+        "FP08 Documented": "PASS",
+        "FP09 Plurality of Users": "PASS",
+        "FP11 Locus of Authority": "PASS",
+        "FP12 Naming Conventions": "PASS",
+        "FP16 Maintenance": "PASS",
+        "FP20 Responsiveness": "PASS",
+        "ROBOT Report": "ERROR"
+      },
+      "robot": {
+        "ERROR": 1422,
+        "INFO": 4744,
+        "WARN": 292
+      },
+      "consistent": true,
+      "unsatisfiable": 0,
+      "classes": 7555,
+      "axioms": 56038,
+      "owl2dl": true,
+      "reusedPct": 0.46,
+      "usedBy": [
+        "wbphenotype"
+      ],
+      "oboScore": 0.399,
+      "summary": "ERROR",
+      "checkedVersion": "http://purl.obolibrary.org/obo/wbbt/releases/2025-08-19/wbbt-base.owl",
+      "checkedAt": "2025-12-11T03:30:21.879Z",
+      "page": "https://dashboard.obofoundry.org/dashboard/wbbt/dashboard.html",
+      "source": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+      "fetchedAt": "2026-10-25T19:10:20.368Z"
+    },
+    "quality": null,
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:07:32.076Z",
+      "source": "data/quality/wbbt.json"
+    },
+    "releases": {
+      "dates": [
+        "2019-07-25",
+        "2019-09-23",
+        "2019-11-18",
+        "2020-01-24",
+        "2020-03-27",
+        "2020-06-25",
+        "2020-09-21",
+        "2020-12-14",
+        "2021-07-06",
+        "2021-09-27",
+        "2021-12-14",
+        "2022-03-22",
+        "2022-06-13",
+        "2023-01-03",
+        "2023-04-07",
+        "2023-07-01",
+        "2023-09-14",
+        "2024-01-04",
+        "2024-04-01",
+        "2024-07-01",
+        "2024-09-24",
+        "2025-01-02",
+        "2025-03-26",
+        "2025-08-19"
+      ],
+      "lastYear": 0,
+      "from": "GitHub releases"
+    },
+    "bioregistry": {
+      "prefix": "wbbt",
+      "name": "C. elegans Gross Anatomy Ontology",
+      "mappings": {
+        "aberowl": "WBBT",
+        "biocontext": "WBbt",
+        "biolink.resource": "WBbt",
+        "bioportal": "WB-BT",
+        "fairsharing": "FAIRsharing.phk7dd",
+        "go.resource": "WBbt",
+        "obofoundry": "wbbt",
+        "ols": "wbbt",
+        "ontobee": "WBbt",
+        "prefixcommons": "wbbt",
+        "wikidata.entity": "Q81661834"
+      },
+      "dependsOn": [],
+      "appearsIn": [],
+      "license": "CC-BY-4.0",
+      "version": "2025-08-19",
+      "deprecated": false,
+      "page": "https://bioregistry.io/wbbt",
+      "source": "https://bioregistry.io/api/registry/wbbt",
+      "fetchedAt": "2026-10-25T19:10:18.386Z"
+    },
+    "artifact": {
+      "source": "https://raw.githubusercontent.com/obophenotype/c-elegans-gross-anatomy-ontology/master/wbbt.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/wbbt/releases/2025-08-19/wbbt.owl",
+      "etag": "\"8cbd0ca28e03cf7675eb4e05f54533a450f0ba6bce1a9cc14300a7e6152a288a\"",
+      "contentType": "text/plain",
+      "fetchedAt": "2026-10-25T19:10:19.976Z"
+    },
+    "score": 71,
+    "gross": 71,
+    "earned": 70,
+    "possible": 99,
+    "qualityApplies": true,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active, consistent)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.6 years → 4 × max(0, 0.6 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "consistent, no unsatisfiable classes"
+        }
+      ]
+    },
+    "grade": "B",
+    "fair": 44,
+    "breakdown": {
+      "findable": {
+        "score": 9,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 4,
+            "max": 4,
+            "detail": "purl.obolibrary.org"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 5,
+            "max": 5,
+            "detail": "5: OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no reference publication listed"
+          }
+        ],
+        "notes": [
+          "Citable reference (F2): no reference publication listed"
+        ]
+      },
+      "accessible": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 403"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "interoperable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 4,
+            "max": 4,
+            "detail": "imports or uses 7: bfo, envo, go, iao, pato, ro, uberon (from OLS)"
+          }
+        ],
+        "notes": []
+      },
+      "reusable": {
+        "score": 11,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC BY 4.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 4,
+            "max": 4,
+            "detail": "2025-08-19 (version IRI in the artefact)"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 2,
+            "max": 3,
+            "detail": "OBO principles: 10/13 checks pass; listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Community standards (R1.3): OBO principles: 10/13 checks pass; listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 17,
+        "max": 19,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 10,
+            "max": 10,
+            "detail": "consistent, 0 unsatisfiable classes (OBO Dashboard)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 2,
+            "max": 2,
+            "detail": "in OWL 2 DL"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 3,
+            "max": 3,
+            "detail": "imports or uses BFO"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 1,
+            "max": 1,
+            "detail": "imports or uses RO"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 0,
+            "max": 2,
+            "detail": "1422 errors"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 1,
+            "max": 1,
+            "detail": "292 warnings / 7555 classes = 0.04"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [
+          "ROBOT report: no errors: 1422 errors"
+        ],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 5,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 5,
+            "max": 10,
+            "detail": "2026-03-11 → 7.6 months (≤ 1 year)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 0,
+            "max": 6,
+            "detail": "0 releases (GitHub releases)"
+          }
+        ],
+        "notes": [
+          "Recency: 2026-03-11 → 7.6 months (≤ 1 year)",
+          "Release cadence (12 months): 0 releases (GitHub releases)"
+        ]
+      },
+      "adoption": {
+        "score": 4,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 2,
+            "max": 7,
+            "detail": "1 project"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 1,
+            "max": 4,
+            "detail": "1: wbphenotype"
+          },
+          {
+            "label": "Community signal",
+            "pts": 1,
+            "max": 5,
+            "detail": "max(stars 7 → 1, citations 0 → 0)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 1 project",
+          "Reused by other ontologies: 1: wbphenotype",
+          "Community signal: max(stars 7 → 1, citations 0 → 0)"
+        ]
+      }
+    },
+    "lastActivity": "2026-03-11T18:21:06.000Z",
+    "adopterCount": 1,
+    "reuseCount": 1,
+    "importCount": 7,
+    "registries": [
+      "OLS",
+      "BioPortal",
+      "OBO Foundry",
+      "Bioregistry",
+      "FAIRsharing"
+    ],
+    "evaluatedVersion": {
+      "label": "2025-08-19",
+      "from": "version IRI in the artefact",
+      "value": "http://purl.obolibrary.org/obo/wbbt/releases/2025-08-19/wbbt.owl",
+      "inArtefact": true,
+      "all": [
+        {
+          "label": "2025-08-19",
+          "from": "version IRI in the artefact",
+          "value": "http://purl.obolibrary.org/obo/wbbt/releases/2025-08-19/wbbt.owl",
+          "inArtefact": true
+        },
+        {
+          "label": "2025-08-19",
+          "from": "OLS",
+          "value": "http://purl.obolibrary.org/obo/wbbt/releases/2025-08-19/wbbt.owl"
+        },
+        {
+          "label": "v2025-08-18",
+          "from": "latest GitHub release",
+          "value": "https://github.com/obophenotype/c-elegans-gross-anatomy-ontology/releases/tag/v2025-08-18"
+        },
+        {
+          "label": "v2025-08-18 + commit 1d905a5",
+          "from": "latest release tag; master evaluated at commit",
+          "value": "1d905a5312239c40db938171fffc60bf8f3fa041",
+          "release": "v2025-08-18"
+        },
+        {
+          "label": "commit 1d905a5",
+          "from": "master at evaluation time",
+          "value": "1d905a5312239c40db938171fffc60bf8f3fa041"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:20.711Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 1,
+    "consistent": true,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "WormBase",
+        "url": "https://wormbase.org/",
+        "note": "Expression and phenotype annotation",
+        "source": "curated"
+      }
+    ]
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 76,
+      "grade": "B",
+      "fair": null,
+      "version": "2025-08-19",
+      "terms": 7573,
+      "stars": 7,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-03-11T18:21:06Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "blocked",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 20,
+        "license": 15,
+        "interoperability": 15,
+        "adoption": 6
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 76,
+      "grade": "B",
+      "fair": 55,
+      "version": "2025-08-19",
+      "terms": 7573,
+      "stars": 7,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-03-11T18:21:06Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "blocked",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 10,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 16,
+        "adoption": 5
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 76,
+      "grade": "B",
+      "fair": 55,
+      "version": "2025-08-19",
+      "terms": 7573,
+      "stars": 7,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-03-11T18:21:06Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "blocked",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 10,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 16,
+        "adoption": 5
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 71,
+      "grade": "B",
+      "fair": 44,
+      "version": "2025-08-19",
+      "terms": 7573,
+      "stars": 7,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-03-11T18:21:06Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "blocked",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 18,
+        "maintenance": 5,
+        "adoption": 4
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 1422,
+        "robotWarnings": 292,
+        "criticalPitfalls": null,
+        "imports": 7,
+        "reuse": 1
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 71,
+      "grade": "B",
+      "fair": 44,
+      "version": "2025-08-19",
+      "terms": 7573,
+      "stars": 7,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-03-11T18:21:06Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "blocked",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 18,
+        "maintenance": 5,
+        "adoption": 4
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 1422,
+        "robotWarnings": 292,
+        "criticalPitfalls": null,
+        "imports": 7,
+        "reuse": 1
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 60,
+      "grade": "C",
+      "fair": 44,
+      "version": "2025-08-19",
+      "terms": 7573,
+      "stars": 7,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-03-11T18:21:06Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "blocked",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 17,
+        "maintenance": 5,
+        "adoption": 4
+      },
+      "penalty": -10,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 1422,
+        "robotWarnings": 292,
+        "criticalPitfalls": null,
+        "imports": 7,
+        "reuse": 1
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Penalty: 0 → -10"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Quality: 18 → 17 (-1)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Score: 71 → 60 (grade B → C) · rubric v3.0 → v3.3"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 5 → 4 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 16 → 5 (-11)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 11 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 10 → 9 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 76 → 71 · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 6 → 5 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 20 → 16 (-4)"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/wbbt/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "http://purl.obolibrary.org/obo/wbbt.owl",
+      "neuroschema:evaluatedVersion": "http://purl.obolibrary.org/obo/wbbt/releases/2025-08-19/wbbt.owl"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://wormbase.org/",
+          "prov:atTime": "2026-10-25T19:10:19.560Z"
+        },
+        {
+          "@id": "https://github.com/obophenotype/c-elegans-gross-anatomy-ontology",
+          "prov:atTime": "2026-10-25T19:10:18.816Z"
+        },
+        {
+          "@id": "http://purl.obolibrary.org/obo/wbbt.owl",
+          "prov:atTime": "2026-10-25T19:10:20.251Z"
+        },
+        {
+          "@id": "https://raw.githubusercontent.com/obophenotype/c-elegans-gross-anatomy-ontology/master/wbbt.owl",
+          "prov:atTime": "2026-10-25T19:10:19.976Z"
+        },
+        {
+          "@id": "https://github.com/obophenotype/c-elegans-gross-anatomy-ontology.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:18.486Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/obophenotype/c-elegans-gross-anatomy-ontology",
+          "prov:atTime": "2026-10-25T19:10:18.808Z"
+        },
+        {
+          "@id": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/wbbt",
+          "prov:atTime": "2026-10-25T19:10:18.543Z"
+        },
+        {
+          "@id": "https://obofoundry.org/registry/ontologies.jsonld",
+          "prov:atTime": "2026-10-25T19:10:17.692Z"
+        },
+        {
+          "@id": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+          "prov:atTime": "2026-10-25T19:10:20.368Z"
+        },
+        {
+          "@id": "https://bioregistry.io/api/registry/wbbt",
+          "prov:atTime": "2026-10-25T19:10:18.386Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:20.711Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#wbbt"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#wbbt"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#wbbt"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#wbbt"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#wbbt"
+      }
+    ]
+  }
+}

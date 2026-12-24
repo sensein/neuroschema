@@ -1,0 +1,1946 @@
+{
+  "id": "bids",
+  "acronym": "BIDS",
+  "name": "Brain Imaging Data Structure",
+  "category": "neurodata",
+  "kind": "data-standard",
+  "description": "A community standard for organizing and describing neuroimaging and related data: MRI, EEG, MEG, iEEG, PET, microscopy, NIRS, motion, MRS, EMG, eye tracking, and derivatives such as atlases. Its rules are a machine-readable YAML schema, also exported as one JSON file, that renders the specification and drives the BIDS Validator. Metadata fields point to HED, Cognitive Atlas, CogPO, the Cell Ontology, NCBI Taxonomy and RRIDs.",
+  "formats": [
+    "YAML schema",
+    "JSON",
+    "TSV"
+  ],
+  "species": [
+    "Human",
+    "Multi-species"
+  ],
+  "maintainer": "BIDS community",
+  "license": "CC BY 4.0",
+  "homepage": "https://bids.neuroimaging.io/",
+  "repository": "https://github.com/bids-standard/bids-specification",
+  "publications": [
+    {
+      "title": "The brain imaging data structure, a format for organizing and describing outputs of neuroimaging experiments",
+      "doi": "10.1038/sdata.2016.44",
+      "year": 2016
+    },
+    {
+      "title": "The past, present, and future of the brain imaging data structure (BIDS)",
+      "doi": "10.1162/imag_a_00103",
+      "year": 2024
+    },
+    {
+      "title": "EEG-BIDS, an extension to the brain imaging data structure for electroencephalography",
+      "doi": "10.1038/s41597-019-0104-8",
+      "year": 2019
+    },
+    {
+      "title": "iEEG-BIDS, extending the Brain Imaging Data Structure specification to human intracranial electrophysiology",
+      "doi": "10.1038/s41597-019-0105-7",
+      "year": 2019
+    },
+    {
+      "title": "MEG-BIDS, the brain imaging data structure extended to magnetoencephalography",
+      "doi": "10.1038/sdata.2018.110",
+      "year": 2018
+    },
+    {
+      "title": "PET-BIDS, an extension to the brain imaging data structure for positron emission tomography",
+      "doi": "10.1038/s41597-022-01164-1",
+      "year": 2022
+    },
+    {
+      "title": "The genetics-BIDS extension: Easing the search for genetic data associated with human brain imaging",
+      "doi": "10.1093/gigascience/giaa104",
+      "year": 2020
+    },
+    {
+      "title": "Microscopy-BIDS: An Extension to the Brain Imaging Data Structure for Microscopy Data",
+      "doi": "10.3389/fnins.2022.871228",
+      "year": 2022
+    },
+    {
+      "title": "qMRI-BIDS: An extension to the brain imaging data structure for quantitative magnetic resonance imaging data",
+      "doi": "10.1038/s41597-022-01571-4",
+      "year": 2022
+    },
+    {
+      "title": "ASL-BIDS, the brain imaging data structure extension for arterial spin labeling",
+      "doi": "10.1038/s41597-022-01615-9",
+      "year": 2022
+    },
+    {
+      "title": "NIRS-BIDS: Brain Imaging Data Structure Extended to Near-Infrared Spectroscopy",
+      "doi": "10.1038/s41597-024-04136-9",
+      "year": 2025
+    },
+    {
+      "title": "Motion-BIDS: an extension to the brain imaging data structure to organize motion data for reproducible research",
+      "doi": "10.1038/s41597-024-03559-8",
+      "year": 2024
+    },
+    {
+      "title": "MRS-BIDS, an extension to the Brain Imaging Data Structure for magnetic resonance spectroscopy",
+      "doi": "10.1038/s41597-025-05543-2",
+      "year": 2025
+    }
+  ],
+  "usedBy": [
+    {
+      "name": "OpenNeuro",
+      "url": "https://openneuro.org/",
+      "note": "Required dataset format"
+    },
+    {
+      "name": "fMRIPrep",
+      "url": "https://fmriprep.org/",
+      "note": "BIDS App input"
+    },
+    {
+      "name": "MNE-BIDS",
+      "url": "https://mne.tools/mne-bids/",
+      "note": "EEG/MEG BIDS conversion"
+    },
+    {
+      "name": "NEMAR",
+      "url": "https://github.com/sccn/NEMAR-pipeline/blob/main/load_dataset.m",
+      "note": "EEG/MEG/iEEG archive; its pipeline imports each BIDS dataset with EEG-BIDS"
+    },
+    {
+      "name": "EMBER Archive",
+      "url": "https://github.com/brain-bbqs/study-template",
+      "note": "EMBER project template is a BIDS study dataset"
+    },
+    {
+      "name": "brainlife.io (ezBIDS)",
+      "url": "https://github.com/brainlife/ezbids",
+      "note": "ezBIDS converts uploaded sessions to BIDS"
+    },
+    {
+      "name": "Neurobagel",
+      "url": "https://neurobagel.org/user_guide/cli/#generate-a-bids-metadata-table",
+      "note": "bagel bids2tsv indexes BIDS datasets for federated search"
+    }
+  ],
+  "tags": [
+    "MRI",
+    "EEG",
+    "MEG",
+    "iEEG",
+    "PET",
+    "microscopy",
+    "NIRS",
+    "data organization",
+    "YAML schema"
+  ],
+  "download": "https://bids-specification.readthedocs.io/en/stable/schema.json",
+  "modules": [
+    {
+      "name": "BIDS schema (YAML source)",
+      "url": "https://github.com/bids-standard/bids-specification/tree/master/src/schema",
+      "note": "Objects (entities, metadata, columns, suffixes, extensions) and rules, including expression-based checks"
+    },
+    {
+      "name": "BIDS Extension Proposals",
+      "url": "https://bids.neuroimaging.io/extensions/index.html",
+      "note": "Index of BEPs, for example BEP028 provenance, BEP032 microelectrode electrophysiology and BEP044 stimuli"
+    },
+    {
+      "name": "BIDS-Prov (BEP028)",
+      "url": "https://github.com/bids-standard/BEP028_BIDSprov",
+      "note": "Provenance of BIDS derivatives as W3C PROV in JSON-LD"
+    },
+    {
+      "name": "BIDS Stats Models",
+      "url": "https://github.com/bids-standard/stats-models",
+      "note": "Pydantic-defined specification of statistical models over BIDS datasets"
+    },
+    {
+      "name": "BIDS 2.0",
+      "url": "https://github.com/bids-standard/bids-2-devel",
+      "note": "Backwards-incompatible changes proposed for the next major version"
+    }
+  ],
+  "tools": [
+    {
+      "name": "BIDS Validator",
+      "url": "https://github.com/bids-standard/bids-validator",
+      "note": "Schema-driven dataset validator"
+    },
+    {
+      "name": "bidsschematools",
+      "url": "https://pypi.org/project/bidsschematools/",
+      "note": "Python package to load, render and export the schema"
+    },
+    {
+      "name": "PyBIDS",
+      "url": "https://github.com/bids-standard/pybids",
+      "note": "Python library for querying BIDS datasets"
+    }
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    },
+    {
+      "github": "yarikoptic",
+      "name": "Yaroslav Halchenko",
+      "role": "updated",
+      "date": "2026-10-27",
+      "pr": 3
+    }
+  ],
+  "url": "https://neuroschema.org/o/bids/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://bids.neuroimaging.io/",
+        "code": 200,
+        "state": "ok",
+        "lastModified": "2026-10-22T06:17:22.000Z",
+        "checkedAt": "2026-10-27T21:18:26.994Z"
+      },
+      "repository": {
+        "url": "https://github.com/bids-standard/bids-specification",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-27T21:18:27.390Z"
+      },
+      "download": {
+        "url": "https://bids-specification.readthedocs.io/en/stable/schema.json",
+        "code": 200,
+        "state": "ok",
+        "lastModified": "2026-09-29T19:05:24.000Z",
+        "checkedAt": "2026-10-27T21:18:26.901Z"
+      }
+    },
+    "github": {
+      "slug": "bids-standard/bids-specification",
+      "stars": 370,
+      "forks": 208,
+      "openIssues": 368,
+      "pushedAt": "2026-10-26T04:10:49Z",
+      "archived": false,
+      "license": "CC-BY-4.0",
+      "latestRelease": {
+        "tag": "v1.11.2",
+        "date": "2026-09-29T19:10:37Z",
+        "url": "https://github.com/bids-standard/bids-specification/releases/tag/v1.11.2"
+      },
+      "source": "https://api.github.com/repos/bids-standard/bids-specification",
+      "fetchedAt": "2026-10-27T21:18:27.459Z"
+    },
+    "ols": null,
+    "obo": null,
+    "bioportal": null,
+    "citations": [
+      {
+        "doi": "10.1038/sdata.2016.44",
+        "count": 1846,
+        "source": "https://api.crossref.org/works/10.1038%2Fsdata.2016.44",
+        "fetchedAt": "2026-10-27T21:18:27.028Z"
+      },
+      {
+        "doi": "10.1162/imag_a_00103",
+        "count": 53,
+        "source": "https://api.crossref.org/works/10.1162%2Fimag_a_00103",
+        "fetchedAt": "2026-10-27T21:18:27.067Z"
+      },
+      {
+        "doi": "10.1038/s41597-019-0104-8",
+        "count": 448,
+        "source": "https://api.crossref.org/works/10.1038%2Fs41597-019-0104-8",
+        "fetchedAt": "2026-10-27T21:18:27.029Z"
+      },
+      {
+        "doi": "10.1038/s41597-019-0105-7",
+        "count": 170,
+        "source": "https://api.crossref.org/works/10.1038%2Fs41597-019-0105-7",
+        "fetchedAt": "2026-10-27T21:18:27.057Z"
+      },
+      {
+        "doi": "10.1038/sdata.2018.110",
+        "count": 164,
+        "source": "https://api.crossref.org/works/10.1038%2Fsdata.2018.110",
+        "fetchedAt": "2026-10-27T21:18:27.049Z"
+      },
+      {
+        "doi": "10.1038/s41597-022-01164-1",
+        "count": null,
+        "source": "https://api.crossref.org/works/10.1038%2Fs41597-022-01164-1",
+        "fetchedAt": "2026-10-27T21:18:27.049Z",
+        "error": "HTTP 429"
+      },
+      {
+        "doi": "10.1093/gigascience/giaa104",
+        "count": null,
+        "source": "https://api.crossref.org/works/10.1093%2Fgigascience%2Fgiaa104",
+        "fetchedAt": "2026-10-27T21:18:27.044Z",
+        "error": "HTTP 429"
+      },
+      {
+        "doi": "10.3389/fnins.2022.871228",
+        "count": null,
+        "source": "https://api.crossref.org/works/10.3389%2Ffnins.2022.871228",
+        "fetchedAt": "2026-10-27T21:18:27.044Z",
+        "error": "HTTP 429"
+      },
+      {
+        "doi": "10.1038/s41597-022-01571-4",
+        "count": null,
+        "source": "https://api.crossref.org/works/10.1038%2Fs41597-022-01571-4",
+        "fetchedAt": "2026-10-27T21:18:27.049Z",
+        "error": "HTTP 429"
+      },
+      {
+        "doi": "10.1038/s41597-022-01615-9",
+        "count": null,
+        "source": "https://api.crossref.org/works/10.1038%2Fs41597-022-01615-9",
+        "fetchedAt": "2026-10-27T21:18:27.058Z",
+        "error": "HTTP 429"
+      },
+      {
+        "doi": "10.1038/s41597-024-04136-9",
+        "count": null,
+        "source": "https://api.crossref.org/works/10.1038%2Fs41597-024-04136-9",
+        "fetchedAt": "2026-10-27T21:18:27.048Z",
+        "error": "HTTP 429"
+      },
+      {
+        "doi": "10.1038/s41597-024-03559-8",
+        "count": null,
+        "source": "https://api.crossref.org/works/10.1038%2Fs41597-024-03559-8",
+        "fetchedAt": "2026-10-27T21:18:27.048Z",
+        "error": "HTTP 429"
+      },
+      {
+        "doi": "10.1038/s41597-025-05543-2",
+        "count": null,
+        "source": "https://api.crossref.org/works/10.1038%2Fs41597-025-05543-2",
+        "fetchedAt": "2026-10-27T21:18:27.056Z",
+        "error": "HTTP 429"
+      }
+    ],
+    "git": {
+      "commit": "8973fdf11d3c6c8ce40fa7897dc712667b539b0e",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": {
+        "name": "schema-2.0.1",
+        "commit": "14d8b687d55d992c4cf4ac78ac117f03de61778c",
+        "url": "https://github.com/bids-standard/bids-specification/releases/tag/schema-2.0.1"
+      },
+      "tagCount": 71,
+      "tagDates": [],
+      "url": "https://github.com/bids-standard/bids-specification/tree/8973fdf11d3c6c8ce40fa7897dc712667b539b0e",
+      "source": "https://github.com/bids-standard/bids-specification.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-27T21:18:27.186Z"
+    },
+    "tib": null,
+    "dashboard": null,
+    "quality": null,
+    "oops": null,
+    "releases": {
+      "dates": [
+        "2019-01-10",
+        "2019-03-04",
+        "2019-08-14",
+        "2020-02-12",
+        "2020-04-14",
+        "2020-06-11",
+        "2020-10-13",
+        "2021-02-23",
+        "2021-04-22",
+        "2022-02-15",
+        "2022-10-29",
+        "2023-11-20",
+        "2024-09-06",
+        "2025-09-03",
+        "2026-02-04",
+        "2026-02-19",
+        "2026-09-29"
+      ],
+      "lastYear": 3,
+      "from": "GitHub releases"
+    },
+    "bioregistry": null,
+    "artifact": {
+      "source": "https://bids-specification.readthedocs.io/en/stable/schema.json",
+      "isRdf": false,
+      "etag": "W/\"b5359c2ba6a3168986a92cf390363145\"",
+      "contentType": "application/json",
+      "fetchedAt": "2026-10-27T21:18:27.075Z"
+    },
+    "score": 59,
+    "gross": 59,
+    "earned": 47,
+    "possible": 80,
+    "qualityApplies": false,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.0 years → 4 × max(0, 0.0 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        }
+      ]
+    },
+    "consistent": null,
+    "grade": "C",
+    "fair": 24,
+    "breakdown": {
+      "findable": {
+        "score": 3,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no PURL / w3id / DOI for the artefact"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 0,
+            "max": 5,
+            "detail": "not indexed anywhere"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "doi:10.1038/sdata.2016.44"
+          }
+        ],
+        "notes": [
+          "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+          "Indexed in services (F4): not indexed anywhere"
+        ]
+      },
+      "accessible": {
+        "score": 9,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "not in any registry"
+          }
+        ],
+        "notes": [
+          "Metadata persists in a registry (A2): not in any registry"
+        ]
+      },
+      "interoperable": {
+        "score": 5,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "YAML schema"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no RDF/OWL/JSON-LD representation"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no imported vocabularies found (file not read yet)"
+          }
+        ],
+        "notes": [
+          "Semantic-web IRIs (I2): no RDF/OWL/JSON-LD representation",
+          "References other vocabularies (I3): no imported vocabularies found (file not read yet)"
+        ]
+      },
+      "reusable": {
+        "score": 7,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC BY 4.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 2,
+            "max": 4,
+            "detail": "v1.11.2 (latest GitHub release); not declared inside the artefact"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Release provenance (R1.2): v1.11.2 (latest GitHub release); not declared inside the artefact",
+          "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 0,
+        "max": 20,
+        "steps": [
+          {
+            "label": "Not applicable",
+            "pts": 0,
+            "max": 0,
+            "detail": "data-standard without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+          }
+        ],
+        "notes": [],
+        "applicable": false
+      },
+      "maintenance": {
+        "score": 13,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 10,
+            "max": 10,
+            "detail": "2026-10-26 → 0.1 months (≤ 3 months)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 3,
+            "max": 6,
+            "detail": "3 releases (GitHub releases)"
+          }
+        ],
+        "notes": [
+          "Release cadence (12 months): 3 releases (GitHub releases)"
+        ]
+      },
+      "adoption": {
+        "score": 10,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 5,
+            "max": 7,
+            "detail": "7 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 0,
+            "max": 4,
+            "detail": "0"
+          },
+          {
+            "label": "Community signal",
+            "pts": 5,
+            "max": 5,
+            "detail": "max(stars 370 → 4, citations 1846 → 5)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 7 projects",
+          "Reused by other ontologies: 0"
+        ]
+      }
+    },
+    "lastActivity": "2026-10-26T04:10:49.000Z",
+    "adopterCount": 7,
+    "reuseCount": 0,
+    "importCount": 0,
+    "registries": [],
+    "evaluatedVersion": {
+      "label": "v1.11.2",
+      "from": "latest GitHub release",
+      "value": "https://github.com/bids-standard/bids-specification/releases/tag/v1.11.2",
+      "all": [
+        {
+          "label": "v1.11.2",
+          "from": "latest GitHub release",
+          "value": "https://github.com/bids-standard/bids-specification/releases/tag/v1.11.2"
+        },
+        {
+          "label": "schema-2.0.1 + commit 8973fdf",
+          "from": "latest release tag; master evaluated at commit",
+          "value": "8973fdf11d3c6c8ce40fa7897dc712667b539b0e",
+          "release": "schema-2.0.1"
+        },
+        {
+          "label": "commit 8973fdf",
+          "from": "master at evaluation time",
+          "value": "8973fdf11d3c6c8ce40fa7897dc712667b539b0e"
+        },
+        {
+          "label": "file of 2026-09-29",
+          "from": "Last-Modified of the download",
+          "value": "2026-09-29T19:05:24.000Z"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-27T21:18:27.927Z",
+    "runId": "2026-10-27T21-18-26Z",
+    "qualityPartial": false,
+    "qualityNotAssessed": 0,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "OpenNeuro",
+        "url": "https://openneuro.org/",
+        "note": "Required dataset format",
+        "source": "curated"
+      },
+      {
+        "name": "fMRIPrep",
+        "url": "https://fmriprep.org/",
+        "note": "BIDS App input",
+        "source": "curated"
+      },
+      {
+        "name": "MNE-BIDS",
+        "url": "https://mne.tools/mne-bids/",
+        "note": "EEG/MEG BIDS conversion",
+        "source": "curated"
+      },
+      {
+        "name": "NEMAR",
+        "url": "https://github.com/sccn/NEMAR-pipeline/blob/main/load_dataset.m",
+        "note": "EEG/MEG/iEEG archive; its pipeline imports each BIDS dataset with EEG-BIDS",
+        "source": "curated"
+      },
+      {
+        "name": "EMBER Archive",
+        "url": "https://github.com/brain-bbqs/study-template",
+        "note": "EMBER project template is a BIDS study dataset",
+        "source": "curated"
+      },
+      {
+        "name": "brainlife.io (ezBIDS)",
+        "url": "https://github.com/brainlife/ezbids",
+        "note": "ezBIDS converts uploaded sessions to BIDS",
+        "source": "curated"
+      },
+      {
+        "name": "Neurobagel",
+        "url": "https://neurobagel.org/user_guide/cli/#generate-a-bids-metadata-table",
+        "note": "bagel bids2tsv indexes BIDS datasets for federated search",
+        "source": "curated"
+      }
+    ]
+  },
+  "toolLists": [
+    {
+      "id": "bids-converters",
+      "title": "Converters",
+      "description": "Tools that convert data to BIDS, or BIDS to other formats, as listed on the BIDS website.",
+      "source": {
+        "name": "BIDS website",
+        "page": "https://bids.neuroimaging.io/tools/converters.html",
+        "repository": "https://github.com/bids-standard/bids-website",
+        "path": "data/tools/converters.yml",
+        "commit": "d3c2996a3dd5a22561c36285a5baeb5a399e8be6",
+        "syncedAt": "2026-12-23"
+      },
+      "tools": [
+        {
+          "name": "AFNI BIDS-tools",
+          "url": "https://github.com/nih-fmrif/BIDS-tools",
+          "status": "archived",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "BIDS"
+          ],
+          "language": [
+            "shell",
+            "Python"
+          ],
+          "note": "ARCHIVED - Scripts, tools, and documents on creating, parsing, and working with BIDS-structured data sets."
+        },
+        {
+          "name": "Autobids",
+          "url": "https://github.com/khanlab/autobids",
+          "status": "archived",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "note": "Automated Dicom to BIDS and pipelines using compute canada. From the Center for Functional and Metabolic Mapping (CFMM) at Western’s Robarts Research Institute."
+        },
+        {
+          "name": "BIDS manager",
+          "url": "https://github.com/ANCPLabOldenburg/BIDS-Manager",
+          "documentation": "https://ancplaboldenburg.github.io/bids_manager_documentation/",
+          "status": "active",
+          "dataTypes": [
+            "MRI",
+            "EEG",
+            "MEG",
+            "physiological"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "Python"
+          ],
+          "note": "GUI and CLI tool for raw-to-BIDS conversion, curation, metadata editing, and validation for MRI, EEG, MEG, and physiological recordings."
+        },
+        {
+          "name": "BIDS2ISATab",
+          "url": "https://github.com/bids-standard/BIDS2ISATab",
+          "status": "active",
+          "dataTypes": [
+            "BIDS"
+          ],
+          "input": [
+            "BIDS"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "Apache-2.0",
+          "note": "Extract ISA-Tab compatible metadata from BIDS"
+        },
+        {
+          "name": "BIDS2NDA",
+          "url": "https://github.com/bids-standard/BIDS2NDA",
+          "status": "active",
+          "dataTypes": [
+            "BIDS"
+          ],
+          "input": [
+            "BIDS"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "Apache-2.0",
+          "note": "Extract NIHM Data Archive compatible metadata from BIDS"
+        },
+        {
+          "name": "bids2xar - for XNAT import",
+          "url": "https://github.com/lwallace23/bids2xar",
+          "status": "active",
+          "dataTypes": [
+            "BIDS"
+          ],
+          "input": [
+            "BIDS"
+          ],
+          "language": [
+            "Python"
+          ],
+          "note": "Convert BIDS data set into XNAT XAR bundles"
+        },
+        {
+          "name": "BIDScoin",
+          "url": "https://github.com/Donders-Institute/bidscoin",
+          "documentation": "https://bidscoin.readthedocs.io/en/stable/",
+          "status": "active",
+          "dataTypes": [
+            "MRI",
+            "physiological",
+            "PET"
+          ],
+          "input": [
+            "DICOM (MRI/PET/CT)",
+            "PAR/REC",
+            "Twix, SDAT/SPAR, P-file (MRS)",
+            "NeuroBS Presentation",
+            "PsychoPy",
+            "Nifti"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "GPL-3.0",
+          "note": "BIDScoin is a flexible tool to convert (“coin”) source-level (raw) neuroimaging data sets to BIDS without needing to code anything. It features automatic data discovery based on header as well as filesystem information, and comes with a user-friendly GUI to add missing information and tweak the results. BIDScoin supports multiple source data formats with plugins (e.g. employing dcm2niix, spec2nii or nibabel) and allows customization of the prior knowledge about your data (allowing for fully automatic CLI data conversion if you like)."
+        },
+        {
+          "name": "BIDSconvertR",
+          "url": "https://github.com/bidsconvertr/bidsconvertr",
+          "documentation": "https://bidsconvertr.github.io/",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "R"
+          ],
+          "license": "GPL-3.0",
+          "note": "The BIDSconvertR R package provides a user-friendly workflow with graphical user interfaces. It consists of the following steps: (i) convert DICOM data to NIfTI data using dcm2niix (ii) structure this data according to the BIDS specification (iii) provide the papayaWidget viewer for inspecting the images"
+        },
+        {
+          "name": "bidsify",
+          "url": "https://github.com/NILAB-UvA/bidsify",
+          "status": "archived",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM",
+            "PAR/REC"
+          ],
+          "language": [
+            "Python"
+          ],
+          "note": "Tool to convert source MRI datasets to BIDS-compatible datasets."
+        },
+        {
+          "name": "bidskit",
+          "url": "https://github.com/jmtyszka/bidskit",
+          "documentation": "https://github.com/jmtyszka/bidskit/blob/master/docs/QuickStart.md",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "MIT",
+          "note": "Utility functions for working with DICOM and BIDS neuroimaging data."
+        },
+        {
+          "name": "BIDSme",
+          "url": "https://github.com/CyclotronResearchCentre/bidsme",
+          "documentation": "https://github.com/CyclotronResearchCentre/bidsme_tutorial",
+          "status": "active",
+          "dataTypes": [
+            "MRI",
+            "EEG"
+          ],
+          "input": [
+            "DICOM",
+            "Nifti",
+            "Brain Vision"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "GPL-2.0"
+        },
+        {
+          "name": "bidsphysio",
+          "url": "https://github.com/cbinyu/bidsphysio",
+          "status": "active",
+          "dataTypes": [
+            "physiological"
+          ],
+          "input": [
+            "CMRR",
+            "AcqKnowledge",
+            "Siemens PMU"
+          ],
+          "language": [
+            "Python"
+          ],
+          "note": "Converts physio data to BIDS physiological recording"
+        },
+        {
+          "name": "BIDSto3col",
+          "url": "https://github.com/bids-standard/bidsutils/tree/master/BIDSto3col",
+          "status": "active",
+          "dataTypes": [
+            "BIDS"
+          ],
+          "input": [
+            "BIDS"
+          ],
+          "language": [
+            "shell",
+            "Python"
+          ],
+          "note": "Reads BidsTSV and then creates 3 column event files, one per event type if a \"trial_type\" column is found."
+        },
+        {
+          "name": "Biscuit",
+          "url": "https://github.com/Macquarie-MEG-Research/Biscuit",
+          "documentation": "https://macquarie-meg-research.github.io/Biscuit/",
+          "status": "active",
+          "dataTypes": [
+            "MEG"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "MIT",
+          "note": "GUI for easy MEG to BIDS conversion"
+        },
+        {
+          "name": "BMAT",
+          "url": "https://github.com/ColinVDB/BMAT",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "name": "BrkRaw",
+          "url": "https://github.com/BrkRaw/brkraw",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "Bruker MRI scanner data"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "GPL-3.0",
+          "note": "For a preclinical Bruker MRI scanner"
+        },
+        {
+          "name": "Cedalion",
+          "url": "https://github.com/ibs-lab/cedalion",
+          "documentation": "https://doc.ibs.tu-berlin.de/cedalion/doc/dev/index.html",
+          "status": "active",
+          "dataTypes": [
+            "fNIRS"
+          ],
+          "input": [
+            "SNIRF"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "MIT",
+          "note": "Cedalion is a Python toolbox for advanced analysis of fNIRS and diffuse optical tomography (DOT) data, and includes snirf2bids utilities with a tutorial for semi-automatic conversion of SNIRF files into a BIDS-compliant structure. (see the <a href='https://doc.ibs.tu-berlin.de/cedalion/doc/dev/examples/getting_started_io/14_snirf2bids.html'>tutorial</a>)"
+        },
+        {
+          "name": "Clinica",
+          "url": "https://github.com/aramis-lab/clinica",
+          "documentation": "https://aramislab.paris.inria.fr/clinica/docs/public/dev/",
+          "status": "active",
+          "dataTypes": [
+            "MRI",
+            "PET"
+          ],
+          "input": [
+            "ADNI",
+            "AIBL",
+            "GENFI",
+            "HABS",
+            "IXI",
+            "NIFD",
+            "OASIS",
+            "OASIS-3",
+            "UKB"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "MIT"
+        },
+        {
+          "name": "convert-eprime",
+          "url": "https://github.com/tsalo/convert-eprime",
+          "status": "active",
+          "dataTypes": [
+            "MISC",
+            "behavioral"
+          ],
+          "input": [
+            "E-Prime log files"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "MIT",
+          "note": "Python functions to convert E-Prime files to CSVs. Not currently being developed."
+        },
+        {
+          "name": "dac2bids",
+          "url": "https://github.com/dangom/dac2bids",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "Python"
+          ],
+          "note": "Create a BIDS structure for a DICOM folder."
+        },
+        {
+          "name": "Data2Bids",
+          "url": "https://github.com/SIMEXP/Data2Bids",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "not DICOM"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "MIT",
+          "note": "Converts MRI files from extension supported by nibabel into NIfTI and convert them to BIDS"
+        },
+        {
+          "name": "Dcm2Bids",
+          "url": "https://github.com/cbedetti/Dcm2Bids",
+          "documentation": "https://unfmontreal.github.io/Dcm2Bids/",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "GPL-3.0",
+          "note": "converts DICOM files using dcm2niix into BIDS"
+        },
+        {
+          "name": "dcm2niix",
+          "url": "https://github.com/rordenlab/dcm2niix/",
+          "status": "active",
+          "dataTypes": [
+            "MRI",
+            "PET"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "C++"
+          ],
+          "license": "BSD-3-Clause",
+          "note": "converts DICOM files to NIfTI and BIDS sidecar JSON files"
+        },
+        {
+          "name": "EEG2BIDS",
+          "url": "https://github.com/aces/EEG2BIDS",
+          "status": "active",
+          "dataTypes": [
+            "EEG",
+            "sEEG"
+          ],
+          "input": [
+            "EDF",
+            "Set"
+          ],
+          "language": [
+            "Javascript",
+            "Python"
+          ],
+          "note": "A tool for converting raw EEG and iEEG data into the BIDS standard data structure, prepared for LORIS (Longitudinal Online Research and Imaging System)."
+        },
+        {
+          "name": "EEGLAB EEG-BIDS",
+          "url": "https://github.com/sccn/eeglab",
+          "documentation": "https://eeglab.org/tutorials/04_Import/BIDS.html",
+          "status": "active",
+          "dataTypes": [
+            "MEG",
+            "EEG",
+            "iEEG"
+          ],
+          "input": [
+            "EDF",
+            "BDF",
+            "Brain Vision Exchange Format",
+            "EEGLAB .set files",
+            "BIDS"
+          ],
+          "language": [
+            "MATLAB",
+            "Compiled"
+          ],
+          "note": "EEGLAB with <a href='https://eeglab.org/plugins/EEG-BIDS/'>EEG-BIDS plugin</a> for importing and exporting BIDS datasets. Supports export to NWB format for iEEG data. A compiled standalone version is also available."
+        },
+        {
+          "name": "Explore ASL",
+          "url": "https://github.com/ExploreASL/ExploreASL",
+          "documentation": "https://exploreasl.github.io/Documentation/1.8.0/Tutorials-ASL-BIDS/",
+          "status": "active",
+          "dataTypes": [
+            "MRI",
+            "ASL"
+          ],
+          "input": [
+            "DICOM",
+            "Nifti"
+          ],
+          "language": [
+            "MATLAB"
+          ],
+          "note": "Convert DICOM and NIFTI data to the ASL-BIDS format."
+        },
+        {
+          "name": "ezBIDS",
+          "url": "https://github.com/brainlife/ezbids",
+          "documentation": "https://brainlife.io/docs/using_ezBIDS/",
+          "status": "active",
+          "dataTypes": [
+            "MRI",
+            "ASL",
+            "events"
+          ],
+          "input": [
+            "DICOM",
+            "NIfTI/JSON",
+            "events (tsv, csv, txt, out, xlsx)"
+          ],
+          "language": [
+            "Vue",
+            "TypeScript",
+            "Javascript",
+            "Python",
+            "shell"
+          ],
+          "license": "MIT",
+          "note": "A web-based BIDS conversion tool with four unique features: (1) No installation or programming requirements. (2) Handling of both imaging and task events data and metadata. (3) Semi-automated inference and guidance for adherence to BIDS. (4) Multiple data management options, including download BIDS data to local system, or transfer to OpenNeuro.org or to brainlife.io."
+        },
+        {
+          "name": "FieldTrip - data2bids",
+          "url": "https://github.com/fieldtrip/fieldtrip",
+          "documentation": "https://www.fieldtriptoolbox.org/example/bids/",
+          "status": "active",
+          "dataTypes": [
+            "EEG",
+            "MEG",
+            "iEEG",
+            "behavioral",
+            "MRI"
+          ],
+          "input": [
+            "any EEG or MEG file format",
+            "NBS Presentation logfiles",
+            "DICOM",
+            "nifti"
+          ],
+          "language": [
+            "MATLAB"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "name": "HeuDiConv",
+          "url": "https://github.com/nipy/heudiconv",
+          "documentation": "https://heudiconv.readthedocs.io/",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "Apache 2.0",
+          "note": "A flexible DICOM converter for organizing brain imaging data into structured directory layouts"
+        },
+        {
+          "name": "Horos (Osirix) export plugin",
+          "url": "https://github.com/mslw/horos-bids-output",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "language": [
+            "objective C"
+          ],
+          "license": "GPL-3.0",
+          "note": "Horos plugin for BIDS output."
+        },
+        {
+          "name": "mercure-dcm2bids",
+          "url": "https://github.com/mercure-imaging/mercure-dcm2bids",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "GPL-3.0",
+          "note": "A containerized app that can be used to perform BIDS conversion of DICOM studies sent directly to mercure from a scanner or PACS. mercure is an open-source DICOM orchestration platform that can integrate containerized apps into clinical workflows. It has a graphical user interface making it easy to setup and manage BIDS configurations for multiple protocols. The Dcm2Bids tool is used for conversion."
+        },
+        {
+          "name": "MNE-BIDS",
+          "url": "https://github.com/mne-tools/mne-bids",
+          "documentation": "https://mne.tools/mne-bids",
+          "status": "active",
+          "dataTypes": [
+            "MEG",
+            "EEG",
+            "iEEG",
+            "fNIRS"
+          ],
+          "input": [
+            "raw MEG for BIDS conversion",
+            "raw EEG for BIDS conversion",
+            "raw iEEG for BIDS conversion",
+            "raw NIRS for BIDS conversion",
+            "BIDS dataset for reading"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "BSD-3-Clause",
+          "note": "MNE-BIDS is a Python package that allows you to read and write BIDS-compatible datasets with the help of MNE-Python."
+        },
+        {
+          "name": "niix2bids",
+          "url": "https://github.com/benoitberanger/niix2bids",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "Nifti converted from DICOM using dcm2niix"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "GPL-3.0",
+          "note": "Use this package as a command line to organize your Nifti dataset into BIDS."
+        },
+        {
+          "name": "nwb2bids",
+          "url": "https://github.com/con/nwb2bids",
+          "documentation": "https://nwb2bids.readthedocs.io/",
+          "status": "active",
+          "dataTypes": [
+            "microephys"
+          ],
+          "input": [
+            "NWB"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "MIT",
+          "note": "Reorganizes NWB (Neurodata Without Borders) files into a BIDS directory layout, supporting microelectrode electrophysiology data (ecephys/icephys) per BEP032."
+        },
+        {
+          "name": "OpenfMRI2BIDS",
+          "url": "https://github.com/bids-standard/openfmri2bids",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "openfMRI datasets"
+          ],
+          "note": "Convert OpenfMRI dataset to BIDS"
+        },
+        {
+          "name": "PET2BIDS",
+          "url": "https://github.com/openneuropet/PET2BIDS",
+          "status": "active",
+          "dataTypes": [
+            "PET"
+          ],
+          "input": [
+            "DICOM",
+            "ECAT"
+          ],
+          "language": [
+            "MATLAB",
+            "Python"
+          ],
+          "license": "MIT",
+          "note": "Helps you convert your PET data! raw PET scanner files (for example ecat, dicom) and additional side file like excel sheets."
+        },
+        {
+          "name": "phys2bids",
+          "url": "https://github.com/physiopy/phys2bids",
+          "documentation": "https://phys2bids.readthedocs.io/en/latest/",
+          "status": "active",
+          "dataTypes": [
+            "physiological"
+          ],
+          "input": [
+            "Acqknowledge",
+            "Labchart",
+            "GE physiological files"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "Apache-2.0",
+          "note": "Python3 library to format physiological files in BIDS."
+        },
+        {
+          "name": "ReproIn",
+          "url": "https://github.com/ReproNim/reproin",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "MIT",
+          "note": "HeuDiConv-based turnkey solution: a setup for automatic generation of shareable, version-controlled BIDS datasets from MR scanners."
+        },
+        {
+          "name": "SAMRI",
+          "url": "https://github.com/IBT-FMI/SAMRI",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "Bruker ParaVision",
+            "NIfTI"
+          ],
+          "language": [
+            "Python",
+            "shell"
+          ],
+          "note": "Full stack Small Animal MRI data analysis package, including the `bru2bids` repositing pipeline, which can convert Bruker archives to the BIDS format. From the ETH and University of Zurich, with collaboration from MIT and Dartmouth College."
+        },
+        {
+          "name": "sim2bids",
+          "url": "https://github.com/dissagaliyeva/sim2bids",
+          "status": "active",
+          "dataTypes": [
+            "MISC",
+            "computational model"
+          ],
+          "input": [
+            "CSV/TSV/DAT/Numpy",
+            "arrays/HDF5",
+            "zip folders",
+            "code files in MATLAB/Python/R"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "MIT",
+          "note": "GUI to easily convert simulation results to BIDS format, according to <a href=\"https://bids.neuroimaging.io/bep034\" target=\"_blank\"> BEP 34 </a>."
+        },
+        {
+          "name": "sovabids",
+          "url": "https://github.com/yjmantilla/sovabids",
+          "documentation": "https://sovabids.readthedocs.io/en/latest/",
+          "status": "active",
+          "dataTypes": [
+            "EEG"
+          ],
+          "language": [
+            "Python"
+          ],
+          "note": "A Python package for the automatic conversion of EEG datasets to the BIDS standard, with a focus on making the most out of metadata."
+        },
+        {
+          "name": "spec2nii",
+          "url": "https://github.com/wtclarke/spec2nii",
+          "status": "active",
+          "dataTypes": [
+            "MRS"
+          ],
+          "input": [
+            "ASCII (.txt)",
+            "Bruker (2dseq, fid)",
+            "GE P-file",
+            "jMRUI (.mrui, .txt)",
+            "LCModel (.RAW)",
+            "Philips (.data/.list, DICOM, SDAT/SPAR)",
+            "Siemens (DICOM [.ima/.dcm], RDA, TWIX)",
+            "UIH DICOM",
+            "Varian"
+          ],
+          "language": [
+            "Python"
+          ],
+          "license": "BSD-3-Clause",
+          "note": "This Python-based tool converts most proprietary and non-proprietary MRS data formats into the NIfTI-MRS format."
+        },
+        {
+          "name": "XNAT2BIDS",
+          "url": "https://github.com/kamillipi/2bids",
+          "status": "active",
+          "dataTypes": [
+            "MRI"
+          ],
+          "input": [
+            "DICOM"
+          ],
+          "language": [
+            "shell"
+          ],
+          "note": "Simple xnat pipeline to convert DICOM scans to BIDS-compatible output (nii+json)."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 92,
+      "grade": "A",
+      "fair": null,
+      "version": null,
+      "terms": null,
+      "stars": 370,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2026-10-22T23:55:41Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 25,
+        "license": 15,
+        "interoperability": 10,
+        "adoption": 22
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 78,
+      "grade": "B",
+      "fair": 40,
+      "version": "commit 8973fdf",
+      "terms": null,
+      "stars": 370,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2026-10-22T23:55:41Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 5,
+        "accessible": 15,
+        "interoperable": 10,
+        "reusable": 10,
+        "maintenance": 20,
+        "adoption": 18
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 83,
+      "grade": "A",
+      "fair": 45,
+      "version": "v1.11.2",
+      "terms": null,
+      "stars": 370,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2026-10-22T23:55:41Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 5,
+        "accessible": 15,
+        "interoperable": 10,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 18
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 54,
+      "grade": "D",
+      "fair": 24,
+      "version": "schema-2.0.1 + commit 8973fdf",
+      "terms": null,
+      "stars": 370,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2026-10-22T23:55:41Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 3,
+        "accessible": 9,
+        "interoperable": 5,
+        "reusable": 7,
+        "quality": 0,
+        "maintenance": 10,
+        "adoption": 9
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 58,
+      "grade": "C",
+      "fair": 24,
+      "version": "v1.11.2",
+      "terms": null,
+      "stars": 370,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2026-10-22T23:55:41Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 3,
+        "accessible": 9,
+        "interoperable": 5,
+        "reusable": 7,
+        "quality": 0,
+        "maintenance": 13,
+        "adoption": 9
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 50,
+      "grade": "D",
+      "fair": 21,
+      "version": "schema-2.0.1 + commit 8973fdf",
+      "terms": null,
+      "stars": 370,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2026-10-22T23:55:41Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 3,
+        "accessible": 6,
+        "interoperable": 5,
+        "reusable": 7,
+        "quality": 0,
+        "maintenance": 10,
+        "adoption": 9
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    },
+    {
+      "runId": "2026-10-27T21-18-26Z",
+      "at": "2026-10-27T21:18:28.130Z",
+      "score": 59,
+      "grade": "C",
+      "fair": 24,
+      "version": "v1.11.2",
+      "terms": null,
+      "stars": 370,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2026-10-26T04:10:49.000Z",
+      "adopters": 7,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.4",
+      "crit": {
+        "findable": 3,
+        "accessible": 9,
+        "interoperable": 5,
+        "reusable": 7,
+        "quality": 0,
+        "maintenance": 13,
+        "adoption": 10
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-27T21-18-26Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-27T21:18:28.130Z",
+      "runId": "2026-10-27T21-18-26Z",
+      "what": "Adoption: 9 → 10 (+1)"
+    },
+    {
+      "at": "2026-10-27T21:18:28.130Z",
+      "runId": "2026-10-27T21-18-26Z",
+      "what": "Maintenance: 10 → 13 (+3)"
+    },
+    {
+      "at": "2026-10-27T21:18:28.130Z",
+      "runId": "2026-10-27T21-18-26Z",
+      "what": "Accessible: 6 → 9 (+3)"
+    },
+    {
+      "at": "2026-10-27T21:18:28.130Z",
+      "runId": "2026-10-27T21-18-26Z",
+      "what": "Download link: — → ok"
+    },
+    {
+      "at": "2026-10-27T21:18:28.130Z",
+      "runId": "2026-10-27T21-18-26Z",
+      "what": "Documented adopters: 3 → 7"
+    },
+    {
+      "at": "2026-10-27T21:18:28.130Z",
+      "runId": "2026-10-27T21-18-26Z",
+      "what": "Score: 50 → 59 (grade D → C) · rubric v3.3 → v3.4"
+    },
+    {
+      "at": "2026-10-27T21:18:28.130Z",
+      "runId": "2026-10-27T21-18-26Z",
+      "what": "Evaluated version: schema-2.0.1 + commit 8973fdf → v1.11.2"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Maintenance: 13 → 10 (-3)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Accessible: 9 → 6 (-3)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Score: 58 → 50 (grade C → D) · rubric v3.0 → v3.3"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Evaluated version: v1.11.2 → schema-2.0.1 + commit 8973fdf"
+    },
+    {
+      "at": "2026-10-25T19:10:30.278Z",
+      "runId": "2026-10-25T19-10-16Z",
+      "what": "Maintenance: 10 → 13 (+3)"
+    },
+    {
+      "at": "2026-10-25T19:10:30.278Z",
+      "runId": "2026-10-25T19-10-16Z",
+      "what": "Score: 54 → 58 (grade D → C)"
+    },
+    {
+      "at": "2026-10-25T19:10:30.278Z",
+      "runId": "2026-10-25T19-10-16Z",
+      "what": "Evaluated version: schema-2.0.1 + commit 8973fdf → v1.11.2"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 18 → 9 (-9)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 20 → 10 (-10)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 7 (-8)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 10 → 5 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 9 (-6)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 5 → 3 (-2)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 83 → 54 (grade A → D) · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Evaluated version: v1.11.2 → schema-2.0.1 + commit 8973fdf"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Reusable: 10 → 15 (+5)"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Score: 78 → 83 (grade B → A) · rubric v2.0 → v2.2"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Evaluated version: commit 8973fdf → v1.11.2"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 22 → 18 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 25 → 20 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Score: 92 → 78 (grade A → B) · rubric v1.0 → v2.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Evaluated version: — → commit 8973fdf"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/bids/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "https://bids-specification.readthedocs.io/en/stable/schema.json",
+      "neuroschema:evaluatedVersion": "https://github.com/bids-standard/bids-specification/releases/tag/v1.11.2"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-27T21-18-26Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://bids.neuroimaging.io/",
+          "prov:atTime": "2026-10-27T21:18:26.994Z"
+        },
+        {
+          "@id": "https://github.com/bids-standard/bids-specification",
+          "prov:atTime": "2026-10-27T21:18:27.390Z"
+        },
+        {
+          "@id": "https://bids-specification.readthedocs.io/en/stable/schema.json",
+          "prov:atTime": "2026-10-27T21:18:26.901Z"
+        },
+        {
+          "@id": "https://bids-specification.readthedocs.io/en/stable/schema.json",
+          "prov:atTime": "2026-10-27T21:18:27.075Z"
+        },
+        {
+          "@id": "https://github.com/bids-standard/bids-specification.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-27T21:18:27.186Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/bids-standard/bids-specification",
+          "prov:atTime": "2026-10-27T21:18:27.459Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1038%2Fsdata.2016.44",
+          "prov:atTime": "2026-10-27T21:18:27.028Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1162%2Fimag_a_00103",
+          "prov:atTime": "2026-10-27T21:18:27.067Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1038%2Fs41597-019-0104-8",
+          "prov:atTime": "2026-10-27T21:18:27.029Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1038%2Fs41597-019-0105-7",
+          "prov:atTime": "2026-10-27T21:18:27.057Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1038%2Fsdata.2018.110",
+          "prov:atTime": "2026-10-27T21:18:27.049Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-27T21:18:27.927Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#bids"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#bids"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#bids"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#bids"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#bids"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json#bids"
+      }
+    ]
+  }
+}

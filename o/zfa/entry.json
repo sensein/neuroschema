@@ -1,0 +1,954 @@
+{
+  "id": "zfa",
+  "acronym": "ZFA",
+  "name": "Zebrafish Anatomy Ontology",
+  "category": "anatomy",
+  "kind": "ontology",
+  "description": "Anatomy and development of the zebrafish, including the larval and adult nervous system.",
+  "formats": [
+    "OWL",
+    "OBO"
+  ],
+  "species": [
+    "Zebrafish"
+  ],
+  "maintainer": "ZFIN",
+  "license": "CC BY 3.0",
+  "homepage": "https://zfin.org/",
+  "repository": "https://github.com/ZFIN/zebrafish-anatomical-ontology",
+  "download": "http://purl.obolibrary.org/obo/zfa.owl",
+  "ols": "zfa",
+  "obo": "zfa",
+  "publications": [],
+  "usedBy": [
+    {
+      "name": "ZFIN",
+      "url": "https://zfin.org/",
+      "note": "Expression and phenotype annotation"
+    }
+  ],
+  "tags": [
+    "anatomy",
+    "zebrafish",
+    "OBO Foundry"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/zfa/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://zfin.org/",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:18.885Z"
+      },
+      "repository": {
+        "url": "https://github.com/ZFIN/zebrafish-anatomical-ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:18.545Z"
+      },
+      "download": {
+        "url": "http://purl.obolibrary.org/obo/zfa.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://raw.githubusercontent.com/ZFIN/zebrafish-anatomical-ontology/master/zfa.owl",
+        "checkedAt": "2026-10-25T19:10:19.016Z"
+      }
+    },
+    "github": {
+      "slug": "ZFIN/zebrafish-anatomical-ontology",
+      "stars": 8,
+      "forks": 7,
+      "openIssues": 48,
+      "pushedAt": "2026-09-23T20:36:19Z",
+      "archived": false,
+      "license": null,
+      "latestRelease": {
+        "tag": "v2026-07-16",
+        "date": "2026-07-16T22:13:27Z",
+        "url": "https://github.com/ZFIN/zebrafish-anatomical-ontology/releases/tag/v2026-07-16"
+      },
+      "source": "https://api.github.com/repos/ZFIN/zebrafish-anatomical-ontology",
+      "fetchedAt": "2026-10-25T19:10:18.668Z"
+    },
+    "ols": {
+      "portal": "OLS (EMBL-EBI)",
+      "id": "zfa",
+      "api": "v2",
+      "title": "Zebrafish anatomy and development ontology",
+      "iri": "http://purl.obolibrary.org/obo/zfa.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/zfa/releases/2026-07-16/zfa.owl",
+      "version": "2026-07-16",
+      "releaseDate": "2026-07-16",
+      "terms": 3293,
+      "properties": 44,
+      "individuals": 0,
+      "importsFrom": [
+        "dcterms",
+        "iao",
+        "oio",
+        "omo",
+        "owl",
+        "rdfs",
+        "ro",
+        "zfs"
+      ],
+      "exportsTo": [
+        "aeo",
+        "efo",
+        "pride",
+        "zfs",
+        "zp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "loaded": "2026-10-25T00:12:59.060892994",
+      "sourceFileTimestamp": "Sun Oct 25 00:12:56 UTC 2026",
+      "obsolete": false,
+      "status": "LOADED",
+      "page": "https://www.ebi.ac.uk/ols4/ontologies/zfa",
+      "source": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/zfa",
+      "fetchedAt": "2026-10-25T19:10:19.136Z"
+    },
+    "obo": {
+      "id": "zfa",
+      "status": "active",
+      "domain": "anatomy and development",
+      "license": "CC BY 3.0",
+      "usages": [
+        {
+          "user": "http://zfin.org",
+          "type": null,
+          "description": "ZFIN uses ZFA to annotate gene expression and phenotype"
+        }
+      ],
+      "source": "https://obofoundry.org/registry/ontologies.jsonld",
+      "fetchedAt": "2026-10-25T19:10:17.692Z"
+    },
+    "bioportal": null,
+    "citations": [],
+    "git": {
+      "commit": "06ad6e8af56659d8fdefb532d8b4e84d69f63168",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": {
+        "name": "v2026-07-16",
+        "commit": "67ced4ed009bcb4f803caeb615a4de346cffdfac",
+        "url": "https://github.com/ZFIN/zebrafish-anatomical-ontology/releases/tag/v2026-07-16"
+      },
+      "tagCount": 12,
+      "tagDates": [
+        "2021-12-09",
+        "2022-02-15",
+        "2022-02-28",
+        "2022-03-15",
+        "2022-12-09",
+        "2025-01-28",
+        "2025-09-05",
+        "2026-03-25",
+        "2026-03-30",
+        "2026-03-31",
+        "2026-06-02",
+        "2026-07-16"
+      ],
+      "url": "https://github.com/ZFIN/zebrafish-anatomical-ontology/tree/06ad6e8af56659d8fdefb532d8b4e84d69f63168",
+      "source": "https://github.com/ZFIN/zebrafish-anatomical-ontology.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:18.217Z"
+    },
+    "tib": null,
+    "dashboard": {
+      "ns": "zfa",
+      "checks": {
+        "FP01 Open": "PASS",
+        "FP02 Common Format": "PASS",
+        "FP03 URIs": "PASS",
+        "FP04 Versioning": "PASS",
+        "FP05 Scope": "PASS",
+        "FP06 Textual Definitions": "WARN",
+        "FP07 Relations": "PASS",
+        "FP08 Documented": "PASS",
+        "FP09 Plurality of Users": "PASS",
+        "FP11 Locus of Authority": "PASS",
+        "FP12 Naming Conventions": "PASS",
+        "FP16 Maintenance": "PASS",
+        "FP20 Responsiveness": "PASS",
+        "ROBOT Report": "WARN"
+      },
+      "robot": {
+        "ERROR": 0,
+        "INFO": 1,
+        "WARN": 471
+      },
+      "consistent": true,
+      "unsatisfiable": 0,
+      "classes": 3277,
+      "axioms": 31943,
+      "owl2dl": true,
+      "reusedPct": 2.17,
+      "usedBy": [
+        "zp"
+      ],
+      "oboScore": 0.48,
+      "summary": "WARN",
+      "checkedVersion": "http://purl.obolibrary.org/obo/zfa/releases/2026-07-16/zfa-base.owl",
+      "checkedAt": "2026-07-18T13:45:22.700Z",
+      "page": "https://dashboard.obofoundry.org/dashboard/zfa/dashboard.html",
+      "source": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+      "fetchedAt": "2026-10-25T19:10:20.368Z"
+    },
+    "quality": null,
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:07:11.092Z",
+      "source": "data/quality/zfa.json"
+    },
+    "releases": {
+      "dates": [
+        "2021-12-09",
+        "2022-02-15",
+        "2022-02-28",
+        "2022-03-15",
+        "2022-12-09",
+        "2025-01-28",
+        "2025-09-05",
+        "2026-03-25",
+        "2026-03-31",
+        "2026-06-02",
+        "2026-07-16"
+      ],
+      "lastYear": 4,
+      "from": "GitHub releases"
+    },
+    "bioregistry": {
+      "prefix": "zfa",
+      "name": "Zebrafish anatomy and development ontology",
+      "mappings": {
+        "aberowl": "ZFA",
+        "biocontext": "ZFA",
+        "bioportal": "ZFA",
+        "fairsharing": "FAIRsharing.s3r6sk",
+        "go.resource": "ZFA",
+        "obofoundry": "zfa",
+        "ols": "zfa",
+        "ontobee": "ZFA",
+        "prefixcommons": "zfa",
+        "wikidata.entity": "Q81661530"
+      },
+      "dependsOn": [],
+      "appearsIn": [
+        "zp"
+      ],
+      "license": "CC-BY-3.0",
+      "version": "2026-07-16",
+      "deprecated": false,
+      "page": "https://bioregistry.io/zfa",
+      "source": "https://bioregistry.io/api/registry/zfa",
+      "fetchedAt": "2026-10-25T19:10:18.125Z"
+    },
+    "artifact": {
+      "source": "https://raw.githubusercontent.com/ZFIN/zebrafish-anatomical-ontology/master/zfa.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/zfa/releases/2026-07-16/zfa.owl",
+      "versionInfo": "2026-07-16",
+      "etag": "\"6a1ca9736a4eb9ead44c230ccd2c2efc80d84b19b437db090a7fdadf45bd6aea\"",
+      "contentType": "text/plain",
+      "fetchedAt": "2026-10-25T19:10:19.326Z"
+    },
+    "score": 81,
+    "gross": 81,
+    "earned": 80,
+    "possible": 99,
+    "qualityApplies": true,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active, consistent)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.1 years → 4 × max(0, 0.1 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "consistent, no unsatisfiable classes"
+        }
+      ]
+    },
+    "grade": "B",
+    "fair": 45,
+    "breakdown": {
+      "findable": {
+        "score": 9,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 4,
+            "max": 4,
+            "detail": "purl.obolibrary.org"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 5,
+            "max": 5,
+            "detail": "5: OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no reference publication listed"
+          }
+        ],
+        "notes": [
+          "Citable reference (F2): no reference publication listed"
+        ]
+      },
+      "accessible": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "interoperable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 4,
+            "max": 4,
+            "detail": "imports or uses 4: iao, omo, ro, zfs (from OLS)"
+          }
+        ],
+        "notes": []
+      },
+      "reusable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC BY 3.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 4,
+            "max": 4,
+            "detail": "2026-07-16 (version IRI in the artefact)"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OBO principles: 12/13 checks pass; listed in FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "quality": {
+        "score": 15,
+        "max": 19,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 10,
+            "max": 10,
+            "detail": "consistent, 0 unsatisfiable classes (OBO Dashboard)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 2,
+            "max": 2,
+            "detail": "in OWL 2 DL"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 0,
+            "max": 3,
+            "detail": "no BFO/COB/DOLCE/GFO/gUFO import or terms found"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 1,
+            "max": 1,
+            "detail": "imports or uses RO"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 2,
+            "max": 2,
+            "detail": "0 errors"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 0,
+            "max": 1,
+            "detail": "471 warnings / 3277 classes = 0.14"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [
+          "Upper-ontology alignment: no BFO/COB/DOLCE/GFO/gUFO import or terms found",
+          "ROBOT report: warning density: 471 warnings / 3277 classes = 0.14"
+        ],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 15,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 10,
+            "max": 10,
+            "detail": "2026-09-23 → 1.1 months (≤ 3 months)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 5,
+            "max": 6,
+            "detail": "4 releases (GitHub releases)"
+          }
+        ],
+        "notes": [
+          "Release cadence (12 months): 4 releases (GitHub releases)"
+        ]
+      },
+      "adoption": {
+        "score": 5,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 2,
+            "max": 7,
+            "detail": "1 project"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 2,
+            "max": 4,
+            "detail": "5: zp, aeo, efo, pride, zfs"
+          },
+          {
+            "label": "Community signal",
+            "pts": 1,
+            "max": 5,
+            "detail": "max(stars 8 → 1, citations 0 → 0)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 1 project",
+          "Reused by other ontologies: 5: zp, aeo, efo, pride, zfs",
+          "Community signal: max(stars 8 → 1, citations 0 → 0)"
+        ]
+      }
+    },
+    "lastActivity": "2026-09-23T20:36:19.000Z",
+    "adopterCount": 1,
+    "reuseCount": 5,
+    "importCount": 4,
+    "registries": [
+      "OLS",
+      "BioPortal",
+      "OBO Foundry",
+      "Bioregistry",
+      "FAIRsharing"
+    ],
+    "evaluatedVersion": {
+      "label": "2026-07-16",
+      "from": "version IRI in the artefact",
+      "value": "http://purl.obolibrary.org/obo/zfa/releases/2026-07-16/zfa.owl",
+      "inArtefact": true,
+      "all": [
+        {
+          "label": "2026-07-16",
+          "from": "version IRI in the artefact",
+          "value": "http://purl.obolibrary.org/obo/zfa/releases/2026-07-16/zfa.owl",
+          "inArtefact": true
+        },
+        {
+          "label": "2026-07-16",
+          "from": "version info in the artefact",
+          "value": "2026-07-16",
+          "inArtefact": true
+        },
+        {
+          "label": "2026-07-16",
+          "from": "OLS",
+          "value": "http://purl.obolibrary.org/obo/zfa/releases/2026-07-16/zfa.owl"
+        },
+        {
+          "label": "v2026-07-16",
+          "from": "latest GitHub release",
+          "value": "https://github.com/ZFIN/zebrafish-anatomical-ontology/releases/tag/v2026-07-16"
+        },
+        {
+          "label": "v2026-07-16 + commit 06ad6e8",
+          "from": "latest release tag; master evaluated at commit",
+          "value": "06ad6e8af56659d8fdefb532d8b4e84d69f63168",
+          "release": "v2026-07-16"
+        },
+        {
+          "label": "commit 06ad6e8",
+          "from": "master at evaluation time",
+          "value": "06ad6e8af56659d8fdefb532d8b4e84d69f63168"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:20.638Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 1,
+    "consistent": true,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "ZFIN",
+        "url": "https://zfin.org/",
+        "note": "Expression and phenotype annotation",
+        "source": "curated"
+      }
+    ]
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 81,
+      "grade": "A",
+      "fair": null,
+      "version": "2026-07-16",
+      "terms": 3293,
+      "stars": 8,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-09-23T20:36:19Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 25,
+        "license": 15,
+        "interoperability": 15,
+        "adoption": 6
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 80,
+      "grade": "A",
+      "fair": 55,
+      "version": "2026-07-16",
+      "terms": 3293,
+      "stars": 8,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-09-23T20:36:19Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 10,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 5
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 80,
+      "grade": "A",
+      "fair": 55,
+      "version": "2026-07-16",
+      "terms": 3293,
+      "stars": 8,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-09-23T20:36:19Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 10,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 5
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 79,
+      "grade": "B",
+      "fair": 45,
+      "version": "2026-07-16",
+      "terms": 3293,
+      "stars": 8,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-09-23T20:36:19Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 14,
+        "maintenance": 15,
+        "adoption": 5
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 471,
+        "criticalPitfalls": null,
+        "imports": 4,
+        "reuse": 5
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 79,
+      "grade": "B",
+      "fair": 45,
+      "version": "2026-07-16",
+      "terms": 3293,
+      "stars": 8,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-09-23T20:36:19Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 14,
+        "maintenance": 15,
+        "adoption": 5
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 471,
+        "criticalPitfalls": null,
+        "imports": 4,
+        "reuse": 5
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 81,
+      "grade": "B",
+      "fair": 45,
+      "version": "2026-07-16",
+      "terms": 3293,
+      "stars": 8,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-09-23T20:36:19Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 16,
+        "maintenance": 15,
+        "adoption": 5
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 471,
+        "criticalPitfalls": null,
+        "imports": 4,
+        "reuse": 5
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Quality: 14 → 16 (+2)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Score: 79 → 81 · rubric v3.0 → v3.3"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 20 → 15 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 10 → 9 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 80 → 79 (grade A → B) · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 6 → 5 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 25 → 20 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Score: 81 → 80 · rubric v1.0 → v2.0"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/zfa/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "http://purl.obolibrary.org/obo/zfa.owl",
+      "neuroschema:evaluatedVersion": "http://purl.obolibrary.org/obo/zfa/releases/2026-07-16/zfa.owl"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://zfin.org/",
+          "prov:atTime": "2026-10-25T19:10:18.885Z"
+        },
+        {
+          "@id": "https://github.com/ZFIN/zebrafish-anatomical-ontology",
+          "prov:atTime": "2026-10-25T19:10:18.545Z"
+        },
+        {
+          "@id": "http://purl.obolibrary.org/obo/zfa.owl",
+          "prov:atTime": "2026-10-25T19:10:19.016Z"
+        },
+        {
+          "@id": "https://raw.githubusercontent.com/ZFIN/zebrafish-anatomical-ontology/master/zfa.owl",
+          "prov:atTime": "2026-10-25T19:10:19.326Z"
+        },
+        {
+          "@id": "https://github.com/ZFIN/zebrafish-anatomical-ontology.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:18.217Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/ZFIN/zebrafish-anatomical-ontology",
+          "prov:atTime": "2026-10-25T19:10:18.668Z"
+        },
+        {
+          "@id": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/zfa",
+          "prov:atTime": "2026-10-25T19:10:19.136Z"
+        },
+        {
+          "@id": "https://obofoundry.org/registry/ontologies.jsonld",
+          "prov:atTime": "2026-10-25T19:10:17.692Z"
+        },
+        {
+          "@id": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+          "prov:atTime": "2026-10-25T19:10:20.368Z"
+        },
+        {
+          "@id": "https://bioregistry.io/api/registry/zfa",
+          "prov:atTime": "2026-10-25T19:10:18.125Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:20.638Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#zfa"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#zfa"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#zfa"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#zfa"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#zfa"
+      }
+    ]
+  }
+}

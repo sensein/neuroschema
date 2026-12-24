@@ -1,0 +1,1047 @@
+{
+  "id": "fbbt",
+  "acronym": "FBbt",
+  "name": "Drosophila Anatomy Ontology",
+  "category": "anatomy",
+  "kind": "ontology",
+  "description": "Anatomy of Drosophila melanogaster, including thousands of named neuron types linked to connectome datasets.",
+  "formats": [
+    "OWL",
+    "OBO"
+  ],
+  "species": [
+    "Fruit fly"
+  ],
+  "maintainer": "FlyBase / Virtual Fly Brain",
+  "license": "CC BY 4.0",
+  "homepage": "https://www.virtualflybrain.org/",
+  "repository": "https://github.com/FlyBase/drosophila-anatomy-developmental-ontology",
+  "download": "http://purl.obolibrary.org/obo/fbbt.owl",
+  "ols": "fbbt",
+  "obo": "fbbt",
+  "publications": [
+    {
+      "title": "The Drosophila anatomy ontology",
+      "doi": "10.1186/2041-1480-4-32",
+      "year": 2013
+    }
+  ],
+  "usedBy": [
+    {
+      "name": "FlyBase",
+      "url": "https://flybase.org/",
+      "note": "Expression and phenotype annotation"
+    },
+    {
+      "name": "Virtual Fly Brain",
+      "url": "https://www.virtualflybrain.org/",
+      "note": "Neuron types and connectome integration"
+    }
+  ],
+  "tags": [
+    "anatomy",
+    "neuron types",
+    "drosophila",
+    "connectomics",
+    "OBO Foundry"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/fbbt/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://www.virtualflybrain.org/",
+        "code": 200,
+        "state": "ok",
+        "lastModified": "2026-10-16T06:09:58.000Z",
+        "checkedAt": "2026-10-25T19:10:19.486Z"
+      },
+      "repository": {
+        "url": "https://github.com/FlyBase/drosophila-anatomy-developmental-ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:18.899Z"
+      },
+      "download": {
+        "url": "http://purl.obolibrary.org/obo/fbbt.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/37205250/ca45cdfa-1b26-465c-bf57-07e086ac9c5d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-25T19%3A59%3A07Z&rscd=attachment%3B+filename%3Dfbbt.owl&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-25T18%3A58%3A56Z&ske=2026-10-25T19%3A59%3A07Z&sks=b&skv=2018-11-09&sig=lyNAM8VoWwYYyN6QbC8pzWyak%2BU8PG4195yvdyKIjlg%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5Mjk1OTAxOCwibmJmIjoxNzkyOTU1NDE4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.nvxIZnwtLAHi6DJc_TiYYux4k621PAmLHwIJrCnpGMM&response-content-disposition=attachment%3B%20filename%3Dfbbt.owl&response-content-type=application%2Foctet-stream",
+        "lastModified": "2026-10-01T12:00:52.000Z",
+        "checkedAt": "2026-10-25T19:10:19.631Z"
+      }
+    },
+    "github": {
+      "slug": "FlyBase/drosophila-anatomy-developmental-ontology",
+      "stars": 23,
+      "forks": 5,
+      "openIssues": 15,
+      "pushedAt": "2026-10-20T14:48:38Z",
+      "archived": false,
+      "license": "CC-BY-4.0",
+      "latestRelease": {
+        "tag": "v2026-10-01",
+        "date": "2026-10-01T12:17:53Z",
+        "url": "https://github.com/FlyBase/drosophila-anatomy-developmental-ontology/releases/tag/v2026-10-01"
+      },
+      "source": "https://api.github.com/repos/FlyBase/drosophila-anatomy-developmental-ontology",
+      "fetchedAt": "2026-10-25T19:10:18.826Z"
+    },
+    "ols": {
+      "portal": "OLS (EMBL-EBI)",
+      "id": "fbbt",
+      "api": "v2",
+      "title": "Drosophila gross anatomy",
+      "iri": "http://purl.obolibrary.org/obo/fbbt.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/fbbt/releases/2026-10-01/fbbt.owl",
+      "version": "2026-10-01",
+      "releaseDate": "2026-10-01",
+      "terms": 29776,
+      "properties": 259,
+      "individuals": 0,
+      "importsFrom": [
+        "bfo",
+        "caro",
+        "cl",
+        "cob",
+        "dcterms",
+        "go",
+        "iao",
+        "ncbitaxon",
+        "oio",
+        "omo",
+        "owl",
+        "pato",
+        "rdfs",
+        "ro",
+        "so"
+      ],
+      "exportsTo": [
+        "aeo",
+        "dpo",
+        "efo",
+        "pride"
+      ],
+      "languages": [
+        "en"
+      ],
+      "loaded": "2026-10-25T00:08:48.752525975",
+      "sourceFileTimestamp": "Sun Oct 25 00:08:41 UTC 2026",
+      "obsolete": false,
+      "status": "LOADED",
+      "page": "https://www.ebi.ac.uk/ols4/ontologies/fbbt",
+      "source": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/fbbt",
+      "fetchedAt": "2026-10-25T19:10:19.843Z"
+    },
+    "obo": {
+      "id": "fbbt",
+      "status": "active",
+      "domain": "anatomy and development",
+      "license": "CC BY 4.0",
+      "usages": [
+        {
+          "user": "http://www.virtualflybrain.org/",
+          "type": null,
+          "description": "VFB uses FBbt to annotate brain images"
+        },
+        {
+          "user": "http://flybase.org",
+          "type": null,
+          "description": "Flybase uses FBbt for expression and phenotype data annotation in Drosophila"
+        }
+      ],
+      "source": "https://obofoundry.org/registry/ontologies.jsonld",
+      "fetchedAt": "2026-10-25T19:10:17.692Z"
+    },
+    "bioportal": null,
+    "citations": [
+      {
+        "doi": "10.1186/2041-1480-4-32",
+        "count": 66,
+        "source": "https://api.crossref.org/works/10.1186%2F2041-1480-4-32",
+        "fetchedAt": "2026-10-25T19:10:18.428Z"
+      }
+    ],
+    "git": {
+      "commit": "de0a3d68847dbe61185d07b2eada28f9657935ba",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": {
+        "name": "v2026-10-01",
+        "commit": "ae820fbb2f40f68c00238a19a3f1f44b336b6ed9",
+        "url": "https://github.com/FlyBase/drosophila-anatomy-developmental-ontology/releases/tag/v2026-10-01"
+      },
+      "tagCount": 56,
+      "tagDates": [
+        "2018-07-05",
+        "2018-08-08",
+        "2018-10-03",
+        "2019-01-16",
+        "2019-02-14",
+        "2019-03-28",
+        "2019-08-08",
+        "2019-08-21",
+        "2019-09-05",
+        "2019-11-12",
+        "2019-11-26",
+        "2020-02-19",
+        "2020-03-26",
+        "2020-06-11",
+        "2020-07-22",
+        "2020-08-04",
+        "2020-08-13",
+        "2020-10-15",
+        "2020-12-02",
+        "2021-01-14",
+        "2021-03-11",
+        "2021-05-11",
+        "2021-07-09",
+        "2021-09-01",
+        "2021-10-14",
+        "2021-12-09",
+        "2022-01-24",
+        "2022-01-27",
+        "2022-02-24",
+        "2022-04-13",
+        "2022-06-09",
+        "2022-08-11",
+        "2022-10-19",
+        "2022-12-01",
+        "2023-02-08",
+        "2023-05-03",
+        "2023-07-05",
+        "2023-08-02",
+        "2023-10-18",
+        "2023-12-07",
+        "2024-02-22",
+        "2024-04-25",
+        "2024-06-13",
+        "2024-08-08",
+        "2024-10-17",
+        "2024-12-05",
+        "2025-02-13",
+        "2025-03-27",
+        "2025-05-29",
+        "2025-08-07",
+        "2025-10-16",
+        "2026-01-13",
+        "2026-04-03",
+        "2026-06-11",
+        "2026-07-09",
+        "2026-10-01"
+      ],
+      "url": "https://github.com/FlyBase/drosophila-anatomy-developmental-ontology/tree/de0a3d68847dbe61185d07b2eada28f9657935ba",
+      "source": "https://github.com/FlyBase/drosophila-anatomy-developmental-ontology.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:18.557Z"
+    },
+    "tib": null,
+    "dashboard": {
+      "ns": "fbbt",
+      "checks": {
+        "FP01 Open": "PASS",
+        "FP02 Common Format": "PASS",
+        "FP03 URIs": "PASS",
+        "FP04 Versioning": "PASS",
+        "FP05 Scope": "PASS",
+        "FP06 Textual Definitions": "WARN",
+        "FP07 Relations": "PASS",
+        "FP08 Documented": "PASS",
+        "FP09 Plurality of Users": "PASS",
+        "FP11 Locus of Authority": "PASS",
+        "FP12 Naming Conventions": "PASS",
+        "FP16 Maintenance": "PASS",
+        "FP20 Responsiveness": "PASS",
+        "ROBOT Report": "WARN"
+      },
+      "robot": {
+        "ERROR": 0,
+        "INFO": 0,
+        "WARN": 1395
+      },
+      "consistent": true,
+      "unsatisfiable": 0,
+      "classes": 29179,
+      "axioms": 459899,
+      "owl2dl": true,
+      "reusedPct": 1.66,
+      "usedBy": [
+        "dpo"
+      ],
+      "oboScore": 0.48,
+      "summary": "WARN",
+      "checkedVersion": "http://purl.obolibrary.org/obo/fbbt/releases/2026-07-09/fbbt-base.owl",
+      "checkedAt": "2026-07-18T13:19:41.801Z",
+      "page": "https://dashboard.obofoundry.org/dashboard/fbbt/dashboard.html",
+      "source": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+      "fetchedAt": "2026-10-25T19:10:20.368Z"
+    },
+    "quality": null,
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:07:21.583Z",
+      "source": "data/quality/fbbt.json"
+    },
+    "releases": {
+      "dates": [
+        "2022-10-19",
+        "2022-12-01",
+        "2023-02-08",
+        "2023-05-03",
+        "2023-07-05",
+        "2023-08-02",
+        "2023-10-18",
+        "2023-12-07",
+        "2024-02-22",
+        "2024-04-25",
+        "2024-06-13",
+        "2024-08-08",
+        "2024-10-17",
+        "2024-12-05",
+        "2025-02-13",
+        "2025-03-27",
+        "2025-05-29",
+        "2025-08-07",
+        "2025-10-16",
+        "2026-01-13",
+        "2026-04-03",
+        "2026-06-12",
+        "2026-07-09",
+        "2026-10-01"
+      ],
+      "lastYear": 5,
+      "from": "GitHub releases"
+    },
+    "bioregistry": {
+      "prefix": "fbbt",
+      "name": "Drosophila gross anatomy",
+      "mappings": {
+        "aberowl": "FBBT",
+        "biocontext": "FBbt",
+        "bioportal": "FB-BT",
+        "fairsharing": "FAIRsharing.y2qkst",
+        "go.resource": "FBbt",
+        "obofoundry": "fbbt",
+        "ols": "fbbt",
+        "ontobee": "FBbt",
+        "prefixcommons": "fbbt",
+        "wikidata.entity": "Q81661620"
+      },
+      "dependsOn": [],
+      "appearsIn": [],
+      "license": "CC-BY-4.0",
+      "version": "2026-10-01",
+      "deprecated": false,
+      "page": "https://bioregistry.io/fbbt",
+      "source": "https://bioregistry.io/api/registry/fbbt",
+      "fetchedAt": "2026-10-25T19:10:18.355Z"
+    },
+    "artifact": {
+      "source": "https://release-assets.githubusercontent.com/github-production-release-asset/37205250/ca45cdfa-1b26-465c-bf57-07e086ac9c5d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-25T19%3A59%3A07Z&rscd=attachment%3B+filename%3Dfbbt.owl&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-25T18%3A58%3A56Z&ske=2026-10-25T19%3A59%3A07Z&sks=b&skv=2018-11-09&sig=lyNAM8VoWwYYyN6QbC8pzWyak%2BU8PG4195yvdyKIjlg%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5Mjk1OTAxOCwibmJmIjoxNzkyOTU1NDE4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.nvxIZnwtLAHi6DJc_TiYYux4k621PAmLHwIJrCnpGMM&response-content-disposition=attachment%3B%20filename%3Dfbbt.owl&response-content-type=application%2Foctet-stream",
+      "versionIri": "http://purl.obolibrary.org/obo/fbbt/releases/2026-10-01/fbbt.owl",
+      "versionInfo": "2026-10-01",
+      "etag": "\"0x8DF1FB3A4306186\"",
+      "contentType": "application/octet-stream",
+      "fetchedAt": "2026-10-25T19:10:19.658Z"
+    },
+    "score": 89,
+    "gross": 89,
+    "earned": 88,
+    "possible": 99,
+    "qualityApplies": true,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active, consistent)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.0 years → 4 × max(0, 0.0 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "consistent, no unsatisfiable classes"
+        }
+      ]
+    },
+    "grade": "A",
+    "fair": 48,
+    "breakdown": {
+      "findable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 4,
+            "max": 4,
+            "detail": "purl.obolibrary.org"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 5,
+            "max": 5,
+            "detail": "5: OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "doi:10.1186/2041-1480-4-32"
+          }
+        ],
+        "notes": []
+      },
+      "accessible": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "interoperable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 4,
+            "max": 4,
+            "detail": "imports or uses 11: bfo, caro, cl, cob, go, iao, ncbitaxon, omo… (from OLS)"
+          }
+        ],
+        "notes": []
+      },
+      "reusable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC BY 4.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 4,
+            "max": 4,
+            "detail": "2026-10-01 (version IRI in the artefact)"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OBO principles: 12/13 checks pass; listed in FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "quality": {
+        "score": 19,
+        "max": 19,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 10,
+            "max": 10,
+            "detail": "consistent, 0 unsatisfiable classes (OBO Dashboard)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 2,
+            "max": 2,
+            "detail": "in OWL 2 DL"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 3,
+            "max": 3,
+            "detail": "imports or uses BFO, COB"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 1,
+            "max": 1,
+            "detail": "imports or uses RO"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 2,
+            "max": 2,
+            "detail": "0 errors"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 1,
+            "max": 1,
+            "detail": "1395 warnings / 29179 classes = 0.05"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 15,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 10,
+            "max": 10,
+            "detail": "2026-10-20 → 0.2 months (≤ 3 months)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 5,
+            "max": 6,
+            "detail": "5 releases (GitHub releases)"
+          }
+        ],
+        "notes": [
+          "Release cadence (12 months): 5 releases (GitHub releases)"
+        ]
+      },
+      "adoption": {
+        "score": 6,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 2,
+            "max": 7,
+            "detail": "2 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 2,
+            "max": 4,
+            "detail": "4: dpo, aeo, efo, pride"
+          },
+          {
+            "label": "Community signal",
+            "pts": 2,
+            "max": 5,
+            "detail": "max(stars 23 → 1, citations 66 → 2)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 2 projects",
+          "Reused by other ontologies: 4: dpo, aeo, efo, pride",
+          "Community signal: max(stars 23 → 1, citations 66 → 2)"
+        ]
+      }
+    },
+    "lastActivity": "2026-10-20T14:48:38.000Z",
+    "adopterCount": 2,
+    "reuseCount": 4,
+    "importCount": 11,
+    "registries": [
+      "OLS",
+      "BioPortal",
+      "OBO Foundry",
+      "Bioregistry",
+      "FAIRsharing"
+    ],
+    "evaluatedVersion": {
+      "label": "2026-10-01",
+      "from": "version IRI in the artefact",
+      "value": "http://purl.obolibrary.org/obo/fbbt/releases/2026-10-01/fbbt.owl",
+      "inArtefact": true,
+      "all": [
+        {
+          "label": "2026-10-01",
+          "from": "version IRI in the artefact",
+          "value": "http://purl.obolibrary.org/obo/fbbt/releases/2026-10-01/fbbt.owl",
+          "inArtefact": true
+        },
+        {
+          "label": "2026-10-01",
+          "from": "version info in the artefact",
+          "value": "2026-10-01",
+          "inArtefact": true
+        },
+        {
+          "label": "2026-10-01",
+          "from": "OLS",
+          "value": "http://purl.obolibrary.org/obo/fbbt/releases/2026-10-01/fbbt.owl"
+        },
+        {
+          "label": "v2026-10-01",
+          "from": "latest GitHub release",
+          "value": "https://github.com/FlyBase/drosophila-anatomy-developmental-ontology/releases/tag/v2026-10-01"
+        },
+        {
+          "label": "v2026-10-01 + commit de0a3d6",
+          "from": "latest release tag; master evaluated at commit",
+          "value": "de0a3d68847dbe61185d07b2eada28f9657935ba",
+          "release": "v2026-10-01"
+        },
+        {
+          "label": "commit de0a3d6",
+          "from": "master at evaluation time",
+          "value": "de0a3d68847dbe61185d07b2eada28f9657935ba"
+        },
+        {
+          "label": "file of 2026-10-01",
+          "from": "Last-Modified of the download",
+          "value": "2026-10-01T12:00:52.000Z"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:21.209Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 1,
+    "consistent": true,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "FlyBase",
+        "url": "https://flybase.org/",
+        "note": "Expression and phenotype annotation",
+        "source": "curated"
+      },
+      {
+        "name": "Virtual Fly Brain",
+        "url": "https://www.virtualflybrain.org/",
+        "note": "Neuron types and connectome integration",
+        "source": "curated"
+      }
+    ]
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 87,
+      "grade": "A",
+      "fair": null,
+      "version": "2026-10-01",
+      "terms": 29776,
+      "stars": 23,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-20T14:48:38Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 25,
+        "license": 15,
+        "interoperability": 15,
+        "adoption": 12
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 90,
+      "grade": "A",
+      "fair": 60,
+      "version": "2026-10-01",
+      "terms": 29776,
+      "stars": 23,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-20T14:48:38Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 15,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 10
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 90,
+      "grade": "A",
+      "fair": 60,
+      "version": "2026-10-01",
+      "terms": 29776,
+      "stars": 23,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-20T14:48:38Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 15,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 10
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 89,
+      "grade": "A",
+      "fair": 48,
+      "version": "2026-10-01",
+      "terms": 29776,
+      "stars": 23,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-20T14:48:38Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 20,
+        "maintenance": 15,
+        "adoption": 6
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 1395,
+        "criticalPitfalls": null,
+        "imports": 11,
+        "reuse": 4
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 89,
+      "grade": "A",
+      "fair": 48,
+      "version": "2026-10-01",
+      "terms": 29776,
+      "stars": 23,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-20T14:48:38Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 20,
+        "maintenance": 15,
+        "adoption": 6
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 1395,
+        "criticalPitfalls": null,
+        "imports": 11,
+        "reuse": 4
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 89,
+      "grade": "A",
+      "fair": 48,
+      "version": "2026-10-01",
+      "terms": 29776,
+      "stars": 23,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-20T14:48:38Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 20,
+        "maintenance": 15,
+        "adoption": 6
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 1395,
+        "criticalPitfalls": null,
+        "imports": 11,
+        "reuse": 4
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 10 → 6 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 20 → 15 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 90 → 89 · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 12 → 10 (-2)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 25 → 20 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Score: 87 → 90 · rubric v1.0 → v2.0"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/fbbt/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "http://purl.obolibrary.org/obo/fbbt.owl",
+      "neuroschema:evaluatedVersion": "http://purl.obolibrary.org/obo/fbbt/releases/2026-10-01/fbbt.owl"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://www.virtualflybrain.org/",
+          "prov:atTime": "2026-10-25T19:10:19.486Z"
+        },
+        {
+          "@id": "https://github.com/FlyBase/drosophila-anatomy-developmental-ontology",
+          "prov:atTime": "2026-10-25T19:10:18.899Z"
+        },
+        {
+          "@id": "http://purl.obolibrary.org/obo/fbbt.owl",
+          "prov:atTime": "2026-10-25T19:10:19.631Z"
+        },
+        {
+          "@id": "https://release-assets.githubusercontent.com/github-production-release-asset/37205250/ca45cdfa-1b26-465c-bf57-07e086ac9c5d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-25T19%3A59%3A07Z&rscd=attachment%3B+filename%3Dfbbt.owl&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-25T18%3A58%3A56Z&ske=2026-10-25T19%3A59%3A07Z&sks=b&skv=2018-11-09&sig=lyNAM8VoWwYYyN6QbC8pzWyak%2BU8PG4195yvdyKIjlg%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5Mjk1OTAxOCwibmJmIjoxNzkyOTU1NDE4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.nvxIZnwtLAHi6DJc_TiYYux4k621PAmLHwIJrCnpGMM&response-content-disposition=attachment%3B%20filename%3Dfbbt.owl&response-content-type=application%2Foctet-stream",
+          "prov:atTime": "2026-10-25T19:10:19.658Z"
+        },
+        {
+          "@id": "https://github.com/FlyBase/drosophila-anatomy-developmental-ontology.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:18.557Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/FlyBase/drosophila-anatomy-developmental-ontology",
+          "prov:atTime": "2026-10-25T19:10:18.826Z"
+        },
+        {
+          "@id": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/fbbt",
+          "prov:atTime": "2026-10-25T19:10:19.843Z"
+        },
+        {
+          "@id": "https://obofoundry.org/registry/ontologies.jsonld",
+          "prov:atTime": "2026-10-25T19:10:17.692Z"
+        },
+        {
+          "@id": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+          "prov:atTime": "2026-10-25T19:10:20.368Z"
+        },
+        {
+          "@id": "https://bioregistry.io/api/registry/fbbt",
+          "prov:atTime": "2026-10-25T19:10:18.355Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1186%2F2041-1480-4-32",
+          "prov:atTime": "2026-10-25T19:10:18.428Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:21.209Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#fbbt"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#fbbt"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#fbbt"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#fbbt"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#fbbt"
+      }
+    ]
+  }
+}

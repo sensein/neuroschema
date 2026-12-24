@@ -1,0 +1,1167 @@
+{
+  "id": "chebi",
+  "acronym": "ChEBI",
+  "name": "Chemical Entities of Biological Interest",
+  "category": "molecular",
+  "kind": "ontology",
+  "description": "An ontology of small molecules, including neurotransmitters, neuromodulators and neuroactive drugs, with their chemical roles.",
+  "formats": [
+    "OWL",
+    "OBO",
+    "SDF"
+  ],
+  "species": [
+    "N/A"
+  ],
+  "maintainer": "EMBL-EBI",
+  "license": "CC BY 4.0",
+  "homepage": "https://www.ebi.ac.uk/chebi/",
+  "repository": "https://github.com/ebi-chebi/ChEBI",
+  "download": "http://purl.obolibrary.org/obo/chebi.owl",
+  "ols": "chebi",
+  "obo": "chebi",
+  "publications": [
+    {
+      "title": "ChEBI in 2016: Improved services and an expanding collection of metabolites",
+      "doi": "10.1093/nar/gkv1031",
+      "year": 2016
+    }
+  ],
+  "usedBy": [],
+  "tags": [
+    "chemistry",
+    "neurotransmitters",
+    "drugs",
+    "OBO Foundry"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/chebi/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://www.ebi.ac.uk/chebi/",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:24.327Z"
+      },
+      "repository": {
+        "url": "https://github.com/ebi-chebi/ChEBI",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:24.649Z"
+      },
+      "download": {
+        "url": "http://purl.obolibrary.org/obo/chebi.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "http://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi.owl",
+        "lastModified": "2026-10-06T10:30:42.000Z",
+        "checkedAt": "2026-10-25T19:10:25.251Z"
+      }
+    },
+    "github": {
+      "slug": "ebi-chebi/ChEBI",
+      "stars": 51,
+      "forks": 11,
+      "openIssues": 487,
+      "pushedAt": "2022-04-20T13:01:36Z",
+      "archived": false,
+      "license": "CC-BY-4.0",
+      "source": "https://api.github.com/repos/ebi-chebi/ChEBI",
+      "fetchedAt": "2026-10-25T19:10:24.678Z"
+    },
+    "ols": {
+      "portal": "OLS (EMBL-EBI)",
+      "id": "chebi",
+      "api": "v2",
+      "title": "Chemical Entities of Biological Interest",
+      "iri": "http://purl.obolibrary.org/obo/chebi.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/chebi/256/chebi.owl",
+      "version": "256",
+      "releaseDate": null,
+      "terms": 238150,
+      "properties": 48,
+      "individuals": 0,
+      "importsFrom": [
+        "dcterms",
+        "iao",
+        "oio",
+        "ro"
+      ],
+      "exportsTo": [
+        "addicto",
+        "ado",
+        "afo",
+        "agro",
+        "aism",
+        "apollo_sv",
+        "bao",
+        "bcgo",
+        "bco",
+        "bmont",
+        "cao",
+        "caro",
+        "cdno",
+        "cheminf",
+        "chiro",
+        "chmo",
+        "cido",
+        "cl",
+        "clo",
+        "cmpo",
+        "cob",
+        "covoc",
+        "cteno",
+        "dideo",
+        "disdriv",
+        "doid",
+        "dpo",
+        "dron",
+        "ecao",
+        "eco",
+        "ecocore",
+        "ecto",
+        "efo",
+        "enm",
+        "envo",
+        "eupath",
+        "exmo",
+        "fbcv",
+        "fideo",
+        "flopo",
+        "fobi",
+        "foodon",
+        "fovt",
+        "fypo",
+        "genepio",
+        "geno",
+        "go",
+        "gsso",
+        "hcao",
+        "hp",
+        "iceo",
+        "ico",
+        "ido",
+        "idocovid19",
+        "idomal",
+        "ino",
+        "maxo",
+        "mco",
+        "mfmo",
+        "micro",
+        "mondo",
+        "mop",
+        "mp",
+        "msio",
+        "nbo",
+        "ncro",
+        "ngbo",
+        "oba",
+        "obcs",
+        "obi",
+        "obib",
+        "ogsf",
+        "ohd",
+        "ohmi",
+        "ohpi",
+        "omiabis",
+        "omit",
+        "omp",
+        "one",
+        "ons",
+        "opmi",
+        "ornaseq",
+        "ovae",
+        "pato",
+        "pbpko",
+        "pcl",
+        "pdro",
+        "peco",
+        "phipo",
+        "poro",
+        "pr",
+        "prefer",
+        "pride",
+        "proco",
+        "psdo",
+        "rbo",
+        "ro",
+        "rxno",
+        "scdo",
+        "slm",
+        "slso",
+        "stato",
+        "to",
+        "txpo",
+        "uberon",
+        "upheno",
+        "valuesets",
+        "vbo",
+        "vo",
+        "wbphenotype",
+        "xco",
+        "xpo",
+        "zp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "loaded": "2026-10-25T00:08:25.138926230",
+      "sourceFileTimestamp": "Sun Oct 25 00:07:59 UTC 2026",
+      "obsolete": false,
+      "status": "LOADED",
+      "page": "https://www.ebi.ac.uk/ols4/ontologies/chebi",
+      "source": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/chebi",
+      "fetchedAt": "2026-10-25T19:10:24.337Z"
+    },
+    "obo": {
+      "id": "chebi",
+      "status": "active",
+      "domain": "chemistry and biochemistry",
+      "license": "CC BY 4.0",
+      "usages": [
+        {
+          "user": "https://www.rhea-db.org/",
+          "type": null,
+          "description": "Rhea uses CHEBI to annotate reaction participants"
+        },
+        {
+          "user": "http://zfin.org",
+          "type": null,
+          "description": "ZFIN uses CHEBI to annotate experiments"
+        }
+      ],
+      "source": "https://obofoundry.org/registry/ontologies.jsonld",
+      "fetchedAt": "2026-10-25T19:10:17.692Z"
+    },
+    "bioportal": null,
+    "citations": [
+      {
+        "doi": "10.1093/nar/gkv1031",
+        "count": 1084,
+        "source": "https://api.crossref.org/works/10.1093%2Fnar%2Fgkv1031",
+        "fetchedAt": "2026-10-25T19:10:24.328Z"
+      }
+    ],
+    "git": {
+      "commit": "7b28409008fdc8bdb22c1368a650b96b4372c55d",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": null,
+      "tagCount": 0,
+      "tagDates": [],
+      "url": "https://github.com/ebi-chebi/ChEBI/tree/7b28409008fdc8bdb22c1368a650b96b4372c55d",
+      "source": "https://github.com/ebi-chebi/ChEBI.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:24.324Z"
+    },
+    "tib": {
+      "portal": "TIB Terminology Service",
+      "id": "chebi",
+      "api": "v1",
+      "title": "Chemical Entities of Biological Interest",
+      "iri": "http://purl.obolibrary.org/obo/chebi",
+      "versionIri": null,
+      "version": null,
+      "releaseDate": null,
+      "terms": 0,
+      "properties": 0,
+      "individuals": 0,
+      "importsFrom": [],
+      "exportsTo": [],
+      "languages": [],
+      "loaded": null,
+      "status": "SKIP",
+      "page": "https://service.tib.eu/ts4tib/ontologies/chebi",
+      "source": "https://service.tib.eu/ts4tib/api/ontologies/chebi",
+      "fetchedAt": "2026-10-25T19:10:26.736Z"
+    },
+    "dashboard": {
+      "ns": "chebi",
+      "checks": {
+        "FP01 Open": "PASS",
+        "FP02 Common Format": "PASS",
+        "FP03 URIs": "PASS",
+        "FP04 Versioning": "ERROR",
+        "FP05 Scope": "PASS",
+        "FP06 Textual Definitions": "WARN",
+        "FP07 Relations": "PASS",
+        "FP08 Documented": "PASS",
+        "FP09 Plurality of Users": "PASS",
+        "FP11 Locus of Authority": "PASS",
+        "FP12 Naming Conventions": "PASS",
+        "FP16 Maintenance": "INFO",
+        "FP20 Responsiveness": "PASS",
+        "ROBOT Report": "WARN"
+      },
+      "robot": {
+        "ERROR": 0,
+        "INFO": 964,
+        "WARN": 400509
+      },
+      "consistent": true,
+      "unsatisfiable": 0,
+      "classes": 224691,
+      "axioms": 3808597,
+      "owl2dl": false,
+      "reusedPct": 0.02,
+      "usedBy": [
+        "ado",
+        "agro",
+        "apollo_sv",
+        "chmo",
+        "cido",
+        "clo",
+        "cob",
+        "cteno",
+        "cto",
+        "ddpheno",
+        "dideo",
+        "doid",
+        "dpo",
+        "dron",
+        "ecto",
+        "envo",
+        "fbcv",
+        "fobi",
+        "foodon",
+        "fypo",
+        "genepio",
+        "geno",
+        "gsso",
+        "hp",
+        "ido",
+        "ino",
+        "maxo",
+        "mco",
+        "mondo",
+        "mop",
+        "mp",
+        "nbo",
+        "ncro",
+        "oba",
+        "obi",
+        "obib",
+        "ohd",
+        "omp",
+        "ons",
+        "opmi",
+        "ornaseq",
+        "peco",
+        "phipo",
+        "poro",
+        "pr",
+        "proco",
+        "rbo",
+        "rxno",
+        "scdo",
+        "stato",
+        "to",
+        "txpo",
+        "uberon",
+        "upheno",
+        "vo",
+        "wbphenotype",
+        "xpo",
+        "zp"
+      ],
+      "oboScore": 0.56,
+      "summary": "ERROR",
+      "checkedVersion": "http://purl.obolibrary.org/obo/chebi/252/chebi.owl",
+      "checkedAt": "2026-05-08T17:41:08.171Z",
+      "page": "https://dashboard.obofoundry.org/dashboard/chebi/dashboard.html",
+      "source": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+      "fetchedAt": "2026-10-25T19:10:20.368Z"
+    },
+    "quality": null,
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:09:16.999Z",
+      "source": "data/quality/chebi.json"
+    },
+    "releases": {
+      "dates": [],
+      "lastYear": 0,
+      "from": null
+    },
+    "bioregistry": {
+      "prefix": "chebi",
+      "name": "Chemical Entities of Biological Interest",
+      "mappings": {
+        "aberowl": "CHEBI",
+        "bartoc": "558",
+        "biocontext": "CHEBI",
+        "biodivportal": "CHEBI",
+        "bioportal": "CHEBI",
+        "cellosaurus.resource": "ChEBI",
+        "cheminf": "000407",
+        "edam.data": "1174",
+        "fairsharing": "FAIRsharing.62qk8w",
+        "go.resource": "CHEBI",
+        "integbio": "nbdc00027",
+        "miriam": "chebi",
+        "n2t": "chebi",
+        "obofoundry": "chebi",
+        "ols": "chebi",
+        "ontobee": "CHEBI",
+        "prefixcommons": "chebi",
+        "re3data": "r3d100012626",
+        "tib.ts": "chebi",
+        "togoid": "Chebi",
+        "wikidata.entity": "Q902623",
+        "wikidata.property": "P683"
+      },
+      "dependsOn": [
+        "bfo",
+        "ro"
+      ],
+      "appearsIn": [
+        "cdno",
+        "chiro",
+        "ecocore",
+        "ecto",
+        "envo",
+        "fobi",
+        "foodon",
+        "genepio",
+        "maxo",
+        "mco",
+        "ons",
+        "pcl",
+        "proco",
+        "scdo",
+        "uberon",
+        "xpo"
+      ],
+      "license": "CC-BY-4.0",
+      "version": "256",
+      "deprecated": false,
+      "page": "https://bioregistry.io/chebi",
+      "source": "https://bioregistry.io/api/registry/chebi",
+      "fetchedAt": "2026-10-25T19:10:24.179Z"
+    },
+    "artifact": {
+      "source": "http://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/chebi/256/chebi.owl",
+      "versionInfo": "256",
+      "etag": "\"33aa8777-65d297d923583\"",
+      "contentType": null,
+      "fetchedAt": "2026-10-25T19:10:25.747Z"
+    },
+    "score": 85,
+    "gross": 85,
+    "earned": 84,
+    "possible": 99,
+    "qualityApplies": true,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active, consistent)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.1 years → 4 × max(0, 0.1 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "consistent, no unsatisfiable classes"
+        }
+      ]
+    },
+    "grade": "A",
+    "fair": 47,
+    "breakdown": {
+      "findable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 4,
+            "max": 4,
+            "detail": "purl.obolibrary.org"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 5,
+            "max": 5,
+            "detail": "5: OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "doi:10.1093/nar/gkv1031"
+          }
+        ],
+        "notes": []
+      },
+      "accessible": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "interoperable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 4,
+            "max": 4,
+            "detail": "imports or uses 3: iao, ro, bfo (from OLS, Bioregistry)"
+          }
+        ],
+        "notes": []
+      },
+      "reusable": {
+        "score": 11,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC BY 4.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 4,
+            "max": 4,
+            "detail": "256 (version IRI in the artefact)"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 2,
+            "max": 3,
+            "detail": "OBO principles: 10/13 checks pass; listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Community standards (R1.3): OBO principles: 10/13 checks pass; listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 16,
+        "max": 19,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 10,
+            "max": 10,
+            "detail": "consistent, 0 unsatisfiable classes (OBO Dashboard)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 0,
+            "max": 2,
+            "detail": "outside OWL 2 DL"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 3,
+            "max": 3,
+            "detail": "imports or uses BFO"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 1,
+            "max": 1,
+            "detail": "imports or uses RO"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 2,
+            "max": 2,
+            "detail": "0 errors"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 0,
+            "max": 1,
+            "detail": "400509 warnings / 224691 classes = 1.78"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [
+          "OWL 2 DL profile: outside OWL 2 DL",
+          "ROBOT report: warning density: 400509 warnings / 224691 classes = 1.78"
+        ],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 10,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 10,
+            "max": 10,
+            "detail": "2026-10-06 → 0.7 months (≤ 3 months)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 0,
+            "max": 6,
+            "detail": "0 releases"
+          }
+        ],
+        "notes": [
+          "Release cadence (12 months): 0 releases"
+        ]
+      },
+      "adoption": {
+        "score": 11,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 2,
+            "max": 7,
+            "detail": "2 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 4,
+            "max": 4,
+            "detail": "115: ado, agro, apollo_sv, chmo, cido, clo…"
+          },
+          {
+            "label": "Community signal",
+            "pts": 5,
+            "max": 5,
+            "detail": "max(stars 51 → 2, citations 1084 → 5)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 2 projects"
+        ]
+      }
+    },
+    "lastActivity": "2026-10-06T10:30:42.000Z",
+    "adopterCount": 2,
+    "reuseCount": 115,
+    "importCount": 3,
+    "registries": [
+      "OLS",
+      "BioPortal",
+      "OBO Foundry",
+      "Bioregistry",
+      "FAIRsharing"
+    ],
+    "evaluatedVersion": {
+      "label": "256",
+      "from": "version IRI in the artefact",
+      "value": "http://purl.obolibrary.org/obo/chebi/256/chebi.owl",
+      "inArtefact": true,
+      "all": [
+        {
+          "label": "256",
+          "from": "version IRI in the artefact",
+          "value": "http://purl.obolibrary.org/obo/chebi/256/chebi.owl",
+          "inArtefact": true
+        },
+        {
+          "label": "256",
+          "from": "version info in the artefact",
+          "value": "256",
+          "inArtefact": true
+        },
+        {
+          "label": "256",
+          "from": "OLS",
+          "value": "http://purl.obolibrary.org/obo/chebi/256/chebi.owl"
+        },
+        {
+          "label": "commit 7b28409",
+          "from": "master at evaluation time",
+          "value": "7b28409008fdc8bdb22c1368a650b96b4372c55d"
+        },
+        {
+          "label": "file of 2026-10-06",
+          "from": "Last-Modified of the download",
+          "value": "2026-10-06T10:30:42.000Z"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:27.008Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 1,
+    "consistent": true,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "rhea-db.org",
+        "url": "https://www.rhea-db.org/",
+        "note": "Rhea uses CHEBI to annotate reaction participants",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "zfin.org",
+        "url": "http://zfin.org",
+        "note": "ZFIN uses CHEBI to annotate experiments",
+        "source": "OBO Foundry registry"
+      }
+    ]
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 94,
+      "grade": "A",
+      "fair": null,
+      "version": "256",
+      "terms": 238150,
+      "stars": 51,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-06T10:30:42.000Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 25,
+        "license": 15,
+        "interoperability": 15,
+        "adoption": 19
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 95,
+      "grade": "A",
+      "fair": 60,
+      "version": "http://purl.obolibrary.org/obo/chebi/256/chebi.owl",
+      "terms": 238150,
+      "stars": 51,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-06T10:30:42.000Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 15,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 15
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 95,
+      "grade": "A",
+      "fair": 60,
+      "version": "256",
+      "terms": 238150,
+      "stars": 51,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-06T10:30:42.000Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 15,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 15
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 86,
+      "grade": "A",
+      "fair": 47,
+      "version": "256",
+      "terms": 238150,
+      "stars": 51,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-06T10:30:42.000Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 18,
+        "maintenance": 10,
+        "adoption": 11
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": false,
+        "robotErrors": 0,
+        "robotWarnings": 400509,
+        "criticalPitfalls": null,
+        "imports": 3,
+        "reuse": 115
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 86,
+      "grade": "A",
+      "fair": 47,
+      "version": "256",
+      "terms": 238150,
+      "stars": 51,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-06T10:30:42.000Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 18,
+        "maintenance": 10,
+        "adoption": 11
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": false,
+        "robotErrors": 0,
+        "robotWarnings": 400509,
+        "criticalPitfalls": null,
+        "imports": 3,
+        "reuse": 115
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 85,
+      "grade": "A",
+      "fair": 47,
+      "version": "256",
+      "terms": 238150,
+      "stars": 51,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-06T10:30:42.000Z",
+      "adopters": 2,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 17,
+        "maintenance": 10,
+        "adoption": 11
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": false,
+        "robotErrors": 0,
+        "robotWarnings": 400509,
+        "criticalPitfalls": null,
+        "imports": 3,
+        "reuse": 115
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Quality: 18 → 17 (-1)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Score: 86 → 85 · rubric v3.0 → v3.3"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 15 → 11 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 20 → 10 (-10)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 11 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 95 → 86 · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Evaluated version: http://purl.obolibrary.org/obo/chebi/256/chebi.owl → 256"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 19 → 15 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 25 → 20 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Score: 94 → 95 · rubric v1.0 → v2.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Evaluated version: 256 → http://purl.obolibrary.org/obo/chebi/256/chebi.owl"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/chebi/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "http://purl.obolibrary.org/obo/chebi.owl",
+      "neuroschema:evaluatedVersion": "http://purl.obolibrary.org/obo/chebi/256/chebi.owl"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://www.ebi.ac.uk/chebi/",
+          "prov:atTime": "2026-10-25T19:10:24.327Z"
+        },
+        {
+          "@id": "https://github.com/ebi-chebi/ChEBI",
+          "prov:atTime": "2026-10-25T19:10:24.649Z"
+        },
+        {
+          "@id": "http://purl.obolibrary.org/obo/chebi.owl",
+          "prov:atTime": "2026-10-25T19:10:25.251Z"
+        },
+        {
+          "@id": "http://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi.owl",
+          "prov:atTime": "2026-10-25T19:10:25.747Z"
+        },
+        {
+          "@id": "https://github.com/ebi-chebi/ChEBI.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:24.324Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/ebi-chebi/ChEBI",
+          "prov:atTime": "2026-10-25T19:10:24.678Z"
+        },
+        {
+          "@id": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/chebi",
+          "prov:atTime": "2026-10-25T19:10:24.337Z"
+        },
+        {
+          "@id": "https://service.tib.eu/ts4tib/api/ontologies/chebi",
+          "prov:atTime": "2026-10-25T19:10:26.736Z"
+        },
+        {
+          "@id": "https://obofoundry.org/registry/ontologies.jsonld",
+          "prov:atTime": "2026-10-25T19:10:17.692Z"
+        },
+        {
+          "@id": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+          "prov:atTime": "2026-10-25T19:10:20.368Z"
+        },
+        {
+          "@id": "https://bioregistry.io/api/registry/chebi",
+          "prov:atTime": "2026-10-25T19:10:24.179Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1093%2Fnar%2Fgkv1031",
+          "prov:atTime": "2026-10-25T19:10:24.328Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:27.008Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#chebi"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#chebi"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#chebi"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#chebi"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#chebi"
+      }
+    ]
+  }
+}

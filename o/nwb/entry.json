@@ -1,0 +1,858 @@
+{
+  "id": "nwb",
+  "acronym": "NWB",
+  "name": "Neurodata Without Borders Schema",
+  "category": "neurodata",
+  "kind": "data-standard",
+  "description": "A data standard and schema for neurophysiology: extracellular and intracellular electrophysiology, optical physiology, behavior and stimuli, extensible via neurodata extensions (NDX).",
+  "formats": [
+    "YAML schema",
+    "HDF5",
+    "Zarr"
+  ],
+  "species": [
+    "Multi-species"
+  ],
+  "maintainer": "NWB team",
+  "license": "BSD-3-Clause",
+  "homepage": "https://www.nwb.org/",
+  "repository": "https://github.com/NeurodataWithoutBorders/nwb-schema",
+  "publications": [
+    {
+      "title": "The Neurodata Without Borders ecosystem for neurophysiological data science",
+      "doi": "10.7554/eLife.78362",
+      "year": 2022
+    }
+  ],
+  "usedBy": [
+    {
+      "name": "DANDI Archive",
+      "url": "https://dandiarchive.org/",
+      "note": "Primary data format"
+    },
+    {
+      "name": "Allen Brain Observatory",
+      "url": "https://portal.brain-map.org/explore/circuits",
+      "note": "Data distribution"
+    },
+    {
+      "name": "SpikeInterface",
+      "url": "https://spikeinterface.readthedocs.io/",
+      "note": "Read/write support"
+    },
+    {
+      "name": "BIDS",
+      "url": "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/intracranial-electroencephalography.html#ieeg-recording-data",
+      "note": "Accepted data format for iEEG recordings (.nwb)"
+    }
+  ],
+  "tags": [
+    "electrophysiology",
+    "ophys",
+    "behavior",
+    "HDF5"
+  ],
+  "modules": [
+    {
+      "name": "HDMF common schema",
+      "url": "https://github.com/hdmf-dev/hdmf-common-schema",
+      "note": "Shared data types (tables, containers) that the NWB schema builds on"
+    },
+    {
+      "name": "HERD",
+      "url": "https://github.com/hdmf-dev/hdmf-common-schema/blob/main/common/resources.yaml",
+      "note": "HDMF External Resources Data: links values in a file to ontology terms"
+    },
+    {
+      "name": "NDX Catalog",
+      "url": "https://nwb-extensions.github.io/",
+      "note": "Community registry of neurodata extensions"
+    }
+  ],
+  "tools": [
+    {
+      "name": "PyNWB",
+      "url": "https://github.com/NeurodataWithoutBorders/pynwb",
+      "note": "Python API"
+    },
+    {
+      "name": "MatNWB",
+      "url": "https://github.com/NeurodataWithoutBorders/matnwb",
+      "note": "MATLAB API"
+    },
+    {
+      "name": "NWB Inspector",
+      "url": "https://github.com/NeurodataWithoutBorders/nwbinspector",
+      "note": "Best-practice checks, used by DANDI on upload"
+    }
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    },
+    {
+      "github": "yarikoptic",
+      "name": "Yaroslav Halchenko",
+      "role": "updated",
+      "date": "2026-10-27",
+      "pr": 3
+    }
+  ],
+  "url": "https://neuroschema.org/o/nwb/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://www.nwb.org/",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://nwb.org/",
+        "lastModified": "2026-10-11T14:27:28.000Z",
+        "checkedAt": "2026-10-25T19:10:26.318Z"
+      },
+      "repository": {
+        "url": "https://github.com/NeurodataWithoutBorders/nwb-schema",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:26.052Z"
+      },
+      "download": null
+    },
+    "github": {
+      "slug": "NeurodataWithoutBorders/nwb-schema",
+      "stars": 67,
+      "forks": 16,
+      "openIssues": 138,
+      "pushedAt": "2026-08-21T20:14:39Z",
+      "archived": false,
+      "license": null,
+      "latestRelease": {
+        "tag": "2.11.0",
+        "date": "2026-08-21T20:15:40Z",
+        "url": "https://github.com/NeurodataWithoutBorders/nwb-schema/releases/tag/2.11.0"
+      },
+      "source": "https://api.github.com/repos/NeurodataWithoutBorders/nwb-schema",
+      "fetchedAt": "2026-10-25T19:10:26.111Z"
+    },
+    "ols": null,
+    "obo": null,
+    "bioportal": null,
+    "citations": [
+      {
+        "doi": "10.7554/eLife.78362",
+        "count": 167,
+        "source": "https://api.crossref.org/works/10.7554%2FeLife.78362",
+        "fetchedAt": "2026-10-25T19:10:25.731Z"
+      }
+    ],
+    "git": {
+      "commit": "3ada52e0152847c937e168fd9565d95b37582112",
+      "ref": "dev",
+      "headTag": "2.11.0",
+      "latestTag": {
+        "name": "2.11.0",
+        "commit": "3ada52e0152847c937e168fd9565d95b37582112",
+        "url": "https://github.com/NeurodataWithoutBorders/nwb-schema/releases/tag/2.11.0"
+      },
+      "tagCount": 17,
+      "tagDates": [],
+      "url": "https://github.com/NeurodataWithoutBorders/nwb-schema/tree/3ada52e0152847c937e168fd9565d95b37582112",
+      "source": "https://github.com/NeurodataWithoutBorders/nwb-schema.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:25.784Z"
+    },
+    "tib": null,
+    "dashboard": null,
+    "quality": null,
+    "oops": null,
+    "releases": {
+      "dates": [
+        "2019-03-22",
+        "2019-09-17",
+        "2020-01-07",
+        "2020-01-16",
+        "2020-03-03",
+        "2020-04-14",
+        "2020-05-30",
+        "2021-05-12",
+        "2021-08-12",
+        "2022-06-14",
+        "2023-01-17",
+        "2024-02-07",
+        "2024-11-25",
+        "2025-06-26",
+        "2026-06-18",
+        "2026-08-21"
+      ],
+      "lastYear": 2,
+      "from": "GitHub releases"
+    },
+    "bioregistry": null,
+    "artifact": null,
+    "score": 50,
+    "gross": 50,
+    "earned": 40,
+    "possible": 80,
+    "qualityApplies": false,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.2 years → 4 × max(0, 0.2 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        }
+      ]
+    },
+    "grade": "D",
+    "fair": 21,
+    "breakdown": {
+      "findable": {
+        "score": 3,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no PURL / w3id / DOI for the artefact"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 0,
+            "max": 5,
+            "detail": "not indexed anywhere"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "doi:10.7554/eLife.78362"
+          }
+        ],
+        "notes": [
+          "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+          "Indexed in services (F4): not indexed anywhere"
+        ]
+      },
+      "accessible": {
+        "score": 6,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 3,
+            "max": 6,
+            "detail": "only the source repository is reachable (no direct download)"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "not in any registry"
+          }
+        ],
+        "notes": [
+          "Artefact retrievable over HTTP(S) (A1): only the source repository is reachable (no direct download)",
+          "Metadata persists in a registry (A2): not in any registry"
+        ]
+      },
+      "interoperable": {
+        "score": 5,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "YAML schema"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no RDF/OWL/JSON-LD representation"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no imported vocabularies found (file not read yet)"
+          }
+        ],
+        "notes": [
+          "Semantic-web IRIs (I2): no RDF/OWL/JSON-LD representation",
+          "References other vocabularies (I3): no imported vocabularies found (file not read yet)"
+        ]
+      },
+      "reusable": {
+        "score": 7,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "BSD-3-Clause"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 2,
+            "max": 4,
+            "detail": "2.11.0 (latest GitHub release); not declared inside the artefact"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Release provenance (R1.2): 2.11.0 (latest GitHub release); not declared inside the artefact",
+          "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 0,
+        "max": 20,
+        "steps": [
+          {
+            "label": "Not applicable",
+            "pts": 0,
+            "max": 0,
+            "detail": "data-standard without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+          }
+        ],
+        "notes": [],
+        "applicable": false
+      },
+      "maintenance": {
+        "score": 13,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 10,
+            "max": 10,
+            "detail": "2026-08-21 → 2.2 months (≤ 3 months)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 3,
+            "max": 6,
+            "detail": "2 releases (GitHub releases)"
+          }
+        ],
+        "notes": [
+          "Release cadence (12 months): 2 releases (GitHub releases)"
+        ]
+      },
+      "adoption": {
+        "score": 6,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 4,
+            "max": 7,
+            "detail": "4 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 0,
+            "max": 4,
+            "detail": "0"
+          },
+          {
+            "label": "Community signal",
+            "pts": 2,
+            "max": 5,
+            "detail": "max(stars 67 → 2, citations 167 → 2)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 4 projects",
+          "Reused by other ontologies: 0",
+          "Community signal: max(stars 67 → 2, citations 167 → 2)"
+        ]
+      }
+    },
+    "lastActivity": "2026-08-21T20:15:40.000Z",
+    "adopterCount": 4,
+    "reuseCount": 0,
+    "importCount": 0,
+    "registries": [],
+    "evaluatedVersion": {
+      "label": "2.11.0",
+      "from": "latest GitHub release",
+      "value": "https://github.com/NeurodataWithoutBorders/nwb-schema/releases/tag/2.11.0",
+      "all": [
+        {
+          "label": "2.11.0",
+          "from": "latest GitHub release",
+          "value": "https://github.com/NeurodataWithoutBorders/nwb-schema/releases/tag/2.11.0"
+        },
+        {
+          "label": "2.11.0",
+          "from": "git tag on the evaluated commit",
+          "value": "3ada52e0152847c937e168fd9565d95b37582112"
+        },
+        {
+          "label": "2.11.0 + commit 3ada52e",
+          "from": "latest release tag; dev evaluated at commit",
+          "value": "3ada52e0152847c937e168fd9565d95b37582112",
+          "release": "2.11.0"
+        },
+        {
+          "label": "commit 3ada52e",
+          "from": "dev at evaluation time",
+          "value": "3ada52e0152847c937e168fd9565d95b37582112"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:26.623Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": false,
+    "qualityNotAssessed": 0,
+    "consistent": null,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "DANDI Archive",
+        "url": "https://dandiarchive.org/",
+        "note": "Primary data format",
+        "source": "curated"
+      },
+      {
+        "name": "Allen Brain Observatory",
+        "url": "https://portal.brain-map.org/explore/circuits",
+        "note": "Data distribution",
+        "source": "curated"
+      },
+      {
+        "name": "SpikeInterface",
+        "url": "https://spikeinterface.readthedocs.io/",
+        "note": "Read/write support",
+        "source": "curated"
+      },
+      {
+        "name": "BIDS",
+        "url": "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/intracranial-electroencephalography.html#ieeg-recording-data",
+        "note": "Accepted data format for iEEG recordings (.nwb)",
+        "source": "curated"
+      }
+    ]
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 89,
+      "grade": "A",
+      "fair": null,
+      "version": null,
+      "terms": null,
+      "stars": 67,
+      "license": null,
+      "lastActivity": "2026-08-21T20:14:39Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 25,
+        "license": 15,
+        "interoperability": 10,
+        "adoption": 19
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 76,
+      "grade": "B",
+      "fair": 40,
+      "version": "commit 3ada52e",
+      "terms": null,
+      "stars": 67,
+      "license": null,
+      "lastActivity": "2026-08-21T20:14:39Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 5,
+        "accessible": 15,
+        "interoperable": 10,
+        "reusable": 10,
+        "maintenance": 20,
+        "adoption": 16
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 81,
+      "grade": "A",
+      "fair": 45,
+      "version": "2.11.0",
+      "terms": null,
+      "stars": 67,
+      "license": null,
+      "lastActivity": "2026-08-21T20:15:40Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 5,
+        "accessible": 15,
+        "interoperable": 10,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 16
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 50,
+      "grade": "D",
+      "fair": 24,
+      "version": "2.11.0",
+      "terms": null,
+      "stars": 67,
+      "license": null,
+      "lastActivity": "2026-08-21T20:14:39Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 3,
+        "accessible": 9,
+        "interoperable": 5,
+        "reusable": 7,
+        "quality": 0,
+        "maintenance": 10,
+        "adoption": 6
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 54,
+      "grade": "D",
+      "fair": 24,
+      "version": "2.11.0",
+      "terms": null,
+      "stars": 67,
+      "license": null,
+      "lastActivity": "2026-08-21T20:15:40Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 3,
+        "accessible": 9,
+        "interoperable": 5,
+        "reusable": 7,
+        "quality": 0,
+        "maintenance": 13,
+        "adoption": 6
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 46,
+      "grade": "D",
+      "fair": 21,
+      "version": "2.11.0",
+      "terms": null,
+      "stars": 67,
+      "license": null,
+      "lastActivity": "2026-08-21T20:14:39Z",
+      "adopters": 3,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 3,
+        "accessible": 6,
+        "interoperable": 5,
+        "reusable": 7,
+        "quality": 0,
+        "maintenance": 10,
+        "adoption": 6
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Maintenance: 13 → 10 (-3)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Accessible: 9 → 6 (-3)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Score: 54 → 46 · rubric v3.0 → v3.3"
+    },
+    {
+      "at": "2026-10-25T19:10:30.278Z",
+      "runId": "2026-10-25T19-10-16Z",
+      "what": "Maintenance: 10 → 13 (+3)"
+    },
+    {
+      "at": "2026-10-25T19:10:30.278Z",
+      "runId": "2026-10-25T19-10-16Z",
+      "what": "Score: 50 → 54"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 16 → 6 (-10)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 20 → 10 (-10)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 7 (-8)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 10 → 5 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 9 (-6)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 5 → 3 (-2)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 81 → 50 (grade A → D) · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Reusable: 10 → 15 (+5)"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Score: 76 → 81 (grade B → A) · rubric v2.0 → v2.2"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Evaluated version: commit 3ada52e → 2.11.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 19 → 16 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 25 → 20 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Score: 89 → 76 (grade A → B) · rubric v1.0 → v2.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Evaluated version: — → commit 3ada52e"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/nwb/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "https://github.com/NeurodataWithoutBorders/nwb-schema",
+      "neuroschema:evaluatedVersion": "https://github.com/NeurodataWithoutBorders/nwb-schema/releases/tag/2.11.0"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://www.nwb.org/",
+          "prov:atTime": "2026-10-25T19:10:26.318Z"
+        },
+        {
+          "@id": "https://github.com/NeurodataWithoutBorders/nwb-schema",
+          "prov:atTime": "2026-10-25T19:10:26.052Z"
+        },
+        {
+          "@id": "https://github.com/NeurodataWithoutBorders/nwb-schema.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:25.784Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/NeurodataWithoutBorders/nwb-schema",
+          "prov:atTime": "2026-10-25T19:10:26.111Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.7554%2FeLife.78362",
+          "prov:atTime": "2026-10-25T19:10:25.731Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:26.623Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#nwb"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#nwb"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#nwb"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#nwb"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#nwb"
+      }
+    ]
+  }
+}

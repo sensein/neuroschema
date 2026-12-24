@@ -1,0 +1,6691 @@
+{
+ "name": "NeuroSchema ecosystem graph",
+ "url": "https://neuroschema.org/ecosystem/",
+ "generatedAt": "2026-10-27T21:18:28.130Z",
+ "bbqsSource": {
+  "repository": "https://github.com/brain-bbqs/standards_paper",
+  "path": "knowledge_graph/",
+  "commit": "2600595",
+  "generatedBy": "ecokg report (output/graph.json)",
+  "syncedAt": "2026-12-22",
+  "status": "Draft: 0 of 103 curated edges expert-verified."
+ },
+ "nodes": [
+  {
+   "id": "uberon",
+   "label": "UBERON",
+   "name": "Uber-anatomy Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "uberon",
+   "bbqs": true,
+   "grade": "A",
+   "score": 96,
+   "homepage": "https://obophenotype.github.io/uberon/",
+   "eval": {
+    "score": 96,
+    "grade": "A",
+    "fair": 47,
+    "partial": true,
+    "crit": {
+     "findable": 12,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 11,
+     "quality": 18,
+     "maintenance": 15,
+     "adoption": 15
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2026-10-01",
+    "lastActivity": "2026-10-24T15:12:22.000Z",
+    "evaluatedAt": "2026-10-25T19:10:23.527Z"
+   }
+  },
+  {
+   "id": "fma",
+   "label": "FMA",
+   "name": "Foundational Model of Anatomy",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "fma",
+   "bbqs": false,
+   "grade": "D",
+   "score": 52,
+   "homepage": "http://si.washington.edu/projects/fma",
+   "eval": {
+    "score": 52,
+    "grade": "D",
+    "fair": 40,
+    "partial": true,
+    "crit": {
+     "findable": 12,
+     "accessible": 12,
+     "interoperable": 8,
+     "reusable": 8,
+     "quality": 0,
+     "maintenance": 8,
+     "adoption": 4
+    },
+    "penalty": -10,
+    "penaltyReason": "inactive in OBO Foundry",
+    "version": "5.1.0",
+    "lastActivity": "2026-05-23T02:28:15.000Z",
+    "evaluatedAt": "2026-10-25T19:10:20.482Z"
+   }
+  },
+  {
+   "id": "mba",
+   "label": "MBA",
+   "name": "Allen Mouse Brain Atlas Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "mba",
+   "bbqs": false,
+   "grade": "E",
+   "score": 27,
+   "homepage": "https://atlas.brain-map.org/",
+   "eval": {
+    "score": 27,
+    "grade": "E",
+    "fair": 19,
+    "partial": true,
+    "crit": {
+     "findable": 0,
+     "accessible": 9,
+     "interoperable": 8,
+     "reusable": 2,
+     "quality": 0,
+     "maintenance": 5,
+     "adoption": 2
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "v2025-07-04",
+    "lastActivity": "2025-10-29T13:07:17.000Z",
+    "evaluatedAt": "2026-10-25T19:10:18.332Z"
+   }
+  },
+  {
+   "id": "dmba",
+   "label": "DMBA",
+   "name": "Developing Mouse Brain Atlas Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "dmba",
+   "bbqs": false,
+   "grade": "E",
+   "score": 21,
+   "homepage": "https://developingmouse.brain-map.org/",
+   "eval": {
+    "score": 21,
+    "grade": "E",
+    "fair": 19,
+    "partial": true,
+    "crit": {
+     "findable": 0,
+     "accessible": 9,
+     "interoperable": 8,
+     "reusable": 2,
+     "quality": 0,
+     "maintenance": 2,
+     "adoption": 2
+    },
+    "penalty": -3,
+    "penaltyReason": "1.7 years → 4 × max(0, 1.7 − 1)",
+    "version": "v2025-02-10",
+    "lastActivity": "2025-02-10T23:48:59.000Z",
+    "evaluatedAt": "2026-10-25T19:10:18.069Z"
+   }
+  },
+  {
+   "id": "hba",
+   "label": "HBA",
+   "name": "Human Brain Atlas Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "hba",
+   "bbqs": false,
+   "grade": "E",
+   "score": 21,
+   "homepage": "https://human.brain-map.org/",
+   "eval": {
+    "score": 21,
+    "grade": "E",
+    "fair": 19,
+    "partial": true,
+    "crit": {
+     "findable": 0,
+     "accessible": 9,
+     "interoperable": 8,
+     "reusable": 2,
+     "quality": 0,
+     "maintenance": 2,
+     "adoption": 2
+    },
+    "penalty": -3,
+    "penaltyReason": "1.7 years → 4 × max(0, 1.7 − 1)",
+    "version": "v2025-02-10",
+    "lastActivity": "2025-02-10T23:22:34.000Z",
+    "evaluatedAt": "2026-10-25T19:10:18.023Z"
+   }
+  },
+  {
+   "id": "dhba",
+   "label": "DHBA",
+   "name": "Developing Human Brain Atlas Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "dhba",
+   "bbqs": false,
+   "grade": "E",
+   "score": 27,
+   "homepage": "https://www.brainspan.org/",
+   "eval": {
+    "score": 27,
+    "grade": "E",
+    "fair": 19,
+    "partial": true,
+    "crit": {
+     "findable": 0,
+     "accessible": 9,
+     "interoperable": 8,
+     "reusable": 2,
+     "quality": 0,
+     "maintenance": 5,
+     "adoption": 2
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "v2025-02-10",
+    "lastActivity": "2025-11-13T07:07:40.000Z",
+    "evaluatedAt": "2026-10-25T19:10:18.299Z"
+   }
+  },
+  {
+   "id": "neuronames",
+   "label": "NeuroNames",
+   "name": "NeuroNames",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "neuronames",
+   "bbqs": false,
+   "grade": "E",
+   "score": 8,
+   "homepage": "http://braininfo.rprc.washington.edu/",
+   "eval": {
+    "score": 8,
+    "grade": "E",
+    "fair": 6,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 3,
+     "interoperable": 0,
+     "reusable": 0,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 4
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:20.358Z"
+   }
+  },
+  {
+   "id": "zfa",
+   "label": "ZFA",
+   "name": "Zebrafish Anatomy Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "zfa",
+   "bbqs": false,
+   "grade": "B",
+   "score": 81,
+   "homepage": "https://zfin.org/",
+   "eval": {
+    "score": 81,
+    "grade": "B",
+    "fair": 45,
+    "partial": true,
+    "crit": {
+     "findable": 9,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 12,
+     "quality": 15,
+     "maintenance": 15,
+     "adoption": 5
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2026-07-16",
+    "lastActivity": "2026-09-23T20:36:19.000Z",
+    "evaluatedAt": "2026-10-25T19:10:20.638Z"
+   }
+  },
+  {
+   "id": "fbbt",
+   "label": "FBbt",
+   "name": "Drosophila Anatomy Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "fbbt",
+   "bbqs": false,
+   "grade": "A",
+   "score": 89,
+   "homepage": "https://www.virtualflybrain.org/",
+   "eval": {
+    "score": 89,
+    "grade": "A",
+    "fair": 48,
+    "partial": true,
+    "crit": {
+     "findable": 12,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 12,
+     "quality": 19,
+     "maintenance": 15,
+     "adoption": 6
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2026-10-01",
+    "lastActivity": "2026-10-20T14:48:38.000Z",
+    "evaluatedAt": "2026-10-25T19:10:21.209Z"
+   }
+  },
+  {
+   "id": "wbbt",
+   "label": "WBbt",
+   "name": "C. elegans Gross Anatomy Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "wbbt",
+   "bbqs": false,
+   "grade": "B",
+   "score": 71,
+   "homepage": "https://wormbase.org/",
+   "eval": {
+    "score": 71,
+    "grade": "B",
+    "fair": 44,
+    "partial": true,
+    "crit": {
+     "findable": 9,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 11,
+     "quality": 17,
+     "maintenance": 5,
+     "adoption": 4
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2025-08-19",
+    "lastActivity": "2026-03-11T18:21:06.000Z",
+    "evaluatedAt": "2026-10-25T19:10:20.711Z"
+   }
+  },
+  {
+   "id": "ccfv3",
+   "label": "CCFv3",
+   "name": "Allen Mouse Brain Common Coordinate Framework",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology",
+    "microscopy",
+    "neurophysiology"
+   ],
+   "entry": "ccfv3",
+   "bbqs": true,
+   "grade": "E",
+   "score": 11,
+   "homepage": "https://atlas.brain-map.org/",
+   "eval": {
+    "score": 11,
+    "grade": "E",
+    "fair": 6,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 3,
+     "interoperable": 0,
+     "reusable": 0,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 7
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:20.433Z"
+   }
+  },
+  {
+   "id": "whs-rat",
+   "label": "WHS",
+   "name": "Waxholm Space Atlas of the Sprague Dawley Rat Brain",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology",
+    "microscopy",
+    "neuroimaging"
+   ],
+   "entry": "whs-rat",
+   "bbqs": true,
+   "grade": "E",
+   "score": 10,
+   "homepage": "https://www.nitrc.org/projects/whs-sd-atlas",
+   "eval": {
+    "score": 10,
+    "grade": "E",
+    "fair": 6,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 3,
+     "interoperable": 0,
+     "reusable": 0,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 6
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:21.376Z"
+   }
+  },
+  {
+   "id": "julich-brain",
+   "label": "Julich-Brain",
+   "name": "Julich-Brain Cytoarchitectonic Atlas",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology",
+    "neuroimaging"
+   ],
+   "entry": "julich-brain",
+   "bbqs": true,
+   "grade": "E",
+   "score": 10,
+   "homepage": "https://www.ebrains.eu/tools/human-brain-atlas",
+   "eval": {
+    "score": 10,
+    "grade": "E",
+    "fair": 6,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 3,
+     "interoperable": 0,
+     "reusable": 0,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 6
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:22.706Z"
+   }
+  },
+  {
+   "id": "cl",
+   "label": "CL",
+   "name": "Cell Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "cl",
+   "bbqs": true,
+   "grade": "A",
+   "score": 99,
+   "homepage": "https://obophenotype.github.io/cell-ontology/",
+   "eval": {
+    "score": 99,
+    "grade": "A",
+    "fair": 48,
+    "partial": true,
+    "crit": {
+     "findable": 12,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 12,
+     "quality": 19,
+     "maintenance": 16,
+     "adoption": 15
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2026-06-08",
+    "lastActivity": "2026-10-23T15:17:49.000Z",
+    "evaluatedAt": "2026-10-25T19:10:22.574Z"
+   }
+  },
+  {
+   "id": "pcl",
+   "label": "PCL",
+   "name": "Provisional Cell Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "pcl",
+   "bbqs": false,
+   "grade": "C",
+   "score": 67,
+   "homepage": "https://github.com/obophenotype/provisional_cell_ontology",
+   "eval": {
+    "score": 67,
+    "grade": "C",
+    "fair": 44,
+    "partial": true,
+    "crit": {
+     "findable": 9,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 11,
+     "quality": 16,
+     "maintenance": 2,
+     "adoption": 5
+    },
+    "penalty": -1,
+    "penaltyReason": "1.3 years → 4 × max(0, 1.3 − 1)",
+    "version": "2025-07-07",
+    "lastActivity": "2025-07-08T07:57:57.000Z",
+    "evaluatedAt": "2026-10-25T19:10:21.617Z"
+   }
+  },
+  {
+   "id": "npo",
+   "label": "NPO",
+   "name": "Neuron Phenotype Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "npo",
+   "bbqs": false,
+   "grade": "D",
+   "score": 43,
+   "homepage": "https://github.com/SciCrunch/NIF-Ontology",
+   "eval": {
+    "score": 43,
+    "grade": "D",
+    "fair": 24,
+    "partial": true,
+    "crit": {
+     "findable": 3,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 7,
+     "quality": 0,
+     "maintenance": 8,
+     "adoption": 4
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "v3.1",
+    "lastActivity": "2026-07-24T22:04:16.000Z",
+    "evaluatedAt": "2026-10-25T19:10:22.274Z"
+   }
+  },
+  {
+   "id": "cas",
+   "label": "CAS",
+   "name": "Cell Annotation Schema",
+   "layer": "data_standard",
+   "communities": [
+    "omics",
+    "biology"
+   ],
+   "entry": "cas",
+   "bbqs": false,
+   "grade": "E",
+   "score": 22,
+   "homepage": "https://github.com/cellannotation/cell-annotation-schema",
+   "eval": {
+    "score": 22,
+    "grade": "E",
+    "fair": 13,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 5,
+     "reusable": 2,
+     "quality": null,
+     "maintenance": 2,
+     "adoption": 3
+    },
+    "penalty": -1,
+    "penaltyReason": "1.4 years → 4 × max(0, 1.4 − 1)",
+    "version": "v1.1.0",
+    "lastActivity": "2025-06-16T20:31:57.000Z",
+    "evaluatedAt": "2026-10-25T19:10:22.335Z"
+   }
+  },
+  {
+   "id": "ccn",
+   "label": "CCN",
+   "name": "Common Cell Type Nomenclature",
+   "layer": "ontology_terminology",
+   "communities": [
+    "omics",
+    "biology"
+   ],
+   "entry": "ccn",
+   "bbqs": false,
+   "grade": "E",
+   "score": 8,
+   "homepage": "https://doi.org/10.7554/eLife.59928",
+   "eval": {
+    "score": 8,
+    "grade": "E",
+    "fair": 6,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 3,
+     "interoperable": 0,
+     "reusable": 0,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 4
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:22.330Z"
+   }
+  },
+  {
+   "id": "nbo",
+   "label": "NBO",
+   "name": "Neuro Behavior Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "behavior"
+   ],
+   "entry": "nbo",
+   "bbqs": true,
+   "grade": "B",
+   "score": 74,
+   "homepage": "https://github.com/obo-behavior/behavior-ontology",
+   "eval": {
+    "score": 74,
+    "grade": "B",
+    "fair": 44,
+    "partial": true,
+    "crit": {
+     "findable": 9,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 11,
+     "quality": 18,
+     "maintenance": 5,
+     "adoption": 6
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2023-07-04",
+    "lastActivity": "2026-01-14T15:04:23.000Z",
+    "evaluatedAt": "2026-10-25T19:10:23.585Z"
+   }
+  },
+  {
+   "id": "cogat",
+   "label": "CogAt",
+   "name": "Cognitive Atlas",
+   "layer": "ontology_terminology",
+   "communities": [
+    "psychology",
+    "neuroimaging"
+   ],
+   "entry": "cogat",
+   "bbqs": true,
+   "grade": "E",
+   "score": 16,
+   "homepage": "https://www.cognitiveatlas.org/",
+   "eval": {
+    "score": 16,
+    "grade": "E",
+    "fair": 11,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 0,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 6
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:22.934Z"
+   }
+  },
+  {
+   "id": "cogpo",
+   "label": "CogPO",
+   "name": "Cognitive Paradigm Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "psychology",
+    "neuroimaging"
+   ],
+   "entry": "cogpo",
+   "bbqs": true,
+   "grade": "E",
+   "score": 21,
+   "homepage": "http://www.cogpo.org/",
+   "eval": {
+    "score": 21,
+    "grade": "E",
+    "fair": 18,
+    "partial": true,
+    "crit": {
+     "findable": 4,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": 0,
+     "maintenance": 0,
+     "adoption": 4
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:22.653Z"
+   }
+  },
+  {
+   "id": "mf",
+   "label": "MF",
+   "name": "Mental Functioning Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "psychology"
+   ],
+   "entry": "mf",
+   "bbqs": false,
+   "grade": "C",
+   "score": 68,
+   "homepage": "https://github.com/jannahastings/mental-functioning-ontology",
+   "eval": {
+    "score": 68,
+    "grade": "C",
+    "fair": 44,
+    "partial": true,
+    "crit": {
+     "findable": 9,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 11,
+     "quality": 13,
+     "maintenance": 5,
+     "adoption": 5
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2025-07-08",
+    "lastActivity": "2026-02-06T14:32:12.000Z",
+    "evaluatedAt": "2026-10-25T19:10:23.380Z"
+   }
+  },
+  {
+   "id": "mfoem",
+   "label": "MFOEM",
+   "name": "Emotion Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "psychology"
+   ],
+   "entry": "mfoem",
+   "bbqs": false,
+   "grade": "C",
+   "score": 64,
+   "homepage": "https://github.com/jannahastings/emotion-ontology",
+   "eval": {
+    "score": 64,
+    "grade": "C",
+    "fair": 44,
+    "partial": true,
+    "crit": {
+     "findable": 9,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 11,
+     "quality": 13,
+     "maintenance": 2,
+     "adoption": 4
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2025-07-31",
+    "lastActivity": "2025-10-17T14:51:07.000Z",
+    "evaluatedAt": "2026-10-25T19:10:23.530Z"
+   }
+  },
+  {
+   "id": "mfomd",
+   "label": "MFOMD",
+   "name": "Mental Disease Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "clinical",
+    "psychology"
+   ],
+   "entry": "mfomd",
+   "bbqs": false,
+   "grade": "C",
+   "score": 67,
+   "homepage": "https://github.com/jannahastings/mental-functioning-ontology",
+   "eval": {
+    "score": 67,
+    "grade": "C",
+    "fair": 44,
+    "partial": true,
+    "crit": {
+     "findable": 9,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 11,
+     "quality": 13,
+     "maintenance": 5,
+     "adoption": 4
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2020-04-26",
+    "lastActivity": "2026-02-06T14:32:12.000Z",
+    "evaluatedAt": "2026-10-25T19:10:23.380Z"
+   }
+  },
+  {
+   "id": "mondo",
+   "label": "MONDO",
+   "name": "Mondo Disease Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "clinical"
+   ],
+   "entry": "mondo",
+   "bbqs": false,
+   "grade": "A",
+   "score": 95,
+   "homepage": "https://mondo.monarchinitiative.org/",
+   "eval": {
+    "score": 95,
+    "grade": "A",
+    "fair": 48,
+    "partial": true,
+    "crit": {
+     "findable": 12,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 12,
+     "quality": 18,
+     "maintenance": 16,
+     "adoption": 12
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2026-10-06",
+    "lastActivity": "2026-10-23T18:36:36.000Z",
+    "evaluatedAt": "2026-10-25T19:10:25.719Z"
+   }
+  },
+  {
+   "id": "hp",
+   "label": "HPO",
+   "name": "Human Phenotype Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "clinical"
+   ],
+   "entry": "hp",
+   "bbqs": false,
+   "grade": "A",
+   "score": 88,
+   "homepage": "https://hpo.jax.org/",
+   "eval": {
+    "score": 88,
+    "grade": "A",
+    "fair": 45,
+    "partial": true,
+    "crit": {
+     "findable": 12,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 9,
+     "quality": 15,
+     "maintenance": 16,
+     "adoption": 11
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2026-09-01",
+    "lastActivity": "2026-10-24T14:07:32.000Z",
+    "evaluatedAt": "2026-10-25T19:10:25.876Z"
+   }
+  },
+  {
+   "id": "ado",
+   "label": "ADO",
+   "name": "Alzheimer's Disease Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "clinical"
+   ],
+   "entry": "ado",
+   "bbqs": false,
+   "grade": "D",
+   "score": 52,
+   "homepage": "https://github.com/Fraunhofer-SCAI-Applied-Semantics/ADO",
+   "eval": {
+    "score": 52,
+    "grade": "D",
+    "fair": 42,
+    "partial": true,
+    "crit": {
+     "findable": 12,
+     "accessible": 9,
+     "interoperable": 12,
+     "reusable": 9,
+     "quality": 14,
+     "maintenance": 0,
+     "adoption": 3
+    },
+    "penalty": -8,
+    "penaltyReason": "3.1 years → 4 × max(0, 3.1 − 1)",
+    "version": "2.0.1",
+    "lastActivity": "2023-09-21T10:02:04.000Z",
+    "evaluatedAt": "2026-10-25T19:10:24.195Z"
+   }
+  },
+  {
+   "id": "nd",
+   "label": "ND",
+   "name": "Neurological Disease Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "clinical"
+   ],
+   "entry": "nd",
+   "bbqs": false,
+   "grade": "E",
+   "score": 11,
+   "homepage": "https://github.com/addiehl/neurological-disease-ontology",
+   "eval": {
+    "score": 11,
+    "grade": "E",
+    "fair": 14,
+    "partial": true,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": 0,
+     "maintenance": 0,
+     "adoption": 0
+    },
+    "penalty": -6,
+    "penaltyReason": "2.4 years → 4 × max(0, 2.4 − 1)",
+    "version": "commit 756a205",
+    "lastActivity": "2024-06-04T19:08:52.000Z",
+    "evaluatedAt": "2026-10-25T19:10:24.372Z"
+   }
+  },
+  {
+   "id": "epso",
+   "label": "EPSO",
+   "name": "Epilepsy and Seizure Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "clinical"
+   ],
+   "entry": "epso",
+   "bbqs": false,
+   "grade": "E",
+   "score": 13,
+   "homepage": "https://bioportal.bioontology.org/ontologies/EPSO",
+   "eval": {
+    "score": 13,
+    "grade": "E",
+    "fair": 15,
+    "partial": true,
+    "crit": {
+     "findable": 1,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": 0,
+     "maintenance": 0,
+     "adoption": 0
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:23.735Z"
+   }
+  },
+  {
+   "id": "pdon",
+   "label": "PDON",
+   "name": "Parkinson's Disease Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "clinical"
+   ],
+   "entry": "pdon",
+   "bbqs": false,
+   "grade": "E",
+   "score": 13,
+   "homepage": "https://bioportal.bioontology.org/ontologies/PDON",
+   "eval": {
+    "score": 13,
+    "grade": "E",
+    "fair": 15,
+    "partial": true,
+    "crit": {
+     "findable": 1,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": 0,
+     "maintenance": 0,
+     "adoption": 0
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:23.755Z"
+   }
+  },
+  {
+   "id": "go",
+   "label": "GO",
+   "name": "Gene Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology",
+    "omics"
+   ],
+   "entry": "go",
+   "bbqs": true,
+   "grade": "A",
+   "score": 92,
+   "homepage": "https://geneontology.org/",
+   "eval": {
+    "score": 92,
+    "grade": "A",
+    "fair": 48,
+    "partial": true,
+    "crit": {
+     "findable": 12,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 12,
+     "quality": 17,
+     "maintenance": 12,
+     "adoption": 14
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2026-07-26",
+    "lastActivity": "2026-10-25T06:06:53.000Z",
+    "evaluatedAt": "2026-10-25T19:10:25.879Z"
+   }
+  },
+  {
+   "id": "syngo",
+   "label": "SynGO",
+   "name": "SynGO – Synaptic Gene Ontologies and Annotations",
+   "layer": "ontology_terminology",
+   "communities": [
+    "omics",
+    "biology"
+   ],
+   "entry": "syngo",
+   "bbqs": false,
+   "grade": "E",
+   "score": 9,
+   "homepage": "https://syngoportal.org/",
+   "eval": {
+    "score": 9,
+    "grade": "E",
+    "fair": 6,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 3,
+     "interoperable": 0,
+     "reusable": 0,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 5
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:24.122Z"
+   }
+  },
+  {
+   "id": "chebi",
+   "label": "ChEBI",
+   "name": "Chemical Entities of Biological Interest",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "chebi",
+   "bbqs": false,
+   "grade": "A",
+   "score": 85,
+   "homepage": "https://www.ebi.ac.uk/chebi/",
+   "eval": {
+    "score": 85,
+    "grade": "A",
+    "fair": 47,
+    "partial": true,
+    "crit": {
+     "findable": 12,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 11,
+     "quality": 16,
+     "maintenance": 10,
+     "adoption": 11
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "256",
+    "lastActivity": "2026-10-06T10:30:42.000Z",
+    "evaluatedAt": "2026-10-25T19:10:27.008Z"
+   }
+  },
+  {
+   "id": "bids",
+   "label": "BIDS",
+   "name": "Brain Imaging Data Structure",
+   "layer": "dataset_organization",
+   "communities": [
+    "neuroimaging",
+    "behavior",
+    "electromagnetic",
+    "microscopy",
+    "neurophysiology"
+   ],
+   "entry": "bids",
+   "bbqs": true,
+   "grade": "C",
+   "score": 59,
+   "homepage": "https://bids.neuroimaging.io/",
+   "eval": {
+    "score": 59,
+    "grade": "C",
+    "fair": 24,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 9,
+     "interoperable": 5,
+     "reusable": 7,
+     "quality": null,
+     "maintenance": 13,
+     "adoption": 10
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "v1.11.2",
+    "lastActivity": "2026-10-26T04:10:49.000Z",
+    "evaluatedAt": "2026-10-27T21:18:27.927Z"
+   }
+  },
+  {
+   "id": "nidm",
+   "label": "NIDM",
+   "name": "Neuroimaging Data Model",
+   "layer": "ontology_terminology",
+   "communities": [
+    "neuroimaging"
+   ],
+   "entry": "nidm",
+   "bbqs": true,
+   "grade": "E",
+   "score": 19,
+   "homepage": "http://nidm.nidash.org/",
+   "eval": {
+    "score": 19,
+    "grade": "E",
+    "fair": 19,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 2,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 4
+    },
+    "penalty": -10,
+    "penaltyReason": "3.6 years → 4 × max(0, 3.6 − 1)",
+    "version": "NIDM-Results_1.3.0 + commit b568043",
+    "lastActivity": "2023-03-22T15:46:01.000Z",
+    "evaluatedAt": "2026-10-25T19:10:25.633Z"
+   }
+  },
+  {
+   "id": "hed",
+   "label": "HED",
+   "name": "Hierarchical Event Descriptors",
+   "layer": "ontology_terminology",
+   "communities": [
+    "electromagnetic",
+    "behavior",
+    "neuroimaging",
+    "neurophysiology"
+   ],
+   "entry": "hed",
+   "bbqs": true,
+   "grade": "D",
+   "score": 50,
+   "homepage": "https://www.hedtags.org/",
+   "eval": {
+    "score": 50,
+    "grade": "D",
+    "fair": 24,
+    "partial": true,
+    "crit": {
+     "findable": 3,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 7,
+     "quality": 0,
+     "maintenance": 15,
+     "adoption": 3
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "mouse_v1.0.0",
+    "lastActivity": "2026-10-25T15:39:31.000Z",
+    "evaluatedAt": "2026-10-25T19:10:26.129Z"
+   }
+  },
+  {
+   "id": "nemo",
+   "label": "NEMO",
+   "name": "Neural ElectroMagnetic Ontologies",
+   "layer": "ontology_terminology",
+   "communities": [
+    "electromagnetic"
+   ],
+   "entry": "nemo",
+   "bbqs": false,
+   "grade": "E",
+   "score": 3,
+   "homepage": "https://bioportal.bioontology.org/ontologies/NEMO",
+   "eval": {
+    "score": 3,
+    "grade": "E",
+    "fair": 15,
+    "partial": true,
+    "crit": {
+     "findable": 1,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": 0,
+     "maintenance": 0,
+     "adoption": 0
+    },
+    "penalty": -15,
+    "penaltyReason": "no commits, releases or dated files found; marked legacy",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:25.661Z"
+   }
+  },
+  {
+   "id": "nwb",
+   "label": "NWB",
+   "name": "Neurodata Without Borders Schema",
+   "layer": "data_standard",
+   "communities": [
+    "neurophysiology",
+    "behavior"
+   ],
+   "entry": "nwb",
+   "bbqs": true,
+   "grade": "D",
+   "score": 50,
+   "homepage": "https://www.nwb.org/",
+   "eval": {
+    "score": 50,
+    "grade": "D",
+    "fair": 21,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 6,
+     "interoperable": 5,
+     "reusable": 7,
+     "quality": null,
+     "maintenance": 13,
+     "adoption": 6
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2.11.0",
+    "lastActivity": "2026-08-21T20:15:40.000Z",
+    "evaluatedAt": "2026-10-25T19:10:26.623Z"
+   }
+  },
+  {
+   "id": "odml",
+   "label": "odML",
+   "name": "odML Terminologies",
+   "layer": "data_standard",
+   "communities": [
+    "neurophysiology"
+   ],
+   "entry": "odml",
+   "bbqs": true,
+   "grade": "E",
+   "score": 1,
+   "homepage": "https://g-node.github.io/python-odml/",
+   "eval": {
+    "score": 1,
+    "grade": "E",
+    "fair": 14,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 6,
+     "interoperable": 0,
+     "reusable": 5,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 3
+    },
+    "penalty": -20,
+    "penaltyReason": "6.9 years → 4 × max(0, 6.9 − 1) (capped)",
+    "version": "commit ff4108b",
+    "lastActivity": "2019-11-15T11:22:50.000Z",
+    "evaluatedAt": "2026-10-25T19:10:26.520Z"
+   }
+  },
+  {
+   "id": "neuroml",
+   "label": "NeuroML",
+   "name": "NeuroML",
+   "layer": "data_standard",
+   "communities": [
+    "modeling"
+   ],
+   "entry": "neuroml",
+   "bbqs": false,
+   "grade": "D",
+   "score": 44,
+   "homepage": "https://neuroml.org/",
+   "eval": {
+    "score": 44,
+    "grade": "D",
+    "fair": 21,
+    "partial": false,
+    "crit": {
+     "findable": 3,
+     "accessible": 6,
+     "interoperable": 5,
+     "reusable": 7,
+     "quality": null,
+     "maintenance": 10,
+     "adoption": 4
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "NMLv2.3.1",
+    "lastActivity": "2026-09-02T20:44:39.000Z",
+    "evaluatedAt": "2026-10-25T19:10:26.653Z"
+   }
+  },
+  {
+   "id": "cno",
+   "label": "CNO",
+   "name": "Computational Neuroscience Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "modeling"
+   ],
+   "entry": "cno",
+   "bbqs": false,
+   "grade": "E",
+   "score": 3,
+   "homepage": "https://bioportal.bioontology.org/ontologies/CNO",
+   "eval": {
+    "score": 3,
+    "grade": "E",
+    "fair": 15,
+    "partial": true,
+    "crit": {
+     "findable": 1,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": 0,
+     "maintenance": 0,
+     "adoption": 0
+    },
+    "penalty": -15,
+    "penaltyReason": "no commits, releases or dated files found; marked legacy",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:25.903Z"
+   }
+  },
+  {
+   "id": "openminds",
+   "label": "openMINDS",
+   "name": "openMINDS",
+   "layer": "data_standard",
+   "communities": [
+    "neurophysiology",
+    "biology",
+    "microscopy",
+    "neuroimaging"
+   ],
+   "entry": "openminds",
+   "bbqs": true,
+   "grade": "D",
+   "score": 40,
+   "homepage": "https://openminds-documentation.readthedocs.io/",
+   "eval": {
+    "score": 40,
+    "grade": "D",
+    "fair": 19,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 5,
+     "quality": null,
+     "maintenance": 10,
+     "adoption": 3
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "commit 19412fa",
+    "lastActivity": "2026-10-21T15:09:43.000Z",
+    "evaluatedAt": "2026-10-25T19:10:27.696Z"
+   }
+  },
+  {
+   "id": "bican-models",
+   "label": "BICAN models",
+   "name": "BICAN Knowledge Graph Models",
+   "layer": "data_standard",
+   "communities": [
+    "omics",
+    "microscopy"
+   ],
+   "entry": "bican-models",
+   "bbqs": false,
+   "grade": "E",
+   "score": 31,
+   "homepage": "https://brain-bican.github.io/models/",
+   "eval": {
+    "score": 31,
+    "grade": "E",
+    "fair": 13,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 5,
+     "reusable": 2,
+     "quality": null,
+     "maintenance": 10,
+     "adoption": 2
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "0.2.0",
+    "lastActivity": "2026-10-22T05:02:59.000Z",
+    "evaluatedAt": "2026-10-25T19:10:26.889Z"
+   }
+  },
+  {
+   "id": "dandi-schema",
+   "label": "DANDI schema",
+   "name": "DANDI Archive Metadata Schema",
+   "layer": "data_standard",
+   "communities": [
+    "neurophysiology",
+    "behavior",
+    "microscopy"
+   ],
+   "entry": "dandi-schema",
+   "bbqs": false,
+   "grade": "D",
+   "score": 53,
+   "homepage": "https://docs.dandiarchive.org/",
+   "eval": {
+    "score": 53,
+    "grade": "D",
+    "fair": 24,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 9,
+     "interoperable": 8,
+     "reusable": 7,
+     "quality": null,
+     "maintenance": 15,
+     "adoption": 3
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "0.14.0",
+    "lastActivity": "2026-10-19T22:07:04.000Z",
+    "evaluatedAt": "2026-10-25T19:10:27.555Z"
+   }
+  },
+  {
+   "id": "reproschema",
+   "label": "ReproSchema",
+   "name": "ReproSchema",
+   "layer": "data_standard",
+   "communities": [
+    "psychology",
+    "clinical"
+   ],
+   "entry": "reproschema",
+   "bbqs": false,
+   "grade": "E",
+   "score": 30,
+   "homepage": "https://www.repronim.org/reproschema/",
+   "eval": {
+    "score": 30,
+    "grade": "E",
+    "fair": 16,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 2,
+     "quality": null,
+     "maintenance": 5,
+     "adoption": 3
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "1.0.0",
+    "lastActivity": "2026-03-06T17:38:50.000Z",
+    "evaluatedAt": "2026-10-25T19:10:28.081Z"
+   }
+  },
+  {
+   "id": "neuroshapes",
+   "label": "Neuroshapes",
+   "name": "Neuroshapes",
+   "layer": "data_standard",
+   "communities": [
+    "neurophysiology",
+    "microscopy"
+   ],
+   "entry": "neuroshapes",
+   "bbqs": false,
+   "grade": "E",
+   "score": 25,
+   "homepage": "https://github.com/INCF/neuroshapes",
+   "eval": {
+    "score": 25,
+    "grade": "E",
+    "fair": 21,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 7,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 4
+    },
+    "penalty": -6,
+    "penaltyReason": "2.6 years → 4 × max(0, 2.6 − 1)",
+    "version": "v0.3.15",
+    "lastActivity": "2024-03-22T09:49:57.000Z",
+    "evaluatedAt": "2026-10-25T19:10:27.596Z"
+   }
+  },
+  {
+   "id": "sparc-sds",
+   "label": "SDS",
+   "name": "SPARC Dataset Structure",
+   "layer": "dataset_organization",
+   "communities": [
+    "neurophysiology",
+    "microscopy"
+   ],
+   "entry": "sparc-sds",
+   "bbqs": true,
+   "grade": "E",
+   "score": 33,
+   "homepage": "https://sparc.science/",
+   "eval": {
+    "score": 33,
+    "grade": "E",
+    "fair": 13,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 0,
+     "reusable": 7,
+     "quality": null,
+     "maintenance": 10,
+     "adoption": 3
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "0.0.1.dev5",
+    "lastActivity": "2026-08-26T03:33:19.000Z",
+    "evaluatedAt": "2026-10-25T19:10:27.866Z"
+   }
+  },
+  {
+   "id": "nifstd",
+   "label": "NIFSTD",
+   "name": "NIF Standard Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "nifstd",
+   "bbqs": true,
+   "grade": "D",
+   "score": 48,
+   "homepage": "https://github.com/SciCrunch/NIF-Ontology",
+   "eval": {
+    "score": 48,
+    "grade": "D",
+    "fair": 28,
+    "partial": true,
+    "crit": {
+     "findable": 4,
+     "accessible": 9,
+     "interoperable": 8,
+     "reusable": 7,
+     "quality": 0,
+     "maintenance": 8,
+     "adoption": 4
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "v3.1",
+    "lastActivity": "2026-07-24T22:04:16.000Z",
+    "evaluatedAt": "2026-10-25T19:10:27.089Z"
+   }
+  },
+  {
+   "id": "interlex",
+   "label": "InterLex",
+   "name": "InterLex",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "interlex",
+   "bbqs": true,
+   "grade": "E",
+   "score": 10,
+   "homepage": "https://scicrunch.org/scicrunch/interlex/dashboard",
+   "eval": {
+    "score": 10,
+    "grade": "E",
+    "fair": 11,
+    "partial": true,
+    "crit": {
+     "findable": 0,
+     "accessible": 3,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": 0,
+     "maintenance": 0,
+     "adoption": 2
+    },
+    "penalty": -5,
+    "penaltyReason": "no commits, releases or dated files found",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:27.525Z"
+   }
+  },
+  {
+   "id": "bams",
+   "label": "BAMS",
+   "name": "Brain Architecture Management System",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "bams",
+   "bbqs": false,
+   "grade": "E",
+   "score": 0,
+   "homepage": "https://bams1.org/",
+   "eval": {
+    "score": 0,
+    "grade": "E",
+    "fair": 11,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 3,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 0
+    },
+    "penalty": -15,
+    "penaltyReason": "no commits, releases or dated files found; marked legacy",
+    "version": null,
+    "lastActivity": null,
+    "evaluatedAt": "2026-10-25T19:10:28.023Z"
+   }
+  },
+  {
+   "id": "pbao",
+   "label": "PBAO",
+   "name": "Primate Brain Atlas Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "pbao",
+   "bbqs": false,
+   "grade": "E",
+   "score": 16,
+   "homepage": "https://brain-bican.github.io/primate_brain_atlas_ontology/",
+   "eval": {
+    "score": 16,
+    "grade": "E",
+    "fair": 21,
+    "partial": true,
+    "crit": {
+     "findable": 4,
+     "accessible": 9,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": 0,
+     "maintenance": 0,
+     "adoption": 0
+    },
+    "penalty": -6,
+    "penaltyReason": "2.5 years → 4 × max(0, 2.5 − 1)",
+    "version": "commit 3ce25f0",
+    "lastActivity": "2024-04-30T09:03:56.000Z",
+    "evaluatedAt": "2026-10-25T19:10:28.684Z"
+   }
+  },
+  {
+   "id": "homba",
+   "label": "HOMBA",
+   "name": "Harmonized Ontology of Mammalian Brain Anatomy",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "homba",
+   "bbqs": false,
+   "grade": "E",
+   "score": 38,
+   "homepage": "https://github.com/brain-bican/harmonized_ontology_of_mammalian_brain_anatomy_ontology",
+   "eval": {
+    "score": 38,
+    "grade": "E",
+    "fair": 23,
+    "partial": true,
+    "crit": {
+     "findable": 4,
+     "accessible": 9,
+     "interoperable": 8,
+     "reusable": 2,
+     "quality": 0,
+     "maintenance": 13,
+     "adoption": 0
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "v2026-04-28",
+    "lastActivity": "2026-04-28T13:25:17.000Z",
+    "evaluatedAt": "2026-10-25T19:10:28.984Z"
+   }
+  },
+  {
+   "id": "scao",
+   "label": "SCAO",
+   "name": "Spinal Cord Atlas Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": "scao",
+   "bbqs": false,
+   "grade": "E",
+   "score": 19,
+   "homepage": "https://github.com/brain-bican/scao",
+   "eval": {
+    "score": 19,
+    "grade": "E",
+    "fair": 19,
+    "partial": true,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 5,
+     "quality": 0,
+     "maintenance": 0,
+     "adoption": 0
+    },
+    "penalty": -4,
+    "penaltyReason": "2.0 years → 4 × max(0, 2.0 − 1)",
+    "version": "commit a5f68ee",
+    "lastActivity": "2024-10-25T16:10:43.000Z",
+    "evaluatedAt": "2026-10-25T19:10:28.446Z"
+   }
+  },
+  {
+   "id": "bicano",
+   "label": "BICANO",
+   "name": "BICAN Application Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "omics",
+    "microscopy"
+   ],
+   "entry": "bicano",
+   "bbqs": false,
+   "grade": "E",
+   "score": 31,
+   "homepage": "https://github.com/brain-bican/bican_application_ontology",
+   "eval": {
+    "score": 31,
+    "grade": "E",
+    "fair": 28,
+    "partial": true,
+    "crit": {
+     "findable": 4,
+     "accessible": 9,
+     "interoperable": 8,
+     "reusable": 7,
+     "quality": 0,
+     "maintenance": 2,
+     "adoption": 2
+    },
+    "penalty": -2,
+    "penaltyReason": "1.4 years → 4 × max(0, 1.4 − 1)",
+    "version": "v2023-10-04",
+    "lastActivity": "2025-05-30T16:14:55.000Z",
+    "evaluatedAt": "2026-10-25T19:10:28.762Z"
+   }
+  },
+  {
+   "id": "bito",
+   "label": "BITO",
+   "name": "BICAN Techniques Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "omics",
+    "microscopy"
+   ],
+   "entry": "bito",
+   "bbqs": false,
+   "grade": "E",
+   "score": 11,
+   "homepage": "https://github.com/brain-bican/techniques_ontology",
+   "eval": {
+    "score": 11,
+    "grade": "E",
+    "fair": 14,
+    "partial": true,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 0,
+     "quality": 0,
+     "maintenance": 0,
+     "adoption": 0
+    },
+    "penalty": -6,
+    "penaltyReason": "2.4 years → 4 × max(0, 2.4 − 1)",
+    "version": "commit 0d1ec3c",
+    "lastActivity": "2024-06-04T17:03:00.000Z",
+    "evaluatedAt": "2026-10-25T19:10:28.900Z"
+   }
+  },
+  {
+   "id": "bican-metadata-schemas",
+   "label": "BICAN metadata",
+   "name": "BICAN Metadata Schemas",
+   "layer": "data_standard",
+   "communities": [
+    "omics",
+    "microscopy"
+   ],
+   "entry": "bican-metadata-schemas",
+   "bbqs": false,
+   "grade": "E",
+   "score": 26,
+   "homepage": "https://github.com/brain-bican/metadata-schemas",
+   "eval": {
+    "score": 26,
+    "grade": "E",
+    "fair": 8,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 0,
+     "reusable": 2,
+     "quality": null,
+     "maintenance": 10,
+     "adoption": 3
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "v2026.04.01",
+    "lastActivity": "2026-05-21T20:49:25.000Z",
+    "evaluatedAt": "2026-10-25T19:10:28.967Z"
+   }
+  },
+  {
+   "id": "addicto",
+   "label": "AddictO",
+   "name": "Addiction Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "psychology",
+    "clinical"
+   ],
+   "entry": "addicto",
+   "bbqs": false,
+   "grade": "C",
+   "score": 64,
+   "homepage": "https://addictovocab.org",
+   "eval": {
+    "score": 64,
+    "grade": "C",
+    "fair": 31,
+    "partial": true,
+    "crit": {
+     "findable": 3,
+     "accessible": 12,
+     "interoperable": 12,
+     "reusable": 4,
+     "quality": 14,
+     "maintenance": 13,
+     "adoption": 2
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "2026-10-08",
+    "lastActivity": "2026-10-08T14:05:36.000Z",
+    "evaluatedAt": "2026-10-25T19:10:30.278Z"
+   }
+  },
+  {
+   "id": "nifti",
+   "label": "NIfTI",
+   "name": "Neuroimaging Informatics Technology Initiative format",
+   "layer": "data_format",
+   "communities": [
+    "neuroimaging"
+   ],
+   "entry": "nifti",
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://nifti.nimh.nih.gov/",
+   "eval": null
+  },
+  {
+   "id": "psych-ds",
+   "label": "Psych-DS",
+   "name": "Psych-DS",
+   "layer": "dataset_organization",
+   "communities": [
+    "psychology",
+    "behavior"
+   ],
+   "entry": "psych-ds",
+   "bbqs": true,
+   "grade": "E",
+   "score": 33,
+   "homepage": "https://psychds-docs.readthedocs.io/",
+   "eval": {
+    "score": 33,
+    "grade": "E",
+    "fair": 19,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 5,
+     "quality": null,
+     "maintenance": 5,
+     "adoption": 2
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "commit 553531c",
+    "lastActivity": "2026-02-09T15:49:00.000Z",
+    "evaluatedAt": "2026-10-27T21:18:28.064Z"
+   }
+  },
+  {
+   "id": "nix",
+   "label": "NIX",
+   "name": "Neuroscience Information Exchange format",
+   "layer": "data_standard",
+   "communities": [
+    "neurophysiology"
+   ],
+   "entry": "nix",
+   "bbqs": true,
+   "grade": "E",
+   "score": 11,
+   "homepage": "https://nixio.readthedocs.io/",
+   "eval": {
+    "score": 11,
+    "grade": "E",
+    "fair": 13,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 0,
+     "reusable": 7,
+     "quality": null,
+     "maintenance": 0,
+     "adoption": 4
+    },
+    "penalty": -10,
+    "penaltyReason": "3.5 years → 4 × max(0, 3.5 − 1)",
+    "version": "1.4.5",
+    "lastActivity": "2023-04-12T15:18:43.000Z",
+    "evaluatedAt": "2026-10-27T21:18:28.130Z"
+   }
+  },
+  {
+   "id": "neurobagel",
+   "label": "Neurobagel",
+   "name": "Neurobagel data model and vocabulary",
+   "layer": "ontology_terminology",
+   "communities": [
+    "neuroimaging",
+    "clinical",
+    "psychology"
+   ],
+   "entry": "neurobagel",
+   "bbqs": true,
+   "grade": "E",
+   "score": 36,
+   "homepage": "https://neurobagel.org/",
+   "eval": {
+    "score": 36,
+    "grade": "E",
+    "fair": 19,
+    "partial": true,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 8,
+     "reusable": 5,
+     "quality": 0,
+     "maintenance": 10,
+     "adoption": 1
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "commit b5953b2",
+    "lastActivity": "2026-10-27T15:43:25.000Z",
+    "evaluatedAt": "2026-10-27T21:18:27.926Z"
+   }
+  },
+  {
+   "id": "neuroblueprint",
+   "label": "NeuroBlueprint",
+   "name": "NeuroBlueprint",
+   "layer": "dataset_organization",
+   "communities": [
+    "neurophysiology",
+    "behavior",
+    "microscopy"
+   ],
+   "entry": "neuroblueprint",
+   "bbqs": true,
+   "grade": "E",
+   "score": 33,
+   "homepage": "https://neuroblueprint.neuroinformatics.dev/",
+   "eval": {
+    "score": 33,
+    "grade": "E",
+    "fair": 13,
+    "partial": false,
+    "crit": {
+     "findable": 0,
+     "accessible": 6,
+     "interoperable": 0,
+     "reusable": 7,
+     "quality": null,
+     "maintenance": 11,
+     "adoption": 2
+    },
+    "penalty": 0,
+    "penaltyReason": null,
+    "version": "v0.5.0",
+    "lastActivity": "2026-07-14T14:20:09.000Z",
+    "evaluatedAt": "2026-10-27T21:18:27.954Z"
+   }
+  },
+  {
+   "id": "dandi",
+   "label": "DANDI",
+   "name": "Distributed Archives for Neurophysiology Data Integration",
+   "layer": "archive",
+   "communities": [
+    "neurophysiology",
+    "behavior",
+    "microscopy"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://dandiarchive.org",
+   "eval": null
+  },
+  {
+   "id": "ember",
+   "label": "EMBER",
+   "name": "Ecosystem for Multi-modal Brain-behavior Experimentation and Research",
+   "layer": "archive",
+   "communities": [
+    "behavior",
+    "neuroimaging",
+    "neurophysiology",
+    "psychology"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://emberarchive.org",
+   "eval": null
+  },
+  {
+   "id": "openneuro",
+   "label": "OpenNeuro",
+   "name": "OpenNeuro",
+   "layer": "archive",
+   "communities": [
+    "neuroimaging",
+    "electromagnetic"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://openneuro.org",
+   "eval": null
+  },
+  {
+   "id": "nemar",
+   "label": "NEMAR",
+   "name": "NeuroElectroMagnetic data Archive and tools Resource",
+   "layer": "archive",
+   "communities": [
+    "electromagnetic"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://nemar.org",
+   "eval": null
+  },
+  {
+   "id": "dabi",
+   "label": "DABI",
+   "name": "Data Archive for the BRAIN Initiative",
+   "layer": "archive",
+   "communities": [
+    "neurophysiology",
+    "clinical",
+    "electromagnetic"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://dabi.loni.usc.edu",
+   "eval": null
+  },
+  {
+   "id": "bil",
+   "label": "BIL",
+   "name": "Brain Image Library",
+   "layer": "archive",
+   "communities": [
+    "microscopy"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.brainimagelibrary.org",
+   "eval": null
+  },
+  {
+   "id": "bossdb",
+   "label": "BossDB",
+   "name": "Brain Observatory Storage Service and Database",
+   "layer": "archive",
+   "communities": [
+    "microscopy"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://bossdb.org",
+   "eval": null
+  },
+  {
+   "id": "nemo-archive",
+   "label": "NeMO",
+   "name": "Neuroscience Multi-omic Archive",
+   "layer": "archive",
+   "communities": [
+    "omics"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://nemoarchive.org",
+   "eval": null
+  },
+  {
+   "id": "ebrains",
+   "label": "EBRAINS",
+   "name": "EBRAINS Knowledge Graph",
+   "layer": "archive",
+   "communities": [
+    "neurophysiology",
+    "biology",
+    "microscopy",
+    "neuroimaging"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://search.kg.ebrains.eu",
+   "eval": null
+  },
+  {
+   "id": "sparc-portal",
+   "label": "SPARC",
+   "name": "SPARC Portal",
+   "layer": "archive",
+   "communities": [
+    "neurophysiology",
+    "microscopy"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://sparc.science",
+   "eval": null
+  },
+  {
+   "id": "tcia",
+   "label": "TCIA",
+   "name": "The Cancer Imaging Archive",
+   "layer": "archive",
+   "communities": [
+    "clinical",
+    "neuroimaging"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.cancerimagingarchive.net",
+   "eval": null
+  },
+  {
+   "id": "odc-tbi",
+   "label": "ODC-TBI",
+   "name": "Open Data Commons for Traumatic Brain Injury",
+   "layer": "archive",
+   "communities": [
+    "clinical"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://odc-tbi.org",
+   "eval": null
+  },
+  {
+   "id": "odc-sci",
+   "label": "ODC-SCI",
+   "name": "Open Data Commons for Spinal Cord Injury",
+   "layer": "archive",
+   "communities": [
+    "clinical"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://odc-sci.org",
+   "eval": null
+  },
+  {
+   "id": "nda",
+   "label": "NDA",
+   "name": "NIMH Data Archive",
+   "layer": "archive",
+   "communities": [
+    "clinical",
+    "neuroimaging",
+    "psychology"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://nda.nih.gov",
+   "eval": null
+  },
+  {
+   "id": "gin",
+   "label": "GIN",
+   "name": "G-Node Infrastructure",
+   "layer": "archive",
+   "communities": [
+    "neurophysiology"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://gin.g-node.org",
+   "eval": null
+  },
+  {
+   "id": "dandi-layout",
+   "label": "DANDI Layout",
+   "name": "DANDI Layout",
+   "layer": "dataset_organization",
+   "communities": [
+    "neurophysiology"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.dandiarchive.org/handbook/",
+   "eval": null
+  },
+  {
+   "id": "bossdb-dm",
+   "label": "BossDB DM",
+   "name": "BossDB Data Model",
+   "layer": "dataset_organization",
+   "communities": [
+    "microscopy"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://bossdb.org",
+   "eval": null
+  },
+  {
+   "id": "ome-tiff",
+   "label": "OME-TIFF",
+   "name": "OME-TIFF",
+   "layer": "data_standard",
+   "communities": [
+    "microscopy"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://ome-model.readthedocs.io/en/stable/ome-tiff/",
+   "eval": null
+  },
+  {
+   "id": "ome-zarr",
+   "label": "OME-Zarr",
+   "name": "OME-Zarr (OME-NGFF)",
+   "layer": "data_standard",
+   "communities": [
+    "microscopy"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://ngff.openmicroscopy.org",
+   "eval": null
+  },
+  {
+   "id": "dicom",
+   "label": "DICOM",
+   "name": "Digital Imaging and Communications in Medicine",
+   "layer": "data_standard",
+   "communities": [
+    "clinical",
+    "neuroimaging"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.dicomstandard.org",
+   "eval": null
+  },
+  {
+   "id": "edf",
+   "label": "EDF",
+   "name": "European Data Format (EDF/EDF+)",
+   "layer": "data_standard",
+   "communities": [
+    "electromagnetic",
+    "clinical"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.edfplus.info",
+   "eval": null
+  },
+  {
+   "id": "ncbi-taxonomy",
+   "label": "NCBI Taxonomy",
+   "name": "NCBI Taxonomy",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.ncbi.nlm.nih.gov/taxonomy",
+   "eval": null
+  },
+  {
+   "id": "protein-ontology",
+   "label": "PRO",
+   "name": "Protein Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology",
+    "omics"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://proconsortium.org",
+   "eval": null
+  },
+  {
+   "id": "neurolex",
+   "label": "NeuroLex",
+   "name": "NeuroLex",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://scicrunch.org/scicrunch/interlex/",
+   "eval": null
+  },
+  {
+   "id": "obo-foundry",
+   "label": "OBO Foundry",
+   "name": "OBO Foundry",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology",
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://obofoundry.org",
+   "eval": null
+  },
+  {
+   "id": "mrio",
+   "label": "MRIO",
+   "name": "Magnetic Resonance Imaging Ontology",
+   "layer": "ontology_terminology",
+   "communities": [
+    "neuroimaging"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://bioportal.bioontology.org/ontologies/MRIO",
+   "eval": null
+  },
+  {
+   "id": "radlex",
+   "label": "RadLex",
+   "name": "RadLex radiology lexicon",
+   "layer": "ontology_terminology",
+   "communities": [
+    "clinical",
+    "neuroimaging"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://radlex.org",
+   "eval": null
+  },
+  {
+   "id": "datacite-schema",
+   "label": "DataCite",
+   "name": "DataCite Metadata Schema",
+   "layer": "ontology_terminology",
+   "communities": [
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://schema.datacite.org",
+   "eval": null
+  },
+  {
+   "id": "allen-human-atlas",
+   "label": "Allen Human",
+   "name": "Allen Human Brain Atlas",
+   "layer": "ontology_terminology",
+   "communities": [
+    "biology",
+    "neuroimaging"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://human.brain-map.org",
+   "eval": null
+  },
+  {
+   "id": "hcp-atlas",
+   "label": "HCP-MMP",
+   "name": "HCP Multi-Modal Parcellation",
+   "layer": "ontology_terminology",
+   "communities": [
+    "neuroimaging"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://balsa.wustl.edu/study/RVVG",
+   "eval": null
+  },
+  {
+   "id": "cde",
+   "label": "CDEs",
+   "name": "Common Data Elements (NIH/NINDS)",
+   "layer": "ontology_terminology",
+   "communities": [
+    "clinical"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://cde.nlm.nih.gov",
+   "eval": null
+  },
+  {
+   "id": "herd",
+   "label": "HERD",
+   "name": "HDMF External Resources Data structure",
+   "layer": "ontology_terminology",
+   "communities": [
+    "neurophysiology",
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://hdmf.readthedocs.io",
+   "eval": null
+  },
+  {
+   "id": "hdf5",
+   "label": "HDF5",
+   "name": "Hierarchical Data Format 5",
+   "layer": "data_format",
+   "communities": [
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.hdfgroup.org/solutions/hdf5/",
+   "eval": null
+  },
+  {
+   "id": "zarr",
+   "label": "Zarr",
+   "name": "Zarr",
+   "layer": "data_format",
+   "communities": [
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://zarr.dev",
+   "eval": null
+  },
+  {
+   "id": "tiff",
+   "label": "TIFF",
+   "name": "Tagged Image File Format",
+   "layer": "data_format",
+   "communities": [
+    "general",
+    "microscopy"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml",
+   "eval": null
+  },
+  {
+   "id": "json",
+   "label": "JSON",
+   "name": "JavaScript Object Notation",
+   "layer": "data_format",
+   "communities": [
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.json.org",
+   "eval": null
+  },
+  {
+   "id": "tsv-csv",
+   "label": "TSV/CSV",
+   "name": "Delimited text tables (TSV/CSV)",
+   "layer": "data_format",
+   "communities": [
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.rfc-editor.org/rfc/rfc4180",
+   "eval": null
+  },
+  {
+   "id": "yaml",
+   "label": "YAML",
+   "name": "YAML",
+   "layer": "data_format",
+   "communities": [
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://yaml.org",
+   "eval": null
+  },
+  {
+   "id": "mp4",
+   "label": "MP4",
+   "name": "MPEG-4 Part 14 video container",
+   "layer": "data_format",
+   "communities": [
+    "general",
+    "behavior"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000155.shtml",
+   "eval": null
+  },
+  {
+   "id": "swc",
+   "label": "SWC",
+   "name": "SWC neuron morphology format",
+   "layer": "data_format",
+   "communities": [
+    "microscopy"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://swc-specification.readthedocs.io",
+   "eval": null
+  },
+  {
+   "id": "precomputed",
+   "label": "Precomputed",
+   "name": "Neuroglancer Precomputed format",
+   "layer": "data_format",
+   "communities": [
+    "microscopy"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://github.com/google/neuroglancer/tree/master/src/datasource/precomputed",
+   "eval": null
+  },
+  {
+   "id": "fastq",
+   "label": "FASTQ",
+   "name": "FASTQ",
+   "layer": "data_format",
+   "communities": [
+    "omics"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://en.wikipedia.org/wiki/FASTQ_format",
+   "eval": null
+  },
+  {
+   "id": "bam-cram",
+   "label": "BAM/CRAM",
+   "name": "BAM/CRAM sequence alignment formats",
+   "layer": "data_format",
+   "communities": [
+    "omics"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://samtools.github.io/hts-specs/",
+   "eval": null
+  },
+  {
+   "id": "loom",
+   "label": "Loom",
+   "name": "Loom",
+   "layer": "data_format",
+   "communities": [
+    "omics"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "http://loompy.org",
+   "eval": null
+  },
+  {
+   "id": "linkml",
+   "label": "LinkML",
+   "name": "Linked data Modeling Language",
+   "layer": "schema_language",
+   "communities": [
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://linkml.io",
+   "eval": null
+  },
+  {
+   "id": "json-schema",
+   "label": "JSON Schema",
+   "name": "JSON Schema",
+   "layer": "schema_language",
+   "communities": [
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://json-schema.org",
+   "eval": null
+  },
+  {
+   "id": "xml-schema",
+   "label": "XSD",
+   "name": "XML Schema",
+   "layer": "schema_language",
+   "communities": [
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.w3.org/XML/Schema",
+   "eval": null
+  },
+  {
+   "id": "rdf-owl",
+   "label": "RDFS/OWL",
+   "name": "RDF Schema / OWL",
+   "layer": "schema_language",
+   "communities": [
+    "general"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://www.w3.org/OWL/",
+   "eval": null
+  },
+  {
+   "id": "hdmf-spec",
+   "label": "HDMF",
+   "name": "HDMF specification language / Hierarchical Data Modeling Framework",
+   "layer": "schema_language",
+   "communities": [
+    "general",
+    "neurophysiology"
+   ],
+   "entry": null,
+   "bbqs": true,
+   "grade": null,
+   "score": null,
+   "homepage": "https://hdmf-schema-language.readthedocs.io",
+   "eval": null
+  }
+ ],
+ "rubric": [
+  {
+   "key": "findable",
+   "symbol": "F",
+   "label": "Findable",
+   "max": 12,
+   "fair": true
+  },
+  {
+   "key": "accessible",
+   "symbol": "A",
+   "label": "Accessible",
+   "max": 12,
+   "fair": true
+  },
+  {
+   "key": "interoperable",
+   "symbol": "I",
+   "label": "Interoperable",
+   "max": 12,
+   "fair": true
+  },
+  {
+   "key": "reusable",
+   "symbol": "R",
+   "label": "Reusable",
+   "max": 12,
+   "fair": true
+  },
+  {
+   "key": "quality",
+   "symbol": "Q",
+   "label": "Ontology consistency & quality",
+   "max": 20,
+   "fair": false
+  },
+  {
+   "key": "maintenance",
+   "symbol": "M",
+   "label": "Maintenance",
+   "max": 16,
+   "fair": false
+  },
+  {
+   "key": "adoption",
+   "symbol": "U",
+   "label": "Community adoption",
+   "max": 16,
+   "fair": false
+  }
+ ],
+ "fairMax": 48,
+ "edges": [
+  {
+   "s": "dandi",
+   "t": "nwb",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dandi",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated",
+      "fairsharing"
+     ],
+     "evidence": "Poster archive table: DANDI key standards NWB, DANDI Layout, BIDS, OME.",
+     "confidence": "high",
+     "verified": false
+    },
+    {
+     "from": "dandi",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "fairsharing"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dandi",
+   "t": "dandi-layout",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dandi",
+     "to": "dandi-layout",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dandi",
+   "t": "bids",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dandi",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dandi",
+   "t": "ome-zarr",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dandi",
+     "to": "ome-zarr",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table (OME TIFF/Zarr).",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dandi",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dandi",
+     "to": "ncbi-taxonomy",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Notes: 'DANDI/NWB uses NCBI Taxonomy'.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dandi",
+   "t": "json-schema",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dandi",
+     "to": "json-schema",
+     "origin": "bbqs",
+     "relation": "defined_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "DANDI metadata model published as JSON Schema (dandischema).",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dandi",
+   "t": "datacite-schema",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dandi",
+     "to": "datacite-schema",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Published Dandisets receive DataCite DOIs.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dandi",
+   "t": "ember",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dandi",
+     "to": "ember",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ember",
+   "t": "nwb",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ember",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table: EMBER key standards NWB, BIDS, Psych-DS, DANDI Layout.",
+     "confidence": "high",
+     "verified": false
+    },
+    {
+     "from": "ember",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "fairsharing"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ember",
+   "t": "bids",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ember",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ember",
+   "t": "psych-ds",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ember",
+     "to": "psych-ds",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ember",
+   "t": "dandi-layout",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ember",
+     "to": "dandi-layout",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openneuro",
+   "t": "bids",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openneuro",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated",
+      "rrid"
+     ],
+     "evidence": "Poster archive table: OpenNeuro key standards BIDS, NIfTI, HED, NWB.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openneuro",
+   "t": "nifti",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openneuro",
+     "to": "nifti",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openneuro",
+   "t": "hed",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openneuro",
+     "to": "hed",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    },
+    {
+     "from": "openneuro",
+     "to": "hed",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openneuro",
+   "t": "nwb",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openneuro",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openneuro",
+   "t": "datacite-schema",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openneuro",
+     "to": "datacite-schema",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "OpenNeuro datasets receive DataCite DOIs.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nemar",
+   "t": "bids",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nemar",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table: NEMAR key standards BIDS, HED.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nemar",
+   "t": "hed",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nemar",
+     "to": "hed",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nemar",
+   "t": "openneuro",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nemar",
+     "to": "openneuro",
+     "origin": "bbqs",
+     "relation": "interoperates_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NEMAR mirrors OpenNeuro EEG/MEG/iEEG datasets.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dabi",
+   "t": "nwb",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dabi",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table: invasive neurophysiology, NWB, BIDS.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dabi",
+   "t": "bids",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dabi",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bil",
+   "t": "tiff",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bil",
+     "to": "tiff",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table: BIL key standards TIFF, SWC.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bil",
+   "t": "swc",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bil",
+     "to": "swc",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bossdb",
+   "t": "bossdb-dm",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bossdb",
+     "to": "bossdb-dm",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table: BossDB Data Model, Precomputed.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bossdb",
+   "t": "precomputed",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bossdb",
+     "to": "precomputed",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bossdb",
+   "t": "ember",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bossdb",
+     "to": "ember",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nemo-archive",
+   "t": "fastq",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nemo-archive",
+     "to": "fastq",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table: FASTQ, BAM/CRAM, VCF, Loom.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nemo-archive",
+   "t": "bam-cram",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nemo-archive",
+     "to": "bam-cram",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nemo-archive",
+   "t": "loom",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nemo-archive",
+     "to": "loom",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ebrains",
+   "t": "openminds",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ebrains",
+     "to": "openminds",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "EBRAINS Knowledge Graph metadata uses openMINDS.",
+     "confidence": "high",
+     "verified": false
+    },
+    {
+     "from": "ebrains",
+     "to": "openminds",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ebrains",
+   "t": "julich-brain",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ebrains",
+     "to": "julich-brain",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ebrains",
+   "t": "nwb",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ebrains",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "fairsharing"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "sparc-portal",
+   "t": "sparc-sds",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "sparc-portal",
+     "to": "sparc-sds",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table: SPARC SDS, NWB.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "sparc-portal",
+   "t": "nwb",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "sparc-portal",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "sparc-portal",
+   "t": "bids",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "sparc-portal",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "sparc-portal",
+   "t": "interlex",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "sparc-portal",
+     "to": "interlex",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "tcia",
+   "t": "dicom",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "tcia",
+     "to": "dicom",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table: TCIA key standard DICOM.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "odc-tbi",
+   "t": "cde",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "odc-tbi",
+     "to": "cde",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster archive table: ODC-TBI uses Common Data Elements.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "odc-sci",
+   "t": "cde",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "odc-sci",
+     "to": "cde",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster: SCI Common Data Elements.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nda",
+   "t": "cde",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nda",
+     "to": "cde",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NDA data dictionaries / data structures function as CDEs.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nda",
+   "t": "hed",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nda",
+     "to": "hed",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "gin",
+   "t": "nix",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "gin",
+     "to": "nix",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "GIN (G-Node) hosts NIX/odML data; general-purpose otherwise.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "gin",
+   "t": "nwb",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "gin",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "GIN is a generic, format-agnostic (git-annex based) archive: it accepts NWB data, not only NIX.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "gin",
+   "t": "bids",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "gin",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "accepts",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "GIN is a generic, format-agnostic (git-annex based) archive: it accepts BIDS datasets, not only NIX.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bids",
+   "t": "nifti",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bids",
+     "to": "nifti",
+     "origin": "bbqs",
+     "relation": "organizes",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "MRI data stored as NIfTI in BIDS (poster, guideline).",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bids",
+   "t": "json",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bids",
+     "to": "json",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Sidecar metadata in JSON.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bids",
+   "t": "tsv-csv",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bids",
+     "to": "tsv-csv",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Tabular metadata (participants, events) in TSV.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bids",
+   "t": "edf",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bids",
+     "to": "edf",
+     "origin": "bbqs",
+     "relation": "organizes",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "EDF is a permitted EEG/iEEG format in BIDS.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bids",
+   "t": "nwb",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bids",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "organizes",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NWB permitted for iEEG; proposed for microelectrode electrophysiology in BEP032.",
+     "confidence": "medium",
+     "verified": false
+    },
+    {
+     "from": "bids",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "fairsharing"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    },
+    {
+     "from": "bids",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "extends",
+     "sources": [
+      "fairsharing"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bids",
+   "t": "ome-tiff",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bids",
+     "to": "ome-tiff",
+     "origin": "bbqs",
+     "relation": "organizes",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "BIDS microscopy permits OME-TIFF.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bids",
+   "t": "ome-zarr",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bids",
+     "to": "ome-zarr",
+     "origin": "bbqs",
+     "relation": "organizes",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "BIDS microscopy permits OME-Zarr.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bids",
+   "t": "hed",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bids",
+     "to": "hed",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "HED annotation of BIDS events.tsv (poster archive table, BBQS inventory).",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bids",
+   "t": "dicom",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bids",
+     "to": "dicom",
+     "origin": "bbqs",
+     "relation": "interoperates_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Standard conversion path DICOM -> BIDS (dcm2niix, heudiconv, ezBIDS).",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bids",
+   "t": "yaml",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bids",
+     "to": "yaml",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Machine-readable BIDS schema is maintained in YAML.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "psych-ds",
+   "t": "tsv-csv",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "psych-ds",
+     "to": "tsv-csv",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Standardized CSV data files (BBQS guideline).",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "psych-ds",
+   "t": "json",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "psych-ds",
+     "to": "json",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "dataset_description.json metadata (schema.org JSON-LD).",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "psych-ds",
+   "t": "linkml",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "psych-ds",
+     "to": "linkml",
+     "origin": "bbqs",
+     "relation": "defined_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Notes: 'PsychDS uses LinkML'.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "psych-ds",
+   "t": "bids",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "psych-ds",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "inspired_by",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster: 'BIDS-inspired standard'.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dandi-layout",
+   "t": "nwb",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dandi-layout",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "organizes",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster: 'Neurophysiology data organization using NWB and inspired by BIDS'.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dandi-layout",
+   "t": "bids",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dandi-layout",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "inspired_by",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster: 'inspired by BIDS'.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "sparc-sds",
+   "t": "nwb",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "sparc-sds",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "organizes",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "SPARC archive key standards: SPARC SDS, NWB (poster).",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "sparc-sds",
+   "t": "tsv-csv",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "sparc-sds",
+     "to": "tsv-csv",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "SDS metadata files (dataset_description, subjects, samples) as tabular files.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "neuroblueprint",
+   "t": "bids",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "neuroblueprint",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "inspired_by",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster: 'Simplified, BIDS-inspired organization standard'.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "bossdb-dm",
+   "t": "precomputed",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "bossdb-dm",
+     "to": "precomputed",
+     "origin": "bbqs",
+     "relation": "organizes",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "BossDB key standards: BossDB Data Model, Precomputed (poster).",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nwb",
+   "t": "hdf5",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nwb",
+     "to": "hdf5",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NWB files are stored in HDF5 (poster, notes).",
+     "confidence": "high",
+     "verified": false
+    },
+    {
+     "from": "hdf5",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "fairsharing"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nwb",
+   "t": "zarr",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nwb",
+     "to": "zarr",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NWB supports Zarr storage via hdmf-zarr (guideline glossary).",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nwb",
+   "t": "hdmf-spec",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nwb",
+     "to": "hdmf-spec",
+     "origin": "bbqs",
+     "relation": "defined_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NWB schema is defined with the HDMF specification language (notes: 'NWB uses HDMF').",
+     "confidence": "high",
+     "verified": false
+    },
+    {
+     "from": "hdmf-spec",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nwb",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nwb",
+     "to": "ncbi-taxonomy",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Subject species recommended as NCBI Taxonomy terms (notes: 'DANDI/NWB uses NCBI Taxonomy').",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nwb",
+   "t": "mp4",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nwb",
+     "to": "mp4",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Behavior video stored externally (MP4/AVI) and linked via ImageSeries (BBQS guideline).",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nwb",
+   "t": "hed",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nwb",
+     "to": "hed",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "ndx-hed extension adds HED annotations to NWB event tables.",
+     "confidence": "medium",
+     "verified": false
+    },
+    {
+     "from": "hed",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "fairsharing"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nwb",
+   "t": "ccfv3",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nwb",
+     "to": "ccfv3",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Electrode/ROI locations commonly annotated with Allen CCF regions; recommended, not required.",
+     "confidence": "low",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ome-tiff",
+   "t": "tiff",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ome-tiff",
+     "to": "tiff",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "OME-TIFF stores OME-XML metadata within TIFF.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ome-tiff",
+   "t": "xml-schema",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ome-tiff",
+     "to": "xml-schema",
+     "origin": "bbqs",
+     "relation": "defined_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "OME data model is defined as OME-XML schema.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ome-zarr",
+   "t": "zarr",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ome-zarr",
+     "to": "zarr",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "OME-NGFF specification over Zarr.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ome-zarr",
+   "t": "json-schema",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ome-zarr",
+     "to": "json-schema",
+     "origin": "bbqs",
+     "relation": "defined_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "OME-NGFF metadata validated with JSON Schema.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "dicom",
+   "t": "radlex",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "dicom",
+     "to": "radlex",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Radiology reporting uses RadLex; DICOM primarily uses its own DCM/SNOMED codes.",
+     "confidence": "low",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nix",
+   "t": "hdf5",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nix",
+     "to": "hdf5",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Poster: 'NIX provides ... data models for storing scientific data ... in HDF5'.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nix",
+   "t": "odml",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nix",
+     "to": "odml",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NIX embeds odML-style metadata sections.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openminds",
+   "t": "json-schema",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openminds",
+     "to": "json-schema",
+     "origin": "bbqs",
+     "relation": "defined_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "openMINDS schemas are expressed as JSON-Schema-like templates, serialized as JSON-LD.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openminds",
+   "t": "uberon",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openminds",
+     "to": "uberon",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "openMINDS controlled terms map to Uberon and other ontologies.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openminds",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openminds",
+     "to": "ncbi-taxonomy",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "openMINDS species terms map to NCBI Taxonomy.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openminds",
+   "t": "julich-brain",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openminds",
+     "to": "julich-brain",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "openMINDS SANDS references EBRAINS atlases.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openminds",
+   "t": "whs-rat",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openminds",
+     "to": "whs-rat",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "openMINDS SANDS includes the Waxholm Space rat atlas as a brain atlas/common coordinate space.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "openminds",
+   "t": "ccfv3",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "openminds",
+     "to": "ccfv3",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "openMINDS SANDS includes the Allen Mouse Brain CCF as a common coordinate space.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "uberon",
+   "t": "obo-foundry",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "uberon",
+     "to": "obo-foundry",
+     "origin": "bbqs",
+     "relation": "part_of",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Uberon is an OBO Foundry ontology.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "go",
+   "t": "obo-foundry",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "go",
+     "to": "obo-foundry",
+     "origin": "bbqs",
+     "relation": "part_of",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "GO is an OBO Foundry ontology.",
+     "confidence": "high",
+     "verified": false
+    },
+    {
+     "from": "go",
+     "to": "obo-foundry",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "go",
+   "t": "uberon",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": true,
+   "rels": [
+    {
+     "from": "go",
+     "to": "uberon",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    },
+    {
+     "from": "uberon",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    },
+    {
+     "from": "go",
+     "to": "uberon",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "cl",
+   "t": "obo-foundry",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "cl",
+     "to": "obo-foundry",
+     "origin": "bbqs",
+     "relation": "part_of",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "CL is an OBO Foundry ontology.",
+     "confidence": "high",
+     "verified": false
+    },
+    {
+     "from": "cl",
+     "to": "obo-foundry",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "protein-ontology",
+   "t": "obo-foundry",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "protein-ontology",
+     "to": "obo-foundry",
+     "origin": "bbqs",
+     "relation": "part_of",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "PRO is an OBO Foundry ontology.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "neurolex",
+   "t": "nifstd",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "neurolex",
+     "to": "nifstd",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "curated",
+      "rrid"
+     ],
+     "evidence": "NeuroLex terms were integrated into NIFSTD/InterLex.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "interlex",
+   "t": "neurolex",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "interlex",
+     "to": "neurolex",
+     "origin": "bbqs",
+     "relation": "extends",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "InterLex grew out of NeuroLex and absorbed its terms (RRID records link the two).",
+     "confidence": "medium",
+     "verified": false
+    },
+    {
+     "from": "interlex",
+     "to": "neurolex",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "interlex",
+   "t": "nifstd",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "interlex",
+     "to": "nifstd",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "rrid"
+     ],
+     "evidence": null,
+     "confidence": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nifstd",
+   "t": "uberon",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nifstd",
+     "to": "uberon",
+     "origin": "bbqs",
+     "relation": "extends",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NIFSTD imports/bridges to community ontologies including Uberon.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "obo-foundry",
+   "t": "rdf-owl",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "obo-foundry",
+     "to": "rdf-owl",
+     "origin": "bbqs",
+     "relation": "defined_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "OBO ontologies are released in OWL.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "cogat",
+   "t": "cogpo",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "cogat",
+     "to": "cogpo",
+     "origin": "bbqs",
+     "relation": "related_to",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Both describe cognitive tasks/paradigms; partially mapped.",
+     "confidence": "low",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "hed",
+   "t": "tsv-csv",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "hed",
+     "to": "tsv-csv",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "HED annotations live in events TSV files / JSON sidecars.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nidm",
+   "t": "bids",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nidm",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "annotates",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NIDM-Experiment / PyNIDM annotate BIDS datasets with semantic metadata.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nidm",
+   "t": "rdf-owl",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nidm",
+     "to": "rdf-owl",
+     "origin": "bbqs",
+     "relation": "defined_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NIDM is an RDF/PROV-based model.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "nbo",
+   "t": "obo-foundry",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "nbo",
+     "to": "obo-foundry",
+     "origin": "bbqs",
+     "relation": "part_of",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "NBO is an OBO Foundry ontology.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "ccfv3",
+   "t": "uberon",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "ccfv3",
+     "to": "uberon",
+     "origin": "bbqs",
+     "relation": "interoperates_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Mappings exist between Allen mouse structures and Uberon.",
+     "confidence": "low",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "hcp-atlas",
+   "t": "nifti",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "hcp-atlas",
+     "to": "nifti",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "HCP-MMP is distributed as CIFTI (NIfTI-2 based) label files and volumetric NIfTI versions.",
+     "confidence": "low",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "neurobagel",
+   "t": "bids",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "neurobagel",
+     "to": "bids",
+     "origin": "bbqs",
+     "relation": "annotates",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Neurobagel annotates BIDS phenotypic data (poster 'Linked Data and Annotation').",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "neurobagel",
+   "t": "cogat",
+   "scope": "bridge",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "neurobagel",
+     "to": "cogat",
+     "origin": "bbqs",
+     "relation": "uses_terminology",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "Neurobagel uses Cognitive Atlas terms for assessments.",
+     "confidence": "medium",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "herd",
+   "t": "nwb",
+   "scope": "within",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "herd",
+     "to": "nwb",
+     "origin": "bbqs",
+     "relation": "annotates",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "HERD links NWB (meta)data to external ontology terms (poster 'Linked Data and Annotation').",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "herd",
+   "t": "hdmf-spec",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "herd",
+     "to": "hdmf-spec",
+     "origin": "bbqs",
+     "relation": "part_of",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "HERD is part of HDMF common.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "linkml",
+   "t": "yaml",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "linkml",
+     "to": "yaml",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "LinkML schemas are authored in YAML.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "linkml",
+   "t": "rdf-owl",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "linkml",
+     "to": "rdf-owl",
+     "origin": "bbqs",
+     "relation": "interoperates_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "LinkML generates OWL/RDF.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "json-schema",
+   "t": "linkml",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "json-schema",
+     "to": "linkml",
+     "origin": "bbqs",
+     "relation": "interoperates_with",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "LinkML generates JSON Schema.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "hdmf-spec",
+   "t": "yaml",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "hdmf-spec",
+     "to": "yaml",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "HDMF/NWB specifications are authored in YAML (or JSON).",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "hdmf-spec",
+   "t": "hdf5",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "hdmf-spec",
+     "to": "hdf5",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "HDMF maps specifications to HDF5 (and Zarr).",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "hdmf-spec",
+   "t": "zarr",
+   "scope": "shared",
+   "bbqs": true,
+   "ns": false,
+   "rels": [
+    {
+     "from": "hdmf-spec",
+     "to": "zarr",
+     "origin": "bbqs",
+     "relation": "uses_format",
+     "sources": [
+      "curated"
+     ],
+     "evidence": "hdmf-zarr backend.",
+     "confidence": "high",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "s": "uberon",
+   "t": "chebi",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "uberon",
+     "to": "chebi",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "uberon",
+   "t": "cl",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "uberon",
+     "to": "cl",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    },
+    {
+     "from": "cl",
+     "to": "uberon",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "uberon",
+   "t": "nbo",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "uberon",
+     "to": "nbo",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    },
+    {
+     "from": "nbo",
+     "to": "uberon",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "uberon",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "uberon",
+     "to": "ncbi-taxonomy",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "uberon",
+   "t": "protein-ontology",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "uberon",
+     "to": "protein-ontology",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "hp",
+   "t": "uberon",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "hp",
+     "to": "uberon",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mondo",
+   "t": "uberon",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mondo",
+     "to": "uberon",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "pcl",
+   "t": "uberon",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "pcl",
+     "to": "uberon",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "addicto",
+   "t": "uberon",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "addicto",
+     "to": "uberon",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "uberon",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "uberon",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "wbbt",
+   "t": "uberon",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "wbbt",
+     "to": "uberon",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "fbbt",
+   "t": "cl",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "fbbt",
+     "to": "cl",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "fbbt",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "fbbt",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "fbbt",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "fbbt",
+     "to": "ncbi-taxonomy",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "wbbt",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "wbbt",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "cl",
+   "t": "chebi",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "cl",
+     "to": "chebi",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "cl",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "cl",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    },
+    {
+     "from": "go",
+     "to": "cl",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "cl",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "cl",
+     "to": "ncbi-taxonomy",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "cl",
+   "t": "pcl",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "cl",
+     "to": "pcl",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    },
+    {
+     "from": "pcl",
+     "to": "cl",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "cl",
+   "t": "protein-ontology",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "cl",
+     "to": "protein-ontology",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    },
+    {
+     "from": "protein-ontology",
+     "to": "cl",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "hp",
+   "t": "cl",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "hp",
+     "to": "cl",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mondo",
+   "t": "cl",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mondo",
+     "to": "cl",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "cl",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "cl",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "pcl",
+   "t": "chebi",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "pcl",
+     "to": "chebi",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "pcl",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "pcl",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "pcl",
+   "t": "nbo",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "pcl",
+     "to": "nbo",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "pcl",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "pcl",
+     "to": "ncbi-taxonomy",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "pcl",
+   "t": "protein-ontology",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "pcl",
+     "to": "protein-ontology",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "nbo",
+   "t": "chebi",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "nbo",
+     "to": "chebi",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "nbo",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "nbo",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    },
+    {
+     "from": "go",
+     "to": "nbo",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "nbo",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "nbo",
+     "to": "ncbi-taxonomy",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "nbo",
+   "scope": "bridge",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "nbo",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "hp",
+   "t": "nbo",
+   "scope": "bridge",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "hp",
+     "to": "nbo",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mondo",
+   "t": "nbo",
+   "scope": "bridge",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mondo",
+     "to": "nbo",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mf",
+   "t": "nbo",
+   "scope": "bridge",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mf",
+     "to": "nbo",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mfoem",
+   "t": "nbo",
+   "scope": "bridge",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mfoem",
+     "to": "nbo",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mfomd",
+   "t": "nbo",
+   "scope": "bridge",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mfomd",
+     "to": "nbo",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mf",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mf",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "mfoem",
+   "t": "mf",
+   "scope": "within",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mfoem",
+     "to": "mf",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mfomd",
+   "t": "mf",
+   "scope": "bridge",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mfomd",
+     "to": "mf",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mondo",
+   "t": "mf",
+   "scope": "bridge",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mondo",
+     "to": "mf",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "addicto",
+   "t": "mf",
+   "scope": "within",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "addicto",
+     "to": "mf",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "mf",
+   "scope": "bridge",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "mf",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mfoem",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mfoem",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "addicto",
+   "t": "mfoem",
+   "scope": "within",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "addicto",
+     "to": "mfoem",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mfomd",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mfomd",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "mondo",
+   "t": "mfomd",
+   "scope": "within",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mondo",
+     "to": "mfomd",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "mfomd",
+   "scope": "within",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "mfomd",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "mondo",
+   "t": "chebi",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mondo",
+     "to": "chebi",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "mondo",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mondo",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "mondo",
+   "t": "hp",
+   "scope": "within",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mondo",
+     "to": "hp",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "mondo",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "mondo",
+     "to": "ncbi-taxonomy",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "mondo",
+   "scope": "within",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "mondo",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "hp",
+   "t": "chebi",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "hp",
+     "to": "chebi",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "hp",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "hp",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "hp",
+   "t": "protein-ontology",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "hp",
+     "to": "protein-ontology",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "hp",
+   "scope": "within",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "hp",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "chebi",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "chebi",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "go",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "ncbi-taxonomy",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "ado",
+   "t": "protein-ontology",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "ado",
+     "to": "protein-ontology",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "go",
+   "t": "chebi",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "go",
+     "to": "chebi",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "go",
+   "t": "ncbi-taxonomy",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "go",
+     "to": "ncbi-taxonomy",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    }
+   ]
+  },
+  {
+   "s": "go",
+   "t": "protein-ontology",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "go",
+     "to": "protein-ontology",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OLS imports, Bioregistry dependencies, the artifact's imports)."
+    },
+    {
+     "from": "protein-ontology",
+     "to": "go",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "protein-ontology",
+   "t": "chebi",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "protein-ontology",
+     "to": "chebi",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  },
+  {
+   "s": "addicto",
+   "t": "chebi",
+   "scope": "shared",
+   "bbqs": false,
+   "ns": true,
+   "rels": [
+    {
+     "from": "addicto",
+     "to": "chebi",
+     "origin": "neuroschema",
+     "relation": "imports",
+     "evidence": "Found by NeuroSchema's evaluation (OBO Dashboard reuse, OLS exports, Bioregistry appearances)."
+    }
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "archive",
+   "label": "Data archives",
+   "problem": "Publish, share and discover content."
+  },
+  {
+   "id": "dataset_organization",
+   "label": "Dataset organization standards",
+   "problem": "Organize collections of files in accepted data standards and formats."
+  },
+  {
+   "id": "data_standard",
+   "label": "File organization standards",
+   "problem": "Organize data and metadata within a file using primitives (arrays, tables, dictionaries) supported by data formats."
+  },
+  {
+   "id": "ontology_terminology",
+   "label": "Ontologies & terminologies",
+   "problem": "Define terms and represent domain knowledge, including relationships between concepts."
+  },
+  {
+   "id": "data_format",
+   "label": "Data formats",
+   "problem": "Map data to storage."
+  },
+  {
+   "id": "schema_language",
+   "label": "Schema languages",
+   "problem": "Provide a formal language to describe the structure and rules for data."
+  }
+ ],
+ "communities": [
+  {
+   "id": "neurophysiology",
+   "label": "Neurophysiology",
+   "color": "#1f77b4",
+   "description": "Extracellular/intracellular electrophysiology and optical physiology"
+  },
+  {
+   "id": "neuroimaging",
+   "label": "Neuroimaging",
+   "color": "#ff7f0e",
+   "description": "MRI, PET and related macroscale imaging"
+  },
+  {
+   "id": "electromagnetic",
+   "label": "Electromagnetic",
+   "color": "#2ca02c",
+   "description": "EEG, MEG, iEEG (neuroelectromagnetic data)"
+  },
+  {
+   "id": "microscopy",
+   "label": "Microscopy",
+   "color": "#d62728",
+   "description": "Light, electron and X-ray microscopy; anatomy and morphology"
+  },
+  {
+   "id": "behavior",
+   "label": "Behavior",
+   "color": "#9467bd",
+   "description": "Behavioral measurements (video, pose, tracking, tasks)"
+  },
+  {
+   "id": "psychology",
+   "label": "Psychology",
+   "color": "#8c564b",
+   "description": "Psychological and survey/assessment data"
+  },
+  {
+   "id": "clinical",
+   "label": "Clinical",
+   "color": "#e377c2",
+   "description": "Clinical and medical imaging, injury and disease data"
+  },
+  {
+   "id": "omics",
+   "label": "Omics",
+   "color": "#7f7f7f",
+   "description": "Genomics, transcriptomics and other molecular data"
+  },
+  {
+   "id": "modeling",
+   "label": "Modeling",
+   "color": "#3b5ba5",
+   "description": "Computational models of neurons and circuits",
+   "inPaper": false
+  },
+  {
+   "id": "biology",
+   "label": "Biology",
+   "color": "#bcbd22",
+   "description": "Organism-, anatomy- and cell-level biological knowledge",
+   "crossCutting": true
+  },
+  {
+   "id": "general",
+   "label": "General",
+   "color": "#17becf",
+   "description": "Domain-agnostic infrastructure",
+   "crossCutting": true
+  }
+ ],
+ "relations": {
+  "uses_format": "stores or serializes data in",
+  "defined_with": "is formally defined with",
+  "uses_terminology": "uses terms from",
+  "organizes": "organizes files in",
+  "accepts": "accepts data in",
+  "annotates": "adds semantic annotation to",
+  "extends": "extends",
+  "inspired_by": "adopts conventions from",
+  "part_of": "is part of",
+  "interoperates_with": "interoperates with",
+  "related_to": "is related to",
+  "imports": "imports or reuses terms from"
+ }
+}

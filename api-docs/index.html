@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+window.__loadGTM=function(){if(window.__gtmLoaded)return;window.__gtmLoaded=true;
+<!-- Google Tag Manager -->
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KR77M7HS');
+<!-- End Google Tag Manager -->
+};
+try{if(localStorage.getItem('cookie-consent')==='granted'){gtag('consent','update',{analytics_storage:'granted'});window.__loadGTM();}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data &amp; API · NeuroSchema</title>
+<meta name="description" content="Open JSON files for NeuroSchema: the full catalog, each resource, evaluations, runs, contributors and the ecosystem graph. No keys or accounts.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://neuroschema.org/api-docs/">
+<meta property="og:site_name" content="NeuroSchema">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Data &amp; API · NeuroSchema">
+<meta property="og:description" content="Open JSON files for NeuroSchema: the full catalog, each resource, evaluations, runs, contributors and the ecosystem graph. No keys or accounts.">
+<meta property="og:url" content="https://neuroschema.org/api-docs/">
+<meta property="og:image" content="https://neuroschema.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NeuroSchema">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data &amp; API · NeuroSchema">
+<meta name="twitter:description" content="Open JSON files for NeuroSchema: the full catalog, each resource, evaluations, runs, contributors and the ecosystem graph. No keys or accounts.">
+<meta name="twitter:image" content="https://neuroschema.org/assets/og-image.png">
+<meta name="theme-color" content="#0b1530" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/json" href="/catalog.json" title="NeuroSchema catalog (JSON)">
+<link rel="alternate" type="application/ld+json" href="/catalog.jsonld" title="NeuroSchema catalog (DCAT JSON-LD)">
+<link rel="preload" href="/assets/fonts/inter-latin-bec94a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-03435c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=my1vf0wz">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://neuroschema.org/#organization","name":"NeuroSchema","url":"https://neuroschema.org","logo":{"@type":"ImageObject","url":"https://neuroschema.org/assets/brand/logo-mark.png","width":512,"height":512},"sameAs":["https://github.com/tekrajchhetri/neuroschema"]},{"@type":"WebSite","@id":"https://neuroschema.org/#website","name":"NeuroSchema","alternateName":"neuroschema.org","url":"https://neuroschema.org/","description":"A curated, automatically evaluated catalog of neuroscience ontologies, schemas, vocabularies and data standards.","publisher":{"@id":"https://neuroschema.org/#organization"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://neuroschema.org/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://neuroschema.org/api-docs/#webpage","url":"https://neuroschema.org/api-docs/","name":"Data & API","description":"Open data files","isPartOf":{"@id":"https://neuroschema.org/#website"},"inLanguage":"en","dateModified":"2026-10-27T21:18:28.130Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neuroschema.org/"},{"@type":"ListItem","position":2,"name":"Data & API","item":"https://neuroschema.org/api-docs/"}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KR77M7HS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p><b>Cookies.</b> We'd like to use Google Analytics (via Google Tag Manager) to understand how the site is used. It sets cookies only if you accept. <a href="/privacy/">Privacy</a></p>
+  <div class="consent-actions"><button type="button" class="btn-ghost" data-consent="reject">Reject</button><button type="button" class="btn" data-consent="accept">Accept</button></div>
+</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="NeuroSchema home"><span class="logo "><img class="logo-light" src="/assets/brand/logo-horizontal.png" alt="NeuroSchema" width="262" height="40"><img class="logo-dark" src="/assets/brand/logo-horizontal-dark.png" alt="" aria-hidden="true" width="262" height="40"></span></a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="nt-open" d="M4 7h16M4 12h16M4 17h16"/><path class="nt-close" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+      <div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Catalog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-menu"><a href="/catalog/"><b>Browse the catalog</b><small>Search and filter every resource</small></a><a href="/categories/"><b>Categories</b><small>Resources grouped by domain</small></a></div></div>
+      <a href="/ecosystem/">Ecosystem</a>
+      <a class="nav-find" href="/recommend/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Find a resource</a>
+      <a href="/evaluation/">Evaluation</a>
+      <a href="/api-docs/" aria-current="page">Data &amp; API</a>
+      <div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">About<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-menu"><a href="/about/"><b>About</b><small>What this is, who runs it and how</small></a><a href="/contributors/"><b>Contributors</b><small>Who added and updated each resource</small></a><a href="/contact/"><b>Contact</b><small>Questions, corrections and partnerships</small></a></div></div>
+      <a class="nav-submit" href="/submit/">Submit</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Data &amp; API</span></nav>
+  <h1>Data &amp; API</h1>
+  <p class="lede">Everything on NeuroSchema is available as open JSON files. There are no keys, accounts or rate limits: fetch them directly from scripts, notebooks or AI tools. They are rebuilt whenever the catalog or an evaluation run changes.</p>
+</section>
+<section class="wrap section">
+  <div class="panel">
+    <h2>Files</h2>
+    <table class="data-table"><thead><tr><th>File</th><th>What it holds</th></tr></thead><tbody>
+      <tr><td><a href="/catalog.json"><code>/catalog.json</code></a></td><td class="small">Every resource with its full record: metadata, latest evaluation, score history, changes and provenance, plus the categories.</td></tr><tr><td><a href="/catalog.jsonld"><code>/catalog.jsonld</code></a></td><td class="small">The catalog as DCAT JSON-LD, for data catalogs and linked-data tools.</td></tr><tr><td><a href="/o/cl/entry.json"><code>/o/cl/entry.json</code></a></td><td class="small">One resource's full record. Every resource page has one at <code>/o/&lt;id&gt;/entry.json</code>.</td></tr><tr><td><a href="/search-index.json"><code>/search-index.json</code></a></td><td class="small">A compact list for search and filtering: name, acronym, category, type, tags, formats, grade and score.</td></tr><tr><td><a href="/contributors.json"><code>/contributors.json</code></a></td><td class="small">Everyone credited for adding or updating resources, with GitHub login, name, ORCID iD and what they contributed.</td></tr><tr><td><a href="/ecosystem.json"><code>/ecosystem.json</code></a></td><td class="small">The ecosystem graph: resources by layer and community, and the links between them with their sources.</td></tr><tr><td><a href="/ecosystem/figure/bids.svg"><code>/ecosystem/figure/bids.svg</code></a></td><td class="small">A picture of one resource and what it links to in the ecosystem graph, at <code>/ecosystem/figure/&lt;id&gt;.svg</code> (the whole graph: <code>/ecosystem/figure/all.svg</code>). See <a href="#embed">Embed the ecosystem graph</a>.</td></tr><tr><td><a href="/runs/index.json"><code>/runs/index.json</code></a></td><td class="small">Every archived evaluation run, newest first.</td></tr><tr><td><a href="/runs/2026-10-27T21-18-26Z.json"><code>/runs/2026-10-27T21-18-26Z.json</code></a></td><td class="small">One run's full snapshot (replace the run id).</td></tr><tr><td><a href="/catalog.schema.json"><code>/catalog.schema.json</code></a></td><td class="small">JSON Schema for a catalog entry (what a submission must look like).</td></tr>
+    </tbody></table>
+  </div>
+  <div class="panel" id="embed">
+    <h2>Embed the ecosystem graph</h2>
+    <p class="small">Show the <a href="/ecosystem/">ecosystem graph</a>, or one resource and its relations, on your own site. Both forms below are rebuilt with the site, so they stay current. The quickest way to get a snippet is the <b>Embed</b> button on the graph page, which follows the view you have set up there.</p>
+    <h3>Interactive graph (iframe)</h3>
+    <pre class="json-preview"><code>&lt;iframe src=&quot;https://neuroschema.org/ecosystem/embed/?only=bids&quot; title=&quot;BIDS in the NeuroSchema ecosystem graph&quot;
+        width=&quot;100%&quot; height=&quot;520&quot; style=&quot;border:1px solid #d9d6cc;border-radius:8px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre>
+    <p class="small">Visitors can pan, zoom, hover, and click a resource for its links, their sources and its evaluation. The page has no header, footer, analytics or cookies, and its links open NeuroSchema in a new tab. It fills the iframe, so set the size on the iframe.</p>
+    <table class="data-table"><thead><tr><th>Parameter</th><th>What it does</th></tr></thead><tbody>
+      <tr><td><code>only=&lt;id&gt;</code></td><td class="small">Show only this resource and the resources linked to it.</td></tr>
+      <tr><td><code>focus=&lt;id&gt;</code></td><td class="small">Open with this resource selected and its details panel showing.</td></tr>
+      <tr><td><code>hideCols=</code>, <code>hideRows=</code></td><td class="small">Comma-separated community and layer ids to leave out (the ids are in <a href="/ecosystem.json"><code>ecosystem.json</code></a>).</td></tr>
+      <tr><td><code>controls=1</code></td><td class="small">Show the search box and the filters above the graph.</td></tr>
+      <tr><td><code>theme=light</code> or <code>dark</code></td><td class="small">Fix the color theme. By default it follows the visitor's system setting.</td></tr>
+      <tr><td><code>headText=</code>, <code>labelText=</code></td><td class="small">Text size of the headers and of the resource labels (1, 1.25, 1.5, 1.75, 2, …).</td></tr>
+    </tbody></table>
+    <h3>Picture (SVG)</h3>
+    <p class="small">For pages that can't use an iframe (Markdown, READMEs, slides). <code>/ecosystem/figure/&lt;id&gt;.svg</code> shows one resource and what it links to, and <code>/ecosystem/figure/all.svg</code> the whole graph. The files need no stylesheet or script. Each resource in a picture links to its view on <code>/ecosystem/</code>; an <code>&lt;img&gt;</code> ignores these links, and they work where the file is opened by itself, put inline, or converted to PDF. Resource ids are the ones in the catalog and in <code>ecosystem.json</code>.</p>
+    <pre class="json-preview"><code>&lt;a href=&quot;https://neuroschema.org/ecosystem/?focus=bids&quot;&gt;&lt;img src=&quot;https://neuroschema.org/ecosystem/figure/bids.svg&quot; alt=&quot;BIDS and the standards, archives and vocabularies it connects to&quot;&gt;&lt;/a&gt;</code></pre>
+    <pre class="json-preview"><code>[![BIDS and the standards it connects to](https://neuroschema.org/ecosystem/figure/bids.svg)](https://neuroschema.org/ecosystem/?focus=bids)</code></pre>
+    <p class="small">Please keep the link back to NeuroSchema, so readers can reach the sources behind each link.</p>
+  </div>
+  <div class="panel note">
+    <h3>Examples</h3>
+    <pre class="json-preview"><code>curl -s https://neuroschema.org/catalog.json | jq '.entries[] | {id, name, grade: .evaluation.grade}'</code></pre>
+    <pre class="json-preview"><code>import requests
+catalog = requests.get("https://neuroschema.org/catalog.json").json()
+best = sorted(catalog["entries"], key=lambda e: (e["evaluation"] or {}).get("score") or 0, reverse=True)[:5]</code></pre>
+    <pre class="json-preview"><code>const { entries } = await (await fetch("https://neuroschema.org/catalog.json")).json();</code></pre>
+    <h3>Fair use</h3>
+    <p class="small">Cache what you download: the files change only when the catalog or an evaluation changes. A resource added since the latest evaluation run is listed with <code>"evaluation": null</code> until the next run.</p>
+    <h3>Using it with AI assistants</h3>
+    <p class="small">Point an assistant at <a href="/catalog.json"><code>catalog.json</code></a>, or one resource's <code>entry.json</code>, and ask about the resources. Or ask on <a href="/recommend/ask/">Find a resource</a>, where the assistant runs in your browser.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand"><span class="logo logo-footer"><img class="logo-light" src="/assets/brand/logo-horizontal.png" alt="NeuroSchema" width="262" height="40"><img class="logo-dark" src="/assets/brand/logo-horizontal-dark.png" alt="" aria-hidden="true" width="262" height="40"></span><p>A curated, automatically evaluated catalog of neuroscience ontologies, schemas, vocabularies and data standards.</p></div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div><h2>Explore</h2>
+        <a href="/catalog/">Catalog</a>
+        <a href="/categories/">Categories</a>
+        <a href="/ecosystem/">Ecosystem graph</a>
+        <a href="/recommend/">Find a resource</a>
+        <a href="/evaluation/">How evaluation works</a>
+        <a href="/evaluation/#runs">Run history</a>
+        <a href="https://brainkb.org" rel="noopener">BrainKB ↗</a></div>
+        <div><h2>Developers</h2>
+        <a href="/api-docs/">Data &amp; API</a>
+        <a href="/catalog.json">catalog.json</a>
+        <a href="/catalog.jsonld">DCAT JSON-LD</a></div>
+        <div><h2>Community</h2>
+        <a href="/submit/">Submit a resource</a>
+        <a href="/contributors/">Contributors</a>
+        <a href="https://github.com/tekrajchhetri/neuroschema">GitHub</a>
+        <a href="https://ontoreview.net/" rel="noopener">OntoReview ↗</a>
+        <a href="https://pypi.org/project/ontoreview/" rel="noopener">OntoReview on PyPI ↗</a>
+        <a href="https://www.youtube.com/watch?v=OSnNhX7G2kc" rel="noopener">OntoReview demo ↗</a>
+        <a class="footer-highlight" href="https://www.w3.org/community/neuroschema/" rel="noopener">W3C Community Group ↗</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a></div>
+      </nav>
+    </div>
+    <div class="footer-people"><span>Catalog contributors</span><ul><li><a href="/contributors/#tekrajchhetri" title="Tek Raj Chhetri: 57 added, 0 updated"><img class="avatar" src="https://github.com/tekrajchhetri.png?size=60" alt="" width="30" height="30" loading="lazy"><span class="sr-only">Tek Raj Chhetri</span></a></li><li><a href="/contributors/#yarikoptic" title="Yaroslav Halchenko: 5 added, 6 updated"><img class="avatar" src="https://github.com/yarikoptic.png?size=60" alt="" width="30" height="30" loading="lazy"><span class="sr-only">Yaroslav Halchenko</span></a></li></ul><a href="/contributors/">See all contributors →</a></div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <span>© 2026 NeuroSchema</span>
+        <a href="/privacy/">Privacy</a>
+        <a href="#" data-consent-open>Cookie settings</a>
+        <span class="footer-note">Descriptions are summaries; each resource keeps its own license. Last evaluated 27 Oct 2026.</span>
+      </div>
+      <a class="footer-parent" href="https://brainkb.org" rel="noopener"><span>Part of</span><img src="/brainkb-logo.webp" alt="BrainKB" width="2080" height="558" loading="lazy"></a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js?v=my1vf0wz" defer></script>
+<script src="/assets/consent.js?v=my1vf0wz" defer></script>
+
+</body>
+</html>

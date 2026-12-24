@@ -1,0 +1,609 @@
+{
+  "id": "syngo",
+  "acronym": "SynGO",
+  "name": "SynGO – Synaptic Gene Ontologies and Annotations",
+  "category": "molecular",
+  "kind": "knowledge-base",
+  "description": "Expert-curated, evidence-based annotations of synaptic gene functions and locations, organized with Gene Ontology terms.",
+  "formats": [
+    "Web",
+    "Spreadsheet",
+    "GO annotation"
+  ],
+  "species": [
+    "Human",
+    "Mouse",
+    "Rat"
+  ],
+  "maintainer": "SynGO consortium",
+  "homepage": "https://syngoportal.org/",
+  "publications": [
+    {
+      "title": "SynGO: An Evidence-Based, Expert-Curated Knowledge Base for the Synapse",
+      "doi": "10.1016/j.neuron.2019.05.002",
+      "year": 2019
+    }
+  ],
+  "usedBy": [],
+  "tags": [
+    "synapse",
+    "genes",
+    "annotation"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/syngo/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://syngoportal.org/",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:24.122Z"
+      },
+      "repository": null,
+      "download": null
+    },
+    "github": null,
+    "ols": null,
+    "obo": null,
+    "bioportal": null,
+    "citations": [
+      {
+        "doi": "10.1016/j.neuron.2019.05.002",
+        "count": 1019,
+        "source": "https://api.crossref.org/works/10.1016%2Fj.neuron.2019.05.002",
+        "fetchedAt": "2026-10-25T19:10:23.826Z"
+      }
+    ],
+    "git": null,
+    "tib": null,
+    "dashboard": null,
+    "quality": null,
+    "oops": null,
+    "releases": {
+      "dates": [],
+      "lastYear": 0,
+      "from": null
+    },
+    "bioregistry": null,
+    "artifact": null,
+    "score": 9,
+    "gross": 14,
+    "earned": 11,
+    "possible": 80,
+    "qualityApplies": false,
+    "penalty": {
+      "score": -5,
+      "reason": "no commits, releases or dated files found",
+      "steps": [
+        {
+          "label": "No activity evidence",
+          "pts": -5,
+          "detail": "no commits, releases or dated files found"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        }
+      ]
+    },
+    "grade": "E",
+    "fair": 6,
+    "breakdown": {
+      "findable": {
+        "score": 3,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no PURL / w3id / DOI for the artefact"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 0,
+            "max": 5,
+            "detail": "not indexed anywhere"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "doi:10.1016/j.neuron.2019.05.002"
+          }
+        ],
+        "notes": [
+          "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+          "Indexed in services (F4): not indexed anywhere"
+        ]
+      },
+      "accessible": {
+        "score": 3,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 0,
+            "max": 6,
+            "detail": "no download or repository listed"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "not in any registry"
+          }
+        ],
+        "notes": [
+          "Artefact retrievable over HTTP(S) (A1): no download or repository listed",
+          "Metadata persists in a registry (A2): not in any registry"
+        ]
+      },
+      "interoperable": {
+        "score": 0,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 0,
+            "max": 5,
+            "detail": "none of: Web, Spreadsheet, GO annotation"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no RDF/OWL/JSON-LD representation"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no imported vocabularies found (file not read yet)"
+          }
+        ],
+        "notes": [
+          "Formal machine-readable format (I1): none of: Web, Spreadsheet, GO annotation",
+          "Semantic-web IRIs (I2): no RDF/OWL/JSON-LD representation",
+          "References other vocabularies (I3): no imported vocabularies found (file not read yet)"
+        ]
+      },
+      "reusable": {
+        "score": 0,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 0,
+            "max": 5,
+            "detail": "none found"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no version in artefact, registry or release tags"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Clear license (R1.1): none found",
+          "Release provenance (R1.2): no version in artefact, registry or release tags",
+          "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 0,
+        "max": 20,
+        "steps": [
+          {
+            "label": "Not applicable",
+            "pts": 0,
+            "max": 0,
+            "detail": "knowledge-base without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+          }
+        ],
+        "notes": [],
+        "applicable": false
+      },
+      "maintenance": {
+        "score": 0,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 0,
+            "max": 10,
+            "detail": "no activity evidence"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 0,
+            "max": 6,
+            "detail": "0 releases"
+          }
+        ],
+        "notes": [
+          "Recency: no activity evidence",
+          "Release cadence (12 months): 0 releases"
+        ]
+      },
+      "adoption": {
+        "score": 5,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 0,
+            "max": 7,
+            "detail": "0 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 0,
+            "max": 4,
+            "detail": "0"
+          },
+          {
+            "label": "Community signal",
+            "pts": 5,
+            "max": 5,
+            "detail": "max(stars 0 → 0, citations 1019 → 5)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 0 projects",
+          "Reused by other ontologies: 0"
+        ]
+      }
+    },
+    "lastActivity": null,
+    "adopterCount": 0,
+    "reuseCount": 0,
+    "importCount": 0,
+    "registries": [],
+    "evaluatedVersion": null,
+    "evaluatedAt": "2026-10-25T19:10:24.122Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": false,
+    "qualityNotAssessed": 0,
+    "consistent": null,
+    "dashboardComparison": null,
+    "adopters": []
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 18,
+      "grade": "D",
+      "fair": null,
+      "version": null,
+      "terms": null,
+      "stars": null,
+      "license": null,
+      "lastActivity": null,
+      "adopters": 0,
+      "links": {
+        "homepage": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 8,
+        "maintenance": 0,
+        "license": 0,
+        "interoperability": 0,
+        "adoption": 10
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 18,
+      "grade": "D",
+      "fair": 10,
+      "version": null,
+      "terms": null,
+      "stars": null,
+      "license": null,
+      "lastActivity": null,
+      "adopters": 0,
+      "links": {
+        "homepage": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 5,
+        "accessible": 5,
+        "interoperable": 0,
+        "reusable": 0,
+        "maintenance": 0,
+        "adoption": 8
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 13,
+      "grade": "D",
+      "fair": 10,
+      "version": null,
+      "terms": null,
+      "stars": null,
+      "license": null,
+      "lastActivity": null,
+      "adopters": 0,
+      "links": {
+        "homepage": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 5,
+        "accessible": 5,
+        "interoperable": 0,
+        "reusable": 0,
+        "maintenance": 0,
+        "adoption": 8
+      },
+      "penalty": -5,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 9,
+      "grade": "D",
+      "fair": 6,
+      "version": null,
+      "terms": null,
+      "stars": null,
+      "license": null,
+      "lastActivity": null,
+      "adopters": 0,
+      "links": {
+        "homepage": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 3,
+        "accessible": 3,
+        "interoperable": 0,
+        "reusable": 0,
+        "quality": 0,
+        "maintenance": 0,
+        "adoption": 5
+      },
+      "penalty": -5,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 9,
+      "grade": "E",
+      "fair": 6,
+      "version": null,
+      "terms": null,
+      "stars": null,
+      "license": null,
+      "lastActivity": null,
+      "adopters": 0,
+      "links": {
+        "homepage": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 3,
+        "accessible": 3,
+        "interoperable": 0,
+        "reusable": 0,
+        "quality": 0,
+        "maintenance": 0,
+        "adoption": 5
+      },
+      "penalty": -5,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 9,
+      "grade": "E",
+      "fair": 6,
+      "version": null,
+      "terms": null,
+      "stars": null,
+      "license": null,
+      "lastActivity": null,
+      "adopters": 0,
+      "links": {
+        "homepage": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 3,
+        "accessible": 3,
+        "interoperable": 0,
+        "reusable": 0,
+        "quality": 0,
+        "maintenance": 0,
+        "adoption": 5
+      },
+      "penalty": -5,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 8 → 5 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 5 → 3 (-2)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 5 → 3 (-2)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 13 → 9 · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Score: 18 → 13 · rubric v2.0 → v2.2"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 10 → 8 (-2)"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/syngo/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "https://syngoportal.org/",
+      "neuroschema:evaluatedVersion": null
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://syngoportal.org/",
+          "prov:atTime": "2026-10-25T19:10:24.122Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1016%2Fj.neuron.2019.05.002",
+          "prov:atTime": "2026-10-25T19:10:23.826Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:24.122Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#syngo"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#syngo"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#syngo"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#syngo"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#syngo"
+      }
+    ]
+  }
+}

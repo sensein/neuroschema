@@ -1,0 +1,971 @@
+{
+  "id": "nbo",
+  "acronym": "NBO",
+  "name": "Neuro Behavior Ontology",
+  "category": "behavior",
+  "kind": "ontology",
+  "description": "Covers behavioral processes and phenotypes, such as learning, motor and social behavior, for annotating animal and human behavior.",
+  "formats": [
+    "OWL",
+    "OBO"
+  ],
+  "species": [
+    "Multi-species"
+  ],
+  "maintainer": "OBO behavior community",
+  "license": "CC BY 3.0",
+  "homepage": "https://github.com/obo-behavior/behavior-ontology",
+  "repository": "https://github.com/obo-behavior/behavior-ontology",
+  "download": "http://purl.obolibrary.org/obo/nbo.owl",
+  "ols": "nbo",
+  "obo": "nbo",
+  "publications": [],
+  "usedBy": [],
+  "tags": [
+    "behavior",
+    "OBO Foundry"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/nbo/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://github.com/obo-behavior/behavior-ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:22.714Z"
+      },
+      "repository": {
+        "url": "https://github.com/obo-behavior/behavior-ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:22.714Z"
+      },
+      "download": {
+        "url": "http://purl.obolibrary.org/obo/nbo.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://raw.githubusercontent.com/obo-behavior/behavior-ontology/master/nbo.owl",
+        "checkedAt": "2026-10-25T19:10:23.226Z"
+      }
+    },
+    "github": {
+      "slug": "obo-behavior/behavior-ontology",
+      "stars": 28,
+      "forks": 16,
+      "openIssues": 22,
+      "pushedAt": "2026-01-14T15:04:23Z",
+      "archived": false,
+      "license": null,
+      "latestRelease": {
+        "tag": "v2023-07-04",
+        "date": "2023-07-04T14:04:40Z",
+        "url": "https://github.com/obo-behavior/behavior-ontology/releases/tag/v2023-07-04"
+      },
+      "source": "https://api.github.com/repos/obo-behavior/behavior-ontology",
+      "fetchedAt": "2026-10-25T19:10:22.792Z"
+    },
+    "ols": {
+      "portal": "OLS (EMBL-EBI)",
+      "id": "nbo",
+      "api": "v2",
+      "title": "Neuro Behavior Ontology",
+      "iri": "http://purl.obolibrary.org/obo/nbo.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/nbo/releases/2023-07-04/nbo.owl",
+      "version": "2023-07-04",
+      "releaseDate": "2023-07-04",
+      "terms": 4546,
+      "properties": 326,
+      "individuals": 0,
+      "importsFrom": [
+        "bfo",
+        "bspo",
+        "chebi",
+        "cob",
+        "dc",
+        "dcterms",
+        "go",
+        "iao",
+        "ncbitaxon",
+        "oio",
+        "owl",
+        "pato",
+        "rdfs",
+        "ro",
+        "skos",
+        "uberon"
+      ],
+      "exportsTo": [
+        "ado",
+        "aism",
+        "apollo_sv",
+        "bcgo",
+        "cpont",
+        "dpo",
+        "ecao",
+        "ecocore",
+        "ecto",
+        "epio",
+        "flopo",
+        "fovt",
+        "genepio",
+        "go",
+        "gsso",
+        "hcao",
+        "hp",
+        "maxo",
+        "mf",
+        "mfoem",
+        "mfomd",
+        "mondo",
+        "mp",
+        "oba",
+        "ohd",
+        "pato",
+        "pcl",
+        "planp",
+        "prefer",
+        "rbo",
+        "scdo",
+        "uberon",
+        "upheno",
+        "xpo"
+      ],
+      "languages": [
+        "en"
+      ],
+      "loaded": "2026-10-25T00:10:07.072482647",
+      "sourceFileTimestamp": "Sun Oct 25 00:10:04 UTC 2026",
+      "obsolete": false,
+      "status": "LOADED",
+      "page": "https://www.ebi.ac.uk/ols4/ontologies/nbo",
+      "source": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/nbo",
+      "fetchedAt": "2026-10-25T19:10:22.485Z"
+    },
+    "obo": {
+      "id": "nbo",
+      "status": "active",
+      "domain": "biological systems",
+      "license": "CC BY 3.0",
+      "usages": [],
+      "source": "https://obofoundry.org/registry/ontologies.jsonld",
+      "fetchedAt": "2026-10-25T19:10:17.692Z"
+    },
+    "bioportal": null,
+    "citations": [],
+    "git": {
+      "commit": "2a03b1e49e13a12dbf7565955f63a8f86072791d",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": {
+        "name": "v2023-07-04",
+        "commit": "12f5ac22a6b4902e8f48b9f93cd39a9ed73221ac",
+        "url": "https://github.com/obo-behavior/behavior-ontology/releases/tag/v2023-07-04"
+      },
+      "tagCount": 11,
+      "tagDates": [
+        "2018-02-02",
+        "2018-05-10",
+        "2018-05-11",
+        "2019-09-09",
+        "2020-01-23",
+        "2020-02-10",
+        "2021-02-15",
+        "2023-02-19",
+        "2023-02-21",
+        "2023-05-02",
+        "2023-07-04"
+      ],
+      "url": "https://github.com/obo-behavior/behavior-ontology/tree/2a03b1e49e13a12dbf7565955f63a8f86072791d",
+      "source": "https://github.com/obo-behavior/behavior-ontology.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:22.428Z"
+    },
+    "tib": null,
+    "dashboard": {
+      "ns": "nbo",
+      "checks": {
+        "FP01 Open": "PASS",
+        "FP02 Common Format": "PASS",
+        "FP03 URIs": "PASS",
+        "FP04 Versioning": "PASS",
+        "FP05 Scope": "PASS",
+        "FP06 Textual Definitions": "WARN",
+        "FP07 Relations": "INFO",
+        "FP08 Documented": "PASS",
+        "FP09 Plurality of Users": "ERROR",
+        "FP11 Locus of Authority": "PASS",
+        "FP12 Naming Conventions": "PASS",
+        "FP16 Maintenance": "WARN",
+        "FP20 Responsiveness": "PASS",
+        "ROBOT Report": "WARN"
+      },
+      "robot": {
+        "ERROR": 0,
+        "INFO": 169,
+        "WARN": 225
+      },
+      "consistent": true,
+      "unsatisfiable": 0,
+      "classes": 1022,
+      "axioms": 7164,
+      "owl2dl": true,
+      "reusedPct": 11.99,
+      "usedBy": [
+        "ado",
+        "apollo_sv",
+        "dpo",
+        "ecto",
+        "hp",
+        "maxo",
+        "mondo",
+        "mp",
+        "oba",
+        "ohd",
+        "planp",
+        "uberon",
+        "upheno",
+        "xpo"
+      ],
+      "oboScore": null,
+      "summary": "ERROR",
+      "checkedVersion": "http://purl.obolibrary.org/obo/nbo/releases/2023-07-04/nbo-base.owl",
+      "checkedAt": "2025-12-09T21:09:06.910Z",
+      "page": "https://dashboard.obofoundry.org/dashboard/nbo/dashboard.html",
+      "source": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+      "fetchedAt": "2026-10-25T19:10:20.368Z"
+    },
+    "quality": null,
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:08:03.550Z",
+      "source": "data/quality/nbo.json"
+    },
+    "releases": {
+      "dates": [
+        "2018-02-02",
+        "2018-05-10",
+        "2018-05-11",
+        "2019-09-09",
+        "2020-01-23",
+        "2020-02-10",
+        "2021-02-19",
+        "2023-02-19",
+        "2023-02-21",
+        "2023-05-02",
+        "2023-07-04"
+      ],
+      "lastYear": 0,
+      "from": "GitHub releases"
+    },
+    "bioregistry": {
+      "prefix": "nbo",
+      "name": "Neuro Behavior Ontology",
+      "mappings": {
+        "aberowl": "NBO",
+        "biocontext": "NBO",
+        "bioportal": "NBO",
+        "fairsharing": "FAIRsharing.pktgc6",
+        "obofoundry": "nbo",
+        "ols": "nbo",
+        "ontobee": "NBO",
+        "wikidata.entity": "Q81661716"
+      },
+      "dependsOn": [],
+      "appearsIn": [
+        "ecto",
+        "maxo",
+        "pcl",
+        "scdo",
+        "uberon"
+      ],
+      "license": "CC-BY-3.0",
+      "version": "2023-07-04",
+      "deprecated": false,
+      "page": "https://bioregistry.io/nbo",
+      "source": "https://bioregistry.io/api/registry/nbo",
+      "fetchedAt": "2026-10-25T19:10:22.328Z"
+    },
+    "artifact": {
+      "source": "https://raw.githubusercontent.com/obo-behavior/behavior-ontology/master/nbo.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/nbo/releases/2023-07-04/nbo.owl",
+      "versionInfo": "2023-07-04",
+      "etag": "\"3339220079d7fff255549005caac1d78c11680b9150feac29782c7b9f87def3d\"",
+      "contentType": "text/plain",
+      "fetchedAt": "2026-10-25T19:10:22.851Z"
+    },
+    "score": 74,
+    "gross": 74,
+    "earned": 73,
+    "possible": 99,
+    "qualityApplies": true,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active, consistent)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.8 years → 4 × max(0, 0.8 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "consistent, no unsatisfiable classes"
+        }
+      ]
+    },
+    "grade": "B",
+    "fair": 44,
+    "breakdown": {
+      "findable": {
+        "score": 9,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 4,
+            "max": 4,
+            "detail": "purl.obolibrary.org"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 5,
+            "max": 5,
+            "detail": "5: OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no reference publication listed"
+          }
+        ],
+        "notes": [
+          "Citable reference (F2): no reference publication listed"
+        ]
+      },
+      "accessible": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "interoperable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 4,
+            "max": 4,
+            "detail": "imports or uses 10: bfo, bspo, chebi, cob, go, iao, ncbitaxon, pato… (from OLS)"
+          }
+        ],
+        "notes": []
+      },
+      "reusable": {
+        "score": 11,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC BY 3.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 4,
+            "max": 4,
+            "detail": "2023-07-04 (version IRI in the artefact)"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 2,
+            "max": 3,
+            "detail": "OBO principles: 9/13 checks pass; listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Community standards (R1.3): OBO principles: 9/13 checks pass; listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 18,
+        "max": 19,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 10,
+            "max": 10,
+            "detail": "consistent, 0 unsatisfiable classes (OBO Dashboard)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 2,
+            "max": 2,
+            "detail": "in OWL 2 DL"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 3,
+            "max": 3,
+            "detail": "imports or uses BFO, COB"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 1,
+            "max": 1,
+            "detail": "imports or uses RO"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 2,
+            "max": 2,
+            "detail": "0 errors"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 0,
+            "max": 1,
+            "detail": "225 warnings / 1022 classes = 0.22"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [
+          "ROBOT report: warning density: 225 warnings / 1022 classes = 0.22"
+        ],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 5,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 5,
+            "max": 10,
+            "detail": "2026-01-14 → 9.4 months (≤ 1 year)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 0,
+            "max": 6,
+            "detail": "0 releases (GitHub releases)"
+          }
+        ],
+        "notes": [
+          "Recency: 2026-01-14 → 9.4 months (≤ 1 year)",
+          "Release cadence (12 months): 0 releases (GitHub releases)"
+        ]
+      },
+      "adoption": {
+        "score": 6,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 0,
+            "max": 7,
+            "detail": "0 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 4,
+            "max": 4,
+            "detail": "34: ado, apollo_sv, dpo, ecto, hp, maxo…"
+          },
+          {
+            "label": "Community signal",
+            "pts": 2,
+            "max": 5,
+            "detail": "max(stars 28 → 2, citations 0 → 0)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 0 projects",
+          "Community signal: max(stars 28 → 2, citations 0 → 0)"
+        ]
+      }
+    },
+    "lastActivity": "2026-01-14T15:04:23.000Z",
+    "adopterCount": 0,
+    "reuseCount": 34,
+    "importCount": 10,
+    "registries": [
+      "OLS",
+      "BioPortal",
+      "OBO Foundry",
+      "Bioregistry",
+      "FAIRsharing"
+    ],
+    "evaluatedVersion": {
+      "label": "2023-07-04",
+      "from": "version IRI in the artefact",
+      "value": "http://purl.obolibrary.org/obo/nbo/releases/2023-07-04/nbo.owl",
+      "inArtefact": true,
+      "all": [
+        {
+          "label": "2023-07-04",
+          "from": "version IRI in the artefact",
+          "value": "http://purl.obolibrary.org/obo/nbo/releases/2023-07-04/nbo.owl",
+          "inArtefact": true
+        },
+        {
+          "label": "2023-07-04",
+          "from": "version info in the artefact",
+          "value": "2023-07-04",
+          "inArtefact": true
+        },
+        {
+          "label": "2023-07-04",
+          "from": "OLS",
+          "value": "http://purl.obolibrary.org/obo/nbo/releases/2023-07-04/nbo.owl"
+        },
+        {
+          "label": "v2023-07-04",
+          "from": "latest GitHub release",
+          "value": "https://github.com/obo-behavior/behavior-ontology/releases/tag/v2023-07-04"
+        },
+        {
+          "label": "v2023-07-04 + commit 2a03b1e",
+          "from": "latest release tag; master evaluated at commit",
+          "value": "2a03b1e49e13a12dbf7565955f63a8f86072791d",
+          "release": "v2023-07-04"
+        },
+        {
+          "label": "commit 2a03b1e",
+          "from": "master at evaluation time",
+          "value": "2a03b1e49e13a12dbf7565955f63a8f86072791d"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:23.585Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 1,
+    "consistent": true,
+    "dashboardComparison": null,
+    "adopters": []
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 73,
+      "grade": "B",
+      "fair": null,
+      "version": "2023-07-04",
+      "terms": 4546,
+      "stars": 28,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-01-14T15:04:23Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 20,
+        "license": 15,
+        "interoperability": 15,
+        "adoption": 3
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 74,
+      "grade": "B",
+      "fair": 55,
+      "version": "2023-07-04",
+      "terms": 4546,
+      "stars": 28,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-01-14T15:04:23Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 10,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 16,
+        "adoption": 3
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 74,
+      "grade": "B",
+      "fair": 55,
+      "version": "2023-07-04",
+      "terms": 4546,
+      "stars": 28,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-01-14T15:04:23Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 10,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 16,
+        "adoption": 3
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 74,
+      "grade": "B",
+      "fair": 44,
+      "version": "2023-07-04",
+      "terms": 4546,
+      "stars": 28,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-01-14T15:04:23Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 19,
+        "maintenance": 5,
+        "adoption": 6
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 225,
+        "criticalPitfalls": null,
+        "imports": 10,
+        "reuse": 34
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 74,
+      "grade": "B",
+      "fair": 44,
+      "version": "2023-07-04",
+      "terms": 4546,
+      "stars": 28,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-01-14T15:04:23Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 19,
+        "maintenance": 5,
+        "adoption": 6
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 225,
+        "criticalPitfalls": null,
+        "imports": 10,
+        "reuse": 34
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 74,
+      "grade": "B",
+      "fair": 44,
+      "version": "2023-07-04",
+      "terms": 4546,
+      "stars": 28,
+      "license": "CC BY 3.0",
+      "lastActivity": "2026-01-14T15:04:23Z",
+      "adopters": 0,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 9,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 11,
+        "quality": 19,
+        "maintenance": 5,
+        "adoption": 6
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 225,
+        "criticalPitfalls": null,
+        "imports": 10,
+        "reuse": 34
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 3 → 6 (+3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 16 → 5 (-11)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 11 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 10 → 9 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 20 → 16 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Score: 73 → 74 · rubric v1.0 → v2.0"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/nbo/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "http://purl.obolibrary.org/obo/nbo.owl",
+      "neuroschema:evaluatedVersion": "http://purl.obolibrary.org/obo/nbo/releases/2023-07-04/nbo.owl"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://github.com/obo-behavior/behavior-ontology",
+          "prov:atTime": "2026-10-25T19:10:22.714Z"
+        },
+        {
+          "@id": "https://github.com/obo-behavior/behavior-ontology",
+          "prov:atTime": "2026-10-25T19:10:22.714Z"
+        },
+        {
+          "@id": "http://purl.obolibrary.org/obo/nbo.owl",
+          "prov:atTime": "2026-10-25T19:10:23.226Z"
+        },
+        {
+          "@id": "https://raw.githubusercontent.com/obo-behavior/behavior-ontology/master/nbo.owl",
+          "prov:atTime": "2026-10-25T19:10:22.851Z"
+        },
+        {
+          "@id": "https://github.com/obo-behavior/behavior-ontology.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:22.428Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/obo-behavior/behavior-ontology",
+          "prov:atTime": "2026-10-25T19:10:22.792Z"
+        },
+        {
+          "@id": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/nbo",
+          "prov:atTime": "2026-10-25T19:10:22.485Z"
+        },
+        {
+          "@id": "https://obofoundry.org/registry/ontologies.jsonld",
+          "prov:atTime": "2026-10-25T19:10:17.692Z"
+        },
+        {
+          "@id": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+          "prov:atTime": "2026-10-25T19:10:20.368Z"
+        },
+        {
+          "@id": "https://bioregistry.io/api/registry/nbo",
+          "prov:atTime": "2026-10-25T19:10:22.328Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:23.585Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#nbo"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#nbo"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#nbo"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#nbo"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#nbo"
+      }
+    ]
+  }
+}

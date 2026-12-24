@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+window.__loadGTM=function(){if(window.__gtmLoaded)return;window.__gtmLoaded=true;
+<!-- Google Tag Manager -->
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KR77M7HS');
+<!-- End Google Tag Manager -->
+};
+try{if(localStorage.getItem('cookie-consent')==='granted'){gtag('consent','update',{analytics_storage:'granted'});window.__loadGTM();}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAIR evaluation methodology &amp; scores · NeuroSchema</title>
+<meta name="description" content="How NeuroSchema scores neuroscience ontologies and schemas against the FAIR principles, maintenance and adoption: the formula, a worked example, version tracking, provenance and run history.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://neuroschema.org/evaluation/">
+<meta property="og:site_name" content="NeuroSchema">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FAIR evaluation methodology &amp; scores · NeuroSchema">
+<meta property="og:description" content="How NeuroSchema scores neuroscience ontologies and schemas against the FAIR principles, maintenance and adoption: the formula, a worked example, version tracking, provenance and run history.">
+<meta property="og:url" content="https://neuroschema.org/evaluation/">
+<meta property="og:image" content="https://neuroschema.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NeuroSchema">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAIR evaluation methodology &amp; scores · NeuroSchema">
+<meta name="twitter:description" content="How NeuroSchema scores neuroscience ontologies and schemas against the FAIR principles, maintenance and adoption: the formula, a worked example, version tracking, provenance and run history.">
+<meta name="twitter:image" content="https://neuroschema.org/assets/og-image.png">
+<meta name="theme-color" content="#0b1530" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/json" href="/catalog.json" title="NeuroSchema catalog (JSON)">
+<link rel="alternate" type="application/ld+json" href="/catalog.jsonld" title="NeuroSchema catalog (DCAT JSON-LD)">
+<link rel="preload" href="/assets/fonts/inter-latin-bec94a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-03435c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=my1vf0wz">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://neuroschema.org/#organization","name":"NeuroSchema","url":"https://neuroschema.org","logo":{"@type":"ImageObject","url":"https://neuroschema.org/assets/brand/logo-mark.png","width":512,"height":512},"sameAs":["https://github.com/tekrajchhetri/neuroschema"]},{"@type":"WebSite","@id":"https://neuroschema.org/#website","name":"NeuroSchema","alternateName":"neuroschema.org","url":"https://neuroschema.org/","description":"A curated, automatically evaluated catalog of neuroscience ontologies, schemas, vocabularies and data standards.","publisher":{"@id":"https://neuroschema.org/#organization"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://neuroschema.org/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://neuroschema.org/evaluation/#webpage","url":"https://neuroschema.org/evaluation/","name":"FAIR evaluation methodology & scores","description":"How NeuroSchema scores neuroscience ontologies and schemas against the FAIR principles, maintenance and adoption: the formula, a worked example, version tracking, provenance and run history.","isPartOf":{"@id":"https://neuroschema.org/#website"},"inLanguage":"en","dateModified":"2026-10-27T21:18:28.130Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neuroschema.org/"},{"@type":"ListItem","position":2,"name":"Evaluation","item":"https://neuroschema.org/evaluation/"}]},{"@type":"Dataset","@id":"https://neuroschema.org/evaluation/#dataset","name":"NeuroSchema automated FAIR evaluation results","description":"Automated, provenance-tracked FAIR, maintenance and adoption scores for neuroscience ontologies, schemas and data standards, with the exact version evaluated, archived per run.","url":"https://neuroschema.org/evaluation/","creator":{"@id":"https://neuroschema.org/#organization"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","keywords":["FAIR","ontology evaluation","neuroscience","provenance","versioning"],"measurementTechnique":"Automated FAIR assessment","variableMeasured":[{"@type":"PropertyValue","name":"Findable","maxValue":12},{"@type":"PropertyValue","name":"Accessible","maxValue":12},{"@type":"PropertyValue","name":"Interoperable","maxValue":12},{"@type":"PropertyValue","name":"Reusable","maxValue":12},{"@type":"PropertyValue","name":"Ontology consistency & quality","maxValue":20},{"@type":"PropertyValue","name":"Maintenance","maxValue":16},{"@type":"PropertyValue","name":"Community adoption","maxValue":16}],"dateModified":"2026-10-27T21:18:28.130Z","distribution":[{"@type":"DataDownload","contentUrl":"https://neuroschema.org/catalog.json","encodingFormat":"application/json"},{"@type":"DataDownload","contentUrl":"https://neuroschema.org/runs/index.json","encodingFormat":"application/json"}],"includedInDataCatalog":{"@id":"https://neuroschema.org/#catalog"}}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KR77M7HS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p><b>Cookies.</b> We'd like to use Google Analytics (via Google Tag Manager) to understand how the site is used. It sets cookies only if you accept. <a href="/privacy/">Privacy</a></p>
+  <div class="consent-actions"><button type="button" class="btn-ghost" data-consent="reject">Reject</button><button type="button" class="btn" data-consent="accept">Accept</button></div>
+</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="NeuroSchema home"><span class="logo "><img class="logo-light" src="/assets/brand/logo-horizontal.png" alt="NeuroSchema" width="262" height="40"><img class="logo-dark" src="/assets/brand/logo-horizontal-dark.png" alt="" aria-hidden="true" width="262" height="40"></span></a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="nt-open" d="M4 7h16M4 12h16M4 17h16"/><path class="nt-close" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+      <div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Catalog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-menu"><a href="/catalog/"><b>Browse the catalog</b><small>Search and filter every resource</small></a><a href="/categories/"><b>Categories</b><small>Resources grouped by domain</small></a></div></div>
+      <a href="/ecosystem/">Ecosystem</a>
+      <a class="nav-find" href="/recommend/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Find a resource</a>
+      <a href="/evaluation/" aria-current="page">Evaluation</a>
+      <a href="/api-docs/">Data &amp; API</a>
+      <div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">About<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-menu"><a href="/about/"><b>About</b><small>What this is, who runs it and how</small></a><a href="/contributors/"><b>Contributors</b><small>Who added and updated each resource</small></a><a href="/contact/"><b>Contact</b><small>Questions, corrections and partnerships</small></a></div></div>
+      <a class="nav-submit" href="/submit/">Submit</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Evaluation</span></nav>
+  <h1>Automated evaluation</h1>
+  <p class="lede">Every resource is scored by a script against the <a href="https://doi.org/10.1038/sdata.2016.18" rel="noopener">FAIR principles</a>, ontology quality (upper-ontology alignment, reasoner consistency, ROBOT report, OOPS! pitfalls), maintenance and community adoption, minus a progressive inactivity penalty. The rubric is deliberately strict: 100 requires excellence on every axis. It queries OLS, TIB, BioPortal, Bioregistry, the OBO Foundry and its Dashboard, GitHub, git refs and Crossref, and reads the artifact itself to record exactly which version was evaluated. Scores describe how easy a resource is to find, trust and reuse today, not its scientific value.</p>
+  <p class="muted">Last run 27 Oct 2026, 21:18 UTC · Rubric v4.1 · 7 archived runs</p>
+</section>
+
+<section class="wrap section" id="summary">
+  <div class="section-head"><h2>Catalog at a glance</h2><span class="muted small">Across 61 evaluated resources, latest run</span></div>
+  <p class="small muted es-intro">These figures summarize the latest evaluation of every resource in the catalog. Each resource gets a score from 0 to 100 using the formula below; the numbers here describe how those scores are spread across the whole catalog.</p>
+  <div class="eval-summary">
+    <div class="es"><span>Average score</span><b>38.5</b><small>out of 100</small><p>The mean: all scores added up and divided by the number of resources. A few very high or very low scores can pull it up or down.</p></div>
+    <div class="es"><span>Median score</span><b>31</b><small>range 0–99</small><p>The middle score: half the resources score at or below it, half at or above. When it sits below the average, a smaller group of high scorers is lifting the average.</p></div>
+    <div class="es"><span>Average FAIR</span><b>24</b><small>out of 48</small><p>The mean of the FAIR subtotal (Findable + Accessible + Interoperable + Reusable), before quality, maintenance, adoption and penalties.</p></div>
+    <div class="es"><span>Average penalty</span><b>−3.2</b><small>points per resource</small><p>How many points are deducted on average, mostly for inactivity, plus logical inconsistency and critical pitfalls. 32 of 61 resources have no penalty.</p></div>
+  </div>
+  <h3 class="es-sub">Average per criterion</h3>
+  <p class="small muted es-intro">The mean points each criterion earns, against its maximum. Short bars show where the catalog as a whole is weakest; the darker bars are the four FAIR criteria.</p>
+  <div class="crit-avg"><div class="ca ca-fair" title="Findable: average over 61 resources where it applies"><span class="ca-label"><b>F</b> Findable</span><span class="ca-bar"><i style="width:33%"></i></span><span class="ca-val"><b>3.9</b> / 12</span></div><div class="ca ca-fair" title="Accessible: average over 61 resources where it applies"><span class="ca-label"><b>A</b> Accessible</span><span class="ca-bar"><i style="width:64%"></i></span><span class="ca-val"><b>7.6</b> / 12</span></div><div class="ca ca-fair" title="Interoperable: average over 61 resources where it applies"><span class="ca-label"><b>I</b> Interoperable</span><span class="ca-bar"><i style="width:61%"></i></span><span class="ca-val"><b>7.4</b> / 12</span></div><div class="ca ca-fair" title="Reusable: average over 61 resources where it applies"><span class="ca-label"><b>R</b> Reusable</span><span class="ca-bar"><i style="width:42%"></i></span><span class="ca-val"><b>5</b> / 12</span></div><div class="ca" title="Ontology consistency &amp; quality: average over 37 resources where it applies"><span class="ca-label"><b>Q</b> Ontology consistency &amp; quality</span><span class="ca-bar"><i style="width:34%"></i></span><span class="ca-val"><b>6.9</b> / 20</span></div><div class="ca" title="Maintenance: average over 61 resources where it applies"><span class="ca-label"><b>M</b> Maintenance</span><span class="ca-bar"><i style="width:35%"></i></span><span class="ca-val"><b>5.6</b> / 16</span></div><div class="ca" title="Community adoption: average over 61 resources where it applies"><span class="ca-label"><b>U</b> Community adoption</span><span class="ca-bar"><i style="width:26%"></i></span><span class="ca-val"><b>4.1</b> / 16</span></div></div>
+  <p class="small muted">Criterion averages only count resources where the criterion applies (Q is ontologies only). Grade distribution:</p>
+  <div class="grade-dist"><div class="gd"><span class="grade grade-A"><b>A</b></span><span><b>7</b> resources</span><small>85+ points</small></div><div class="gd"><span class="grade grade-B"><b>B</b></span><span><b>3</b> resources</span><small>70+ points</small></div><div class="gd"><span class="grade grade-C"><b>C</b></span><span><b>6</b> resources</span><small>55+ points</small></div><div class="gd"><span class="grade grade-D"><b>D</b></span><span><b>9</b> resources</span><small>40+ points</small></div><div class="gd"><span class="grade grade-E"><b>E</b></span><span><b>36</b> resources</span><small>0+ points</small></div></div>
+  <p class="small muted">* next to a grade means ontology quality (Q) was only partly assessed: checks NeuroSchema could not run are left out of the possible points rather than scored 0.</p>
+</section>
+
+<section class="wrap section" id="formula">
+  <h2>The formula</h2>
+  <div class="formula">
+    <p class="math big">Score = max(0, 100 · (<span class="fair-group"><b>F</b> + <b>A</b> + <b>I</b> + <b>R</b></span> + <b>Q</b> + <b>M</b> + <b>U</b>) / <i>possible</i> − <b class="pen">P</b>)</p>
+    <p class="small muted">The highlighted group is the FAIR subtotal (max 48). Q (ontology quality, max 20) applies to OWL/OBO/RDF ontologies; for schemas and other resources <i>possible</i> = 80 and the result is scaled to 100, otherwise <i>possible</i> = 100. P subtracts for inactivity (growing every year), logical inconsistency (−20, score capped at 54), unsatisfiable classes (−5), critical pitfalls (−3 each, up to −12) and ROBOT report errors (up to −10).</p>
+    <dl class="formula-terms">
+      <div class="is-fair"><dt><b>F</b> Findable <span class="rb-max">max 12</span></dt><dd><code>4·[persistent identifier] + r(registries) + 3·[citable reference]</code></dd></div><div class="is-fair"><dt><b>A</b> Accessible <span class="rb-max">max 12</span></dt><dd><code>3·[homepage reachable] + 6·[artifact retrievable over HTTP(S)] + 3·[metadata persists in a registry]</code></dd></div><div class="is-fair"><dt><b>I</b> Interoperable <span class="rb-max">max 12</span></dt><dd><code>5·[formal format] + 3·[semantic-web IRIs] + i(imported vocabularies)</code></dd></div><div class="is-fair"><dt><b>R</b> Reusable <span class="rb-max">max 12</span></dt><dd><code>license(5 open / 2 other) + version(4 in artifact / 2 elsewhere) + max(3·OBO principles pass rate, 2·[in FAIRsharing])</code></dd></div><div><dt><b>Q</b> Ontology consistency &amp; quality <span class="rb-max">max 20</span></dt><dd><code>c(logical consistency) + 2·[OWL 2 DL] + u(upper ontology) + q(quality report)</code></dd></div><div><dt><b>M</b> Maintenance <span class="rb-max">max 16</span></dt><dd><code>recency(months) + cadence(releases in last 12 months)</code></dd></div><div><dt><b>U</b> Community adoption <span class="rb-max">max 16</span></dt><dd><code>a(adopting projects) + reuse(ontologies importing it) + max(stars, citations)</code></dd></div>
+      <div class="is-penalty"><dt><b>P</b> Penalties (inactivity &amp; inconsistency) <span class="rb-max">0 to −50</span></dt><dd><code>min(50, inactivity + 10·[archived/legacy/OBO-inactive] + 20·[inconsistent] + min(12, 3·critical pitfall types)). Inconsistent ontologies are capped at 54 (grade D).</code></dd></div>
+    </dl>
+    <div class="formula-fns">
+      <p><code>[x]</code> is 1 if condition <i>x</i> holds, else 0.</p>
+      <p><code>r(registries)</code>: <span>≥ 4 → <b>5</b></span> · <span>≥ 3 → <b>4</b></span> · <span>≥ 2 → <b>3</b></span> · <span>≥ 1 → <b>1</b></span> · <span>≥ 0 → <b>0</b></span> &nbsp;·&nbsp; <code>i(imports)</code>: <span>≥ 3 → <b>4</b></span> · <span>≥ 1 → <b>2</b></span> · <span>≥ 0 → <b>0</b></span></p>
+      <p><code>c</code> (logical consistency): consistent with 0 unsatisfiable classes → <b>10</b> · 1–5 unsatisfiable → 5 · more → 2 · inconsistent or unchecked → 0 &nbsp;·&nbsp; <code>u</code>: imports BFO/COB/DOLCE/GFO → 3, RO → 1 &nbsp;·&nbsp; <code>q</code>: no ROBOT errors → 2, ≤ 0.05 warnings/class → 1, no critical pitfalls (OOPS!, else ROBOT) → 1</p>
+      <p><code>recency</code>: <span>≤ 3 months → <b>10</b></span> · <span>≤ 6 months → <b>8</b></span> · <span>≤ 1 year → <b>5</b></span> · <span>≤ 2 years → <b>2</b></span> · <span>older / unknown → <b>0</b></span> &nbsp;·&nbsp; <code>cadence</code>: <span>≥ 6 → <b>6</b></span> · <span>≥ 4 → <b>5</b></span> · <span>≥ 2 → <b>3</b></span> · <span>≥ 1 → <b>2</b></span> · <span>≥ 0 → <b>0</b></span></p>
+      <p><code>a(projects)</code>: <span>≥ 8 → <b>7</b></span> · <span>≥ 5 → <b>5</b></span> · <span>≥ 3 → <b>4</b></span> · <span>≥ 1 → <b>2</b></span> · <span>≥ 0 → <b>0</b></span> &nbsp;·&nbsp; <code>reuse</code>: <span>≥ 30 → <b>4</b></span> · <span>≥ 10 → <b>3</b></span> · <span>≥ 3 → <b>2</b></span> · <span>≥ 1 → <b>1</b></span> · <span>≥ 0 → <b>0</b></span></p>
+      <p><code>stars</code>: <span>≥ 500 → <b>5</b></span> · <span>≥ 100 → <b>4</b></span> · <span>≥ 25 → <b>2</b></span> · <span>≥ 5 → <b>1</b></span> · <span>≥ 0 → <b>0</b></span> &nbsp;·&nbsp; <code>citations</code>: <span>≥ 1000 → <b>5</b></span> · <span>≥ 300 → <b>4</b></span> · <span>≥ 50 → <b>2</b></span> · <span>≥ 10 → <b>1</b></span> · <span>≥ 0 → <b>0</b></span></p>
+      <p>Grade: <b>A</b> ≥ 85 · <b>B</b> ≥ 70 · <b>C</b> ≥ 55 · <b>D</b> ≥ 40 · <b>E</b> ≥ 0</p>
+    </div>
+  </div>
+  <div class="panel example">
+    <h3>Worked example: <a href="/o/pcl/">PCL</a> <span class="muted small">version 2025-07-07</span></h3>
+    <p class="small muted">Actual numbers from the latest run (25 Oct 2026, 19:10 UTC).</p>
+    <div class="table-wrap"><table class="ex-table">
+      <thead><tr><th>Criterion</th><th>Step</th><th>Evidence</th><th class="num">Points</th></tr></thead>
+      <tbody><tr class="grp"><td rowspan="3"><b>F</b> Findable <span class="fair-tag">FAIR</span><br><span class="muted small">= 9 / 12</span></td><td>Persistent identifier (F1)</td><td class="muted">purl.obolibrary.org</td><td class="num">+4<span class="muted"> / 4</span></td></tr><tr><td>Indexed in services (F4)</td><td class="muted">5: OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing</td><td class="num">+5<span class="muted"> / 5</span></td></tr><tr><td>Citable reference (F2)</td><td class="muted">no reference publication listed</td><td class="num">0<span class="muted"> / 3</span></td></tr><tr class="grp"><td rowspan="3"><b>A</b> Accessible <span class="fair-tag">FAIR</span><br><span class="muted small">= 12 / 12</span></td><td>Homepage reachable</td><td class="muted">HTTP 200</td><td class="num">+3<span class="muted"> / 3</span></td></tr><tr><td>Artefact retrievable over HTTP(S) (A1)</td><td class="muted">download HTTP 200</td><td class="num">+6<span class="muted"> / 6</span></td></tr><tr><td>Metadata persists in a registry (A2)</td><td class="muted">OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing</td><td class="num">+3<span class="muted"> / 3</span></td></tr><tr class="grp"><td rowspan="3"><b>I</b> Interoperable <span class="fair-tag">FAIR</span><br><span class="muted small">= 12 / 12</span></td><td>Formal machine-readable format (I1)</td><td class="muted">OWL, OBO</td><td class="num">+5<span class="muted"> / 5</span></td></tr><tr><td>Semantic-web IRIs (I2)</td><td class="muted">OWL, OBO</td><td class="num">+3<span class="muted"> / 3</span></td></tr><tr><td>References other vocabularies (I3)</td><td class="muted">imports or uses 20: bfo, bspo, chebi, cl, cob, go, iao, mod… (from OLS, Bioregistry)</td><td class="num">+4<span class="muted"> / 4</span></td></tr><tr class="grp"><td rowspan="3"><b>R</b> Reusable <span class="fair-tag">FAIR</span><br><span class="muted small">= 11 / 12</span></td><td>Clear license (R1.1)</td><td class="muted">CC BY 4.0</td><td class="num">+5<span class="muted"> / 5</span></td></tr><tr><td>Release provenance (R1.2)</td><td class="muted">2025-07-07 (version IRI in the artefact)</td><td class="num">+4<span class="muted"> / 4</span></td></tr><tr><td>Community standards (R1.3)</td><td class="muted">OBO principles: 8/13 checks pass; listed in FAIRsharing</td><td class="num">+2<span class="muted"> / 3</span></td></tr><tr class="grp"><td rowspan="7"><b>Q</b> Ontology consistency &amp; quality<br><span class="muted small">= 16 / 19</span></td><td>Logical consistency</td><td class="muted">consistent, 0 unsatisfiable classes (OBO Dashboard)</td><td class="num">+10<span class="muted"> / 10</span></td></tr><tr><td>OWL 2 DL profile</td><td class="muted">in OWL 2 DL</td><td class="num">+2<span class="muted"> / 2</span></td></tr><tr><td>Upper-ontology alignment</td><td class="muted">imports or uses BFO, COB</td><td class="num">+3<span class="muted"> / 3</span></td></tr><tr><td>Standard relations (RO)</td><td class="muted">imports or uses RO</td><td class="num">+1<span class="muted"> / 1</span></td></tr><tr><td>ROBOT report: no errors</td><td class="muted">1138 errors</td><td class="num">0<span class="muted"> / 2</span></td></tr><tr><td>ROBOT report: warning density</td><td class="muted">14875 warnings / 27777 classes = 0.54</td><td class="num">0<span class="muted"> / 1</span></td></tr><tr><td>Pitfall scan: no critical pitfalls</td><td class="muted">not assessed: no pitfall scan could be run</td><td class="num">n/a<span class="muted"> (1)</span></td></tr><tr class="grp"><td rowspan="2"><b>M</b> Maintenance<br><span class="muted small">= 2 / 16</span></td><td>Recency</td><td class="muted">2025-07-08 → 15.7 months (≤ 2 years)</td><td class="num">+2<span class="muted"> / 10</span></td></tr><tr><td>Release cadence (12 months)</td><td class="muted">0 releases (GitHub releases)</td><td class="num">0<span class="muted"> / 6</span></td></tr><tr class="grp"><td rowspan="3"><b>U</b> Community adoption<br><span class="muted small">= 5 / 16</span></td><td>Documented adopting projects</td><td class="muted">1 project</td><td class="num">+2<span class="muted"> / 7</span></td></tr><tr><td>Reused by other ontologies</td><td class="muted">3: cl, hra, phipo</td><td class="num">+2<span class="muted"> / 4</span></td></tr><tr><td>Community signal</td><td class="muted">max(stars 12 → 1, citations 0 → 0)</td><td class="num">+1<span class="muted"> / 5</span></td></tr></tbody>
+    </table></div>
+    <p class="math">FAIR = 9 + 12 + 12 + 11 = <b>44</b> / 48</p>
+    <p class="math">Penalty P = 1 <span class="muted small">(1.3 years → 4 × max(0, 1.3 − 1))</span></p>
+    <p class="math">Score = max(0, 100 · (<span title="Findable">9</span> + <span title="Accessible">12</span> + <span title="Interoperable">12</span> + <span title="Reusable">11</span> + <span title="Ontology consistency &amp; quality">16</span> + <span title="Maintenance">2</span> + <span title="Community adoption">5</span>) / 99 − 1) = <b>67</b> → 67 ≥ 55 → grade <b>C</b></p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Criteria in plain words</h2>
+  <div class="rubric"><div class="rb rb-fair"><div class="rb-head"><h3>F · Findable</h3><span class="rb-max">12 pts</span></div><p>F1 — the artifact has a persistent identifier: PURL, w3id or DOI (4). F4 — it is indexed in searchable services; counted across OLS, TIB, BioPortal, OBO Foundry, Bioregistry, FAIRsharing and LOV: ≥ 4 → 5, 3 → 4, 2 → 3, 1 → 1. F2 — a citable reference publication with a DOI (3).</p></div><div class="rb rb-fair"><div class="rb-head"><h3>A · Accessible</h3><span class="rb-max">12 pts</span></div><p>A1 — the machine-readable artifact (download PURL or repository) is retrievable over HTTP(S) (6) and the homepage resolves (3). A2 — metadata stays available even if the resource disappears, because it has a persistent record in a registry: OLS, TIB, BioPortal, OBO Foundry, Bioregistry, FAIRsharing or LOV (3). Hosts that refuse automated checks count as reachable.</p></div><div class="rb rb-fair"><div class="rb-head"><h3>I · Interoperable</h3><span class="rb-max">12 pts</span></div><p>I1 — a formal, broadly applicable language (OWL, OBO, Turtle, RDF, JSON-LD, LinkML, JSON Schema, SHACL, YAML schema, XSD) (5). I2 — a semantic-web representation (OWL, OBO, Turtle, RDF, JSON-LD, SHACL) whose terms are resolvable IRIs (3). I3 — qualified references to other vocabularies: ontologies it imports (OLS, Bioregistry, and owl:imports in the file itself) or whose terms it uses (at least 3 distinct terms in the file): ≥ 3 → 4, 1–2 → 2.</p></div><div class="rb rb-fair"><div class="rb-head"><h3>R · Reusable</h3><span class="rb-max">12 pts</span></div><p>R1.1 — a clear license: a recognized open license scores 5, any other stated license 2. R1.2 — provenance of releases: a version IRI or version info inside the artifact scores 4; a release tag or registry version only, 2. R1.3 — meets community standards: the better of the share of OBO Foundry principle checks passed on the OBO Dashboard (× 3) and a listing in FAIRsharing, a standards registry that reviews what it includes (2). LOV is counted under F4 and A2 only, so one listing isn&#39;t counted three times.</p></div><div class="rb"><div class="rb-head"><h3>Q · Ontology consistency &amp; quality</h3><span class="rb-max">20 pts</span></div><p>Applies to ontologies (OWL/OBO/RDF artifacts). Logical consistency carries half the weight: a reasoner run (ROBOT + ELK, run by NeuroSchema on every ontology; the OBO Dashboard&#39;s result is used only if ours is missing) that finds the ontology consistent with no unsatisfiable classes scores 10; consistent with 1–5 unsatisfiable classes 5; more than 5 → 2; inconsistent, or the file could not be loaded, 0. OWL 2 DL profile 2. Upper-ontology alignment: imports or uses terms from BFO, COB, DOLCE, GFO or gUFO 3, the Relation Ontology 1 (read from the file as well as OLS and Bioregistry). Quality report: no ROBOT errors 2, warnings per class ≤ 0.05 → 1 (both only for OBO-style ontologies, since the ROBOT report checks OBO conventions), and a pitfall scan with no critical pitfalls 1. A check that could not be run (no retrievable artifact, file too large, tool timed out) is not assessed: its points are left out of the possible total, and the grade is flagged &quot;Q partially assessed&quot;. Schemas, atlases and other non-ontology resources are not scored on Q; their total is scaled to 100 from the remaining 80 points.</p></div><div class="rb"><div class="rb-head"><h3>M · Maintenance</h3><span class="rb-max">16 pts</span></div><p>Recency of the latest commit, release or dated file: ≤ 3 months 10, ≤ 6 months 8, ≤ 1 year 5, ≤ 2 years 2, older 0. Release cadence — distinct releases in the last 12 months (GitHub releases, dated tags, version IRIs across runs): ≥ 6 → 6, ≥ 4 → 5, ≥ 2 → 3, 1 → 2.</p></div><div class="rb"><div class="rb-head"><h3>U · Community adoption</h3><span class="rb-max">16 pts</span></div><p>Documented adopting projects (curated, OBO Foundry usages): ≥ 8 → 7, ≥ 5 → 5, ≥ 3 → 4, ≥ 1 → 2. Reuse — other ontologies that import it (OBO Dashboard, OLS, Bioregistry): ≥ 30 → 4, ≥ 10 → 3, ≥ 3 → 2, ≥ 1 → 1. Community signal, the better of GitHub stars (≥ 500 → 5, ≥ 100 → 4, ≥ 25 → 2, ≥ 5 → 1) and reference-paper citations (≥ 1000 → 5, ≥ 300 → 4, ≥ 50 → 2, ≥ 10 → 1).</p></div><div class="rb rb-penalty"><div class="rb-head"><h3>P · Penalties (inactivity &amp; inconsistency)</h3><span class="rb-max">0 to −50</span></div><p>Problems are marked down, not just left unrewarded. Inactivity: after a one-year grace period every further year without public activity deducts 4 points (up to 20); archived, legacy or OBO-inactive resources lose a further 10; with no activity evidence at all, 5. Consistency: a logically inconsistent ontology loses 20 and can score no higher than 54 (grade D). Critical pitfalls (OOPS!, e.g. cycles in the class hierarchy, multiple domains/ranges, ambiguous namespace) cost 3 per pitfall type, up to 12. Unsatisfiable classes and ROBOT report errors already cost Q points, so they are not penalized again here. The penalty is capped at 50 and the total never drops below 0.</p></div></div>
+  <div class="panel note">
+    <h3>Which version is evaluated?</h3>
+    <p class="small">Each run records the exact version it looked at, in this order of preference: the <code>owl:versionIRI</code> or <code>owl:versionInfo</code> declared inside the artifact (or <code>data-version</code> / <code>version</code> for OBO, YAML and JSON files); the version reported by OLS; the latest GitHub release; a git tag on the evaluated commit; and otherwise the exact commit of the default branch. The artifact's ETag is stored too. Every entry page shows this under “Version evaluated”, and each run's snapshot keeps it permanently.</p>
+    <h3>Sources &amp; provenance</h3>
+    <ul>
+      <li><b>Links</b>: HTTP checks of each homepage, repository and download URL.</li>
+      <li><b>Artifact</b>: the first 256 KB of the download, read for version IRI / version info.</li>
+      <li><b>Git refs</b>: default-branch commit and release tags via git's HTTP endpoint.</li>
+      <li><b>GitHub REST API</b>: stars, forks, open issues, last push, latest release, detected license.</li>
+      <li><b>OLS (EMBL-EBI) v2 API</b>: classes, properties, individuals, imports and exports, ontology and version IRI, languages, load time.</li>
+      <li><b>TIB Terminology Service</b>: the same metrics from a second OLS instance, often holding a different release.</li>
+      <li><b>BioPortal</b> (with an API key): latest submission and metrics.</li>
+      <li><b>Bioregistry</b>: cross-portal identifiers (OLS, BioPortal, TIB, FAIRsharing, Wikidata…), dependencies and reuse.</li>
+      <li><b>OBO Foundry registry</b>: activity status, license and registered usages (shown as adopters).</li>
+      <li><b>OBO Dashboard</b>: OBO principle checks and the ontologies that reuse it. Its ROBOT report and reasoner results are shown next to ours for comparison, and used only when our own check is missing.</li>
+      <li><b>NeuroSchema's own checks</b>: ROBOT reasons (ELK) and reports on every ontology's artifact, OBO Dashboard ones included; every ontology is also sent to the <a href="https://oops.linkeddata.es" rel="noopener">OOPS!</a> pitfall scanner.</li>
+      <li><b>Crossref</b>: citation counts of each resource's reference paper.</li>
+      <li><b>Curated data</b>: adopting projects, modules and tooling submitted through GitHub and reviewed before merge.</li>
+    </ul>
+    <p class="small muted">Each fact stores its source URL and retrieval time. Every run is archived as an immutable JSON snapshot, so any score can be traced back to the data behind it. If a source fails, the last good value is carried forward with its original timestamp and flagged. A low score often just means information is missing; adding a license, a PURL, a download link or documented adopters will raise it.</p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head"><h2>All scores</h2><span class="muted small">Click a column to sort</span></div>
+  <div class="table-wrap">
+  <table class="score-table sortable">
+    <thead><tr>
+      <th data-sort="text">Resource</th><th data-sort="text">Version evaluated</th>
+      <th data-sort="num" class="num th-fair" title="Findable">F<small>/12</small></th><th data-sort="num" class="num th-fair" title="Accessible">A<small>/12</small></th><th data-sort="num" class="num th-fair" title="Interoperable">I<small>/12</small></th><th data-sort="num" class="num th-fair" title="Reusable">R<small>/12</small></th><th data-sort="num" class="num" title="Ontology consistency &amp; quality">Q<small>/20</small></th><th data-sort="num" class="num" title="Maintenance">M<small>/16</small></th><th data-sort="num" class="num" title="Community adoption">U<small>/16</small></th>
+      <th data-sort="num" class="num th-pen" title="Inactivity penalty">P</th>
+      <th data-sort="num" class="num th-fair">FAIR<small>/48</small></th>
+      <th data-sort="num" class="num">Score</th><th data-sort="text">Last activity</th>
+    </tr></thead>
+    <tbody><tr>
+        <td><a href="/o/cl/"><b>CL</b></a></td>
+        <td class="muted ver-cell" title="2026-06-08">2026-06-08</td>
+        <td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">19</td><td class="num">16</td><td class="num">15</td>
+        <td class="num">0</td>
+        <td class="num"><b>48</b></td>
+        <td class="num" data-v="99"><span class="grade grade-A sm" title="Evaluation score 99/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>A</b><small>99</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-10-23T15:17:49.000Z">23 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/uberon/"><b>UBERON</b></a></td>
+        <td class="muted ver-cell" title="2026-10-01">2026-10-01</td>
+        <td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">11</td><td class="num">18</td><td class="num">15</td><td class="num">15</td>
+        <td class="num">0</td>
+        <td class="num"><b>47</b></td>
+        <td class="num" data-v="96"><span class="grade grade-A sm" title="Evaluation score 96/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>A</b><small>96</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-10-24T15:12:22.000Z">24 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/mondo/"><b>MONDO</b></a></td>
+        <td class="muted ver-cell" title="2026-10-06">2026-10-06</td>
+        <td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">18</td><td class="num">16</td><td class="num">12</td>
+        <td class="num">0</td>
+        <td class="num"><b>48</b></td>
+        <td class="num" data-v="95"><span class="grade grade-A sm" title="Evaluation score 95/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>A</b><small>95</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-10-23T18:36:36.000Z">23 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/go/"><b>GO</b></a></td>
+        <td class="muted ver-cell" title="2026-07-26">2026-07-26</td>
+        <td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">17</td><td class="num">12</td><td class="num">14</td>
+        <td class="num">0</td>
+        <td class="num"><b>48</b></td>
+        <td class="num" data-v="92"><span class="grade grade-A sm" title="Evaluation score 92/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>A</b><small>92</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-10-25T06:06:53.000Z">25 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/fbbt/"><b>FBbt</b></a></td>
+        <td class="muted ver-cell" title="2026-10-01">2026-10-01</td>
+        <td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">19</td><td class="num">15</td><td class="num">6</td>
+        <td class="num">0</td>
+        <td class="num"><b>48</b></td>
+        <td class="num" data-v="89"><span class="grade grade-A sm" title="Evaluation score 89/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>A</b><small>89</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-10-20T14:48:38.000Z">20 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/hp/"><b>HPO</b></a></td>
+        <td class="muted ver-cell" title="2026-09-01">2026-09-01</td>
+        <td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">9</td><td class="num">15</td><td class="num">16</td><td class="num">11</td>
+        <td class="num">0</td>
+        <td class="num"><b>45</b></td>
+        <td class="num" data-v="88"><span class="grade grade-A sm" title="Evaluation score 88/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>A</b><small>88</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-10-24T14:07:32.000Z">24 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/chebi/"><b>ChEBI</b></a></td>
+        <td class="muted ver-cell" title="256">256</td>
+        <td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">11</td><td class="num">16</td><td class="num">10</td><td class="num">11</td>
+        <td class="num">0</td>
+        <td class="num"><b>47</b></td>
+        <td class="num" data-v="85"><span class="grade grade-A sm" title="Evaluation score 85/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>A</b><small>85</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-10-06T10:30:42.000Z">6 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/zfa/"><b>ZFA</b></a></td>
+        <td class="muted ver-cell" title="2026-07-16">2026-07-16</td>
+        <td class="num">9</td><td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">15</td><td class="num">15</td><td class="num">5</td>
+        <td class="num">0</td>
+        <td class="num"><b>45</b></td>
+        <td class="num" data-v="81"><span class="grade grade-B sm" title="Evaluation score 81/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>B</b><small>81</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-09-23T20:36:19.000Z">23 Sept 2026</td>
+      </tr><tr>
+        <td><a href="/o/nbo/"><b>NBO</b></a></td>
+        <td class="muted ver-cell" title="2023-07-04">2023-07-04</td>
+        <td class="num">9</td><td class="num">12</td><td class="num">12</td><td class="num">11</td><td class="num">18</td><td class="num">5</td><td class="num">6</td>
+        <td class="num">0</td>
+        <td class="num"><b>44</b></td>
+        <td class="num" data-v="74"><span class="grade grade-B sm" title="Evaluation score 74/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>B</b><small>74</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-01-14T15:04:23.000Z">14 Jan 2026</td>
+      </tr><tr>
+        <td><a href="/o/wbbt/"><b>WBbt</b></a></td>
+        <td class="muted ver-cell" title="2025-08-19">2025-08-19</td>
+        <td class="num">9</td><td class="num">12</td><td class="num">12</td><td class="num">11</td><td class="num">17</td><td class="num">5</td><td class="num">4</td>
+        <td class="num">0</td>
+        <td class="num"><b>44</b></td>
+        <td class="num" data-v="71"><span class="grade grade-B sm" title="Evaluation score 71/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>B</b><small>71</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-03-11T18:21:06.000Z">11 Mar 2026</td>
+      </tr><tr>
+        <td><a href="/o/mf/"><b>MF</b></a></td>
+        <td class="muted ver-cell" title="2025-07-08">2025-07-08</td>
+        <td class="num">9</td><td class="num">12</td><td class="num">12</td><td class="num">11</td><td class="num">13</td><td class="num">5</td><td class="num">5</td>
+        <td class="num">0</td>
+        <td class="num"><b>44</b></td>
+        <td class="num" data-v="68"><span class="grade grade-C sm" title="Evaluation score 68/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>C</b><small>68</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-02-06T14:32:12.000Z">6 Feb 2026</td>
+      </tr><tr>
+        <td><a href="/o/mfomd/"><b>MFOMD</b></a></td>
+        <td class="muted ver-cell" title="2020-04-26">2020-04-26</td>
+        <td class="num">9</td><td class="num">12</td><td class="num">12</td><td class="num">11</td><td class="num">13</td><td class="num">5</td><td class="num">4</td>
+        <td class="num">0</td>
+        <td class="num"><b>44</b></td>
+        <td class="num" data-v="67"><span class="grade grade-C sm" title="Evaluation score 67/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>C</b><small>67</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-02-06T14:32:12.000Z">6 Feb 2026</td>
+      </tr><tr>
+        <td><a href="/o/pcl/"><b>PCL</b></a></td>
+        <td class="muted ver-cell" title="2025-07-07">2025-07-07</td>
+        <td class="num">9</td><td class="num">12</td><td class="num">12</td><td class="num">11</td><td class="num">16</td><td class="num">2</td><td class="num">5</td>
+        <td class="num pen">-1</td>
+        <td class="num"><b>44</b></td>
+        <td class="num" data-v="67"><span class="grade grade-C sm" title="Evaluation score 67/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>C</b><small>67</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2025-07-08T07:57:57.000Z">8 Jul 2025</td>
+      </tr><tr>
+        <td><a href="/o/addicto/"><b>AddictO</b></a></td>
+        <td class="muted ver-cell" title="2026-10-08">2026-10-08</td>
+        <td class="num">3</td><td class="num">12</td><td class="num">12</td><td class="num">4</td><td class="num">14</td><td class="num">13</td><td class="num">2</td>
+        <td class="num">0</td>
+        <td class="num"><b>31</b></td>
+        <td class="num" data-v="64"><span class="grade grade-C sm" title="Evaluation score 64/100; quality partially assessed (6 of 20 Q points could not be checked)"><b>C</b><small>64</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-10-08T14:05:36.000Z">8 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/mfoem/"><b>MFOEM</b></a></td>
+        <td class="muted ver-cell" title="2025-07-31">2025-07-31</td>
+        <td class="num">9</td><td class="num">12</td><td class="num">12</td><td class="num">11</td><td class="num">13</td><td class="num">2</td><td class="num">4</td>
+        <td class="num">0</td>
+        <td class="num"><b>44</b></td>
+        <td class="num" data-v="64"><span class="grade grade-C sm" title="Evaluation score 64/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>C</b><small>64</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2025-10-17T14:51:07.000Z">17 Oct 2025</td>
+      </tr><tr>
+        <td><a href="/o/bids/"><b>BIDS</b></a></td>
+        <td class="muted ver-cell" title="v1.11.2">v1.11.2</td>
+        <td class="num">3</td><td class="num">9</td><td class="num">5</td><td class="num">7</td><td class="num"><span class="muted">n/a</span></td><td class="num">13</td><td class="num">10</td>
+        <td class="num">0</td>
+        <td class="num"><b>24</b></td>
+        <td class="num" data-v="59"><span class="grade grade-C sm" title="Evaluation score 59/100"><b>C</b><small>59</small></span></td>
+        <td data-v="2026-10-26T04:10:49.000Z">26 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/dandi-schema/"><b>DANDI schema</b></a></td>
+        <td class="muted ver-cell" title="0.14.0">0.14.0</td>
+        <td class="num">0</td><td class="num">9</td><td class="num">8</td><td class="num">7</td><td class="num"><span class="muted">n/a</span></td><td class="num">15</td><td class="num">3</td>
+        <td class="num">0</td>
+        <td class="num"><b>24</b></td>
+        <td class="num" data-v="53"><span class="grade grade-D sm" title="Evaluation score 53/100"><b>D</b><small>53</small></span></td>
+        <td data-v="2026-10-19T22:07:04.000Z">19 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/ado/"><b>ADO</b></a></td>
+        <td class="muted ver-cell" title="2.0.1">2.0.1</td>
+        <td class="num">12</td><td class="num">9</td><td class="num">12</td><td class="num">9</td><td class="num">14</td><td class="num">0</td><td class="num">3</td>
+        <td class="num pen">-8</td>
+        <td class="num"><b>42</b></td>
+        <td class="num" data-v="52"><span class="grade grade-D sm" title="Evaluation score 52/100; quality partially assessed (1 of 20 Q points could not be checked)"><b>D</b><small>52</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2023-09-21T10:02:04.000Z">21 Sept 2023</td>
+      </tr><tr>
+        <td><a href="/o/fma/"><b>FMA</b></a></td>
+        <td class="muted ver-cell" title="5.1.0">5.1.0</td>
+        <td class="num">12</td><td class="num">12</td><td class="num">8</td><td class="num">8</td><td class="num">0</td><td class="num">8</td><td class="num">4</td>
+        <td class="num pen">-10</td>
+        <td class="num"><b>40</b></td>
+        <td class="num" data-v="52"><span class="grade grade-D sm" title="Evaluation score 52/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>D</b><small>52</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-05-23T02:28:15.000Z">23 May 2026</td>
+      </tr><tr>
+        <td><a href="/o/hed/"><b>HED</b></a></td>
+        <td class="muted ver-cell" title="mouse_v1.0.0">mouse_v1.0.0</td>
+        <td class="num">3</td><td class="num">6</td><td class="num">8</td><td class="num">7</td><td class="num">0</td><td class="num">15</td><td class="num">3</td>
+        <td class="num">0</td>
+        <td class="num"><b>24</b></td>
+        <td class="num" data-v="50"><span class="grade grade-D sm" title="Evaluation score 50/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>D</b><small>50</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-10-25T15:39:31.000Z">25 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/nwb/"><b>NWB</b></a></td>
+        <td class="muted ver-cell" title="2.11.0">2.11.0</td>
+        <td class="num">3</td><td class="num">6</td><td class="num">5</td><td class="num">7</td><td class="num"><span class="muted">n/a</span></td><td class="num">13</td><td class="num">6</td>
+        <td class="num">0</td>
+        <td class="num"><b>21</b></td>
+        <td class="num" data-v="50"><span class="grade grade-D sm" title="Evaluation score 50/100"><b>D</b><small>50</small></span></td>
+        <td data-v="2026-08-21T20:15:40.000Z">21 Aug 2026</td>
+      </tr><tr>
+        <td><a href="/o/nifstd/"><b>NIFSTD</b></a></td>
+        <td class="muted ver-cell" title="v3.1">v3.1</td>
+        <td class="num">4</td><td class="num">9</td><td class="num">8</td><td class="num">7</td><td class="num">0</td><td class="num">8</td><td class="num">4</td>
+        <td class="num">0</td>
+        <td class="num"><b>28</b></td>
+        <td class="num" data-v="48"><span class="grade grade-D sm" title="Evaluation score 48/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>D</b><small>48</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-07-24T22:04:16.000Z">24 Jul 2026</td>
+      </tr><tr>
+        <td><a href="/o/neuroml/"><b>NeuroML</b></a></td>
+        <td class="muted ver-cell" title="NMLv2.3.1">NMLv2.3.1</td>
+        <td class="num">3</td><td class="num">6</td><td class="num">5</td><td class="num">7</td><td class="num"><span class="muted">n/a</span></td><td class="num">10</td><td class="num">4</td>
+        <td class="num">0</td>
+        <td class="num"><b>21</b></td>
+        <td class="num" data-v="44"><span class="grade grade-D sm" title="Evaluation score 44/100"><b>D</b><small>44</small></span></td>
+        <td data-v="2026-09-02T20:44:39.000Z">2 Sept 2026</td>
+      </tr><tr>
+        <td><a href="/o/npo/"><b>NPO</b></a></td>
+        <td class="muted ver-cell" title="v3.1">v3.1</td>
+        <td class="num">3</td><td class="num">6</td><td class="num">8</td><td class="num">7</td><td class="num">0</td><td class="num">8</td><td class="num">4</td>
+        <td class="num">0</td>
+        <td class="num"><b>24</b></td>
+        <td class="num" data-v="43"><span class="grade grade-D sm" title="Evaluation score 43/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>D</b><small>43</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-07-24T22:04:16.000Z">24 Jul 2026</td>
+      </tr><tr>
+        <td><a href="/o/openminds/"><b>openMINDS</b></a></td>
+        <td class="muted ver-cell" title="commit 19412fa">commit 19412fa</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">8</td><td class="num">5</td><td class="num"><span class="muted">n/a</span></td><td class="num">10</td><td class="num">3</td>
+        <td class="num">0</td>
+        <td class="num"><b>19</b></td>
+        <td class="num" data-v="40"><span class="grade grade-D sm" title="Evaluation score 40/100"><b>D</b><small>40</small></span></td>
+        <td data-v="2026-10-21T15:09:43.000Z">21 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/homba/"><b>HOMBA</b></a></td>
+        <td class="muted ver-cell" title="v2026-04-28">v2026-04-28</td>
+        <td class="num">4</td><td class="num">9</td><td class="num">8</td><td class="num">2</td><td class="num">0</td><td class="num">13</td><td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num"><b>23</b></td>
+        <td class="num" data-v="38"><span class="grade grade-E sm" title="Evaluation score 38/100; quality partially assessed (4 of 20 Q points could not be checked)"><b>E</b><small>38</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-04-28T13:25:17.000Z">28 Apr 2026</td>
+      </tr><tr>
+        <td><a href="/o/neurobagel/"><b>Neurobagel</b></a></td>
+        <td class="muted ver-cell" title="commit b5953b2">commit b5953b2</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">8</td><td class="num">5</td><td class="num">0</td><td class="num">10</td><td class="num">1</td>
+        <td class="num">0</td>
+        <td class="num"><b>19</b></td>
+        <td class="num" data-v="36"><span class="grade grade-E sm" title="Evaluation score 36/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>E</b><small>36</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2026-10-27T15:43:25.000Z">27 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/neuroblueprint/"><b>NeuroBlueprint</b></a></td>
+        <td class="muted ver-cell" title="v0.5.0">v0.5.0</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">0</td><td class="num">7</td><td class="num"><span class="muted">n/a</span></td><td class="num">11</td><td class="num">2</td>
+        <td class="num">0</td>
+        <td class="num"><b>13</b></td>
+        <td class="num" data-v="33"><span class="grade grade-E sm" title="Evaluation score 33/100"><b>E</b><small>33</small></span></td>
+        <td data-v="2026-07-14T14:20:09.000Z">14 Jul 2026</td>
+      </tr><tr>
+        <td><a href="/o/psych-ds/"><b>Psych-DS</b></a></td>
+        <td class="muted ver-cell" title="commit 553531c">commit 553531c</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">8</td><td class="num">5</td><td class="num"><span class="muted">n/a</span></td><td class="num">5</td><td class="num">2</td>
+        <td class="num">0</td>
+        <td class="num"><b>19</b></td>
+        <td class="num" data-v="33"><span class="grade grade-E sm" title="Evaluation score 33/100"><b>E</b><small>33</small></span></td>
+        <td data-v="2026-02-09T15:49:00.000Z">9 Feb 2026</td>
+      </tr><tr>
+        <td><a href="/o/sparc-sds/"><b>SDS</b></a></td>
+        <td class="muted ver-cell" title="0.0.1.dev5">0.0.1.dev5</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">0</td><td class="num">7</td><td class="num"><span class="muted">n/a</span></td><td class="num">10</td><td class="num">3</td>
+        <td class="num">0</td>
+        <td class="num"><b>13</b></td>
+        <td class="num" data-v="33"><span class="grade grade-E sm" title="Evaluation score 33/100"><b>E</b><small>33</small></span></td>
+        <td data-v="2026-08-26T03:33:19.000Z">26 Aug 2026</td>
+      </tr><tr>
+        <td><a href="/o/bicano/"><b>BICANO</b></a></td>
+        <td class="muted ver-cell" title="v2023-10-04">v2023-10-04</td>
+        <td class="num">4</td><td class="num">9</td><td class="num">8</td><td class="num">7</td><td class="num">0</td><td class="num">2</td><td class="num">2</td>
+        <td class="num pen">-2</td>
+        <td class="num"><b>28</b></td>
+        <td class="num" data-v="31"><span class="grade grade-E sm" title="Evaluation score 31/100; quality partially assessed (4 of 20 Q points could not be checked)"><b>E</b><small>31</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2025-05-30T16:14:55.000Z">30 May 2025</td>
+      </tr><tr>
+        <td><a href="/o/bican-models/"><b>BICAN models</b></a></td>
+        <td class="muted ver-cell" title="0.2.0">0.2.0</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">5</td><td class="num">2</td><td class="num"><span class="muted">n/a</span></td><td class="num">10</td><td class="num">2</td>
+        <td class="num">0</td>
+        <td class="num"><b>13</b></td>
+        <td class="num" data-v="31"><span class="grade grade-E sm" title="Evaluation score 31/100"><b>E</b><small>31</small></span></td>
+        <td data-v="2026-10-22T05:02:59.000Z">22 Oct 2026</td>
+      </tr><tr>
+        <td><a href="/o/reproschema/"><b>ReproSchema</b></a></td>
+        <td class="muted ver-cell" title="1.0.0">1.0.0</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">8</td><td class="num">2</td><td class="num"><span class="muted">n/a</span></td><td class="num">5</td><td class="num">3</td>
+        <td class="num">0</td>
+        <td class="num"><b>16</b></td>
+        <td class="num" data-v="30"><span class="grade grade-E sm" title="Evaluation score 30/100"><b>E</b><small>30</small></span></td>
+        <td data-v="2026-03-06T17:38:50.000Z">6 Mar 2026</td>
+      </tr><tr>
+        <td><a href="/o/mba/"><b>MBA</b></a></td>
+        <td class="muted ver-cell" title="v2025-07-04">v2025-07-04</td>
+        <td class="num">0</td><td class="num">9</td><td class="num">8</td><td class="num">2</td><td class="num">0</td><td class="num">5</td><td class="num">2</td>
+        <td class="num">0</td>
+        <td class="num"><b>19</b></td>
+        <td class="num" data-v="27"><span class="grade grade-E sm" title="Evaluation score 27/100; quality partially assessed (4 of 20 Q points could not be checked)"><b>E</b><small>27</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2025-10-29T13:07:17.000Z">29 Oct 2025</td>
+      </tr><tr>
+        <td><a href="/o/dhba/"><b>DHBA</b></a></td>
+        <td class="muted ver-cell" title="v2025-02-10">v2025-02-10</td>
+        <td class="num">0</td><td class="num">9</td><td class="num">8</td><td class="num">2</td><td class="num">0</td><td class="num">5</td><td class="num">2</td>
+        <td class="num">0</td>
+        <td class="num"><b>19</b></td>
+        <td class="num" data-v="27"><span class="grade grade-E sm" title="Evaluation score 27/100; quality partially assessed (4 of 20 Q points could not be checked)"><b>E</b><small>27</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2025-11-13T07:07:40.000Z">13 Nov 2025</td>
+      </tr><tr>
+        <td><a href="/o/bican-metadata-schemas/"><b>BICAN metadata</b></a></td>
+        <td class="muted ver-cell" title="v2026.04.01">v2026.04.01</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">0</td><td class="num">2</td><td class="num"><span class="muted">n/a</span></td><td class="num">10</td><td class="num">3</td>
+        <td class="num">0</td>
+        <td class="num"><b>8</b></td>
+        <td class="num" data-v="26"><span class="grade grade-E sm" title="Evaluation score 26/100"><b>E</b><small>26</small></span></td>
+        <td data-v="2026-05-21T20:49:25.000Z">21 May 2026</td>
+      </tr><tr>
+        <td><a href="/o/neuroshapes/"><b>Neuroshapes</b></a></td>
+        <td class="muted ver-cell" title="v0.3.15">v0.3.15</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">8</td><td class="num">7</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">4</td>
+        <td class="num pen">-6</td>
+        <td class="num"><b>21</b></td>
+        <td class="num" data-v="25"><span class="grade grade-E sm" title="Evaluation score 25/100"><b>E</b><small>25</small></span></td>
+        <td data-v="2024-03-22T09:49:57.000Z">22 Mar 2024</td>
+      </tr><tr>
+        <td><a href="/o/cas/"><b>CAS</b></a></td>
+        <td class="muted ver-cell" title="v1.1.0">v1.1.0</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">5</td><td class="num">2</td><td class="num"><span class="muted">n/a</span></td><td class="num">2</td><td class="num">3</td>
+        <td class="num pen">-1</td>
+        <td class="num"><b>13</b></td>
+        <td class="num" data-v="22"><span class="grade grade-E sm" title="Evaluation score 22/100"><b>E</b><small>22</small></span></td>
+        <td data-v="2025-06-16T20:31:57.000Z">16 Jun 2025</td>
+      </tr><tr>
+        <td><a href="/o/cogpo/"><b>CogPO</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">4</td><td class="num">6</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>18</b></td>
+        <td class="num" data-v="21"><span class="grade grade-E sm" title="Evaluation score 21/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>E</b><small>21</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/dmba/"><b>DMBA</b></a></td>
+        <td class="muted ver-cell" title="v2025-02-10">v2025-02-10</td>
+        <td class="num">0</td><td class="num">9</td><td class="num">8</td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">2</td>
+        <td class="num pen">-3</td>
+        <td class="num"><b>19</b></td>
+        <td class="num" data-v="21"><span class="grade grade-E sm" title="Evaluation score 21/100; quality partially assessed (4 of 20 Q points could not be checked)"><b>E</b><small>21</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2025-02-10T23:48:59.000Z">10 Feb 2025</td>
+      </tr><tr>
+        <td><a href="/o/hba/"><b>HBA</b></a></td>
+        <td class="muted ver-cell" title="v2025-02-10">v2025-02-10</td>
+        <td class="num">0</td><td class="num">9</td><td class="num">8</td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">2</td>
+        <td class="num pen">-3</td>
+        <td class="num"><b>19</b></td>
+        <td class="num" data-v="21"><span class="grade grade-E sm" title="Evaluation score 21/100; quality partially assessed (4 of 20 Q points could not be checked)"><b>E</b><small>21</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2025-02-10T23:22:34.000Z">10 Feb 2025</td>
+      </tr><tr>
+        <td><a href="/o/nidm/"><b>NIDM</b></a></td>
+        <td class="muted ver-cell" title="NIDM-Results_1.3.0 + commit b568043">NIDM-Results_1.3.0 + comm…</td>
+        <td class="num">3</td><td class="num">6</td><td class="num">8</td><td class="num">2</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">4</td>
+        <td class="num pen">-10</td>
+        <td class="num"><b>19</b></td>
+        <td class="num" data-v="19"><span class="grade grade-E sm" title="Evaluation score 19/100"><b>E</b><small>19</small></span></td>
+        <td data-v="2023-03-22T15:46:01.000Z">22 Mar 2023</td>
+      </tr><tr>
+        <td><a href="/o/scao/"><b>SCAO</b></a></td>
+        <td class="muted ver-cell" title="commit a5f68ee">commit a5f68ee</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">8</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td>
+        <td class="num pen">-4</td>
+        <td class="num"><b>19</b></td>
+        <td class="num" data-v="19"><span class="grade grade-E sm" title="Evaluation score 19/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>E</b><small>19</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2024-10-25T16:10:43.000Z">25 Oct 2024</td>
+      </tr><tr>
+        <td><a href="/o/cogat/"><b>CogAt</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">3</td><td class="num">0</td><td class="num">8</td><td class="num">0</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">6</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>11</b></td>
+        <td class="num" data-v="16"><span class="grade grade-E sm" title="Evaluation score 16/100"><b>E</b><small>16</small></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/pbao/"><b>PBAO</b></a></td>
+        <td class="muted ver-cell" title="commit 3ce25f0">commit 3ce25f0</td>
+        <td class="num">4</td><td class="num">9</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td>
+        <td class="num pen">-6</td>
+        <td class="num"><b>21</b></td>
+        <td class="num" data-v="16"><span class="grade grade-E sm" title="Evaluation score 16/100; quality partially assessed (4 of 20 Q points could not be checked)"><b>E</b><small>16</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2024-04-30T09:03:56.000Z">30 Apr 2024</td>
+      </tr><tr>
+        <td><a href="/o/epso/"><b>EPSO</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">1</td><td class="num">6</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>15</b></td>
+        <td class="num" data-v="13"><span class="grade grade-E sm" title="Evaluation score 13/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>E</b><small>13</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/pdon/"><b>PDON</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">1</td><td class="num">6</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>15</b></td>
+        <td class="num" data-v="13"><span class="grade grade-E sm" title="Evaluation score 13/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>E</b><small>13</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/ccfv3/"><b>CCFv3</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">7</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>6</b></td>
+        <td class="num" data-v="11"><span class="grade grade-E sm" title="Evaluation score 11/100"><b>E</b><small>11</small></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/bito/"><b>BITO</b></a></td>
+        <td class="muted ver-cell" title="commit 0d1ec3c">commit 0d1ec3c</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td>
+        <td class="num pen">-6</td>
+        <td class="num"><b>14</b></td>
+        <td class="num" data-v="11"><span class="grade grade-E sm" title="Evaluation score 11/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>E</b><small>11</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2024-06-04T17:03:00.000Z">4 Jun 2024</td>
+      </tr><tr>
+        <td><a href="/o/nd/"><b>ND</b></a></td>
+        <td class="muted ver-cell" title="commit 756a205">commit 756a205</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td>
+        <td class="num pen">-6</td>
+        <td class="num"><b>14</b></td>
+        <td class="num" data-v="11"><span class="grade grade-E sm" title="Evaluation score 11/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>E</b><small>11</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v="2024-06-04T19:08:52.000Z">4 Jun 2024</td>
+      </tr><tr>
+        <td><a href="/o/nix/"><b>NIX</b></a></td>
+        <td class="muted ver-cell" title="1.4.5">1.4.5</td>
+        <td class="num">0</td><td class="num">6</td><td class="num">0</td><td class="num">7</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">4</td>
+        <td class="num pen">-10</td>
+        <td class="num"><b>13</b></td>
+        <td class="num" data-v="11"><span class="grade grade-E sm" title="Evaluation score 11/100"><b>E</b><small>11</small></span></td>
+        <td data-v="2023-04-12T15:18:43.000Z">12 Apr 2023</td>
+      </tr><tr>
+        <td><a href="/o/interlex/"><b>InterLex</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">0</td><td class="num">3</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>11</b></td>
+        <td class="num" data-v="10"><span class="grade grade-E sm" title="Evaluation score 10/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>E</b><small>10</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/julich-brain/"><b>Julich-Brain</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">6</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>6</b></td>
+        <td class="num" data-v="10"><span class="grade grade-E sm" title="Evaluation score 10/100"><b>E</b><small>10</small></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/whs-rat/"><b>WHS</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">6</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>6</b></td>
+        <td class="num" data-v="10"><span class="grade grade-E sm" title="Evaluation score 10/100"><b>E</b><small>10</small></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/syngo/"><b>SynGO</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">5</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>6</b></td>
+        <td class="num" data-v="9"><span class="grade grade-E sm" title="Evaluation score 9/100"><b>E</b><small>9</small></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/ccn/"><b>CCN</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">4</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>6</b></td>
+        <td class="num" data-v="8"><span class="grade grade-E sm" title="Evaluation score 8/100"><b>E</b><small>8</small></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/neuronames/"><b>NeuroNames</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">4</td>
+        <td class="num pen">-5</td>
+        <td class="num"><b>6</b></td>
+        <td class="num" data-v="8"><span class="grade grade-E sm" title="Evaluation score 8/100"><b>E</b><small>8</small></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/cno/"><b>CNO</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">1</td><td class="num">6</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td>
+        <td class="num pen">-15</td>
+        <td class="num"><b>15</b></td>
+        <td class="num" data-v="3"><span class="grade grade-E sm" title="Evaluation score 3/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>E</b><small>3</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/nemo/"><b>NEMO</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">1</td><td class="num">6</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td>
+        <td class="num pen">-15</td>
+        <td class="num"><b>15</b></td>
+        <td class="num" data-v="3"><span class="grade grade-E sm" title="Evaluation score 3/100; quality partially assessed (16 of 20 Q points could not be checked)"><b>E</b><small>3</small><sup class="q-partial" aria-label="quality partially assessed">*</sup></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/odml/"><b>odML</b></a></td>
+        <td class="muted ver-cell" title="commit ff4108b">commit ff4108b</td>
+        <td class="num">3</td><td class="num">6</td><td class="num">0</td><td class="num">5</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">3</td>
+        <td class="num pen">-20</td>
+        <td class="num"><b>14</b></td>
+        <td class="num" data-v="1"><span class="grade grade-E sm" title="Evaluation score 1/100"><b>E</b><small>1</small></span></td>
+        <td data-v="2019-11-15T11:22:50.000Z">15 Nov 2019</td>
+      </tr><tr>
+        <td><a href="/o/bams/"><b>BAMS</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">0</td><td class="num">3</td><td class="num">8</td><td class="num">0</td><td class="num"><span class="muted">n/a</span></td><td class="num">0</td><td class="num">0</td>
+        <td class="num pen">-15</td>
+        <td class="num"><b>11</b></td>
+        <td class="num" data-v="0"><span class="grade grade-E sm" title="Evaluation score 0/100"><b>E</b><small>0</small></span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr><tr>
+        <td><a href="/o/nifti/"><b>NIfTI</b></a></td>
+        <td class="muted ver-cell" title="">—</td>
+        <td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num"><b>—</b></td>
+        <td class="num" data-v="-1"><span class="grade grade-none sm" title="Not evaluated yet: scores will be updated at the next evaluation run">–</span></td>
+        <td data-v=""><span class="muted">—</span></td>
+      </tr></tbody>
+  </table>
+  </div>
+  
+</section>
+
+<section class="wrap section" id="runs">
+  <div class="section-head"><h2>Run history</h2><a href="/runs/index.json">runs/index.json</a></div>
+  <div class="table-wrap"><table class="score-table">
+    <thead><tr><th>Finished</th><th>Scope</th><th class="num">Entries</th><th class="num">Avg. score</th><th>Trigger</th><th>Evaluator</th><th>Data</th></tr></thead>
+    <tbody><tr><td>27 Oct 2026, 21:18 UTC</td><td>partial</td><td class="num">5</td><td class="num">33</td><td>local</td><td>v2.0.0 / rubric v3.4</td><td><a href="/runs/2026-10-27T21-18-26Z.json">JSON</a></td></tr><tr><td>25 Oct 2026, 19:23 UTC</td><td>full</td><td class="num">57</td><td class="num">36</td><td>local</td><td>v2.0.0 / rubric v3.3</td><td><a href="/runs/2026-10-25T19-23-53Z.json">JSON</a></td></tr><tr><td>25 Oct 2026, 19:10 UTC</td><td>full</td><td class="num">57</td><td class="num">39</td><td>push</td><td>v2.0.0 / rubric v3.0</td><td><a href="/runs/2026-10-25T19-10-16Z.json">JSON</a> · <a href="https://github.com/tekrajchhetri/neuroschema/actions/runs/40224352580" rel="noopener">CI log</a></td></tr><tr><td>25 Oct 2026, 18:49 UTC</td><td>full</td><td class="num">57</td><td class="num">39</td><td>local</td><td>v2.0.0 / rubric v3.0</td><td><a href="/runs/2026-10-25T18-49-23Z.json">JSON</a></td></tr><tr><td>25 Oct 2026, 18:21 UTC</td><td>full</td><td class="num">56</td><td class="num">55</td><td>push</td><td>v1.2.0 / rubric v2.2</td><td><a href="/runs/2026-10-25T18-21-21Z.json">JSON</a> · <a href="https://github.com/tekrajchhetri/neuroschema/actions/runs/40220840096" rel="noopener">CI log</a></td></tr><tr><td>25 Oct 2026, 18:08 UTC</td><td>full</td><td class="num">56</td><td class="num">56</td><td>local</td><td>v1.2.0 / rubric v2.0</td><td><a href="/runs/2026-10-25T18-08-47Z.json">JSON</a></td></tr><tr><td>25 Oct 2026, 17:55 UTC</td><td>full</td><td class="num">50</td><td class="num">59</td><td>local</td><td>v1.0.0 / rubric v1.0</td><td><a href="/runs/2026-10-25T17-55-09Z.json">JSON</a></td></tr></tbody>
+  </table></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand"><span class="logo logo-footer"><img class="logo-light" src="/assets/brand/logo-horizontal.png" alt="NeuroSchema" width="262" height="40"><img class="logo-dark" src="/assets/brand/logo-horizontal-dark.png" alt="" aria-hidden="true" width="262" height="40"></span><p>A curated, automatically evaluated catalog of neuroscience ontologies, schemas, vocabularies and data standards.</p></div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div><h2>Explore</h2>
+        <a href="/catalog/">Catalog</a>
+        <a href="/categories/">Categories</a>
+        <a href="/ecosystem/">Ecosystem graph</a>
+        <a href="/recommend/">Find a resource</a>
+        <a href="/evaluation/">How evaluation works</a>
+        <a href="/evaluation/#runs">Run history</a>
+        <a href="https://brainkb.org" rel="noopener">BrainKB ↗</a></div>
+        <div><h2>Developers</h2>
+        <a href="/api-docs/">Data &amp; API</a>
+        <a href="/catalog.json">catalog.json</a>
+        <a href="/catalog.jsonld">DCAT JSON-LD</a></div>
+        <div><h2>Community</h2>
+        <a href="/submit/">Submit a resource</a>
+        <a href="/contributors/">Contributors</a>
+        <a href="https://github.com/tekrajchhetri/neuroschema">GitHub</a>
+        <a href="https://ontoreview.net/" rel="noopener">OntoReview ↗</a>
+        <a href="https://pypi.org/project/ontoreview/" rel="noopener">OntoReview on PyPI ↗</a>
+        <a href="https://www.youtube.com/watch?v=OSnNhX7G2kc" rel="noopener">OntoReview demo ↗</a>
+        <a class="footer-highlight" href="https://www.w3.org/community/neuroschema/" rel="noopener">W3C Community Group ↗</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a></div>
+      </nav>
+    </div>
+    <div class="footer-people"><span>Catalog contributors</span><ul><li><a href="/contributors/#tekrajchhetri" title="Tek Raj Chhetri: 57 added, 0 updated"><img class="avatar" src="https://github.com/tekrajchhetri.png?size=60" alt="" width="30" height="30" loading="lazy"><span class="sr-only">Tek Raj Chhetri</span></a></li><li><a href="/contributors/#yarikoptic" title="Yaroslav Halchenko: 5 added, 6 updated"><img class="avatar" src="https://github.com/yarikoptic.png?size=60" alt="" width="30" height="30" loading="lazy"><span class="sr-only">Yaroslav Halchenko</span></a></li></ul><a href="/contributors/">See all contributors →</a></div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <span>© 2026 NeuroSchema</span>
+        <a href="/privacy/">Privacy</a>
+        <a href="#" data-consent-open>Cookie settings</a>
+        <span class="footer-note">Descriptions are summaries; each resource keeps its own license. Last evaluated 27 Oct 2026.</span>
+      </div>
+      <a class="footer-parent" href="https://brainkb.org" rel="noopener"><span>Part of</span><img src="/brainkb-logo.webp" alt="BrainKB" width="2080" height="558" loading="lazy"></a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js?v=my1vf0wz" defer></script>
+<script src="/assets/consent.js?v=my1vf0wz" defer></script>
+
+</body>
+</html>

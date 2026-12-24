@@ -1,0 +1,207 @@
+{
+  "runs": [
+    {
+      "id": "2026-10-27T21-18-26Z",
+      "startedAt": "2026-10-27T21:18:26.737Z",
+      "finishedAt": "2026-10-27T21:18:28.130Z",
+      "scope": "partial",
+      "entryCount": 5,
+      "trigger": "local",
+      "evaluator": {
+        "name": "neuroschema-evaluator",
+        "version": "2.0.0",
+        "rubricVersion": "3.4",
+        "node": "v26.5.0"
+      },
+      "authenticated": {
+        "github": true,
+        "bioportal": false
+      },
+      "sources": [
+        "HTTP link checks",
+        "git smart-HTTP refs",
+        "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+        "https://api.github.com",
+        "https://www.ebi.ac.uk/ols4/api/v2",
+        "https://service.tib.eu/ts4tib/api",
+        "https://bioregistry.io/api",
+        "https://obofoundry.org/registry/ontologies.jsonld",
+        "https://api.crossref.org"
+      ],
+      "snapshot": "https://neuroschema.org/runs/2026-10-27T21-18-26Z.json"
+    },
+    {
+      "id": "2026-10-25T19-23-53Z",
+      "startedAt": "2026-10-25T19:23:53.465Z",
+      "finishedAt": "2026-10-25T19:23:56.746Z",
+      "scope": "full",
+      "entryCount": 57,
+      "trigger": "local",
+      "evaluator": {
+        "name": "neuroschema-evaluator",
+        "version": "2.0.0",
+        "rubricVersion": "3.3",
+        "node": "v26.5.0"
+      },
+      "authenticated": {
+        "github": false,
+        "bioportal": false
+      },
+      "sources": [
+        "HTTP link checks",
+        "git smart-HTTP refs",
+        "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+        "https://api.github.com",
+        "https://www.ebi.ac.uk/ols4/api/v2",
+        "https://service.tib.eu/ts4tib/api",
+        "https://bioregistry.io/api",
+        "https://obofoundry.org/registry/ontologies.jsonld",
+        "https://api.crossref.org"
+      ],
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    },
+    {
+      "id": "2026-10-25T19-10-16Z",
+      "startedAt": "2026-10-25T19:10:16.517Z",
+      "finishedAt": "2026-10-25T19:10:30.278Z",
+      "scope": "full",
+      "entryCount": 57,
+      "trigger": "push",
+      "evaluator": {
+        "name": "neuroschema-evaluator",
+        "version": "2.0.0",
+        "rubricVersion": "3.0",
+        "node": "v22.23.3"
+      },
+      "commit": "9fd7260a5861a17775af942f1c250503e0ca5022",
+      "ciRun": "https://github.com/tekrajchhetri/neuroschema/actions/runs/40224352580",
+      "authenticated": {
+        "github": true,
+        "bioportal": false
+      },
+      "sources": [
+        "HTTP link checks",
+        "git smart-HTTP refs",
+        "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+        "https://api.github.com",
+        "https://www.ebi.ac.uk/ols4/api/v2",
+        "https://service.tib.eu/ts4tib/api",
+        "https://bioregistry.io/api",
+        "https://obofoundry.org/registry/ontologies.jsonld",
+        "https://api.crossref.org"
+      ],
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "id": "2026-10-25T18-49-23Z",
+      "startedAt": "2026-10-25T18:49:23.486Z",
+      "finishedAt": "2026-10-25T18:49:29.686Z",
+      "scope": "full",
+      "entryCount": 57,
+      "trigger": "local",
+      "evaluator": {
+        "name": "neuroschema-evaluator",
+        "version": "2.0.0",
+        "rubricVersion": "3.0",
+        "node": "v26.5.0"
+      },
+      "authenticated": {
+        "github": false,
+        "bioportal": false
+      },
+      "sources": [
+        "HTTP link checks",
+        "git smart-HTTP refs",
+        "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+        "https://api.github.com",
+        "https://www.ebi.ac.uk/ols4/api/v2",
+        "https://service.tib.eu/ts4tib/api",
+        "https://bioregistry.io/api",
+        "https://obofoundry.org/registry/ontologies.jsonld",
+        "https://api.crossref.org"
+      ],
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "id": "2026-10-25T18-21-21Z",
+      "startedAt": "2026-10-25T18:21:21.885Z",
+      "finishedAt": "2026-10-25T18:21:29.938Z",
+      "scope": "full",
+      "entryCount": 56,
+      "trigger": "push",
+      "evaluator": {
+        "name": "neuroschema-evaluator",
+        "version": "1.2.0",
+        "rubricVersion": "2.2",
+        "node": "v22.23.3"
+      },
+      "commit": "fa6be7b7226e84986476f27178164c3650e39252",
+      "ciRun": "https://github.com/tekrajchhetri/neuroschema/actions/runs/40220840096",
+      "authenticated": {
+        "github": true,
+        "bioportal": false
+      },
+      "sources": [
+        "HTTP link checks",
+        "https://api.github.com",
+        "https://www.ebi.ac.uk/ols4/api",
+        "https://obofoundry.org/registry/ontologies.jsonld",
+        "https://api.crossref.org"
+      ],
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "id": "2026-10-25T18-08-47Z",
+      "startedAt": "2026-10-25T18:08:47.730Z",
+      "finishedAt": "2026-10-25T18:08:52.119Z",
+      "scope": "full",
+      "entryCount": 56,
+      "trigger": "local",
+      "evaluator": {
+        "name": "neuroschema-evaluator",
+        "version": "1.2.0",
+        "rubricVersion": "2.0",
+        "node": "v26.5.0"
+      },
+      "authenticated": {
+        "github": false,
+        "bioportal": false
+      },
+      "sources": [
+        "HTTP link checks",
+        "https://api.github.com",
+        "https://www.ebi.ac.uk/ols4/api",
+        "https://obofoundry.org/registry/ontologies.jsonld",
+        "https://api.crossref.org"
+      ],
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "id": "2026-10-25T17-55-09Z",
+      "startedAt": "2026-10-25T17:55:09.650Z",
+      "finishedAt": "2026-10-25T17:55:09.650Z",
+      "scope": "full",
+      "entryCount": 50,
+      "trigger": "local",
+      "evaluator": {
+        "name": "neuroschema-evaluator",
+        "version": "1.0.0",
+        "rubricVersion": "1.0",
+        "node": "v26.5.0"
+      },
+      "authenticated": {
+        "github": false,
+        "bioportal": false
+      },
+      "sources": [
+        "HTTP link checks",
+        "https://api.github.com",
+        "https://www.ebi.ac.uk/ols4/api",
+        "https://obofoundry.org/registry/ontologies.jsonld",
+        "https://api.crossref.org"
+      ],
+      "note": "Seeded from the first evaluation (provenance fields back-filled from the run timestamp).",
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    }
+  ]
+}

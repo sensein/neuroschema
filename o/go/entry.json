@@ -1,0 +1,1265 @@
+{
+  "id": "go",
+  "acronym": "GO",
+  "name": "Gene Ontology",
+  "category": "molecular",
+  "kind": "ontology",
+  "description": "Describes gene product functions, processes and locations, including synaptic transmission, neurotransmitter release and neuron development.",
+  "formats": [
+    "OWL",
+    "OBO",
+    "JSON"
+  ],
+  "species": [
+    "Multi-species"
+  ],
+  "maintainer": "Gene Ontology Consortium",
+  "license": "CC BY 4.0",
+  "homepage": "https://geneontology.org/",
+  "repository": "https://github.com/geneontology/go-ontology",
+  "download": "http://purl.obolibrary.org/obo/go.owl",
+  "ols": "go",
+  "obo": "go",
+  "publications": [
+    {
+      "title": "The Gene Ontology knowledgebase in 2023",
+      "doi": "10.1093/genetics/iyad031",
+      "year": 2023
+    }
+  ],
+  "usedBy": [
+    {
+      "name": "SynGO",
+      "url": "https://syngoportal.org/",
+      "note": "Synaptic annotations built on GO terms"
+    }
+  ],
+  "tags": [
+    "genes",
+    "synapse",
+    "function",
+    "OBO Foundry"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/go/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://geneontology.org/",
+        "code": 200,
+        "state": "ok",
+        "lastModified": "2026-10-16T00:54:30.000Z",
+        "checkedAt": "2026-10-25T19:10:24.379Z"
+      },
+      "repository": {
+        "url": "https://github.com/geneontology/go-ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:24.323Z"
+      },
+      "download": {
+        "url": "http://purl.obolibrary.org/obo/go.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://current.geneontology.org/ontology/go.owl",
+        "lastModified": "2026-08-08T22:26:56.000Z",
+        "checkedAt": "2026-10-25T19:10:24.420Z"
+      }
+    },
+    "github": {
+      "slug": "geneontology/go-ontology",
+      "stars": 255,
+      "forks": 47,
+      "openIssues": 735,
+      "pushedAt": "2026-10-25T06:06:53Z",
+      "archived": false,
+      "license": "CC-BY-4.0",
+      "source": "https://api.github.com/repos/geneontology/go-ontology",
+      "fetchedAt": "2026-10-25T19:10:24.317Z"
+    },
+    "ols": {
+      "portal": "OLS (EMBL-EBI)",
+      "id": "go",
+      "api": "v2",
+      "title": "Gene Ontology",
+      "iri": "http://purl.obolibrary.org/obo/go/extensions/go-plus.ofn",
+      "versionIri": "http://purl.obolibrary.org/obo/go/releases/2026-07-26/extensions/go-plus.ofn",
+      "version": "2026-07-26",
+      "releaseDate": "2026-07-26",
+      "terms": 85169,
+      "properties": 484,
+      "individuals": 48,
+      "importsFrom": [
+        "bfo",
+        "bspo",
+        "chebi",
+        "cl",
+        "cob",
+        "dc",
+        "dcterms",
+        "ddanat",
+        "envo",
+        "fao",
+        "iao",
+        "ido",
+        "mod",
+        "nbo",
+        "ncbitaxon",
+        "oba",
+        "obi",
+        "oio",
+        "omo",
+        "opl",
+        "owl",
+        "pato",
+        "po",
+        "pr",
+        "rdfs",
+        "ro",
+        "skos",
+        "so",
+        "taxrank",
+        "uberon"
+      ],
+      "exportsTo": [
+        "ado",
+        "agro",
+        "aism",
+        "amphx",
+        "apollo_sv",
+        "bao",
+        "bcgo",
+        "bcio",
+        "bco",
+        "bmont",
+        "bspo",
+        "caro",
+        "cco",
+        "ceph",
+        "cheminf",
+        "chiro",
+        "chmo",
+        "cido",
+        "cl",
+        "clo",
+        "clyh",
+        "cmpo",
+        "cob",
+        "coho",
+        "covoc",
+        "cteno",
+        "dideo",
+        "dpo",
+        "dron",
+        "ec",
+        "ecao",
+        "eco",
+        "ecocore",
+        "ecto",
+        "efo",
+        "emro",
+        "enm",
+        "envo",
+        "epio",
+        "eupath",
+        "exmo",
+        "fbbi",
+        "fbbt",
+        "fbdv",
+        "flopo",
+        "foodon",
+        "fovt",
+        "fypo",
+        "gallont",
+        "gecko",
+        "genepio",
+        "geno",
+        "gexo",
+        "gsso",
+        "hcao",
+        "hgnc",
+        "hgnc.genegroup",
+        "hp",
+        "htn",
+        "iceo",
+        "ico",
+        "ido",
+        "idocovid19",
+        "idomal",
+        "ino",
+        "maxo",
+        "mco",
+        "mf",
+        "mfmo",
+        "mfoem",
+        "mfomd",
+        "micro",
+        "miro",
+        "mondo",
+        "mp",
+        "mpio",
+        "mro",
+        "msio",
+        "nbo",
+        "ncro",
+        "oae",
+        "oba",
+        "obcs",
+        "obi",
+        "obib",
+        "ogsf",
+        "ohd",
+        "ohmi",
+        "ohpi",
+        "omiabis",
+        "omit",
+        "omp",
+        "omrse",
+        "one",
+        "ons",
+        "ontoneo",
+        "oostt",
+        "opl",
+        "opmi",
+        "ornaseq",
+        "pain",
+        "pato",
+        "pbpko",
+        "pcl",
+        "pco",
+        "pdro",
+        "peco",
+        "phipo",
+        "plana",
+        "planp",
+        "po",
+        "poro",
+        "ppo",
+        "pr",
+        "prefer",
+        "pride",
+        "proco",
+        "psdo",
+        "pso",
+        "pw",
+        "rbo",
+        "reto",
+        "rexo",
+        "ro",
+        "sepio",
+        "slso",
+        "stato",
+        "swo",
+        "tao",
+        "to",
+        "txpo",
+        "uberon",
+        "upa",
+        "upheno",
+        "valuesets",
+        "vbo",
+        "vo",
+        "vsao",
+        "wbbt",
+        "wbls",
+        "wbphenotype",
+        "xpo",
+        "zp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "loaded": "2026-10-25T00:09:08.883312515",
+      "sourceFileTimestamp": "Sun Oct 25 00:08:58 UTC 2026",
+      "obsolete": false,
+      "status": "LOADED",
+      "page": "https://www.ebi.ac.uk/ols4/ontologies/go",
+      "source": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/go",
+      "fetchedAt": "2026-10-25T19:10:23.971Z"
+    },
+    "obo": {
+      "id": "go",
+      "status": "active",
+      "domain": "biological systems",
+      "license": "CC BY 4.0",
+      "usages": [
+        {
+          "user": "http://geneontology.org",
+          "type": "annotation",
+          "description": "The GO ontology is used by the GO consortium for functional annotation of genes"
+        },
+        {
+          "user": "https://www.uniprot.org",
+          "type": "annotation",
+          "description": "Uniprot uses GO to show the function of proteins"
+        },
+        {
+          "user": "https://reactome.org",
+          "type": "annotation",
+          "description": "Reactome annotates activities, pathways, and cellular localization using GO"
+        },
+        {
+          "user": "https://www.alliancegenome.org",
+          "type": "annotation",
+          "description": "The Alliance of Genome Resources uses GO for model organism gene function annotation"
+        },
+        {
+          "user": "https://www.rhea-db.org",
+          "type": "mapping",
+          "description": "Rhea uses GO to describe individual biochemical reactions"
+        }
+      ],
+      "source": "https://obofoundry.org/registry/ontologies.jsonld",
+      "fetchedAt": "2026-10-25T19:10:17.692Z"
+    },
+    "bioportal": null,
+    "citations": [
+      {
+        "doi": "10.1093/genetics/iyad031",
+        "count": 2624,
+        "source": "https://api.crossref.org/works/10.1093%2Fgenetics%2Fiyad031",
+        "fetchedAt": "2026-10-25T19:10:23.872Z"
+      }
+    ],
+    "git": {
+      "commit": "325856eea99660d02585bfb3d20d938c8d1b1371",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": null,
+      "tagCount": 0,
+      "tagDates": [],
+      "url": "https://github.com/geneontology/go-ontology/tree/325856eea99660d02585bfb3d20d938c8d1b1371",
+      "source": "https://github.com/geneontology/go-ontology.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:24.314Z"
+    },
+    "tib": {
+      "portal": "TIB Terminology Service",
+      "id": "go",
+      "api": "v1",
+      "title": "Gene Ontology",
+      "iri": "http://purl.obolibrary.org/obo/go.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/go/releases/2025-10-10/go.owl",
+      "version": "2025-10-10",
+      "releaseDate": "2025-10-10",
+      "terms": 51842,
+      "properties": 72,
+      "individuals": 0,
+      "importsFrom": [],
+      "exportsTo": [],
+      "languages": [],
+      "loaded": "2025-10-18T22:17:10.339+0000",
+      "status": "SKIP",
+      "page": "https://service.tib.eu/ts4tib/ontologies/go",
+      "source": "https://service.tib.eu/ts4tib/api/ontologies/go",
+      "fetchedAt": "2026-10-25T19:10:25.642Z"
+    },
+    "dashboard": {
+      "ns": "go",
+      "checks": {
+        "FP01 Open": "PASS",
+        "FP02 Common Format": "PASS",
+        "FP03 URIs": "PASS",
+        "FP04 Versioning": "ERROR",
+        "FP05 Scope": "PASS",
+        "FP06 Textual Definitions": "WARN",
+        "FP07 Relations": "PASS",
+        "FP08 Documented": "PASS",
+        "FP09 Plurality of Users": "PASS",
+        "FP11 Locus of Authority": "PASS",
+        "FP12 Naming Conventions": "PASS",
+        "FP16 Maintenance": "PASS",
+        "FP20 Responsiveness": "PASS",
+        "ROBOT Report": "WARN"
+      },
+      "robot": {
+        "ERROR": 0,
+        "INFO": 8,
+        "WARN": 3
+      },
+      "consistent": true,
+      "unsatisfiable": 0,
+      "classes": 51986,
+      "axioms": 608324,
+      "owl2dl": false,
+      "reusedPct": 0.09,
+      "usedBy": [
+        "ado",
+        "amphx",
+        "apollo_sv",
+        "bmont",
+        "cido",
+        "cl",
+        "clo",
+        "clyh",
+        "cteno",
+        "ddpheno",
+        "dideo",
+        "dpo",
+        "ecao",
+        "ecocore",
+        "ecto",
+        "emro",
+        "envo",
+        "fbbt",
+        "fbdv",
+        "flopo",
+        "fovt",
+        "fypo",
+        "gecko",
+        "geno",
+        "gsso",
+        "hp",
+        "iceo",
+        "ido",
+        "ino",
+        "mf",
+        "mfoem",
+        "mondo",
+        "mp",
+        "mro",
+        "nbo",
+        "ncro",
+        "oae",
+        "oba",
+        "obi",
+        "ohd",
+        "ohmi",
+        "omit",
+        "omp",
+        "omrse",
+        "ons",
+        "ontoneo",
+        "opl",
+        "pain",
+        "pato",
+        "pbpko",
+        "pcl",
+        "pco",
+        "phipo",
+        "plana",
+        "poro",
+        "ppo",
+        "prefer",
+        "rbo",
+        "ro",
+        "stato",
+        "to",
+        "txpo",
+        "uberon",
+        "upheno",
+        "vo",
+        "wbphenotype",
+        "xpo",
+        "zp"
+      ],
+      "oboScore": 0.587,
+      "summary": "ERROR",
+      "checkedVersion": "http://purl.obolibrary.org/obo/go/releases/2026-07-26/go.owl",
+      "checkedAt": "2026-09-16T19:47:33.284Z",
+      "page": "https://dashboard.obofoundry.org/dashboard/go/dashboard.html",
+      "source": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+      "fetchedAt": "2026-10-25T19:10:20.368Z"
+    },
+    "quality": null,
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:09:06.507Z",
+      "source": "data/quality/go.json"
+    },
+    "releases": {
+      "dates": [
+        "2026-07-26"
+      ],
+      "lastYear": 1,
+      "from": "OLS version IRI"
+    },
+    "bioregistry": {
+      "prefix": "go",
+      "name": "Gene Ontology",
+      "mappings": {
+        "aberowl": "GO",
+        "agroportal": "GO",
+        "bartoc": "572",
+        "biocontext": "GO",
+        "bioportal": "GO",
+        "edam.data": "1176",
+        "fairsharing": "FAIRsharing.6xq0ee",
+        "go.resource": "GO",
+        "hl7": "6.128",
+        "integbio": "nbdc00074",
+        "miriam": "go",
+        "n2t": "go",
+        "ncbi.resource": "GO",
+        "obofoundry": "go",
+        "ols": "go",
+        "ontobee": "GO",
+        "pathguide": "272",
+        "prefixcommons": "go",
+        "re3data": "r3d100014165",
+        "tib.ts": "go",
+        "togoid": "Go",
+        "uniprot.resource": "DB-0037",
+        "wikidata.entity": "Q135085",
+        "wikidata.property": "P686"
+      },
+      "dependsOn": [
+        "cl",
+        "ncbitaxon",
+        "ro",
+        "uberon"
+      ],
+      "appearsIn": [
+        "agro",
+        "chiro",
+        "cl",
+        "ecocore",
+        "ecto",
+        "envo",
+        "maxo",
+        "pcl",
+        "pco",
+        "planp",
+        "uberon",
+        "xpo",
+        "zp"
+      ],
+      "license": "CC-BY-4.0",
+      "version": "2026-07-26",
+      "deprecated": false,
+      "page": "https://bioregistry.io/go",
+      "source": "https://bioregistry.io/api/registry/go",
+      "fetchedAt": "2026-10-25T19:10:23.793Z"
+    },
+    "artifact": {
+      "source": "https://current.geneontology.org/ontology/go.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/go/releases/2026-07-26/go.owl",
+      "versionInfo": "2026-07-26",
+      "etag": "\"7e34dd727630cc70eeba4bf5692dd90e-16\"",
+      "contentType": "application/rdf+xml",
+      "fetchedAt": "2026-10-25T19:10:24.439Z"
+    },
+    "score": 92,
+    "gross": 92,
+    "earned": 91,
+    "possible": 99,
+    "qualityApplies": true,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active, consistent)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.0 years → 4 × max(0, 0.0 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "consistent, no unsatisfiable classes"
+        }
+      ]
+    },
+    "grade": "A",
+    "fair": 48,
+    "breakdown": {
+      "findable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 4,
+            "max": 4,
+            "detail": "purl.obolibrary.org"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 5,
+            "max": 5,
+            "detail": "6: OLS, TIB, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "doi:10.1093/genetics/iyad031"
+          }
+        ],
+        "notes": []
+      },
+      "accessible": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OLS, TIB, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "interoperable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 4,
+            "max": 4,
+            "detail": "imports or uses 24: bfo, bspo, chebi, cl, cob, ddanat, envo, fao… (from OLS, Bioregistry)"
+          }
+        ],
+        "notes": []
+      },
+      "reusable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC BY 4.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 4,
+            "max": 4,
+            "detail": "2026-07-26 (version IRI in the artefact)"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OBO principles: 11/13 checks pass; listed in FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "quality": {
+        "score": 17,
+        "max": 19,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 10,
+            "max": 10,
+            "detail": "consistent, 0 unsatisfiable classes (OBO Dashboard)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 0,
+            "max": 2,
+            "detail": "outside OWL 2 DL"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 3,
+            "max": 3,
+            "detail": "imports or uses BFO, COB"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 1,
+            "max": 1,
+            "detail": "imports or uses RO"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 2,
+            "max": 2,
+            "detail": "0 errors"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 1,
+            "max": 1,
+            "detail": "3 warnings / 51986 classes = 0.00"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [
+          "OWL 2 DL profile: outside OWL 2 DL"
+        ],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 12,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 10,
+            "max": 10,
+            "detail": "2026-10-25 → 0.1 months (≤ 3 months)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 2,
+            "max": 6,
+            "detail": "1 release (OLS version IRI)"
+          }
+        ],
+        "notes": [
+          "Release cadence (12 months): 1 release (OLS version IRI)"
+        ]
+      },
+      "adoption": {
+        "score": 14,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 5,
+            "max": 7,
+            "detail": "6 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 4,
+            "max": 4,
+            "detail": "144: ado, amphx, apollo_sv, bmont, cido, cl…"
+          },
+          {
+            "label": "Community signal",
+            "pts": 5,
+            "max": 5,
+            "detail": "max(stars 255 → 4, citations 2624 → 5)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 6 projects"
+        ]
+      }
+    },
+    "lastActivity": "2026-10-25T06:06:53.000Z",
+    "adopterCount": 6,
+    "reuseCount": 144,
+    "importCount": 24,
+    "registries": [
+      "OLS",
+      "TIB",
+      "BioPortal",
+      "OBO Foundry",
+      "Bioregistry",
+      "FAIRsharing"
+    ],
+    "evaluatedVersion": {
+      "label": "2026-07-26",
+      "from": "version IRI in the artefact",
+      "value": "http://purl.obolibrary.org/obo/go/releases/2026-07-26/go.owl",
+      "inArtefact": true,
+      "all": [
+        {
+          "label": "2026-07-26",
+          "from": "version IRI in the artefact",
+          "value": "http://purl.obolibrary.org/obo/go/releases/2026-07-26/go.owl",
+          "inArtefact": true
+        },
+        {
+          "label": "2026-07-26",
+          "from": "version info in the artefact",
+          "value": "2026-07-26",
+          "inArtefact": true
+        },
+        {
+          "label": "2026-07-26",
+          "from": "OLS",
+          "value": "http://purl.obolibrary.org/obo/go/releases/2026-07-26/extensions/go-plus.ofn"
+        },
+        {
+          "label": "commit 325856e",
+          "from": "master at evaluation time",
+          "value": "325856eea99660d02585bfb3d20d938c8d1b1371"
+        },
+        {
+          "label": "file of 2026-08-08",
+          "from": "Last-Modified of the download",
+          "value": "2026-08-08T22:26:56.000Z"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:25.879Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 1,
+    "consistent": true,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "SynGO",
+        "url": "https://syngoportal.org/",
+        "note": "Synaptic annotations built on GO terms",
+        "source": "curated"
+      },
+      {
+        "name": "geneontology.org",
+        "url": "http://geneontology.org",
+        "note": "The GO ontology is used by the GO consortium for functional annotation of genes",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "uniprot.org",
+        "url": "https://www.uniprot.org",
+        "note": "Uniprot uses GO to show the function of proteins",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "reactome.org",
+        "url": "https://reactome.org",
+        "note": "Reactome annotates activities, pathways, and cellular localization using GO",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "alliancegenome.org",
+        "url": "https://www.alliancegenome.org",
+        "note": "The Alliance of Genome Resources uses GO for model organism gene function annotation",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "rhea-db.org",
+        "url": "https://www.rhea-db.org",
+        "note": "Rhea uses GO to describe individual biochemical reactions",
+        "source": "OBO Foundry registry"
+      }
+    ]
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 100,
+      "grade": "A",
+      "fair": null,
+      "version": "2026-07-26",
+      "terms": 85169,
+      "stars": 255,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-25T06:06:53Z",
+      "adopters": 6,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 25,
+        "license": 15,
+        "interoperability": 15,
+        "adoption": 25
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 100,
+      "grade": "A",
+      "fair": 60,
+      "version": "2026-07-26",
+      "terms": 85169,
+      "stars": 255,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-25T06:06:53Z",
+      "adopters": 6,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 15,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 20
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 100,
+      "grade": "A",
+      "fair": 60,
+      "version": "2026-07-26",
+      "terms": 85169,
+      "stars": 255,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-25T06:06:53Z",
+      "adopters": 6,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 15,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 20
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 94,
+      "grade": "A",
+      "fair": 48,
+      "version": "2026-07-26",
+      "terms": 85169,
+      "stars": 255,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-25T06:06:53Z",
+      "adopters": 6,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 20,
+        "maintenance": 12,
+        "adoption": 14
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": false,
+        "robotErrors": 0,
+        "robotWarnings": 3,
+        "criticalPitfalls": null,
+        "imports": 24,
+        "reuse": 144
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 94,
+      "grade": "A",
+      "fair": 48,
+      "version": "2026-07-26",
+      "terms": 85169,
+      "stars": 255,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-25T06:06:53Z",
+      "adopters": 6,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 20,
+        "maintenance": 12,
+        "adoption": 14
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": false,
+        "robotErrors": 0,
+        "robotWarnings": 3,
+        "criticalPitfalls": null,
+        "imports": 24,
+        "reuse": 144
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 92,
+      "grade": "A",
+      "fair": 48,
+      "version": "2026-07-26",
+      "terms": 85169,
+      "stars": 255,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-25T06:06:53Z",
+      "adopters": 6,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 18,
+        "maintenance": 12,
+        "adoption": 14
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": false,
+        "robotErrors": 0,
+        "robotWarnings": 3,
+        "criticalPitfalls": null,
+        "imports": 24,
+        "reuse": 144
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Quality: 20 → 18 (-2)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Score: 94 → 92 · rubric v3.0 → v3.3"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 20 → 14 (-6)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 20 → 12 (-8)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 100 → 94 · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 25 → 20 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 25 → 20 (-5)"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/go/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "http://purl.obolibrary.org/obo/go.owl",
+      "neuroschema:evaluatedVersion": "http://purl.obolibrary.org/obo/go/releases/2026-07-26/go.owl"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://geneontology.org/",
+          "prov:atTime": "2026-10-25T19:10:24.379Z"
+        },
+        {
+          "@id": "https://github.com/geneontology/go-ontology",
+          "prov:atTime": "2026-10-25T19:10:24.323Z"
+        },
+        {
+          "@id": "http://purl.obolibrary.org/obo/go.owl",
+          "prov:atTime": "2026-10-25T19:10:24.420Z"
+        },
+        {
+          "@id": "https://current.geneontology.org/ontology/go.owl",
+          "prov:atTime": "2026-10-25T19:10:24.439Z"
+        },
+        {
+          "@id": "https://github.com/geneontology/go-ontology.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:24.314Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/geneontology/go-ontology",
+          "prov:atTime": "2026-10-25T19:10:24.317Z"
+        },
+        {
+          "@id": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/go",
+          "prov:atTime": "2026-10-25T19:10:23.971Z"
+        },
+        {
+          "@id": "https://service.tib.eu/ts4tib/api/ontologies/go",
+          "prov:atTime": "2026-10-25T19:10:25.642Z"
+        },
+        {
+          "@id": "https://obofoundry.org/registry/ontologies.jsonld",
+          "prov:atTime": "2026-10-25T19:10:17.692Z"
+        },
+        {
+          "@id": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+          "prov:atTime": "2026-10-25T19:10:20.368Z"
+        },
+        {
+          "@id": "https://bioregistry.io/api/registry/go",
+          "prov:atTime": "2026-10-25T19:10:23.793Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1093%2Fgenetics%2Fiyad031",
+          "prov:atTime": "2026-10-25T19:10:23.872Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:25.879Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#go"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#go"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#go"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#go"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#go"
+      }
+    ]
+  }
+}

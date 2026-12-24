@@ -1,0 +1,1293 @@
+{
+  "id": "cl",
+  "acronym": "CL",
+  "name": "Cell Ontology",
+  "category": "cells",
+  "kind": "ontology",
+  "description": "The reference ontology of cell types across organisms, with a large and growing branch of neuron and glial types.",
+  "formats": [
+    "OWL",
+    "OBO",
+    "JSON"
+  ],
+  "species": [
+    "Multi-species"
+  ],
+  "maintainer": "Cell Ontology community",
+  "license": "CC BY 4.0",
+  "homepage": "https://obophenotype.github.io/cell-ontology/",
+  "repository": "https://github.com/obophenotype/cell-ontology",
+  "download": "http://purl.obolibrary.org/obo/cl.owl",
+  "ols": "cl",
+  "obo": "cl",
+  "publications": [
+    {
+      "title": "The Cell Ontology 2016: enhanced content, modularization, and ontology interoperability",
+      "doi": "10.1186/s13326-016-0088-7",
+      "year": 2016
+    }
+  ],
+  "usedBy": [
+    {
+      "name": "CELLxGENE",
+      "url": "https://cellxgene.cziscience.com/",
+      "note": "Cell type annotation standard"
+    },
+    {
+      "name": "Human Cell Atlas",
+      "url": "https://www.humancellatlas.org/",
+      "note": "Cell type annotation"
+    },
+    {
+      "name": "BICAN",
+      "url": "https://www.portal.brain-bican.org/",
+      "note": "Brain cell types"
+    },
+    {
+      "name": "BIDS",
+      "url": "https://bids-specification.readthedocs.io/en/stable/glossary.html#objects.metadata.CellType",
+      "note": "Recommended vocabulary for the CellType metadata field"
+    }
+  ],
+  "tags": [
+    "cell types",
+    "neurons",
+    "glia",
+    "OBO Foundry"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    },
+    {
+      "github": "yarikoptic",
+      "name": "Yaroslav Halchenko",
+      "role": "updated",
+      "date": "2026-10-27",
+      "pr": 3
+    }
+  ],
+  "url": "https://neuroschema.org/o/cl/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://obophenotype.github.io/cell-ontology/",
+        "code": 200,
+        "state": "ok",
+        "lastModified": "2026-10-23T13:07:17.000Z",
+        "checkedAt": "2026-10-25T19:10:20.803Z"
+      },
+      "repository": {
+        "url": "https://github.com/obophenotype/cell-ontology",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:21.187Z"
+      },
+      "download": {
+        "url": "http://purl.obolibrary.org/obo/cl.owl",
+        "code": 200,
+        "state": "ok",
+        "resolvedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/36889083/b2e94d4d-72d7-45ad-8d84-c0d279e1cfd8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-25T20%3A00%3A27Z&rscd=attachment%3B+filename%3Dcl.owl&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-25T19%3A00%3A02Z&ske=2026-10-25T20%3A00%3A27Z&sks=b&skv=2018-11-09&sig=iiBaWV%2BBoaXI1ye86VIKRDXhkZt8o3xRZVfSZUW%2Bvdk%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5Mjk1NzIyMCwibmJmIjoxNzkyOTU1NDIwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.1lmue_Oi2d7bW8BChMxicn3UZ7cT9w4Dp0S1jHzgxyM&response-content-disposition=attachment%3B%20filename%3Dcl.owl&response-content-type=application%2Foctet-stream",
+        "lastModified": "2026-06-08T14:39:01.000Z",
+        "checkedAt": "2026-10-25T19:10:21.081Z"
+      }
+    },
+    "github": {
+      "slug": "obophenotype/cell-ontology",
+      "stars": 217,
+      "forks": 59,
+      "openIssues": 390,
+      "pushedAt": "2026-10-23T15:17:49Z",
+      "archived": false,
+      "license": "CC-BY-4.0",
+      "latestRelease": {
+        "tag": "v2026-06-08",
+        "date": "2026-06-08T14:53:12Z",
+        "url": "https://github.com/obophenotype/cell-ontology/releases/tag/v2026-06-08"
+      },
+      "source": "https://api.github.com/repos/obophenotype/cell-ontology",
+      "fetchedAt": "2026-10-25T19:10:21.195Z"
+    },
+    "ols": {
+      "portal": "OLS (EMBL-EBI)",
+      "id": "cl",
+      "api": "v2",
+      "title": "Cell Ontology",
+      "iri": "http://purl.obolibrary.org/obo/cl.owl",
+      "versionIri": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl.owl",
+      "version": "2026-06-08",
+      "releaseDate": "2026-06-08",
+      "terms": 19167,
+      "properties": 473,
+      "individuals": 217,
+      "importsFrom": [
+        "bfo",
+        "bspo",
+        "chebi",
+        "cob",
+        "dc",
+        "dcterms",
+        "go",
+        "iao",
+        "ncbitaxon",
+        "oio",
+        "omo",
+        "owl",
+        "pato",
+        "pcl",
+        "pr",
+        "rdfs",
+        "ro",
+        "skos",
+        "so",
+        "stato",
+        "uberon"
+      ],
+      "exportsTo": [
+        "ado",
+        "aeo",
+        "aism",
+        "amphx",
+        "bcgo",
+        "bco",
+        "bmont",
+        "caro",
+        "ccf",
+        "ceph",
+        "chmo",
+        "cido",
+        "clo",
+        "clyh",
+        "cmpo",
+        "cob",
+        "colao",
+        "covoc",
+        "cteno",
+        "dideo",
+        "doid",
+        "dpo",
+        "ecao",
+        "eco",
+        "ecocore",
+        "efo",
+        "ehdaa2",
+        "enm",
+        "eupath",
+        "fbbt",
+        "flopo",
+        "foodon",
+        "fovt",
+        "fypo",
+        "genepio",
+        "geno",
+        "go",
+        "gsso",
+        "hcao",
+        "hp",
+        "hra",
+        "ico",
+        "ido",
+        "idocovid19",
+        "idomal",
+        "ino",
+        "lepao",
+        "maxo",
+        "mco",
+        "mfmo",
+        "micro",
+        "mondo",
+        "mp",
+        "msio",
+        "ngbo",
+        "oba",
+        "obcs",
+        "obi",
+        "obib",
+        "ohmi",
+        "ohpi",
+        "omiabis",
+        "one",
+        "ons",
+        "ontoneo",
+        "opl",
+        "opmi",
+        "ornaseq",
+        "pain",
+        "pato",
+        "pbpko",
+        "pcl",
+        "phipo",
+        "planp",
+        "poro",
+        "pr",
+        "prefer",
+        "pride",
+        "psdo",
+        "rbo",
+        "ro",
+        "slso",
+        "stato",
+        "tao",
+        "txpo",
+        "uberon",
+        "upheno",
+        "vbo",
+        "vo",
+        "vsao",
+        "wbphenotype",
+        "wikipathways",
+        "xpo"
+      ],
+      "languages": [
+        "en"
+      ],
+      "loaded": "2026-10-25T00:08:08.433001783",
+      "sourceFileTimestamp": "Sun Oct 25 00:08:02 UTC 2026",
+      "obsolete": false,
+      "status": "LOADED",
+      "page": "https://www.ebi.ac.uk/ols4/ontologies/cl",
+      "source": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/cl",
+      "fetchedAt": "2026-10-25T19:10:20.889Z"
+    },
+    "obo": {
+      "id": "cl",
+      "status": "active",
+      "domain": "anatomy and development",
+      "license": "CC BY 4.0",
+      "usages": [
+        {
+          "user": "https://biccn.org/",
+          "type": "annotation",
+          "description": "The BICCN created a high-resolution atlas of cell types in the primary motor based on single cell transcriptomics. These cell types are represented in the brain data standards ontology which anchors to cell types in the cell ontology."
+        },
+        {
+          "user": "https://hubmapconsortium.org/",
+          "type": "annotation",
+          "description": "HuBMAP develops tools to create an open, global atlas of the human body at the cellular level. The Cell Ontology is used in annotating cell types in the tools developed."
+        },
+        {
+          "user": "https://cellxgene.cziscience.com/",
+          "type": "annotation",
+          "description": "The single-cell transcriptomics platform CZ CELLxGENE uses CL to annotate all cell types. All datasets on CellXGene are annotated according to a standard schema that specifies the use of CL to record Cell Type."
+        },
+        {
+          "user": "https://www.humancellatlas.org/",
+          "type": "annotation",
+          "description": "The Human Cell Atlas (HCA) is an international group of researchers using a combination of these new technologies to create cellular reference maps. The HCA use CL to annotate cells in their reference maps."
+        },
+        {
+          "user": "https://www.ebi.ac.uk/gxa/home",
+          "type": "annotation",
+          "description": "The EBI single cell expression atlas is an extension to EBI expression atlas that displays gene expression in single cells. Cell types in the single cell expression atlas linked with terms from the Cell Ontology."
+        },
+        {
+          "user": "https://www.encodeproject.org/",
+          "type": "annotation",
+          "description": "The National Human Genome Research Institute (NHGRI) launched a public research consortium named ENCODE, the Encyclopedia Of DNA Elements, in September 2003, to carry out a project to identify all functional elements in the human genome sequence. The ENCODE DCC uses Uberon to annotate samples"
+        },
+        {
+          "user": "http://fantom5-collaboration.gsc.riken.jp/",
+          "type": "annotation",
+          "description": "FANTOM5 is using Uberon and CL to annotate samples allowing for transcriptome analyses with cell-type and tissue-level specificity."
+        }
+      ],
+      "source": "https://obofoundry.org/registry/ontologies.jsonld",
+      "fetchedAt": "2026-10-25T19:10:17.692Z"
+    },
+    "bioportal": null,
+    "citations": [
+      {
+        "doi": "10.1186/s13326-016-0088-7",
+        "count": 361,
+        "source": "https://api.crossref.org/works/10.1186%2Fs13326-016-0088-7",
+        "fetchedAt": "2026-10-25T19:10:20.769Z"
+      }
+    ],
+    "git": {
+      "commit": "ba92ab51d633d0a131cef1ae96848ff9006a9c22",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": {
+        "name": "v2026-06-08",
+        "commit": "8e7c8d7d24b59691cb3c7bbe059cbc4b6ec3d1ab",
+        "url": "https://github.com/obophenotype/cell-ontology/releases/tag/v2026-06-08"
+      },
+      "tagCount": 78,
+      "tagDates": [
+        "2015-08-08",
+        "2015-10-29",
+        "2016-02-01",
+        "2016-09-02",
+        "2016-11-23",
+        "2017-04-14",
+        "2017-07-29",
+        "2017-12-11",
+        "2018-07-07",
+        "2019-04-05",
+        "2019-04-30",
+        "2019-07-16",
+        "2019-08-12",
+        "2020-01-06",
+        "2020-03-02",
+        "2020-05-20",
+        "2020-05-21",
+        "2020-10-02",
+        "2020-10-19",
+        "2020-10-20",
+        "2020-11-11",
+        "2021-01-22",
+        "2021-02-01",
+        "2021-03-05",
+        "2021-04-22",
+        "2021-06-21",
+        "2021-06-28",
+        "2021-06-29",
+        "2021-08-06",
+        "2021-08-10",
+        "2021-09-09",
+        "2021-11-23",
+        "2021-11-25",
+        "2021-12-07",
+        "2021-12-16",
+        "2022-01-05",
+        "2022-01-09",
+        "2022-02-16",
+        "2022-06-15",
+        "2022-06-18",
+        "2022-08-16",
+        "2022-09-15",
+        "2022-10-28",
+        "2022-11-25",
+        "2022-12-15",
+        "2023-01-09",
+        "2023-02-15",
+        "2023-02-19",
+        "2023-03-21",
+        "2023-04-20",
+        "2023-05-22",
+        "2023-06-22",
+        "2023-07-20",
+        "2023-08-24",
+        "2023-09-21",
+        "2023-10-19",
+        "2023-12-05",
+        "2024-01-04",
+        "2024-02-13",
+        "2024-04-05",
+        "2024-05-15",
+        "2024-07-10",
+        "2024-08-16",
+        "2024-09-26",
+        "2025-01-08",
+        "2025-02-13",
+        "2025-04-10",
+        "2025-06-20",
+        "2025-07-30",
+        "2025-10-16",
+        "2025-11-04",
+        "2025-11-25",
+        "2025-11-27",
+        "2025-12-17",
+        "2026-03-17",
+        "2026-03-26",
+        "2026-06-08"
+      ],
+      "url": "https://github.com/obophenotype/cell-ontology/tree/ba92ab51d633d0a131cef1ae96848ff9006a9c22",
+      "source": "https://github.com/obophenotype/cell-ontology.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:20.854Z"
+    },
+    "tib": null,
+    "dashboard": {
+      "ns": "cl",
+      "checks": {
+        "FP01 Open": "PASS",
+        "FP02 Common Format": "PASS",
+        "FP03 URIs": "PASS",
+        "FP04 Versioning": "PASS",
+        "FP05 Scope": "PASS",
+        "FP06 Textual Definitions": "WARN",
+        "FP07 Relations": "INFO",
+        "FP08 Documented": "PASS",
+        "FP09 Plurality of Users": "PASS",
+        "FP11 Locus of Authority": "PASS",
+        "FP12 Naming Conventions": "PASS",
+        "FP16 Maintenance": "PASS",
+        "FP20 Responsiveness": "PASS",
+        "ROBOT Report": "WARN"
+      },
+      "robot": {
+        "ERROR": 0,
+        "INFO": 6,
+        "WARN": 109
+      },
+      "consistent": true,
+      "unsatisfiable": 0,
+      "classes": 5248,
+      "axioms": 39422,
+      "owl2dl": true,
+      "reusedPct": 34.08,
+      "usedBy": [
+        "aism",
+        "amphx",
+        "clo",
+        "clyh",
+        "cteno",
+        "dideo",
+        "doid",
+        "dpo",
+        "fbbt",
+        "fypo",
+        "gsso",
+        "hp",
+        "ido",
+        "ino",
+        "maxo",
+        "mondo",
+        "mp",
+        "oba",
+        "obi",
+        "obib",
+        "ohpi",
+        "opl",
+        "pato",
+        "pcl",
+        "phipo",
+        "poro",
+        "prefer",
+        "ro",
+        "txpo",
+        "uberon",
+        "upheno",
+        "wbphenotype"
+      ],
+      "oboScore": 0.558,
+      "summary": "WARN",
+      "checkedVersion": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl-base.owl",
+      "checkedAt": "2026-06-11T20:10:40.175Z",
+      "page": "https://dashboard.obofoundry.org/dashboard/cl/dashboard.html",
+      "source": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+      "fetchedAt": "2026-10-25T19:10:20.368Z"
+    },
+    "quality": null,
+    "oops": {
+      "error": "fetch failed",
+      "checkedAt": "2026-10-25T19:07:42.566Z",
+      "source": "data/quality/cl.json"
+    },
+    "releases": {
+      "dates": [
+        "2023-07-20",
+        "2023-08-24",
+        "2023-09-21",
+        "2023-10-19",
+        "2023-12-05",
+        "2024-01-04",
+        "2024-02-13",
+        "2024-04-08",
+        "2024-05-15",
+        "2024-07-10",
+        "2024-08-16",
+        "2024-09-26",
+        "2025-01-08",
+        "2025-02-13",
+        "2025-04-10",
+        "2025-06-20",
+        "2025-07-30",
+        "2025-10-16",
+        "2025-11-04",
+        "2025-11-27",
+        "2025-12-17",
+        "2026-03-17",
+        "2026-03-26",
+        "2026-06-08"
+      ],
+      "lastYear": 6,
+      "from": "GitHub releases"
+    },
+    "bioregistry": {
+      "prefix": "cl",
+      "name": "Cell Ontology",
+      "mappings": {
+        "aberowl": "CL",
+        "agroportal": "CL",
+        "biocontext": "CL",
+        "biodivportal": "CL",
+        "bioportal": "CL",
+        "cellosaurus.resource": "CL",
+        "fairsharing": "FAIRsharing.j9y503",
+        "go.resource": "CL",
+        "miriam": "cl",
+        "n2t": "cl",
+        "obofoundry": "cl",
+        "ols": "cl",
+        "ontobee": "CL",
+        "prefixcommons": "cl",
+        "togoid": "Cl",
+        "wikidata.entity": "Q55118285",
+        "wikidata.property": "P7963"
+      },
+      "dependsOn": [
+        "go",
+        "ncbitaxon",
+        "omo",
+        "pato",
+        "pr",
+        "ro",
+        "uberon"
+      ],
+      "appearsIn": [
+        "clo",
+        "ecao",
+        "ehdaa2",
+        "go",
+        "mco",
+        "pcl",
+        "uberon",
+        "xpo"
+      ],
+      "license": "CC-BY-4.0",
+      "version": "2026-06-08",
+      "deprecated": false,
+      "page": "https://bioregistry.io/cl",
+      "source": "https://bioregistry.io/api/registry/cl",
+      "fetchedAt": "2026-10-25T19:10:20.694Z"
+    },
+    "artifact": {
+      "source": "https://release-assets.githubusercontent.com/github-production-release-asset/36889083/b2e94d4d-72d7-45ad-8d84-c0d279e1cfd8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-25T20%3A00%3A27Z&rscd=attachment%3B+filename%3Dcl.owl&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-25T19%3A00%3A02Z&ske=2026-10-25T20%3A00%3A27Z&sks=b&skv=2018-11-09&sig=iiBaWV%2BBoaXI1ye86VIKRDXhkZt8o3xRZVfSZUW%2Bvdk%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5Mjk1NzIyMCwibmJmIjoxNzkyOTU1NDIwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.1lmue_Oi2d7bW8BChMxicn3UZ7cT9w4Dp0S1jHzgxyM&response-content-disposition=attachment%3B%20filename%3Dcl.owl&response-content-type=application%2Foctet-stream",
+      "versionIri": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl.owl",
+      "versionInfo": "2026-06-08",
+      "etag": "\"0x8DEC56BAE624480\"",
+      "contentType": "application/octet-stream",
+      "fetchedAt": "2026-10-25T19:10:21.075Z"
+    },
+    "score": 99,
+    "gross": 99,
+    "earned": 98,
+    "possible": 99,
+    "qualityApplies": true,
+    "penalty": {
+      "score": 0,
+      "reason": "no penalties (active, consistent)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": 0,
+          "detail": "0.0 years → 4 × max(0, 0.0 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        },
+        {
+          "label": "Consistency",
+          "pts": 0,
+          "detail": "consistent, no unsatisfiable classes"
+        }
+      ]
+    },
+    "grade": "A",
+    "fair": 48,
+    "breakdown": {
+      "findable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 4,
+            "max": 4,
+            "detail": "purl.obolibrary.org"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 5,
+            "max": 5,
+            "detail": "5: OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "doi:10.1186/s13326-016-0088-7"
+          }
+        ],
+        "notes": []
+      },
+      "accessible": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 6,
+            "max": 6,
+            "detail": "download HTTP 200"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OLS, BioPortal, OBO Foundry, Bioregistry, FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "interoperable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OWL, OBO"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 4,
+            "max": 4,
+            "detail": "imports or uses 15: bfo, bspo, chebi, cob, go, iao, ncbitaxon, omo… (from OLS, Bioregistry)"
+          }
+        ],
+        "notes": []
+      },
+      "reusable": {
+        "score": 12,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC BY 4.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 4,
+            "max": 4,
+            "detail": "2026-06-08 (version IRI in the artefact)"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 3,
+            "max": 3,
+            "detail": "OBO principles: 11/13 checks pass; listed in FAIRsharing"
+          }
+        ],
+        "notes": []
+      },
+      "quality": {
+        "score": 19,
+        "max": 19,
+        "steps": [
+          {
+            "label": "Logical consistency",
+            "pts": 10,
+            "max": 10,
+            "detail": "consistent, 0 unsatisfiable classes (OBO Dashboard)"
+          },
+          {
+            "label": "OWL 2 DL profile",
+            "pts": 2,
+            "max": 2,
+            "detail": "in OWL 2 DL"
+          },
+          {
+            "label": "Upper-ontology alignment",
+            "pts": 3,
+            "max": 3,
+            "detail": "imports or uses BFO, COB"
+          },
+          {
+            "label": "Standard relations (RO)",
+            "pts": 1,
+            "max": 1,
+            "detail": "imports or uses RO"
+          },
+          {
+            "label": "ROBOT report: no errors",
+            "pts": 2,
+            "max": 2,
+            "detail": "0 errors"
+          },
+          {
+            "label": "ROBOT report: warning density",
+            "pts": 1,
+            "max": 1,
+            "detail": "109 warnings / 5248 classes = 0.02"
+          },
+          {
+            "label": "Pitfall scan: no critical pitfalls",
+            "pts": 0,
+            "max": 0,
+            "notAssessed": true,
+            "outOf": 1,
+            "detail": "not assessed: no pitfall scan could be run"
+          }
+        ],
+        "notes": [],
+        "partial": true,
+        "fullMax": 20
+      },
+      "maintenance": {
+        "score": 16,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 10,
+            "max": 10,
+            "detail": "2026-10-23 → 0.1 months (≤ 3 months)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 6,
+            "max": 6,
+            "detail": "6 releases (GitHub releases)"
+          }
+        ],
+        "notes": []
+      },
+      "adoption": {
+        "score": 15,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 7,
+            "max": 7,
+            "detail": "9 projects"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 4,
+            "max": 4,
+            "detail": "93: aism, amphx, clo, clyh, cteno, dideo…"
+          },
+          {
+            "label": "Community signal",
+            "pts": 4,
+            "max": 5,
+            "detail": "max(stars 217 → 4, citations 361 → 4)"
+          }
+        ],
+        "notes": [
+          "Community signal: max(stars 217 → 4, citations 361 → 4)"
+        ]
+      }
+    },
+    "lastActivity": "2026-10-23T15:17:49.000Z",
+    "adopterCount": 9,
+    "reuseCount": 93,
+    "importCount": 15,
+    "registries": [
+      "OLS",
+      "BioPortal",
+      "OBO Foundry",
+      "Bioregistry",
+      "FAIRsharing"
+    ],
+    "evaluatedVersion": {
+      "label": "2026-06-08",
+      "from": "version IRI in the artefact",
+      "value": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl.owl",
+      "inArtefact": true,
+      "all": [
+        {
+          "label": "2026-06-08",
+          "from": "version IRI in the artefact",
+          "value": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl.owl",
+          "inArtefact": true
+        },
+        {
+          "label": "2026-06-08",
+          "from": "version info in the artefact",
+          "value": "2026-06-08",
+          "inArtefact": true
+        },
+        {
+          "label": "2026-06-08",
+          "from": "OLS",
+          "value": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl.owl"
+        },
+        {
+          "label": "v2026-06-08",
+          "from": "latest GitHub release",
+          "value": "https://github.com/obophenotype/cell-ontology/releases/tag/v2026-06-08"
+        },
+        {
+          "label": "v2026-06-08 + commit ba92ab5",
+          "from": "latest release tag; master evaluated at commit",
+          "value": "ba92ab51d633d0a131cef1ae96848ff9006a9c22",
+          "release": "v2026-06-08"
+        },
+        {
+          "label": "commit ba92ab5",
+          "from": "master at evaluation time",
+          "value": "ba92ab51d633d0a131cef1ae96848ff9006a9c22"
+        },
+        {
+          "label": "file of 2026-06-08",
+          "from": "Last-Modified of the download",
+          "value": "2026-06-08T14:39:01.000Z"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:22.574Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": true,
+    "qualityNotAssessed": 1,
+    "consistent": true,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "CELLxGENE",
+        "url": "https://cellxgene.cziscience.com/",
+        "note": "Cell type annotation standard",
+        "source": "curated"
+      },
+      {
+        "name": "Human Cell Atlas",
+        "url": "https://www.humancellatlas.org/",
+        "note": "Cell type annotation",
+        "source": "curated"
+      },
+      {
+        "name": "BICAN",
+        "url": "https://www.portal.brain-bican.org/",
+        "note": "Brain cell types",
+        "source": "curated"
+      },
+      {
+        "name": "BIDS",
+        "url": "https://bids-specification.readthedocs.io/en/stable/glossary.html#objects.metadata.CellType",
+        "note": "Recommended vocabulary for the CellType metadata field",
+        "source": "curated"
+      },
+      {
+        "name": "biccn.org",
+        "url": "https://biccn.org/",
+        "note": "The BICCN created a high-resolution atlas of cell types in the primary motor based on single cell transcriptomics. These cell types are represented in the brain data standards ontology which anchors to cell types in the cell ontology.",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "hubmapconsortium.org",
+        "url": "https://hubmapconsortium.org/",
+        "note": "HuBMAP develops tools to create an open, global atlas of the human body at the cellular level. The Cell Ontology is used in annotating cell types in the tools developed.",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "ebi.ac.uk",
+        "url": "https://www.ebi.ac.uk/gxa/home",
+        "note": "The EBI single cell expression atlas is an extension to EBI expression atlas that displays gene expression in single cells. Cell types in the single cell expression atlas linked with terms from the Cell Ontology.",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "encodeproject.org",
+        "url": "https://www.encodeproject.org/",
+        "note": "The National Human Genome Research Institute (NHGRI) launched a public research consortium named ENCODE, the Encyclopedia Of DNA Elements, in September 2003, to carry out a project to identify all functional elements in the human genome sequence. The ENCODE DCC uses Uberon to annotate samples",
+        "source": "OBO Foundry registry"
+      },
+      {
+        "name": "fantom5-collaboration.gsc.riken.jp",
+        "url": "http://fantom5-collaboration.gsc.riken.jp/",
+        "note": "FANTOM5 is using Uberon and CL to annotate samples allowing for transcriptome analyses with cell-type and tissue-level specificity.",
+        "source": "OBO Foundry registry"
+      }
+    ]
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 100,
+      "grade": "A",
+      "fair": null,
+      "version": "2026-06-08",
+      "terms": 19167,
+      "stars": 217,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-23T15:17:49Z",
+      "adopters": 8,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 25,
+        "license": 15,
+        "interoperability": 15,
+        "adoption": 25
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 100,
+      "grade": "A",
+      "fair": 60,
+      "version": "2026-06-08",
+      "terms": 19167,
+      "stars": 217,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-23T15:17:49Z",
+      "adopters": 8,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 15,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 20
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 100,
+      "grade": "A",
+      "fair": 60,
+      "version": "2026-06-08",
+      "terms": 19167,
+      "stars": 217,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-23T15:17:49Z",
+      "adopters": 8,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 15,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 20,
+        "adoption": 20
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 99,
+      "grade": "A",
+      "fair": 48,
+      "version": "2026-06-08",
+      "terms": 19167,
+      "stars": 217,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-23T15:17:49Z",
+      "adopters": 8,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 20,
+        "maintenance": 16,
+        "adoption": 15
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 109,
+        "criticalPitfalls": null,
+        "imports": 15,
+        "reuse": 93
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 99,
+      "grade": "A",
+      "fair": 48,
+      "version": "2026-06-08",
+      "terms": 19167,
+      "stars": 217,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-23T15:17:49Z",
+      "adopters": 8,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 20,
+        "maintenance": 16,
+        "adoption": 15
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 109,
+        "criticalPitfalls": null,
+        "imports": 15,
+        "reuse": 93
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 99,
+      "grade": "A",
+      "fair": 48,
+      "version": "2026-06-08",
+      "terms": 19167,
+      "stars": 217,
+      "license": "CC BY 4.0",
+      "lastActivity": "2026-10-23T15:17:49Z",
+      "adopters": 8,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok",
+        "download": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 12,
+        "accessible": 12,
+        "interoperable": 12,
+        "reusable": 12,
+        "quality": 20,
+        "maintenance": 16,
+        "adoption": 15
+      },
+      "penalty": 0,
+      "metrics": {
+        "consistent": true,
+        "unsatisfiable": 0,
+        "owl2dl": true,
+        "robotErrors": 0,
+        "robotWarnings": 109,
+        "criticalPitfalls": null,
+        "imports": 15,
+        "reuse": 93
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 20 → 15 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 20 → 16 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Findable: 15 → 12 (-3)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 100 → 99 · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 25 → 20 (-5)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 25 → 20 (-5)"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/cl/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "http://purl.obolibrary.org/obo/cl.owl",
+      "neuroschema:evaluatedVersion": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl.owl"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://obophenotype.github.io/cell-ontology/",
+          "prov:atTime": "2026-10-25T19:10:20.803Z"
+        },
+        {
+          "@id": "https://github.com/obophenotype/cell-ontology",
+          "prov:atTime": "2026-10-25T19:10:21.187Z"
+        },
+        {
+          "@id": "http://purl.obolibrary.org/obo/cl.owl",
+          "prov:atTime": "2026-10-25T19:10:21.081Z"
+        },
+        {
+          "@id": "https://release-assets.githubusercontent.com/github-production-release-asset/36889083/b2e94d4d-72d7-45ad-8d84-c0d279e1cfd8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-25T20%3A00%3A27Z&rscd=attachment%3B+filename%3Dcl.owl&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-25T19%3A00%3A02Z&ske=2026-10-25T20%3A00%3A27Z&sks=b&skv=2018-11-09&sig=iiBaWV%2BBoaXI1ye86VIKRDXhkZt8o3xRZVfSZUW%2Bvdk%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5Mjk1NzIyMCwibmJmIjoxNzkyOTU1NDIwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.1lmue_Oi2d7bW8BChMxicn3UZ7cT9w4Dp0S1jHzgxyM&response-content-disposition=attachment%3B%20filename%3Dcl.owl&response-content-type=application%2Foctet-stream",
+          "prov:atTime": "2026-10-25T19:10:21.075Z"
+        },
+        {
+          "@id": "https://github.com/obophenotype/cell-ontology.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:20.854Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/obophenotype/cell-ontology",
+          "prov:atTime": "2026-10-25T19:10:21.195Z"
+        },
+        {
+          "@id": "https://www.ebi.ac.uk/ols4/api/v2/ontologies/cl",
+          "prov:atTime": "2026-10-25T19:10:20.889Z"
+        },
+        {
+          "@id": "https://obofoundry.org/registry/ontologies.jsonld",
+          "prov:atTime": "2026-10-25T19:10:17.692Z"
+        },
+        {
+          "@id": "https://dashboard.obofoundry.org/dashboard/dashboard-results.json",
+          "prov:atTime": "2026-10-25T19:10:20.368Z"
+        },
+        {
+          "@id": "https://bioregistry.io/api/registry/cl",
+          "prov:atTime": "2026-10-25T19:10:20.694Z"
+        },
+        {
+          "@id": "https://api.crossref.org/works/10.1186%2Fs13326-016-0088-7",
+          "prov:atTime": "2026-10-25T19:10:20.769Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:22.574Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#cl"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#cl"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#cl"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#cl"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#cl"
+      }
+    ]
+  }
+}

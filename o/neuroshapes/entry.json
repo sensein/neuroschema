@@ -1,0 +1,743 @@
+{
+  "id": "neuroshapes",
+  "acronym": "Neuroshapes",
+  "name": "Neuroshapes",
+  "category": "metadata",
+  "kind": "schema",
+  "description": "Open SHACL schemas for neuroscience data and provenance, originally developed within INCF and used by Blue Brain Nexus.",
+  "formats": [
+    "SHACL",
+    "JSON-LD"
+  ],
+  "species": [
+    "Multi-species"
+  ],
+  "maintainer": "INCF / Blue Brain Project",
+  "homepage": "https://github.com/INCF/neuroshapes",
+  "repository": "https://github.com/INCF/neuroshapes",
+  "publications": [],
+  "usedBy": [
+    {
+      "name": "Blue Brain Nexus",
+      "url": "https://github.com/BlueBrain/nexus",
+      "note": "Knowledge graph validation"
+    }
+  ],
+  "tags": [
+    "SHACL",
+    "knowledge graph",
+    "provenance"
+  ],
+  "contributors": [
+    {
+      "github": "tekrajchhetri",
+      "name": "Tek Raj Chhetri",
+      "role": "added",
+      "date": "2026-10-25"
+    }
+  ],
+  "url": "https://neuroschema.org/o/neuroshapes/",
+  "evaluation": {
+    "links": {
+      "homepage": {
+        "url": "https://github.com/INCF/neuroshapes",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:27.025Z"
+      },
+      "repository": {
+        "url": "https://github.com/INCF/neuroshapes",
+        "code": 200,
+        "state": "ok",
+        "checkedAt": "2026-10-25T19:10:27.025Z"
+      },
+      "download": null
+    },
+    "github": {
+      "slug": "INCF/neuroshapes",
+      "stars": 47,
+      "forks": 42,
+      "openIssues": 78,
+      "pushedAt": "2024-03-22T09:49:57Z",
+      "archived": false,
+      "license": "CC-BY-4.0",
+      "latestRelease": {
+        "tag": "v0.3.15",
+        "date": "2019-02-04T14:48:46Z",
+        "url": "https://github.com/INCF/neuroshapes/releases/tag/v0.3.15"
+      },
+      "source": "https://api.github.com/repos/INCF/neuroshapes",
+      "fetchedAt": "2026-10-25T19:10:27.283Z"
+    },
+    "ols": null,
+    "obo": null,
+    "bioportal": null,
+    "citations": [],
+    "git": {
+      "commit": "00b8657946eb7e8dbca3a420d6b46f4bb113f577",
+      "ref": "master",
+      "headTag": null,
+      "latestTag": {
+        "name": "v1.0.3",
+        "commit": "d63186631348ba932a21c9320e499c69950c1938",
+        "url": "https://github.com/INCF/neuroshapes/releases/tag/v1.0.3"
+      },
+      "tagCount": 25,
+      "tagDates": [],
+      "url": "https://github.com/INCF/neuroshapes/tree/00b8657946eb7e8dbca3a420d6b46f4bb113f577",
+      "source": "https://github.com/INCF/neuroshapes.git/info/refs?service=git-upload-pack",
+      "fetchedAt": "2026-10-25T19:10:26.805Z"
+    },
+    "tib": null,
+    "dashboard": null,
+    "quality": null,
+    "oops": null,
+    "releases": {
+      "dates": [
+        "2018-02-23",
+        "2018-11-19",
+        "2018-11-20",
+        "2018-11-26",
+        "2018-12-13",
+        "2019-02-04"
+      ],
+      "lastYear": 0,
+      "from": "GitHub releases"
+    },
+    "bioregistry": null,
+    "artifact": null,
+    "score": 25,
+    "gross": 31,
+    "earned": 25,
+    "possible": 80,
+    "qualityApplies": false,
+    "penalty": {
+      "score": -6,
+      "reason": "2.6 years → 4 × max(0, 2.6 − 1)",
+      "steps": [
+        {
+          "label": "Time since last activity",
+          "pts": -6,
+          "detail": "2.6 years → 4 × max(0, 2.6 − 1)"
+        },
+        {
+          "label": "Inactive status",
+          "pts": 0,
+          "detail": "not archived, legacy or inactive"
+        }
+      ]
+    },
+    "grade": "E",
+    "fair": 21,
+    "breakdown": {
+      "findable": {
+        "score": 0,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Persistent identifier (F1)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no PURL / w3id / DOI for the artefact"
+          },
+          {
+            "label": "Indexed in services (F4)",
+            "pts": 0,
+            "max": 5,
+            "detail": "not indexed anywhere"
+          },
+          {
+            "label": "Citable reference (F2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no reference publication listed"
+          }
+        ],
+        "notes": [
+          "Persistent identifier (F1): no PURL / w3id / DOI for the artefact",
+          "Indexed in services (F4): not indexed anywhere",
+          "Citable reference (F2): no reference publication listed"
+        ]
+      },
+      "accessible": {
+        "score": 6,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Homepage reachable",
+            "pts": 3,
+            "max": 3,
+            "detail": "HTTP 200"
+          },
+          {
+            "label": "Artefact retrievable over HTTP(S) (A1)",
+            "pts": 3,
+            "max": 6,
+            "detail": "only the source repository is reachable (no direct download)"
+          },
+          {
+            "label": "Metadata persists in a registry (A2)",
+            "pts": 0,
+            "max": 3,
+            "detail": "not in any registry"
+          }
+        ],
+        "notes": [
+          "Artefact retrievable over HTTP(S) (A1): only the source repository is reachable (no direct download)",
+          "Metadata persists in a registry (A2): not in any registry"
+        ]
+      },
+      "interoperable": {
+        "score": 8,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Formal machine-readable format (I1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "SHACL, JSON-LD"
+          },
+          {
+            "label": "Semantic-web IRIs (I2)",
+            "pts": 3,
+            "max": 3,
+            "detail": "SHACL, JSON-LD"
+          },
+          {
+            "label": "References other vocabularies (I3)",
+            "pts": 0,
+            "max": 4,
+            "detail": "no imported vocabularies found (file not read yet)"
+          }
+        ],
+        "notes": [
+          "References other vocabularies (I3): no imported vocabularies found (file not read yet)"
+        ]
+      },
+      "reusable": {
+        "score": 7,
+        "max": 12,
+        "steps": [
+          {
+            "label": "Clear license (R1.1)",
+            "pts": 5,
+            "max": 5,
+            "detail": "CC-BY-4.0"
+          },
+          {
+            "label": "Release provenance (R1.2)",
+            "pts": 2,
+            "max": 4,
+            "detail": "v0.3.15 (latest GitHub release); not declared inside the artefact"
+          },
+          {
+            "label": "Community standards (R1.3)",
+            "pts": 0,
+            "max": 3,
+            "detail": "no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+          }
+        ],
+        "notes": [
+          "Release provenance (R1.2): v0.3.15 (latest GitHub release); not declared inside the artefact",
+          "Community standards (R1.3): no compliance report (not on the OBO Dashboard) and not listed in FAIRsharing"
+        ]
+      },
+      "quality": {
+        "score": 0,
+        "max": 20,
+        "steps": [
+          {
+            "label": "Not applicable",
+            "pts": 0,
+            "max": 0,
+            "detail": "schema without an OWL/OBO/RDF artefact; total scaled from 80 to 100"
+          }
+        ],
+        "notes": [],
+        "applicable": false
+      },
+      "maintenance": {
+        "score": 0,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Recency",
+            "pts": 0,
+            "max": 10,
+            "detail": "2024-03-22 → 31.2 months (older / unknown)"
+          },
+          {
+            "label": "Release cadence (12 months)",
+            "pts": 0,
+            "max": 6,
+            "detail": "0 releases (GitHub releases)"
+          }
+        ],
+        "notes": [
+          "Recency: 2024-03-22 → 31.2 months (older / unknown)",
+          "Release cadence (12 months): 0 releases (GitHub releases)"
+        ]
+      },
+      "adoption": {
+        "score": 4,
+        "max": 16,
+        "steps": [
+          {
+            "label": "Documented adopting projects",
+            "pts": 2,
+            "max": 7,
+            "detail": "1 project"
+          },
+          {
+            "label": "Reused by other ontologies",
+            "pts": 0,
+            "max": 4,
+            "detail": "0"
+          },
+          {
+            "label": "Community signal",
+            "pts": 2,
+            "max": 5,
+            "detail": "max(stars 47 → 2, citations 0 → 0)"
+          }
+        ],
+        "notes": [
+          "Documented adopting projects: 1 project",
+          "Reused by other ontologies: 0",
+          "Community signal: max(stars 47 → 2, citations 0 → 0)"
+        ]
+      }
+    },
+    "lastActivity": "2024-03-22T09:49:57.000Z",
+    "adopterCount": 1,
+    "reuseCount": 0,
+    "importCount": 0,
+    "registries": [],
+    "evaluatedVersion": {
+      "label": "v0.3.15",
+      "from": "latest GitHub release",
+      "value": "https://github.com/INCF/neuroshapes/releases/tag/v0.3.15",
+      "all": [
+        {
+          "label": "v0.3.15",
+          "from": "latest GitHub release",
+          "value": "https://github.com/INCF/neuroshapes/releases/tag/v0.3.15"
+        },
+        {
+          "label": "v1.0.3 + commit 00b8657",
+          "from": "latest release tag; master evaluated at commit",
+          "value": "00b8657946eb7e8dbca3a420d6b46f4bb113f577",
+          "release": "v1.0.3"
+        },
+        {
+          "label": "commit 00b8657",
+          "from": "master at evaluation time",
+          "value": "00b8657946eb7e8dbca3a420d6b46f4bb113f577"
+        }
+      ]
+    },
+    "evaluatedAt": "2026-10-25T19:10:27.596Z",
+    "runId": "2026-10-25T19-10-16Z",
+    "qualityPartial": false,
+    "qualityNotAssessed": 0,
+    "consistent": null,
+    "dashboardComparison": null,
+    "adopters": [
+      {
+        "name": "Blue Brain Nexus",
+        "url": "https://github.com/BlueBrain/nexus",
+        "note": "Knowledge graph validation",
+        "source": "curated"
+      }
+    ]
+  },
+  "history": [
+    {
+      "runId": "2026-10-25T17-55-09Z",
+      "at": "2026-10-25T17:55:09.650Z",
+      "score": 59,
+      "grade": "C",
+      "fair": null,
+      "version": null,
+      "terms": null,
+      "stars": 47,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2024-03-22T09:49:57Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "1.0",
+      "crit": {
+        "accessibility": 20,
+        "maintenance": 5,
+        "license": 15,
+        "interoperability": 10,
+        "adoption": 9
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-08-47Z",
+      "at": "2026-10-25T18:08:52.119Z",
+      "score": 52,
+      "grade": "C",
+      "fair": 40,
+      "version": "commit 00b8657",
+      "terms": null,
+      "stars": 47,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2024-03-22T09:49:57Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "2.0",
+      "crit": {
+        "findable": 0,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 10,
+        "maintenance": 4,
+        "adoption": 8
+      },
+      "penalty": null,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-21-21Z",
+      "at": "2026-10-25T18:21:29.938Z",
+      "score": 51,
+      "grade": "C",
+      "fair": 45,
+      "version": "v0.3.15",
+      "terms": null,
+      "stars": 47,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2024-03-22T09:49:57Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "2.2",
+      "crit": {
+        "findable": 0,
+        "accessible": 15,
+        "interoperable": 15,
+        "reusable": 15,
+        "maintenance": 4,
+        "adoption": 8
+      },
+      "penalty": -6,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": null,
+        "reuse": null
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json"
+    },
+    {
+      "runId": "2026-10-25T18-49-23Z",
+      "at": "2026-10-25T18:49:29.686Z",
+      "score": 29,
+      "grade": "D",
+      "fair": 24,
+      "version": "v1.0.3 + commit 00b8657",
+      "terms": null,
+      "stars": 47,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2024-03-22T09:49:57Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 0,
+        "accessible": 9,
+        "interoperable": 8,
+        "reusable": 7,
+        "quality": 0,
+        "maintenance": 0,
+        "adoption": 4
+      },
+      "penalty": -6,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-10-16Z",
+      "at": "2026-10-25T19:10:30.278Z",
+      "score": 29,
+      "grade": "E",
+      "fair": 24,
+      "version": "v0.3.15",
+      "terms": null,
+      "stars": 47,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2024-03-22T09:49:57Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "3.0",
+      "crit": {
+        "findable": 0,
+        "accessible": 9,
+        "interoperable": 8,
+        "reusable": 7,
+        "quality": 0,
+        "maintenance": 0,
+        "adoption": 4
+      },
+      "penalty": -6,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json"
+    },
+    {
+      "runId": "2026-10-25T19-23-53Z",
+      "at": "2026-10-25T19:23:56.746Z",
+      "score": 25,
+      "grade": "E",
+      "fair": 21,
+      "version": "v1.0.3 + commit 00b8657",
+      "terms": null,
+      "stars": 47,
+      "license": "CC-BY-4.0",
+      "lastActivity": "2024-03-22T09:49:57Z",
+      "adopters": 1,
+      "links": {
+        "homepage": "ok",
+        "repository": "ok"
+      },
+      "archived": false,
+      "rubric": "3.3",
+      "crit": {
+        "findable": 0,
+        "accessible": 6,
+        "interoperable": 8,
+        "reusable": 7,
+        "quality": 0,
+        "maintenance": 0,
+        "adoption": 4
+      },
+      "penalty": -6,
+      "metrics": {
+        "consistent": null,
+        "unsatisfiable": null,
+        "owl2dl": null,
+        "robotErrors": null,
+        "robotWarnings": null,
+        "criticalPitfalls": null,
+        "imports": 0,
+        "reuse": 0
+      },
+      "snapshot": "https://neuroschema.org/runs/2026-10-25T19-23-53Z.json"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Accessible: 9 → 6 (-3)"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Score: 29 → 25 · rubric v3.0 → v3.3"
+    },
+    {
+      "at": "2026-10-25T19:23:56.746Z",
+      "runId": "2026-10-25T19-23-53Z",
+      "what": "Evaluated version: v0.3.15 → v1.0.3 + commit 00b8657"
+    },
+    {
+      "at": "2026-10-25T19:10:30.278Z",
+      "runId": "2026-10-25T19-10-16Z",
+      "what": "Evaluated version: v1.0.3 + commit 00b8657 → v0.3.15"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Adoption: 8 → 4 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Maintenance: 4 → 0 (-4)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Reusable: 15 → 7 (-8)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Interoperable: 15 → 8 (-7)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Accessible: 15 → 9 (-6)"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Score: 51 → 29 (grade C → D) · rubric v2.2 → v3.0"
+    },
+    {
+      "at": "2026-10-25T18:49:29.686Z",
+      "runId": "2026-10-25T18-49-23Z",
+      "what": "Evaluated version: v0.3.15 → v1.0.3 + commit 00b8657"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Reusable: 10 → 15 (+5)"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Score: 52 → 51 · rubric v2.0 → v2.2"
+    },
+    {
+      "at": "2026-10-25T18:21:29.938Z",
+      "runId": "2026-10-25T18-21-21Z",
+      "what": "Evaluated version: commit 00b8657 → v0.3.15"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Adoption: 9 → 8 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Maintenance: 5 → 4 (-1)"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Score: 59 → 52 · rubric v1.0 → v2.0"
+    },
+    {
+      "at": "2026-10-25T18:08:52.119Z",
+      "runId": "2026-10-25T18-08-47Z",
+      "what": "Evaluated version: — → commit 00b8657"
+    }
+  ],
+  "provenance": {
+    "@context": {
+      "prov": "http://www.w3.org/ns/prov#",
+      "neuroschema": "https://neuroschema.org/ns#"
+    },
+    "@id": "https://neuroschema.org/o/neuroshapes/#evaluation",
+    "@type": "prov:Entity",
+    "prov:specializationOf": {
+      "@id": "https://github.com/INCF/neuroshapes",
+      "neuroschema:evaluatedVersion": "https://github.com/INCF/neuroshapes/releases/tag/v0.3.15"
+    },
+    "prov:wasGeneratedBy": {
+      "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": "2026-10-27T21:18:26.737Z",
+      "prov:endedAtTime": "2026-10-27T21:18:28.130Z",
+      "prov:wasAssociatedWith": {
+        "@id": "https://neuroschema.org/ns#evaluator",
+        "@type": "prov:SoftwareAgent",
+        "neuroschema:version": "2.0.0"
+      },
+      "prov:used": [
+        {
+          "@id": "https://github.com/INCF/neuroshapes",
+          "prov:atTime": "2026-10-25T19:10:27.025Z"
+        },
+        {
+          "@id": "https://github.com/INCF/neuroshapes",
+          "prov:atTime": "2026-10-25T19:10:27.025Z"
+        },
+        {
+          "@id": "https://github.com/INCF/neuroshapes.git/info/refs?service=git-upload-pack",
+          "prov:atTime": "2026-10-25T19:10:26.805Z"
+        },
+        {
+          "@id": "https://api.github.com/repos/INCF/neuroshapes",
+          "prov:atTime": "2026-10-25T19:10:27.283Z"
+        }
+      ]
+    },
+    "prov:generatedAtTime": "2026-10-25T19:10:27.596Z",
+    "prov:wasRevisionOf": [
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T17-55-09Z.json#neuroshapes"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-08-47Z.json#neuroshapes"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-21-21Z.json#neuroshapes"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T18-49-23Z.json#neuroshapes"
+      },
+      {
+        "@id": "https://neuroschema.org/runs/2026-10-25T19-10-16Z.json#neuroshapes"
+      }
+    ]
+  }
+}
