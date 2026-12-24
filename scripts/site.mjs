@@ -472,6 +472,10 @@ ${body}
         <a href="/submit/">Submit a resource</a>
         <a href="/contributors/">Contributors</a>
         ${config.repository ? `<a href="${attr(config.repository)}">GitHub</a>` : ""}
+        ${config.ontoreview ? `<a href="${attr(config.ontoreview.url)}" rel="noopener">${esc(config.ontoreview.name)} ↗</a>${config.ontoreview.pypi ? `
+        <a href="${attr(config.ontoreview.pypi)}" rel="noopener">${esc(config.ontoreview.name)} on PyPI ↗</a>` : ""}${config.ontoreview.demo ? `
+        <a href="${attr(config.ontoreview.demo)}" rel="noopener">${esc(config.ontoreview.name)} demo ↗</a>` : ""}` : ""}
+        ${config.community ? `<a class="footer-highlight" href="${attr(config.community.url)}" rel="noopener">${esc(config.community.name)} ↗</a>` : ""}
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a></div>
       </nav>
@@ -629,6 +633,21 @@ ${eco ? homeEcosystem() : ""}
 </section>
 
 <section class="wrap section browse-all"><a class="btn" href="/catalog/">Browse the full catalog</a> <a class="btn-ghost" href="/evaluation/">How we score</a></section>
+${config.ontoreview ? `
+<section class="wrap section cta" id="ontoreview">
+  <div class="cta-inner cta-community cta-stack">
+    <div><p class="eyebrow">${esc(config.ontoreview.name)}</p><h2>Better ontologies. More connected knowledge.</h2><p class="muted">One open-source workbench to evaluate, improve, visualize, and document your ontologies. Discover how they evolve and connect across domains, with AI-assisted recommendations and human oversight built in.</p></div>
+    <div class="cta-actions"><a class="btn" href="${attr(config.ontoreview.url)}" rel="noopener">Use online ↗</a>${config.ontoreview.pypi ? ` <a class="btn" href="${attr(config.ontoreview.pypi)}" rel="noopener">Install locally ↗</a>` : ""}${config.ontoreview.demo ? ` <a class="btn-ghost" href="${attr(config.ontoreview.demo)}" rel="noopener">Watch Demo ↗</a>` : ""}${config.ontoreview.demoDetailed ? ` <a class="btn-ghost" href="${attr(config.ontoreview.demoDetailed)}" rel="noopener">Detailed Demo ↗</a>` : ""}${config.ontoreview.github ? ` <a class="btn-ghost" href="${attr(config.ontoreview.github)}" rel="noopener">View on GitHub ↗</a>` : ""}</div>
+    <p class="small cta-note"><strong class="cta-tagline">Open source. AI-assisted. Always human in the loop.</strong></p>
+  </div>
+</section>` : ""}
+${config.community ? `
+<section class="wrap section cta" id="community">
+  <div class="cta-inner cta-community cta-stack">
+    <div><p class="eyebrow">${esc(config.community.name)}</p><h2>NeuroSchema has a dedicated community group</h2><p class="muted">The <a href="${attr(config.community.url)}" rel="noopener">NeuroSchema Community Group</a> at W3C is where people working on neuroscience ontologies, schemas and standards meet, and where you can help shape this catalog. Anyone can join with a W3C account.</p></div>
+    <div class="cta-actions"><a class="btn" href="${attr(config.community.url)}" rel="noopener">Visit the group ↗</a> <a class="btn-ghost" href="/about/#community">Learn more</a></div>
+  </div>
+</section>` : ""}
 
 <section class="wrap section cta">
   <div class="cta-inner">
@@ -1577,6 +1596,24 @@ ${config.parent ? `
   <h2 id="brainkb">Part of ${esc(config.parent.name)}</h2>
   <a class="about-parent" href="${attr(config.parent.url)}" rel="noopener"><img src="${attr(config.parent.logo)}" alt="${attr(config.parent.name)}: Connecting knowledge. Enabling discovery." width="${config.parent.logoWidth || 320}" height="${config.parent.logoHeight || 80}" loading="lazy"></a>
   <p>NeuroSchema is part of <a href="${attr(config.parent.url)}" rel="noopener">${esc(config.parent.name)}</a>, a platform that connects neuroscience knowledge in knowledge graphs, so that data, publications and the people behind them can be found and linked together. NeuroSchema is the catalog of the vocabularies and standards that make that linking possible: the shared terms and formats that let datasets and facts from different sources be described the same way.</p>
+` : ""}${config.ontoreview ? `
+  <h2 id="ontoreview">${esc(config.ontoreview.name)}</h2>
+  <p><a href="${attr(config.ontoreview.url)}" rel="noopener">${esc(config.ontoreview.name)}</a> is one open-source workbench to evaluate, improve, visualize, and document your ontologies. Discover how they evolve and connect across domains, with AI-assisted recommendations and human oversight built in. Use it online, or install the Python package and run the same interface locally.</p>
+  <ul>
+    ${config.ontoreview.demo ? `<li><a href="${attr(config.ontoreview.demo)}" rel="noopener">Short demo</a></li>` : ""}
+    ${config.ontoreview.demoDetailed ? `<li><a href="${attr(config.ontoreview.demoDetailed)}" rel="noopener">Detailed demo</a></li>` : ""}
+    ${config.ontoreview.github ? `<li><a href="${attr(config.ontoreview.github)}" rel="noopener">Source on GitHub</a></li>` : ""}
+    ${config.ontoreview.pypi ? `<li><a href="${attr(config.ontoreview.pypi)}" rel="noopener">Python package on PyPI</a></li>` : ""}
+  </ul>
+` : ""}${config.community ? `
+  <h2 id="community">${esc(config.community.name)}</h2>
+  <p>The <a href="${attr(config.community.url)}" rel="noopener">NeuroSchema Community Group</a> is a W3C Community Group, launched in July 2026. Neuroscience communities build vocabularies, schemas and data models in parallel, which duplicates effort and limits interoperability. The group brings these communities together to develop shared, community-driven technologies that make neuroscience data easier to combine and reuse.</p>
+  <ul>
+    <li><strong>Goal:</strong> a shared source of truth for the classes, properties and validation rules used to describe neuroscience data and metadata, kept in an open registry, the Neuroscience Schema Registry (NSR).</li>
+    <li><strong>Joining:</strong> anyone can <a href="${attr(config.community.url)}join" rel="noopener">join the group</a> with a W3C account. W3C Membership is not required. Participants sign the W3C Community Contributor License Agreement.</li>
+    ${config.community.archive ? `<li><strong>Mailing list:</strong> public-neuroschema, with a <a href="${attr(config.community.archive)}" rel="noopener">public archive</a>.</li>` : ""}
+  </ul>
+  <p class="small">Community Groups are proposed and run by the community. W3C hosts the group; this does not imply W3C endorsement of its work.</p>
 ` : ""}
   <h2 id="contribute">Contributing</h2>
   <p>Everything is tracked in Git. Use the <a href="/submit/">submission form</a>, which opens a pre-filled GitHub issue that a bot converts into a pull request, or edit <code>data/catalog.json</code> and open a pull request yourself on ${config.repository ? `<a href="${attr(config.repository)}" rel="noopener">GitHub</a>` : "GitHub"}. Every pull request is validated, link-checked and de-duplicated in CI before a maintainer reviews and merges it. New resources are listed right away and scored at the next evaluation run.</p>
@@ -1938,7 +1975,7 @@ function dataDocsPage() {
       <tr><td><code>headText=</code>, <code>labelText=</code></td><td class="small">Text size of the headers and of the resource labels (1, 1.25, 1.5, 1.75, 2, …).</td></tr>
     </tbody></table>
     <h3>Picture (SVG)</h3>
-    <p class="small">For pages that can't use an iframe (Markdown, READMEs, slides). <code>/ecosystem/figure/&lt;id&gt;.svg</code> shows one resource and what it links to, and <code>/ecosystem/figure/all.svg</code> the whole graph. The files need no stylesheet or script. Resource ids are the ones in the catalog and in <code>ecosystem.json</code>.</p>
+    <p class="small">For pages that can't use an iframe (Markdown, READMEs, slides). <code>/ecosystem/figure/&lt;id&gt;.svg</code> shows one resource and what it links to, and <code>/ecosystem/figure/all.svg</code> the whole graph. The files need no stylesheet or script. Each resource in a picture links to its view on <code>/ecosystem/</code>; an <code>&lt;img&gt;</code> ignores these links, and they work where the file is opened by itself, put inline, or converted to PDF. Resource ids are the ones in the catalog and in <code>ecosystem.json</code>.</p>
     <pre class="json-preview"><code>${esc(`<a href="${site}/ecosystem/?focus=${embedId}"><img src="${site}/ecosystem/figure/${embedId}.svg" alt="${embedNode.label} and the standards, archives and vocabularies it connects to"></a>`)}</code></pre>
     <pre class="json-preview"><code>${esc(`[![${embedNode.label} and the standards it connects to](${site}/ecosystem/figure/${embedId}.svg)](${site}/ecosystem/?focus=${embedId})`)}</code></pre>
     <p class="small">Please keep the link back to ${esc(brand)}, so readers can reach the sources behind each link.</p>
@@ -2230,8 +2267,9 @@ if (eco) {
   // resource with what it links to) for <img> and Markdown.
   put("ecosystem/embed/index.html", () => ecosystemEmbedPage());
   const figCredit = `${config.url ? new URL(config.url).host : "neuroschema.org"}/ecosystem${evaluation.generatedAt ? ` · ${String(evaluation.generatedAt).slice(0, 10)}` : ""}`;
-  put("ecosystem/figure/all.svg", () => ecosystemFigure(eco, null, { credit: figCredit }));
-  for (const n of eco.nodes) if (eco.edges.some((e) => e.s === n.id || e.t === n.id)) put(`ecosystem/figure/${n.id}.svg`, () => ecosystemFigure(eco, n.id, { credit: figCredit }));
+  const figSite = (config.url || "").replace(/\/$/, "");
+  put("ecosystem/figure/all.svg", () => ecosystemFigure(eco, null, { credit: figCredit, site: figSite }));
+  for (const n of eco.nodes) if (eco.edges.some((e) => e.s === n.id || e.t === n.id)) put(`ecosystem/figure/${n.id}.svg`, () => ecosystemFigure(eco, n.id, { credit: figCredit, site: figSite }));
   put("ecosystem.json", () => JSON.stringify({ name: "NeuroSchema ecosystem graph", url: abs("/ecosystem/"), generatedAt: evaluation.generatedAt || null, bbqsSource: eco.source, ...ecoClientData(), layers: eco.layers, communities: eco.communities }, null, 1));
 }
 put("search/index.html", () => searchPage());

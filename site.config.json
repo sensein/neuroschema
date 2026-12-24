@@ -30,6 +30,19 @@
     "logoWidth": 2080,
     "logoHeight": 558
   },
+  "ontoreview": {
+    "name": "OntoReview",
+    "url": "https://ontoreview.net/",
+    "pypi": "https://pypi.org/project/ontoreview/",
+    "github": "https://github.com/sensein/ontoreview",
+    "demo": "https://www.youtube.com/watch?v=OSnNhX7G2kc",
+    "demoDetailed": "https://www.youtube.com/watch?v=WxV6-ko2W1E&t=284s"
+  },
+  "community": {
+    "name": "W3C Community Group",
+    "url": "https://www.w3.org/community/neuroschema/",
+    "archive": "https://lists.w3.org/Archives/Public/public-neuroschema/"
+  },
   "contributorsExclude": [
     "claude",
     "neuroschema-bot"
