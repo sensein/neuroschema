@@ -398,10 +398,12 @@
 
   // ---------- export (SVG, PDF, PNG) for papers ----------
   // Exports the graph as currently filtered, at full extent (not the zoomed view), on white, with a legend.
+  // With a resource selected, the export keeps the page's focus: that resource and its links stand out.
   // Everything is drawn from one scene, so the three formats match; text uses Helvetica/Arial, which PDF
   // viewers have built in, so the SVG and PDF need no embedded fonts.
   const FONT = "Helvetica, Arial, sans-serif";
   const INK = "#13213f";
+  const FAINT = 0.1; // opacity of what is outside the focus, as on the page (.eco-svg.focus in style.css)
   const SCOPE_STYLE = { bridge: { stroke: "#c0392b", sw: 2.2 }, within: { stroke: "#9da1aa", sw: 1.4 }, shared: { stroke: "#c3c8ce", sw: 1, dash: [5, 4] } };
   const measureCtx = document.createElement("canvas").getContext("2d");
   // Widths are measured in both the export's font and the page's, and the wider one is used, so text fits in both.
@@ -528,14 +530,26 @@
       items.push({ t: "text", x: G.LEFT - 18, y: F.rowY[l].y + F.rowY[l].h / 2 + 7 * G.h, size: HEAD_PX * G.h, bold: true, anchor: "end", fill: INK, text: D.layers[l] });
     });
     for (const c of F.comms) items.push({ t: "text", x: F.colX[c].x + F.colX[c].w / 2, y: G.TOP - G.HEAD, size: HEAD_PX * G.h, bold: true, anchor: "middle", fill: D.communities[c].color, text: D.communities[c].label });
+    // A selected resource (the page's focus) is exported as the page shows it: the resource, its links and the
+    // resources they reach at full strength, everything else faint. Faint items are drawn first, so they stay under.
+    const focus = state.selected && F.pos.has(state.selected) ? state.selected : null;
+    const hlEdge = (e) => !focus || e.s === focus || e.t === focus;
+    const hlNodes = focus ? new Set([focus, ...F.edges.filter(hlEdge).map((e) => (e.s === focus ? e.t : e.s))]) : null;
+    const hlNode = (n) => !focus || hlNodes.has(n.id);
+    const faint = (on) => (on ? {} : { opacity: FAINT });
     // Edges under nodes; bridges drawn last so they stay visible.
     const order = { shared: 0, within: 1, bridge: 2 };
-    [...F.edges].sort((a, b) => order[a.scope] - order[b.scope]).forEach((e) => items.push({ t: "path", ...bowed(F.pos.get(e.s), F.pos.get(e.t), e.i), ...lineStyle(e.scope) }));
-    for (const n of F.nodes) {
+    [...F.edges].sort((a, b) => hlEdge(a) - hlEdge(b) || order[a.scope] - order[b.scope]).forEach((e) => {
+      const st = lineStyle(e.scope);
+      if (focus && hlEdge(e)) st.sw = Math.max(st.sw, 2.6 * s);
+      items.push({ t: "path", ...bowed(F.pos.get(e.s), F.pos.get(e.t), e.i), ...st, ...faint(hlEdge(e)) });
+    });
+    for (const n of [...F.nodes].sort((a, b) => hlNode(a) - hlNode(b))) {
       const { x, y } = F.pos.get(n.id);
       const color = D.communities[n.communities[0]]?.color || "#888888";
-      items.push(n.entry ? { t: "circle", cx: x, cy: y, r: 7.5 * s, fill: color } : { t: "circle", cx: x, cy: y, r: 6.5 * s, fill: "#ffffff", stroke: color, sw: 2.5 * s });
-      items.push({ t: "text", x, y: y + G.LABEL_Y, size: LABEL_PX * s, anchor: "middle", fill: INK, halo: 3 * s, text: n.label });
+      const dim = faint(hlNode(n));
+      items.push(n.entry ? { t: "circle", cx: x, cy: y, r: 7.5 * s, fill: color, ...dim } : { t: "circle", cx: x, cy: y, r: 6.5 * s, fill: "#ffffff", stroke: color, sw: 2.5 * s, ...dim });
+      items.push({ t: "text", x, y: y + G.LABEL_Y, size: LABEL_PX * s, anchor: "middle", fill: INK, halo: 3 * s, text: n.label, ...dim });
     }
     // Legend along the bottom: only the entries that appear in this figure. It grows with the text size.
     const H = F.height, W = F.width;
@@ -569,11 +583,12 @@
   const xmlEsc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   function sceneToSvg(sc) {
     const out = sc.items.map((it) => {
+      const op = it.opacity != null ? ` opacity="${it.opacity}"` : "";
       if (it.t === "rect") return `<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="${it.fill}"/>`;
-      if (it.t === "path") return `<path d="M${it.x0} ${it.y0}Q${it.cx} ${it.cy} ${it.x1} ${it.y1}" fill="none" stroke="${it.stroke}" stroke-width="${it.sw}"${it.dash ? ` stroke-dasharray="${it.dash.join(" ")}"` : ""}/>`;
-      if (it.t === "circle") return `<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="${it.fill}"${it.stroke ? ` stroke="${it.stroke}" stroke-width="${it.sw}"` : ""}/>`;
+      if (it.t === "path") return `<path d="M${it.x0} ${it.y0}Q${it.cx} ${it.cy} ${it.x1} ${it.y1}" fill="none" stroke="${it.stroke}" stroke-width="${it.sw}"${it.dash ? ` stroke-dasharray="${it.dash.join(" ")}"` : ""}${op}/>`;
+      if (it.t === "circle") return `<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="${it.fill}"${it.stroke ? ` stroke="${it.stroke}" stroke-width="${it.sw}"` : ""}${op}/>`;
       const a = it.anchor === "middle" ? "middle" : it.anchor === "end" ? "end" : "start";
-      return `<text x="${it.x}" y="${it.y}" font-size="${it.size}"${it.bold ? ' font-weight="bold"' : ""} text-anchor="${a}" fill="${it.fill}"${it.halo ? ` stroke="#ffffff" stroke-width="${it.halo}" stroke-linejoin="round" paint-order="stroke"` : ""}>${xmlEsc(it.text)}</text>`;
+      return `<text x="${it.x}" y="${it.y}" font-size="${it.size}"${it.bold ? ' font-weight="bold"' : ""} text-anchor="${a}" fill="${it.fill}"${it.halo ? ` stroke="#ffffff" stroke-width="${it.halo}" stroke-linejoin="round" paint-order="stroke"` : ""}${op}>${xmlEsc(it.text)}</text>`;
     });
     return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sc.w} ${sc.h}" width="${sc.w}" height="${sc.h}" font-family="${FONT}"><rect width="100%" height="100%" fill="#ffffff"/>${out.join("")}</svg>\n`;
   }
@@ -600,6 +615,9 @@
     const ops = [`1 0 0 -1 0 ${f(sc.h)} cm`, "1 1 1 rg", `0 0 ${f(sc.w)} ${f(sc.h)} re f`];
     const K = 0.5523;
     for (const it of sc.items) {
+      // Faint items (outside the focus) are drawn with the /GS1 graphics state, which sets their opacity.
+      const dim = it.opacity != null && it.opacity < 1;
+      if (dim) ops.push("q /GS1 gs");
       if (it.t === "rect") ops.push(`${rgb(it.fill)} rg ${f(it.x)} ${f(it.y)} ${f(it.w)} ${f(it.h)} re f`);
       else if (it.t === "path") {
         // Quadratic to cubic: control points two thirds of the way to the quadratic control point.
@@ -619,12 +637,13 @@
         if (it.halo) ops.push(`1 1 1 RG ${f(it.halo)} w 1 j [] 0 d ${run(1)}`);
         ops.push(`${rgb(it.fill)} rg ${run(0)}`);
       }
+      if (dim) ops.push("Q");
     }
     const content = ops.join("\n");
     const objs = [
       "<< /Type /Catalog /Pages 2 0 R >>",
       "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(sc.w)} ${f(sc.h)}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(sc.w)} ${f(sc.h)}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> /ExtGState << /GS1 << /Type /ExtGState /ca ${FAINT} /CA ${FAINT} >> >> >> /Contents 4 0 R >>`,
       `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
       "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
       "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
@@ -668,7 +687,7 @@
   const download = (blob, ext) => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `neuroschema-ecosystem.${ext}`;
+    a.download = `neuroschema-ecosystem${state.selected ? `-${state.selected}` : ""}.${ext}`;
     document.body.append(a);
     a.click();
     a.remove();
