@@ -1,0 +1,294 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "How NeuroSchema works",
+  "locale": "en",
+  "output": "architecture.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/sensein/neuroschema",
+   "revision": "6ecd92b123cf6cd224c4395e1f13cc84d13eef89"
+  },
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "contributor",
+   "type": "external",
+   "icon": "person",
+   "label": "Contributor",
+   "sublabel": "Submit form or pull request",
+   "sources": [
+    {
+     "path": ".github/workflows/submission.yml",
+     "line": 3,
+     "label": "issue to pull request"
+    }
+   ]
+  },
+  {
+   "id": "checks",
+   "type": "backend",
+   "label": "GitHub checks",
+   "sublabel": "Validate, then review",
+   "sources": [
+    {
+     "path": ".github/workflows/submission.yml",
+     "line": 53,
+     "end_line": 62,
+     "label": "issue to pull request"
+    },
+    {
+     "path": ".github/workflows/ci.yml",
+     "line": 41,
+     "end_line": 45,
+     "label": "validate and build"
+    }
+   ]
+  },
+  {
+   "id": "catalog",
+   "type": "database",
+   "label": "Catalog",
+   "sublabel": "data/catalog.json",
+   "sources": [
+    {
+     "path": "data/catalog.json",
+     "line": 1,
+     "end_line": 6,
+     "label": "entries"
+    }
+   ]
+  },
+  {
+   "id": "evaluate",
+   "type": "backend",
+   "icon": "terminal",
+   "label": "Evaluation",
+   "sublabel": "Runs on the maintainer's machine",
+   "sources": [
+    {
+     "path": "scripts/refresh.sh",
+     "line": 44,
+     "end_line": 62,
+     "label": "refresh steps"
+    },
+    {
+     "path": "scripts/evaluate.mjs",
+     "line": 2,
+     "end_line": 9,
+     "label": "evaluation with provenance"
+    }
+   ]
+  },
+  {
+   "id": "registries",
+   "type": "external",
+   "icon": "globe",
+   "label": "Registries",
+   "sublabel": "OLS, OBO, GitHub, Crossref",
+   "sources": [
+    {
+     "path": "scripts/evaluate.mjs",
+     "line": 162,
+     "label": "OLS"
+    },
+    {
+     "path": "scripts/evaluate.mjs",
+     "line": 186,
+     "label": "OBO Foundry"
+    },
+    {
+     "path": "scripts/evaluate.mjs",
+     "line": 230,
+     "label": "Crossref"
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "type": "database",
+   "label": "Scores and history",
+   "sublabel": "evaluation.json, runs/",
+   "sources": [
+    {
+     "path": "scripts/evaluate.mjs",
+     "line": 6,
+     "end_line": 7,
+     "label": "run archive and latest results"
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "type": "cloud",
+   "label": "GitHub Pages",
+   "sublabel": "Builds and hosts the site",
+   "sources": [
+    {
+     "path": ".github/workflows/pages.yml",
+     "line": 10,
+     "end_line": 12,
+     "label": "on push to main"
+    },
+    {
+     "path": ".github/workflows/pages.yml",
+     "line": 41,
+     "end_line": 48,
+     "label": "build and upload dist"
+    },
+    {
+     "path": "scripts/build.mjs",
+     "line": 19,
+     "end_line": 28,
+     "label": "pages and assist.json"
+    }
+   ]
+  },
+  {
+   "id": "browser",
+   "type": "frontend",
+   "label": "Browser",
+   "sublabel": "Search, recommend, chat",
+   "sources": [
+    {
+     "path": "src/assets/search.js",
+     "line": 1,
+     "label": "search"
+    },
+    {
+     "path": "src/assets/recommend.js",
+     "line": 1,
+     "end_line": 2,
+     "label": "recommender"
+    },
+    {
+     "path": "src/assets/chat.js",
+     "line": 1,
+     "end_line": 5,
+     "label": "chat"
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "submit",
+   "from": "contributor",
+   "to": "checks",
+   "label": "Submits a resource",
+   "citations": [
+    {
+     "path": ".github/workflows/submission.yml",
+     "line": 3
+    }
+   ]
+  },
+  {
+   "id": "merge",
+   "from": "checks",
+   "to": "catalog",
+   "label": "Merged entry",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": ".github/workflows/submission.yml",
+     "line": 53,
+     "end_line": 62
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "from": "catalog",
+   "to": "evaluate",
+   "label": "Entries",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": "scripts/evaluate.mjs",
+     "line": 26
+    }
+   ]
+  },
+  {
+   "id": "lookup",
+   "from": "evaluate",
+   "to": "registries",
+   "label": "Looks up facts",
+   "citations": [
+    {
+     "path": "scripts/evaluate.mjs",
+     "line": 5,
+     "end_line": 9
+    }
+   ]
+  },
+  {
+   "id": "write",
+   "from": "evaluate",
+   "to": "results",
+   "label": "Writes scores",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": "scripts/evaluate.mjs",
+     "line": 6,
+     "end_line": 7
+    }
+   ]
+  },
+  {
+   "id": "listed",
+   "from": "catalog",
+   "to": "site",
+   "label": "Listed on merge",
+   "variant": "dashed",
+   "citations": [
+    {
+     "path": "scripts/refresh.sh",
+     "line": 5
+    },
+    {
+     "path": ".github/workflows/pages.yml",
+     "line": 3,
+     "end_line": 5
+    }
+   ]
+  },
+  {
+   "id": "publish",
+   "from": "results",
+   "to": "site",
+   "label": "Push deploys",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": "scripts/refresh.sh",
+     "line": 79,
+     "end_line": 82
+    }
+   ]
+  },
+  {
+   "id": "serve",
+   "from": "site",
+   "to": "browser",
+   "label": "Pages and open JSON",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": "scripts/build.mjs",
+     "line": 19,
+     "end_line": 28
+    }
+   ]
+  }
+ ]
+}
