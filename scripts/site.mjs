@@ -446,6 +446,9 @@ ${body}
         <a href="/submit/">Submit a resource</a>
         <a href="/contributors/">Contributors</a>
         ${config.repository ? `<a href="${attr(config.repository)}">GitHub</a>` : ""}
+        ${config.ontoreview ? `<a href="${attr(config.ontoreview.url)}" rel="noopener">${esc(config.ontoreview.name)} ↗</a>${config.ontoreview.pypi ? `
+        <a href="${attr(config.ontoreview.pypi)}" rel="noopener">${esc(config.ontoreview.name)} on PyPI ↗</a>` : ""}${config.ontoreview.demo ? `
+        <a href="${attr(config.ontoreview.demo)}" rel="noopener">${esc(config.ontoreview.name)} demo ↗</a>` : ""}` : ""}
         ${config.community ? `<a class="footer-highlight" href="${attr(config.community.url)}" rel="noopener">${esc(config.community.name)} ↗</a>` : ""}
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a></div>
@@ -604,9 +607,17 @@ ${eco ? homeEcosystem() : ""}
 </section>
 
 <section class="wrap section browse-all"><a class="btn" href="/catalog/">Browse the full catalog</a> <a class="btn-ghost" href="/evaluation/">How we score</a></section>
+${config.ontoreview ? `
+<section class="wrap section cta" id="ontoreview">
+  <div class="cta-inner cta-community cta-stack">
+    <div><p class="eyebrow">${esc(config.ontoreview.name)}</p><h2>Better ontologies. More connected knowledge.</h2><p class="muted">One open-source workbench to evaluate, improve, visualize, and document your ontologies. Discover how they evolve and connect across domains, with AI-assisted recommendations and human oversight built in.</p></div>
+    <div class="cta-actions"><a class="btn" href="${attr(config.ontoreview.url)}" rel="noopener">Use online ↗</a>${config.ontoreview.pypi ? ` <a class="btn" href="${attr(config.ontoreview.pypi)}" rel="noopener">Install locally ↗</a>` : ""}${config.ontoreview.demo ? ` <a class="btn-ghost" href="${attr(config.ontoreview.demo)}" rel="noopener">Watch Demo ↗</a>` : ""}${config.ontoreview.demoDetailed ? ` <a class="btn-ghost" href="${attr(config.ontoreview.demoDetailed)}" rel="noopener">Detailed Demo ↗</a>` : ""}${config.ontoreview.github ? ` <a class="btn-ghost" href="${attr(config.ontoreview.github)}" rel="noopener">View on GitHub ↗</a>` : ""}</div>
+    <p class="small cta-note"><strong class="cta-tagline">Open source. AI-assisted. Always human in the loop.</strong></p>
+  </div>
+</section>` : ""}
 ${config.community ? `
 <section class="wrap section cta" id="community">
-  <div class="cta-inner cta-community">
+  <div class="cta-inner cta-community cta-stack">
     <div><p class="eyebrow">${esc(config.community.name)}</p><h2>NeuroSchema has a dedicated community group</h2><p class="muted">The <a href="${attr(config.community.url)}" rel="noopener">NeuroSchema Community Group</a> at W3C is where people working on neuroscience ontologies, schemas and standards meet, and where you can help shape this catalog. Anyone can join with a W3C account.</p></div>
     <div class="cta-actions"><a class="btn" href="${attr(config.community.url)}" rel="noopener">Visit the group ↗</a> <a class="btn-ghost" href="/about/#community">Learn more</a></div>
   </div>
@@ -1557,6 +1568,15 @@ ${config.parent ? `
   <h2 id="brainkb">Part of ${esc(config.parent.name)}</h2>
   <a class="about-parent" href="${attr(config.parent.url)}" rel="noopener"><img src="${attr(config.parent.logo)}" alt="${attr(config.parent.name)}: Connecting knowledge. Enabling discovery." width="${config.parent.logoWidth || 320}" height="${config.parent.logoHeight || 80}" loading="lazy"></a>
   <p>NeuroSchema is part of <a href="${attr(config.parent.url)}" rel="noopener">${esc(config.parent.name)}</a>, a platform that connects neuroscience knowledge in knowledge graphs, so that data, publications and the people behind them can be found and linked together. NeuroSchema is the catalog of the vocabularies and standards that make that linking possible: the shared terms and formats that let datasets and facts from different sources be described the same way.</p>
+` : ""}${config.ontoreview ? `
+  <h2 id="ontoreview">${esc(config.ontoreview.name)}</h2>
+  <p><a href="${attr(config.ontoreview.url)}" rel="noopener">${esc(config.ontoreview.name)}</a> is one open-source workbench to evaluate, improve, visualize, and document your ontologies. Discover how they evolve and connect across domains, with AI-assisted recommendations and human oversight built in. Use it online, or install the Python package and run the same interface locally.</p>
+  <ul>
+    ${config.ontoreview.demo ? `<li><a href="${attr(config.ontoreview.demo)}" rel="noopener">Short demo</a></li>` : ""}
+    ${config.ontoreview.demoDetailed ? `<li><a href="${attr(config.ontoreview.demoDetailed)}" rel="noopener">Detailed demo</a></li>` : ""}
+    ${config.ontoreview.github ? `<li><a href="${attr(config.ontoreview.github)}" rel="noopener">Source on GitHub</a></li>` : ""}
+    ${config.ontoreview.pypi ? `<li><a href="${attr(config.ontoreview.pypi)}" rel="noopener">Python package on PyPI</a></li>` : ""}
+  </ul>
 ` : ""}${config.community ? `
   <h2 id="community">${esc(config.community.name)}</h2>
   <p>The <a href="${attr(config.community.url)}" rel="noopener">NeuroSchema Community Group</a> is a W3C Community Group, launched in July 2026. Neuroscience communities build vocabularies, schemas and data models in parallel, which duplicates effort and limits interoperability. The group brings these communities together to develop shared, community-driven technologies that make neuroscience data easier to combine and reuse.</p>
