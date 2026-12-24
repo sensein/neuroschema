@@ -344,8 +344,17 @@ function datasetLd(e) {
   };
 }
 
+// ---------- pull request previews (.github/workflows/preview.yml) ----------
+// SITE_PREVIEW names what a preview build shows (e.g. "pull request #29 at 1a2b3c4"), SITE_PREVIEW_URL links to it.
+// A preview says so on every page, asks search engines not to index it, and loads no analytics.
+const PREVIEW = process.env.SITE_PREVIEW || "";
+const PREVIEW_URL = /^https:\/\//.test(process.env.SITE_PREVIEW_URL || "") ? process.env.SITE_PREVIEW_URL : "";
+const previewBanner = PREVIEW
+  ? `<div class="preview-banner" role="note">Preview of ${PREVIEW_URL ? `<a href="${attr(PREVIEW_URL)}">${esc(PREVIEW)}</a>` : esc(PREVIEW)}, not the published site, <a href="${attr(config.url)}">${esc(config.url.replace(/^https?:\/\//, ""))}</a>.</div>`
+  : "";
+
 // ---------- analytics (Google Tag Manager, loaded only after consent) ----------
-const GTM = /^GTM-[A-Z0-9]+$/.test(config.gtmId || "") ? config.gtmId : null;
+const GTM = !PREVIEW && /^GTM-[A-Z0-9]+$/.test(config.gtmId || "") ? config.gtmId : null;
 // Consent Mode v2 defaults to "denied"; GTM itself is injected only once the visitor has accepted.
 const gtmHead = GTM
   ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -393,7 +402,7 @@ ${gtmHead}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${attr(desc)}">
-<meta name="robots" content="${noindex ? "noindex" : "index, follow, max-image-preview:large"}">
+<meta name="robots" content="${noindex || PREVIEW ? "noindex" : "index, follow, max-image-preview:large"}">
 <link rel="canonical" href="${attr(canonical)}">
 <meta property="og:site_name" content="NeuroSchema">
 <meta property="og:type" content="website">
@@ -426,6 +435,7 @@ ${gtmHead}
 <body>
 ${gtmBody}
 <a class="skip" href="#main">Skip to content</a>
+${previewBanner}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="NeuroSchema home">${logo()}</a>
