@@ -1946,7 +1946,7 @@ function dataDocsPage() {
       <tr><td><code>headText=</code>, <code>labelText=</code></td><td class="small">Text size of the headers and of the resource labels (1, 1.25, 1.5, 1.75, 2, …).</td></tr>
     </tbody></table>
     <h3>Picture (SVG)</h3>
-    <p class="small">For pages that can't use an iframe (Markdown, READMEs, slides). <code>/ecosystem/figure/&lt;id&gt;.svg</code> shows one resource and what it links to, and <code>/ecosystem/figure/all.svg</code> the whole graph. The files need no stylesheet or script. Resource ids are the ones in the catalog and in <code>ecosystem.json</code>.</p>
+    <p class="small">For pages that can't use an iframe (Markdown, READMEs, slides). <code>/ecosystem/figure/&lt;id&gt;.svg</code> shows one resource and what it links to, and <code>/ecosystem/figure/all.svg</code> the whole graph. The files need no stylesheet or script. Each resource in a picture links to its view on <code>/ecosystem/</code>; an <code>&lt;img&gt;</code> ignores these links, and they work where the file is opened by itself, put inline, or converted to PDF. Resource ids are the ones in the catalog and in <code>ecosystem.json</code>.</p>
     <pre class="json-preview"><code>${esc(`<a href="${site}/ecosystem/?focus=${embedId}"><img src="${site}/ecosystem/figure/${embedId}.svg" alt="${embedNode.label} and the standards, archives and vocabularies it connects to"></a>`)}</code></pre>
     <pre class="json-preview"><code>${esc(`[![${embedNode.label} and the standards it connects to](${site}/ecosystem/figure/${embedId}.svg)](${site}/ecosystem/?focus=${embedId})`)}</code></pre>
     <p class="small">Please keep the link back to ${esc(brand)}, so readers can reach the sources behind each link.</p>
@@ -2214,8 +2214,9 @@ if (eco) {
   // resource with what it links to) for <img> and Markdown.
   put("ecosystem/embed/index.html", () => ecosystemEmbedPage());
   const figCredit = `${config.url ? new URL(config.url).host : "neuroschema.org"}/ecosystem${evaluation.generatedAt ? ` · ${String(evaluation.generatedAt).slice(0, 10)}` : ""}`;
-  put("ecosystem/figure/all.svg", () => ecosystemFigure(eco, null, { credit: figCredit }));
-  for (const n of eco.nodes) if (eco.edges.some((e) => e.s === n.id || e.t === n.id)) put(`ecosystem/figure/${n.id}.svg`, () => ecosystemFigure(eco, n.id, { credit: figCredit }));
+  const figSite = (config.url || "").replace(/\/$/, "");
+  put("ecosystem/figure/all.svg", () => ecosystemFigure(eco, null, { credit: figCredit, site: figSite }));
+  for (const n of eco.nodes) if (eco.edges.some((e) => e.s === n.id || e.t === n.id)) put(`ecosystem/figure/${n.id}.svg`, () => ecosystemFigure(eco, n.id, { credit: figCredit, site: figSite }));
   put("ecosystem.json", () => JSON.stringify({ name: "NeuroSchema ecosystem graph", url: abs("/ecosystem/"), generatedAt: evaluation.generatedAt || null, bbqsSource: eco.source, ...ecoClientData(), layers: eco.layers, communities: eco.communities }, null, 1));
 }
 put("search/index.html", () => searchPage());
